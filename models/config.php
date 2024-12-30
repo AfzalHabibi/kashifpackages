@@ -14,16 +14,6 @@
 	ini_set("display_errors","on");
 	error_reporting(0);
 	
-	
-	
-
-
-	
-
-		
-		
-		
-		
 	require_once 'DBConnection.php';
 	include("DataModel.php");
 	include("utilities.class.php");

@@ -75,7 +75,7 @@
            <li><a href="add_order.php"><i class="fa fa-circle-o"></i> Add Sale</a></li> 
            <li><a href="orders.php"><i class="fa fa-circle-o"></i> Sales</a></li> 
             <li><a href="new_customer.php?type=3"><i class="fa fa-circle-o"></i> Add Customer</a></li> 
-           <li><a href="customers.php?type=3"><i class="fa fa-circle-o"></i> Customers</a></li> 
+           <li><a href="customers.php?type=3"><i class="fa fa-circle-o"></i> Vendor</a></li> 
            <li><a href="customers_ladger.php?type=3"><i class="fa fa-circle-o"></i> Sale Ladger</a></li> 
           </ul>
         </li>
@@ -92,7 +92,7 @@
            
             <li><a href="purchases.php"><i class="fa fa-circle-o"></i> Purchase </a></li>
             <li><a href="new_customer.php?type=4"><i class="fa fa-circle-o"></i> Add Customer</a></li> 
-           <li><a href="customers.php?type=4"><i class="fa fa-circle-o"></i> Customers</a></li> 
+           <li><a href="customers.php?type=4"><i class="fa fa-circle-o"></i> Vendor</a></li> 
            <li><a href="customers_ladger_purchase.php?type=4"><i class="fa fa-circle-o"></i> Purchase Ladger</a></li>  
           </ul>
         </li>
