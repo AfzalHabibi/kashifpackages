@@ -205,7 +205,7 @@ if(isset($_SESSION['errors'])){
             
             <?php if(isset($get['range'])){?>
             <h4><div class="col-md-6"><strong>Date:</strong></div>  	
-            <div class="col-md-6"><?php $sst	=strtotime($get['start_date']); echo date('M j Y',$sst);?> To <?php $sss	=strtotime($get['end_date']); echo date('M j Y',$sss);?>  </div>
+            <div class="col-md-6"><?php $sst	=strtotime($get['start_date']); echo date('d-M-Y',$sst);?> To <?php $sss	=strtotime($get['end_date']); echo date('d-M-Y',$sss);?>  </div>
             </div> </h4>
             
            
@@ -215,16 +215,18 @@ if(isset($_SESSION['errors'])){
           <div class="col-12" style="margin-top:30px;">
 				<table class="table table-bordered table-hover dataTable">
                 	<tr bgcolor="#CCCCCC">
-                        <th>Date</th>
-                        <th>Description</th>
-                        <th>GATEPASS NO </th>
-                        <th>Unit/Size</th>
-                        <th>Quantity</th>
-                        <th>Rate</th>
-                        <th>Amount </th>
-                        <th>Credit</th>
-                        <th>Balance </th>
-                        <th>Action </th>
+                    <th>Bill No.</th>
+                    <th>Invoice Number</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>GATEPASS NO </th>
+                    <th>Unit/Size</th>
+                    <th>Quantity</th>
+                    <th>Rate</th>
+                    <th>Amount </th>
+                    <th>Credit</th>
+                    <th>Balance </th>
+                    <th>Action </th>
                        
                        
                     </tr>
@@ -262,32 +264,32 @@ if(isset($_SESSION['errors'])){
                     
                       
                     <tr > 
-                    	
-                        <td><?php $sst	=strtotime($order->delivery_date); echo date('M j Y',$sst);?> </td>
+                      <td> <?php echo $order->orderID;?> </td>
+                    <td> <?php echo $order->invoiceNumber;?> </td>
+                    <td><?php $sst	=strtotime($order->delivery_date); echo date('d-M-Y',$sst);?> </td>
                         
                         
-                       	<td> 
-						
-						 <?php $objP = new Product();
-    $objP->productID = $item->productID; 
-    $objP->getProduct(); echo $objP->productName; ?> </td>
+                      <td> 
+                      <?php $objP = new Product();
+                      $objP->productID = $item->productID; 
+                      $objP->getProduct(); echo $objP->productName; ?> </td>
                           <td> <?php echo $order->gate_pass;?> </td>
                           <td>  <?php echo $item->unit;?></td>
                         <td> <?php echo $item->quantity;?> </td>
                         
                         <td> <?php echo $item->unitPrice;?></td>
                         
-                       
-                        
                         <td> <?php $total	+=	$item->unitPrice*$item->quantity; 
 						echo $item->unitPrice*$item->quantity;?> </td>
-                        <td> 0 </td>
-                        <td> <?php 
+                        
+          <td> <?php 
 						$balance	=		$total	- $credit ;
-						echo $balance;
-						
-						?> </td>
-                        <td> Order </td>
+						echo $balance;?> </td>
+             <td> <?php
+						  $credit	+=	$payment->payment_amount;
+              echo $payment->payment_amount;
+						?></td>
+                        <td><a href="update_payment.php?payment_id=<?php echo $payment->payment_id;?>">Edit</a></td>
                         
                     </tr>
                     
