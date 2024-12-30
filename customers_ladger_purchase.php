@@ -84,13 +84,13 @@
     <!-- Content Header (Page header) -->
     <section class="content-header">
       <h1>
-        Customers
-        <small>List of Customers</small>
+      Vendors
+        <small>List of Vendors</small>
       </h1> 
       <ol class="breadcrumb">
         <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
        
-        <li class="active">Customers</li>
+        <li class="active">Vendors</li>
       </ol>
     </section>
 
@@ -100,7 +100,7 @@
       <!-- Default box -->
       <div class="box" id="printablediv">
         <div class="box-header with-border">
-          <h3 class="box-title">Customers</h3>
+          <h3 class="box-title">Vendors</h3>
 
           <div class="box-tools pull-right">
             <button type="button"  onclick="javascript:printDiv('printablediv')" class="btn bg-orange btn-flat margin"><i class="fa fa-print"></i> Print</button>
@@ -138,7 +138,7 @@ if(isset($_SESSION['errors'])){
 				<table class="table" id="myTable">
             <thead>
                 	<tr bgcolor="#CCCCCC">
-                    	<th>Customer Id</th>
+                    	<th>Vendor Id</th>
                         
                         <th>Name</th>
                         <th>Phone</th>
