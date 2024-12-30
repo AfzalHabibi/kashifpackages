@@ -85,7 +85,7 @@
 
       <h1>
 
-        Blank page
+      Kashif Packages
 
         <small>it all starts here</small>
 
@@ -108,6 +108,73 @@
     <!-- Main content -->
 
     <section class="content">
+
+      <!-- show Sales and Purchase cards -->
+      <div class="row">
+        <div class="col-lg-3 col-xs-6">
+          <!-- small box -->
+          <div class="small-box bg-aqua">
+            <div class="inner">
+              <h3>
+                <?php
+                  $total_sales = $payment->get_total_sales();
+                  echo number_format($total_sales, 2);
+                ?>
+              </h3>
+              <p>Total Sales</p>
+              <h4>
+                <?php
+                  $total_sales_credits = $payment->get_total_sales_credits();
+                  echo "Credits: " . number_format($total_sales_credits, 2);
+                ?>
+              </h4>
+              <h4>
+                <?php
+                  $total_sales_balance = $payment->get_total_sales_balance();
+                  echo "Balance: " . number_format($total_sales_balance, 2);
+                ?>
+              </h4>
+            </div>
+            <div class="icon">
+              <i class="ion ion-bag"></i>
+            </div>
+            <a href="customers_ladger.php" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+          </div>
+        </div>
+        <!-- ./col -->
+        <div class="col-lg-3 col-xs-6">
+          <!-- small box -->
+          <div class="small-box bg-green">
+            <div class="inner">
+              <h3>
+                <?php
+                  $total_purchases = $payment->get_total_purchases();
+                  echo number_format($total_purchases, 2);
+                ?>
+              </h3>
+              <p>Total Purchases</p>
+              <h4>
+                <?php
+                  $total_purchases_credits = $payment->get_total_purchases_credits();
+                  echo "Credits: " . number_format($total_purchases_credits, 2);
+                ?>
+              </h4>
+              <h4>
+                <?php
+                  $total_purchases_balance = $payment->get_total_purchases_balance();
+                  echo "Balance: " . number_format($total_purchases_balance, 2);
+                ?>
+              </h4>
+            </div>
+            <div class="icon">
+              <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="customers_ladger_purchase.php" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+          </div>
+        </div>
+        <!-- ./col -->
+      </div>
+      <!-- end show Sales and Purchase cards -->
 
       <div class="row">
 
