@@ -208,7 +208,7 @@ class Product  extends DBConnection {
 														'$this->unitPrice',
 														'$this->saleprice',
 														'$this->quantity',
-														'$this->brandID'
+														'$this->brandID '
 														)";
 
 
