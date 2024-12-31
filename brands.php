@@ -7,7 +7,7 @@
     try {
         $brand = new Brand();
         $brand->delete_brand($_GET['brandID']);  // This will also delete the image
-        $message = 'Category and its image have been deleted successfully.';
+        $message = 'Brand and its image have been deleted successfully.';
         $notification = $util->notification($message);
     } catch (Exception $ex) {
         $message = $ex->getMessage();
@@ -27,7 +27,7 @@
     <?php $util->gits_head(); ?>
     <script type="text/javascript">
       function confirm_delete(id) {
-          if (confirm("Are you sure to delete this category?")) {
+          if (confirm("Are you sure to delete this Brand?")) {
               location.href = "brands.php?action=delete&brandID=" + id;
           } else {
               return false;
@@ -40,29 +40,29 @@
     <?php include('includes/header.php'); ?>
     <div class="content-wrapper">
       <section class="content-header">
-        <h1>Category <small>List of Categories</small></h1>
+        <h1>Brand <small>List of Brands</small></h1>
         <ol class="breadcrumb">
           <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li class="active">Categories</li>
+          <li class="active">Brands</li>
         </ol>
       </section>
       <section class="content">
     <div class="box">
         <div class="box-header with-border">
-            <h3 class="box-title">Category</h3>
+            <h3 class="box-title">Brand</h3>
         </div>
         <div class="box-body">
             <form method="get" action="">
                 <div class="form-group col-md-4">
 
-                    <input type="text" name="title" placeholder="Search Category" value="<?php echo htmlspecialchars($title); ?>" class="form-control"/>
+                    <input type="text" name="title" placeholder="Search Brand" value="<?php echo htmlspecialchars($title); ?>" class="form-control"/>
                 </div>
                 <div class="col-md-2">
                     <input type="submit" value="Search" class="btn btn-primary mt-4">
                 </div>
             </form>
               <div class="col-md-2" style="float: inline-end;">
-                <a href="add_brand.php" class="btn btn-block btn-primary">Add Category</a>
+                <a href="add_brand.php" class="btn btn-block btn-primary">Add Brand</a>
               </div>
             <span class="clearfix"></span>
             <?php echo !empty($notification) ? $notification : ''; ?>
@@ -73,14 +73,14 @@
 
                 if (empty($brands)) {
                     // Show message if no categories found
-                    echo "<div class='text-center' style='padding:3rem 0; font-size:2.5rem;'><strong>There is No Category</strong></div>";
+                    echo "<div class='text-center' style='padding:3rem 0; font-size:2.5rem;'><strong>There is No Brands</strong></div>";
                 } else {
                     // Show table only if there are categories
                     ?>
                     <table class="table">
                         <thead>
                             <tr>
-                                <th>Category ID</th>
+                                <th>Brand ID</th>
                                 <th>Name</th>
                                 <th>Image</th>
                                 <th>Action</th>

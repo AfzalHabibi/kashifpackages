@@ -61,7 +61,7 @@ if (isset($_SESSION['objcustomer'])) {
 
             <div class="box-tools pull-right">
               <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-               
+              <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-remove"></i></button>
             </div>
 
           </div>
@@ -102,17 +102,35 @@ if (isset($_SESSION['objcustomer'])) {
 
                   <div class="form-group col-md-6">
                     <label for="std_address"><strong>Email:</strong> </label>
-                    <input type="text" name="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
+                    <input type="email" name="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
                     <?php
                     if (isset($errors['email'])) {
                       echo $util->notification($errors['email'], "fail");
                     }
                     ?>
                   </div>
+                  <div class="form-group col-md-6">
+                    <label for="userName"><strong>User Name:</strong> </label>
+                    <input type="text" name="userName" class="form-control" size="55" value="<?php echo ($objcustomer->userName); ?>" placeholder="User Name">
+                    <?php
+                    if (isset($errors['userName'])) {
+                      echo $util->notification($errors['userName'], "fail");
+                    }
+                    ?>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="password"><strong>Password:</strong> </label>
+                    <input type="password" name="password" class="form-control"  placeholder="Password">
+                    <?php
+                    if (isset($errors['password'])) {
+                      echo $util->notification($errors['password'], "fail");
+                    }
+                    ?>
+                  </div>
 
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>Name:</strong> </label>
+                    <label for="note"><strong>FullName:</strong> </label>
                     <input type="text" name="full_name" class="form-control" size="55" placeholder="Full Name">
                   </div>
 
@@ -134,8 +152,25 @@ if (isset($_SESSION['objcustomer'])) {
 
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>Address:</strong> </label>
-                    <textarea name="address" class="form-control"></textarea>
+                    <label for="address"><strong>Address:</strong> </label>
+                    <textarea name="address" id="address" class="form-control"></textarea>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="branchID"><strong>Branch:</strong> </label>
+                    <select name="branchID" id="branchID" class="form-control">
+                      <option value="" disabled selected>Please Select Branch..</option>
+                      <?php
+                      $branch = branch::get_branches();
+                      foreach ($branch as $b) { ?>
+                      
+                        <option value="<?php echo $b->branch_id; ?>"
+                          <?php echo (isset($_SESSION['old']['branch_id']) && $_SESSION['old']['branch_id'] == $b->branch_id) ? 'selected' : ''; ?>>
+                          <?php echo $b->branch_name; ?>
+                      </option>
+                        <?php
+                      }
+                         ?>
+                    </select>
                   </div>
 
 

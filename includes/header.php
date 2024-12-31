@@ -40,19 +40,7 @@
            
           </ul>
         </li>
-        <li class="treeview">
-          <a href="#">
-            <i class="fa fa-dashboard"></i> <span>Category</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-           <li><a href="add_brand.php"><i class="fa fa-circle-o"></i> Add Category</a></li> 
-           <li><a href="brands.php"><i class="fa fa-circle-o"></i> Categories</a></li> 
-           
-          </ul>
-        </li>
+       
         
         
        
@@ -134,7 +122,44 @@
            <li><a href="expenses.php"><i class="fa fa-circle-o"></i> Expenses</a></li> 
           </ul>
         </li> 
-        
+        <li class="treeview">
+          <a href="#">
+            <i class="fa fa-dashboard"></i> <span>Brand</span>
+            <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+          </a>
+          <ul class="treeview-menu">
+           <li><a href="add_brand.php"><i class="fa fa-circle-o"></i> Add Brand</a></li> 
+           <li><a href="brands.php"><i class="fa fa-circle-o"></i> Brands</a></li> 
+           
+          </ul>
+        </li>
+        <li class="treeview">
+          <a href="#">
+            <i class="fa fa-dashboard"></i> <span>Branch</span>
+            <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+          </a>
+          <ul class="treeview-menu">
+           <li><a href="new_branch.php"><i class="fa fa-circle-o"></i> Add Branch</a></li> 
+           <li><a href="brands.php"><i class="fa fa-circle-o"></i> Branches</a></li> 
+           
+          </ul>
+        </li>
+        <li class="treeview">
+          <a href="#">
+            <i class="fa fa-dashboard"></i> <span>Staff</span>
+            <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+          </a>
+          <ul class="treeview-menu">
+            <li><a href="new_customer.php?type=0"><i class="fa fa-circle-o"></i> Add Staff</a></li> 
+           <li><a href="customers.php?type=0"><i class="fa fa-circle-o"></i> Staff</a></li> 
+          </ul>
+        </li>
         <li class="treeview">
               <a href="javascritp:;">
                 <i class="fa fa-fw fa-cog"></i>

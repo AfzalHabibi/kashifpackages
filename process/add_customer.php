@@ -12,6 +12,20 @@ if(!empty($_POST['email'])){
         $errors['email'] = $ex->getMessage();
     }
 }
+if(!empty($_POST['password'])){
+    try {
+        $objcustomer->password = $_POST['password'];
+    } catch (Exception $ex) {
+        $errors['password'] = $ex->getMessage();
+    }
+}
+if(!empty($_POST['userName'])){
+    try {
+        $objcustomer->userName = $_POST['userName'];
+    } catch (Exception $ex) {
+        $errors['userName'] = $ex->getMessage();
+    }
+}
 
 // Check if the role is not empty
 try {
@@ -45,6 +59,7 @@ if (!count($errors)) {
         $objcustomer->update_user_meta($objcustomer->user_id, 'address', $_POST['address']);
         $objcustomer->update_user_meta($objcustomer->user_id, 'gst', $_POST['gst']);
         $objcustomer->update_user_meta($objcustomer->user_id, 'ntn', $_POST['ntn']);
+        $objcustomer->update_user_meta($objcustomer->user_id, 'branchID', $_POST['branchID']);
     } catch (Exception $ex) {
         // Error message
         $_SESSION['msgErr'] = $ex->getMessage();

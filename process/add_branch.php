@@ -5,7 +5,8 @@ include('../models/config.php');
 
 $branch = new branch();
 $errors = array();
-
+// var_dump($_POST);
+// die;
 try {
     $branch->branch_name = $_POST['branch_name'];
 } catch (Exception $ex) {
@@ -43,7 +44,7 @@ if (!count($errors)) {
     }
     
     try {
-        $actCode = md5(crypt(rand()));
+        // $actCode = md5(crypt(rand(0,100)));
         $branch->add_branch();
         $_SESSION['msg'] = "Congratualtions! branch is created";
        

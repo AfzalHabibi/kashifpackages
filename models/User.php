@@ -333,7 +333,7 @@ class User extends DBConnection {
         $queryInsert = "insert into users "
                 . " (user_id, email, userName, password,active, resetCode, role,created) "
                 . " values  "
-                . " (NULL, '$this->email', '$this->email', '$this->email',1, "
+                . " (NULL, '$this->email', '$this->userName', '$this->password',1, "
                 . "  '$actCode', '$this->role','$signupDate')";
 
         $result = $objDB->query($queryInsert);

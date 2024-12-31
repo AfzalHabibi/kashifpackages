@@ -107,9 +107,9 @@ $page_title  =  'Add Product';
                   </div>
 
                   <div class="form-group col-md-6">
-                    <label for="contact_start"><strong>Category:</strong> </label>
+                    <label for="contact_start"><strong>Brand:</strong> </label>
                     <select name="brandID" class="form-control select2">
-                      <option value="" disabled selected>Please Select</option>
+                      <option value="" disabled selected>Please Select Brand..</option>
                       <?php
                       $brands = Brand::getBrands();
                       foreach ($brands as $b) { ?>

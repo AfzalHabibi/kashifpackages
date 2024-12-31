@@ -3,7 +3,7 @@
 		
 		$branch = new branch();
 		
-		$page_title	=	'Dashboard';
+		$page_title	=	'Branches';
 		
 		$branches	=	   $branch->get_branches();
 
