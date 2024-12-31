@@ -2,23 +2,23 @@
 
 
 class payment extends DBConnection {
-	
+    
     public $payment_id;
     public $payment_date;
     public $payment_amount;
     public $payment_description;
     public $payment_user_id;
-	public $payment_category_id;
-	public $payment_type;
-	public $payment_status;
-	public $customer_id;
-	
-	public function __construct() {
+    public $payment_category_id;
+    public $payment_type;
+    public $payment_status;
+    public $customer_id;
+    
+    public function __construct() {
         
     }
-	
-	
-	
+    
+    
+    
     public function __set($name, $value) {
         $method = "set$name";
         if (!method_exists($this, $method)) {
@@ -42,9 +42,9 @@ class payment extends DBConnection {
         
         $query = "select * from payments where payment_type='$types' ORDER BY payment_id  DESC";
         
-		echo $query;
-		die;
-		exit;
+        echo $query;
+        die;
+        exit;
         $result = $objDB->query($query);
         
                 $payments = array();
@@ -53,11 +53,11 @@ class payment extends DBConnection {
             $temp = new payment();
             $temp->payment_id = $payment->payment_id;
             $temp->payment_user_id = $payment->payment_user_id;
-			$temp->customer_id = $payment->customer_id;
+            $temp->customer_id = $payment->customer_id;
             $temp->payment_category_id = $payment->payment_category_id;
             $temp->payment_type = $payment->payment_type;
             $temp->payment_date = $payment->payment_date;
-			$temp->payment_amount = $payment->payment_amount;
+            $temp->payment_amount = $payment->payment_amount;
 			$temp->payment_description = $payment->payment_description;
 			$temp->payment_status = $payment->payment_status;
 			
@@ -999,69 +999,53 @@ where payment_meta.meta_key='order_id_payment' and  payment_meta.meta_value='$or
         if ($objDB->errno) {
             throw new Exception("Error in Deleting - $objDB->errno - $objDB->error");
         }
+    }		
+    public function get_total_sales() {
+        $objDB = self::objDB();
+        $query = "SELECT SUM(gross_amount) as total_sales FROM orders";
+        $result = $objDB->query($query);
+        $data = $result->fetch_object();
+        return $data->total_sales;
     }
-	
-	public function get_total_sales() {
-    $objDB = self::objDB();
-    $query = "SELECT SUM(gross_amount) as total_sales FROM orders";
-    $result = $objDB->query($query);
-    $data = $result->fetch_object();
-    return $data->total_sales;
+    
+    public function get_total_purchases() {
+        $objDB = self::objDB();
+        $query = "SELECT SUM(gross_amount) as total_purchases FROM purchase";
+        $result = $objDB->query($query);
+        $data = $result->fetch_object();
+        return $data->total_purchases;
+    }
+    
+    public function get_total_sales_credits() {
+        $objDB = self::objDB();
+        $query = "SELECT SUM(credit) as total_credits FROM orders";
+        $result = $objDB->query($query);
+        $data = $result->fetch_object();
+        return $data->total_credits;
+    }
+    
+    public function get_total_sales_balance() {
+        $objDB = self::objDB();
+        $query = "SELECT SUM(balance) as total_balance FROM orders";
+        $result = $objDB->query($query);
+        $data = $result->fetch_object();
+        return $data->total_balance;
+    }
+    
+    public function get_total_purchases_credits() {
+        $objDB = self::objDB();
+        $query = "SELECT SUM(credit) as total_credits FROM purchase";
+        $result = $objDB->query($query);
+        $data = $result->fetch_object();
+        return $data->total_credits;
+    }
+    
+    public function get_total_purchases_balance() {
+        $objDB = self::objDB();
+        $query = "SELECT SUM(balance) as total_balance FROM purchase";
+        $result = $objDB->query($query);
+        $data = $result->fetch_object();
+        return $data->total_balance;
+    }
 }
-
-public function get_total_purchases() {
-    $objDB = self::objDB();
-    $query = "SELECT SUM(gross_amount) as total_purchases FROM purchase";
-    $result = $objDB->query($query);
-    $data = $result->fetch_object();
-    return $data->total_purchases;
-}
-
-public function get_total_sales_credits() {
-    $objDB = self::objDB();
-    $query = "SELECT SUM(credit) as total_credits FROM orders";
-    $result = $objDB->query($query);
-    $data = $result->fetch_object();
-    return $data->total_credits;
-}
-
-public function get_total_sales_balance() {
-    $objDB = self::objDB();
-    $query = "SELECT SUM(balance) as total_balance FROM orders";
-    $result = $objDB->query($query);
-    $data = $result->fetch_object();
-    return $data->total_balance;
-}
-
-public function get_total_purchases_credits() {
-    $objDB = self::objDB();
-    $query = "SELECT SUM(credit) as total_credits FROM purchase";
-    $result = $objDB->query($query);
-    $data = $result->fetch_object();
-    return $data->total_credits;
-}
-
-public function get_total_purchases_balance() {
-    $objDB = self::objDB();
-    $query = "SELECT SUM(balance) as total_balance FROM purchase";
-    $result = $objDB->query($query);
-    $data = $result->fetch_object();
-    return $data->total_balance;
-}
-	
-		
-			
-			
-	
-}
-
-
-
-
-
-
-
-
-
-
 ?>
