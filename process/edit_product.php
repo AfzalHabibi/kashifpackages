@@ -5,7 +5,6 @@ include('../models/config.php');
 
 $product = new Product();
 $errors = array();
-
 try {
     $product->productName = $_POST['productName'];
 	
@@ -64,12 +63,7 @@ if (!count($errors)) {
        
 		$product_id	=	 $product->productID;
 		 $product->update_product();
-		
-	   extract($_FILES['productImage']);
-        if ($error != 4) {
-	   $product->setproductImage($_FILES['productImage'],$product_id);
-	   
-		}
+	
         $_SESSION['msg'] = "Congratualtions! product is Updated";
 		
        

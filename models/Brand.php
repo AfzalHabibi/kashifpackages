@@ -104,22 +104,54 @@ class Brand extends DBConnection {
     }
     
 
-    public function edit_category($brandID, $newName, $newImage) {
+    public function edit_brand($brandID, $newName, $newImage) {
         $objDB = self::objDB();
+    
+        // First, get the current image
+        $query = "SELECT brandImage FROM brands WHERE brandID = ?";
+        $stmt = $objDB->prepare($query);
+        $stmt->bind_param("i", $brandID);
+        $stmt->execute();
+        $stmt->bind_result($oldImage);
+        $stmt->fetch();
+        $stmt->close();
+    
+        // Check if new image is uploaded
+        if ($newImage['error'] == 0) {
+            // Upload new image
+            $targetDir = '../upload/brand_imgs/';
+            $newImageName = time() . '_' . basename($newImage['name']);
+            $targetFile = $targetDir . $newImageName;
+    
+            if (move_uploaded_file($newImage['tmp_name'], $targetFile)) {
+                // Delete old image if exists
+                if (!empty($oldImage) && file_exists($targetDir . $oldImage)) {
+                    unlink($targetDir . $oldImage);
+                }
+                $brandImage = $newImageName;
+            } else {
+                throw new Exception("Failed to upload new image.");
+            }
+        } else {
+            // Keep old image if no new image uploaded
+            $brandImage = $oldImage;
+        }
+    
+        // Update brand details
         $query = "UPDATE brands SET brandName = ?, brandImage = ? WHERE brandID = ?";
         $stmt = $objDB->prepare($query);
-    
         if (!$stmt) {
             throw new Exception("Database error: " . $objDB->error);
         }
     
-        $stmt->bind_param("ssi", $newName, $newImage, $brandID);
+        $stmt->bind_param("ssi", $newName, $brandImage, $brandID);
         if (!$stmt->execute()) {
             throw new Exception("Failed to update category: " . $stmt->error);
         }
     
         $stmt->close();
     }
+    
 }
 
 ?>
