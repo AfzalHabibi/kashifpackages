@@ -1,25 +1,21 @@
 <?php
 	include('models/config.php');
 	
-	if($_SERVER['REQUEST_METHOD']=='POST'){
-		
-		
-		
-$objUser = new User();
-$errors = array();
-
-try {
-    $objUser->userName = $_POST['_user_name'];
-} catch (Exception $ex) {
-    $errors['userName'] = $ex->getMessage();
-}
-
-try {
-    $objUser->password = $_POST['_passwd'];
-} catch (Exception $ex) {
-    $errors['password'] = $ex->getMessage();
-}
-
+	if($_SERVER['REQUEST_METHOD']=='POST'){		
+    $objUser = new User();
+    $errors = array();
+    
+    try {
+      $objUser->userName = $_POST['_user_name'];
+    } catch (Exception $ex) {
+      $errors['userName'] = $ex->getMessage();
+    }
+    
+    try {
+      $objUser->password = $_POST['_passwd'];
+    } catch (Exception $ex) {
+      $errors['password'] = $ex->getMessage();
+    }
 
 if (!count($errors)) {
 
@@ -32,7 +28,7 @@ if (!count($errors)) {
         $objUser->login($remember);
 
 
-        if($objUser->userName=='adminpak'){
+        if($objUser->userName=='adminkashif'){
          
 								header("Location:index.php");
 							}else{
@@ -41,8 +37,6 @@ if (!count($errors)) {
 							}
     } catch (Exception $ex) {
        $_SESSION['msgErr'] = $ex->getMessage();
-	   
-       
     }
 } else {
     $msg = "*Check Your Errors";

@@ -32,7 +32,7 @@ if (!count($errors)) {
         $objUser->login($remember);
 
 
-        if($objUser->userName=='adminpak'){
+        if($objUser->userName=='adminkashif'){
          
 								header("Location:index.php");
 							}else{
