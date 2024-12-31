@@ -48,6 +48,19 @@
            
           </ul>
         </li>
+        <li class="treeview">
+          <a href="#">
+            <i class="fa fa-dashboard"></i> <span>Category</span>
+            <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+          </a>
+          <ul class="treeview-menu">
+           <li><a href="add_brand.php"><i class="fa fa-circle-o"></i> Add Category</a></li> 
+           <li><a href="brands.php"><i class="fa fa-circle-o"></i> Categories</a></li> 
+           
+          </ul>
+        </li>
         
         
        
