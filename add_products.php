@@ -16,26 +16,15 @@ $page_title  =  'Add Product';
 
   <?php $util->gits_head(); ?>
 
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!--[if lt IE 9]>
-  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-  <![endif]-->
 </head>
 
 <body class="hold-transition skin-blue sidebar-mini">
   <div class="wrapper">
 
     <?php include('includes/messages.php') ?>
-    <!-- Left side column. contains the logo and sidebar -->
-
     <?php include('includes/header.php') ?>
-    <!-- Content Wrapper. Contains page content -->
-
 
     <div class="content-wrapper">
-      <!-- Content Header (Page header) -->
       <section class="content-header">
         <h1>
           Add Product
@@ -47,117 +36,108 @@ $page_title  =  'Add Product';
         </ol>
       </section>
 
-      <!-- Main content -->
       <section class="content">
-
-        <!-- SELECT2 EXAMPLE -->
         <div class="box box-default">
           <div class="box-header with-border">
             <h3 class="box-title">Add New Product</h3>
 
             <div class="box-tools pull-right">
               <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-              <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-remove"></i></button>
             </div>
 
           </div>
-          <!-- /.box-header -->
+
           <div class="box-body">
-
-
             <div class="row">
               <div class="col-md-12">
-
-
-
                 <form method="post" action="process/add_product.php" enctype="multipart/form-data">
 
+                  <!-- Display success or error messages -->
                   <?php
-
                   if (isset($_SESSION['msg'])) {
-                    $msg = $_SESSION['msg'];
-                    echo $util->notification($msg);
+                    echo $util->notification($_SESSION['msg']);
                     unset($_SESSION['msg']);
                   }
                   if (isset($_SESSION['msgErr'])) {
-                    $msgErr = $_SESSION['msgErr'];
-                    echo $util->notification($msgErr, "fail");
+                    echo $util->notification($_SESSION['msgErr'], "fail");
                     unset($_SESSION['msgErr']);
                   }
-                  if (isset($_SESSION['errors'])) {
-                    $errors = $_SESSION['errors'];
-                    //    echo("<div>$errors</div>");
-                    //    unset($_SESSION['errors']);
-                  }
                   ?>
-                  <?php echo (!empty($notification) ? $notification : ''); ?>
 
+                  <!-- Form Fields -->
 
                   <div class="form-group col-md-6">
                     <label for="std_phone"><strong>Product Name:</strong> </label>
-                    <input type="text" name="productName" class="form-control" placeholder="Product Name">
+                    <input type="text" name="productName" class="form-control" placeholder="Product Name"
+                      value="<?php echo isset($_SESSION['old']['productName']) ? htmlspecialchars($_SESSION['old']['productName']) : ''; ?>">
                     <?php
-                    if (isset($errors['productName'])) {
-                      echo $util->notification($errors['productName'], "fail");
+                    if (isset($_SESSION['errors']['productName'])) {
+                      echo $util->notification($_SESSION['errors']['productName'], "fail");
                     }
                     ?>
                   </div>
+
                   <div class="form-group col-md-6">
                     <label for="std_address"><strong>Description:</strong> </label>
-                    <input type="text" name="description" class="form-control" required size="55" placeholder="Description">
+                    <input type="text" name="description" class="form-control" required size="55" placeholder="Description"
+                      value="<?php echo isset($_SESSION['old']['description']) ? htmlspecialchars($_SESSION['old']['description']) : ''; ?>">
                     <?php
-                    if (isset($errors['description'])) {
-                      echo $util->notification($errors['description'], "fail");
+                    if (isset($_SESSION['errors']['description'])) {
+                      echo $util->notification($_SESSION['errors']['description'], "fail");
                     }
                     ?>
                   </div>
+
                   <div class="form-group col-md-6">
-                    <label for="note"><strong> Price:</strong> </label>
-                    <input type="text" name="unitPrice" class="form-control" size="55" placeholder="Unit Price">
+                    <label for="note"><strong>Price:</strong> </label>
+                    <input type="text" name="unitPrice" class="form-control" size="55" placeholder="Unit Price"
+                      value="<?php echo isset($_SESSION['old']['unitPrice']) ? htmlspecialchars($_SESSION['old']['unitPrice']) : ''; ?>">
                   </div>
 
                   <div class="form-group col-md-6">
                     <label for="note"><strong>Minimum Price:</strong> </label>
-                    <input type="text" name="saleprice" class="form-control" size="55" placeholder="Unit Price">
+                    <input type="text" name="saleprice" class="form-control" size="55" placeholder="Unit Price"
+                      value="<?php echo isset($_SESSION['old']['saleprice']) ? htmlspecialchars($_SESSION['old']['saleprice']) : ''; ?>">
                   </div>
 
                   <div class="form-group col-md-6">
                     <label for="contact_start"><strong>Quantity:</strong> </label>
-
-                    <input type="text" name="quantity" class="form-control" size="55" placeholder="Quantity">
+                    <input type="text" name="quantity" class="form-control" size="55" placeholder="Quantity"
+                      value="<?php echo isset($_SESSION['old']['quantity']) ? htmlspecialchars($_SESSION['old']['quantity']) : ''; ?>">
                   </div>
 
                   <div class="form-group col-md-6">
                     <label for="contact_start"><strong>Category:</strong> </label>
-
-
-
                     <select name="brandID" class="form-control select2">
                       <option value="" disabled selected>Please Select</option>
-                      <?php $brands = Brand::getBrands();
-                      
+                      <?php
+                      $brands = Brand::getBrands();
                       foreach ($brands as $b) { ?>
+                        <option value="<?php echo $b->brandID; ?>"
+                          <?php echo (isset($_SESSION['old']['brandID']) && $_SESSION['old']['brandID'] == $b->brandID) ? 'selected' : ''; ?>>
+                          <?php echo $b->brandName; ?>
+                        </option>
 
-                        <option value="<?php echo $b->brandID; ?>"> <?php echo $b->brandName; ?></option>
-
-                        <?php $brand_sub = Brand::getBrands($b->brandID);
-
-
+                        <?php
+                        $brand_sub = Brand::getBrands($b->brandID);
                         if (count($brand_sub) > 0) {
-                          echo   '<optgroup label="' . $b->brandName . '">';
+                          echo '<optgroup label="' . $b->brandName . '">';
                         }
                         foreach ($brand_sub as $bs) { ?>
-
-                          <option value="<?php echo $bs->brandID; ?>"> <?php echo $bs->brandName; ?></option>
-
-                      <?php if (count($brand_sub) > 0) {
-                            echo   '</optgroup>';
-                          }
+                          <option value="<?php echo $bs->brandID; ?>"
+                            <?php echo (isset($_SESSION['old']['brandID']) && $_SESSION['old']['brandID'] == $bs->brandID) ? 'selected' : ''; ?>>
+                            <?php echo $bs->brandName; ?>
+                          </option>
+                      <?php
                         }
-                      } ?>
+                        if (count($brand_sub) > 0) {
+                          echo '</optgroup>';
+                        }
+                      }
+                      ?>
                     </select>
                   </div>
-                  <span class="clear clearfix"></span>
+
                   <div class="box-footer">
                     <button type="submit" class="btn btn-primary">Submit</button>
                   </div>
@@ -166,214 +146,14 @@ $page_title  =  'Add Product';
 
               </div>
             </div>
-
           </div>
-          <!-- /.row -->
         </div>
-        <!-- /.box-body -->
-
+      </section>
     </div>
 
-
-    <!-- /.content-wrapper -->
     <?php include('includes/footer.php'); ?>
-
-    <!-- Control Sidebar -->
-    <aside class="control-sidebar control-sidebar-dark">
-      <!-- Create the tabs -->
-      <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
-        <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
-        <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
-      </ul>
-      <!-- Tab panes -->
-      <div class="tab-content">
-        <!-- Home tab content -->
-        <div class="tab-pane" id="control-sidebar-home-tab">
-          <h3 class="control-sidebar-heading">Recent Activity</h3>
-          <ul class="control-sidebar-menu">
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-birthday-cake bg-red"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Langdon's Birthday</h4>
-
-                  <p>Will be 23 on April 24th</p>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-user bg-yellow"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Frodo Updated His Profile</h4>
-
-                  <p>New phone +1(800)555-1234</p>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-envelope-o bg-light-blue"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Nora Joined Mailing List</h4>
-
-                  <p>nora@example.com</p>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <i class="menu-icon fa fa-file-code-o bg-green"></i>
-
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Cron Job 254 Executed</h4>
-
-                  <p>Execution time 5 seconds</p>
-                </div>
-              </a>
-            </li>
-          </ul>
-          <!-- /.control-sidebar-menu -->
-
-          <h3 class="control-sidebar-heading">Tasks Progress</h3>
-          <ul class="control-sidebar-menu">
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Custom Template Design
-                  <span class="label label-danger pull-right">70%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-danger" style="width: 70%"></div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Update Resume
-                  <span class="label label-success pull-right">95%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-success" style="width: 95%"></div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Laravel Integration
-                  <span class="label label-warning pull-right">50%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-warning" style="width: 50%"></div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="javascript:void(0)">
-                <h4 class="control-sidebar-subheading">
-                  Back End Framework
-                  <span class="label label-primary pull-right">68%</span>
-                </h4>
-
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-primary" style="width: 68%"></div>
-                </div>
-              </a>
-            </li>
-          </ul>
-          <!-- /.control-sidebar-menu -->
-
-        </div>
-        <!-- /.tab-pane -->
-        <!-- Stats tab content -->
-        <div class="tab-pane" id="control-sidebar-stats-tab">Stats Tab Content</div>
-        <!-- /.tab-pane -->
-        <!-- Settings tab content -->
-        <div class="tab-pane" id="control-sidebar-settings-tab">
-          <form method="post">
-            <h3 class="control-sidebar-heading">General Settings</h3>
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Report panel usage
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-
-              <p>
-                Some information about this general settings option
-              </p>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Allow mail redirect
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-
-              <p>
-                Other sets of options are available
-              </p>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Expose author name in posts
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-
-              <p>
-                Allow the user to show his name in blog posts
-              </p>
-            </div>
-            <!-- /.form-group -->
-
-            <h3 class="control-sidebar-heading">Chat Settings</h3>
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Show me as online
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Turn off notifications
-                <input type="checkbox" class="pull-right">
-              </label>
-            </div>
-            <!-- /.form-group -->
-
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Delete chat history
-                <a href="javascript:void(0)" class="text-red pull-right"><i class="fa fa-trash-o"></i></a>
-              </label>
-            </div>
-            <!-- /.form-group -->
-          </form>
-        </div>
-        <!-- /.tab-pane -->
-      </div>
-    </aside>
-    <!-- /.control-sidebar -->
-    <!-- Add the sidebar's background. This div must be placed
-       immediately after the control sidebar -->
     <div class="control-sidebar-bg"></div>
   </div>
-  <!-- ./wrapper -->
-
 </body>
 
 </html>

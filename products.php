@@ -2,7 +2,7 @@
 include('models/config.php');
 
 
-$page_title  =  'Products';
+$page_title = 'Products';
 
 
 
@@ -10,16 +10,16 @@ if (isset($get['productID']) and $get['action'] == 'delete') {
 
   try {
 
-    $productss  =  new Product();
+    $productss = new Product();
 
     $products = $productss->delete_product($get['productID']);
-    $message  =  'Product Deleted';
-    $notification  =  $util->notification($message);
+    $message = 'Product Deleted';
+    $notification = $util->notification($message);
   } catch (Exception $ex) {
 
     $message = $ex->getMessage();
 
-    $notification  =  $util->notification($message, "error");
+    $notification = $util->notification($message, "error");
   }
 }
 
@@ -44,17 +44,13 @@ $title = isset($_GET['title']) ? $_GET['title'] : '';
   <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
   <![endif]-->
   <script type="text/javascript">
-    function confirm_delete(id)
-
-    {
+    function confirm_delete(id) {
 
       var m = confirm("Are You Sure To Delete");
 
 
 
-      if (m)
-
-      {
+      if (m) {
 
         location.href = "products.php?action=delete&productID=" + id;
 
@@ -103,10 +99,9 @@ $title = isset($_GET['title']) ? $_GET['title'] : '';
             <h3 class="box-title">Products</h3>
 
             <div class="box-tools pull-right">
-              <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+              <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip"
+                title="Collapse">
                 <i class="fa fa-minus"></i></button>
-              <button type="button" class="btn btn-box-tool" data-widget="remove" data-toggle="tooltip" title="Remove">
-                <i class="fa fa-times"></i></button>
             </div>
           </div>
           <div class="box-body">
@@ -129,9 +124,10 @@ $title = isset($_GET['title']) ? $_GET['title'] : '';
               <div class="col-md-2 ">
                 <label for="contact_start"><strong>&nbsp;</strong> </label>
                 <input type="submit" value="Search" class="btn btn-block btn-primary">
-
-
-
+              </div>
+              <div class="col-md-2" style="float: inline-end;">
+                <label for="contact_start"><strong>&nbsp;</strong> </label>
+                <a href="add_products.php" class="btn btn-block btn-primary">Add Product</a>
               </div>
             </form>
             <span class="clearfix"></span>
@@ -190,34 +186,29 @@ $title = isset($_GET['title']) ? $_GET['title'] : '';
                   $products = Product::getProducts($start, $count, $config);
                   foreach ($products as $p) {
                     echo ("
-<tr > 
-                    	<td>$p->productID</td>
+          <tr > 
+              <td>$p->productID</td>
 						
-                        <td>
-    <div class='product-title'>$p->productName</div></td>
-                        <td>
-    <div class='view-count'>$p->quantity </div></td>
-                        <td>
-    <div class='product-price'>" . $util->conf['currency_symbol'] . " $p->unitPrice</div></td>
+              <td>
+              <div class='product-title'>$p->productName</div></td>
+                                  <td>
+              <div class='view-count'>$p->quantity </div></td>
+                                  <td>
+              <div class='product-price'>" . $util->conf['currency_symbol'] . " $p->unitPrice</div></td>
                         <td>"); ?>
-                    <a href="#" onclick="showAjaxModal('<?php $util->conf['site_url']; ?>modals/edit_product.php?productID=<?php echo $p->productID; ?>');">
+                    <a href="#"
+                      onclick="showAjaxModal('<?php $util->conf['site_url']; ?>modals/edit_product.php?productID=<?php echo $p->productID; ?>');">
                       <i class="entypo-user"></i>
                       Edit
-                    </a> <!--|
-												<a  onclick="confirm_delete('<?php echo $p->productID; ?>')" href="javascript:;" title="Delete"><i class="fa fa-fw fa-trash"></i>
-                                                   Delete</a>-->
-                <?php echo "</td></tr>";
+                    </a> |
+                        <a  onclick="confirm_delete('<?php echo $p->productID; ?>')" href="javascript:;" title="Delete"><i class="fa fa-fw fa-trash"></i>
+                                                   Delete</a>
+                    <?php echo "</td></tr>";
                   }
-
-
-
-
-
-
                   echo '</table> </div>
-        </div>
-        <!-- /.box-body -->
-        <div class="box-footer">';
+                </div>
+                <!-- /.box-body -->
+                <div class="box-footer">';
                   $pages = Product::pagination($util->conf['records_per_page'], $brandID);
 
                   echo ("<div style='clear:both;'>");

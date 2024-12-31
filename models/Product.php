@@ -20,6 +20,7 @@ class Product  extends DBConnection {
     public $productImage;
     public $featured;
     public $brandID;
+    public $brand;
 
 //    public $category;
 
@@ -228,60 +229,6 @@ class Product  extends DBConnection {
 	
 	
 	
-	
-	
-     function setproductImage($profileImage,$product_id) {
-//        echo("<pre>");
-//        print_r($profileImage);
-//        echo("</pre>");
-//        if($profileImage['error'] == 4){
-//            throw new Exception("*File Missing");
-//        }
-
-        extract($profileImage);
-        
-
-        if ($size > 5000000) {
-            throw new Exception("*Max File Size allowed is 5 Mb");
-        }
-
-        $imageData = getimagesize($tmp_name);
-//        var_dump($imageData);
-//        echo("<pre>");
-//        print_r($imageData);
-//        echo("</pre>");
-//        die;
-        if (!$imageData) {
-            throw new Exception("*Not a valid Image");
-        }
-
-        if ($type != "image/jpeg") {
-            throw new Exception("*Only jpeg allowed");
-        }
-        if ($type == "image/jpeg" && $imageData['mime'] != $type) {
-            throw new Exception("*Corrupt Image");
-        }
-        
-        $pathInfo = pathinfo($name);
-        extract($pathInfo);
-        $fileName = $product_id . "." . $extension;
-        
-        
-        $strPath = $_SERVER['DOCUMENT_ROOT'] . "/shopping_site/upload/products/$product_id/$fileName";
-        if(!is_dir($_SERVER['DOCUMENT_ROOT'] . "/shopping_site/upload/products/$product_id/$product_id")){
-            
-            if(!mkdir($_SERVER['DOCUMENT_ROOT'] . "/shopping_site/upload/products/$product_id/")){
-                throw new Exception("Failed to create folder $product_id");
-            }
-        }
-        
-        $result = move_uploaded_file($tmp_name, $strPath);
-        if(!$result){
-            throw new Exception("*Faield to upload file");
-        }
-    }
-	
-	
 	 public function update_product() {
 		 
 		 
@@ -311,6 +258,21 @@ class Product  extends DBConnection {
 		
         
     }
+    public function delete_product($productID) {
+    $objDB = self::objDB();
+
+    // Delete the product
+    $query = "DELETE FROM products WHERE productID = $productID";
+
+    $result = $objDB->query($query);
+
+    if ($objDB->errno) {
+        throw new Exception("Error deleting product: " . $objDB->error);
+    }
+
+    return true;
+}
+
 
 
 }

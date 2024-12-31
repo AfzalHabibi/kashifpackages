@@ -1,76 +1,44 @@
-<?php include('../models/config.php');
+<?php
+include('../models/config.php');
 
-?>
-<div class="row">
-    <div class="col-md-12">
+if (isset($_GET['brandID'])) {
+    $brandID = $_GET['brandID'];
+    $brand = new Brand();
+    $brand->brandID = $brandID;
+    $brandDetails = $brand->getBrands(['brandID' => $brandID])[0];
 
-
+    if ($brandDetails) {
+        // var_dump($brandDetails->brandImage);
+        // die;
+        ?>
 
         <form method="post" action="process/edit_brand.php" enctype="multipart/form-data">
+            <input type="hidden" name="brandID" value="<?php echo $brandDetails->brandID; ?>">
 
-            <?php
+            <div class="form-group">
+                <label for="brandName">Category Name</label>
+                <input type="text" name="brandName" class="form-control" value="<?php echo htmlspecialchars($brandDetails->brandName); ?>" required>
+            </div>
 
-
-            if (isset($_SESSION['msg'])) {
-                $msg = $_SESSION['msg'];
-                echo $util->notification($msg);
-                unset($_SESSION['msg']);
-            }
-            if (isset($_SESSION['msgErr'])) {
-                $msgErr = $_SESSION['msgErr'];
-                echo $util->notification($msgErr, "fail");
-                unset($_SESSION['msgErr']);
-            }
-            if (isset($_SESSION['errors'])) {
-                $errors = $_SESSION['errors'];
-                //    echo("<div>$errors</div>");
-                //    unset($_SESSION['errors']);
-            }
-            ?>
-            <?php echo (!empty($notification) ? $notification : ''); ?>
-
-            <div class="col-md-12"><br /></div>
-
-            <?php
-            try {
-
-                $objP = new Brand();
-                $objP->brandID = isset($_GET['brandID']) ? $_GET['brandID'] : 0;
-                $objP->getBrands();
-            ?>
-                <div class="form-group col-md-12">
-                    <label for="std_phone"><strong>Brand Name:</strong> </label>
-                    <input type="text" name="brandName" class="form-control" value="<?php echo $objP->brandName; ?>">
-                    <input type="hidden" name="brandID" class="form-control" value="<?php echo $objP->brandID; ?>">
-                    <?php
-                    if (isset($errors['brandName'])) {
-                        echo $util->notification($errors['brandName'], "fail");
-                    }
-                    ?>
-                </div>
-                <div class="form-group col-md-12">
-                    <label for="contact_start"><strong>Brand Image:</strong> </label>
-
-                    <input type="file" name="brandImage" accept="image/*" class="form-control" size="55" placeholder="Product Image">
-                </div>
-
-                <div class="col-md-12">
-                    <div class="col-md-6">
-                        <input type="submit" value="Save" class="btn btn-block btn-primary">
+            <div class="form-group">
+                <label for="brandImage">Category Image</label><br>
+                
+                <!-- Existing Image from Database -->
+                <div>
+                    <img src="upload/brand_imgs/<?php echo $brandDetails->brandImage; ?>" width="150" alt="Current Image">
                     </div>
 
+                <input type="file" name="brandImage" class="form-control mt-2" accept="image/*">
+                <small>Leave blank to keep the current image.</small>
+            </div>
 
-                </div>
-
-            <?php
-            } catch (Exception $ex) {
-                echo ($ex->getMessage());
-            }
-
-
-            ?>
+            <div class="text-right">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
         </form>
-
-
-    </div>
-</div>
+        <?php
+    } else {
+        echo '<p class="text-danger">Invalid Category ID.</p>';
+    }
+}
+?>
