@@ -182,7 +182,6 @@ CREATE TABLE `products` (
   `productImage` varchar(255) DEFAULT NULL,
   `featured` tinyint(1) DEFAULT NULL,
   `brandID` int(11) DEFAULT NULL,
-  `categoryID` int(11) DEFAULT NULL
 ) ENGINE=MyISAM AVG_ROW_LENGTH=141 DEFAULT CHARSET=latin1;
 
 
@@ -245,12 +244,12 @@ INSERT INTO `settings` (`id`, `var_name`, `var_value`, `group`, `type`, `options
 
 CREATE TABLE `users` (
   `user_id` int(11) NOT NULL,
-  `branch_id` int(11) NOT NULL,
+  `branch_id` int(11) NULL,
   `email` varchar(200) DEFAULT NULL,
   `userName` varchar(20) DEFAULT NULL,
   `password` char(40) DEFAULT NULL,
   `active` tinyint(1) NOT NULL DEFAULT 0,
-  `resetCode` char(32) NOT NULL,
+  `resetCode` char(32) NULL,
   `role` enum('0','1','3','4') NOT NULL DEFAULT '3' COMMENT '0 user,1 admin, 3 customer, 4 puchaser',
   `created` datetime NOT NULL,
   `updated` datetime NOT NULL
@@ -262,7 +261,7 @@ CREATE TABLE `users` (
 
 -- password adminkashif
 INSERT INTO `users` (`user_id`, `branch_id`, `email`, `userName`, `password`, `active`, `resetCode`, `role`, `created`, `updated`) VALUES
-(1, 0, 'attachaudhury@gmail.com', 'adminkashif', '37c7a4c122d15dbe8735d5a66e9074cb13975c2c', 1, '', '1', '0000-00-00 00:00:00', '0000-00-00 00:00:00');
+(1, NULL, 'attachaudhury@gmail.com', 'adminkashif', '37c7a4c122d15dbe8735d5a66e9074cb13975c2c', 1, '', '1', '0000-00-00 00:00:00', '0000-00-00 00:00:00');
 
 -- --------------------------------------------------------
 
