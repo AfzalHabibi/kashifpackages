@@ -78,6 +78,7 @@ $title = isset($_GET['title']) ? $_GET['title'] : '';
               <?php
               try {
                   $brands = Brand::getBrands(['title' => $title]);
+
                   foreach ($brands as $b) {
                       echo "
                       <tr>
@@ -85,8 +86,9 @@ $title = isset($_GET['title']) ? $_GET['title'] : '';
                         <td>{$b->brandName}</td>
                         <td><img src='upload/brand_imgs/{$b->brandImage}' width='80'></td>
                         <td>
-                          <a href='#' onclick=\"showAjaxModal('edit_category.php?brandID={$b->brandID}');\">Edit</a> |
-                          <a href='javascript:;' onclick=\"confirm_delete({$b->brandID});\">Delete</a>
+                        
+                          <a href='javascript:;' onclick=\"showAjaxModal('modals/edit_brand.php?brandID=<?php echo $b->brandID; ?>');\">Edit <i class='entypo-user'></i></a> |
+                          <a href='javascript:;' onclick=\"confirm_delete({$b->brandID});\">Delete <i class='fa fa-fw fa-trash'></i></a>
                         </td>
                       </tr>";
                   }

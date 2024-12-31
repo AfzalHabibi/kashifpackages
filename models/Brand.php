@@ -104,7 +104,7 @@ class Brand extends DBConnection {
     }
     
 
-    public function edit_category($brandID, $newName, $newImage) {
+    public function edit_brand($brandID, $newName, $newImage) {
         $objDB = self::objDB();
         $query = "UPDATE brands SET brandName = ?, brandImage = ? WHERE brandID = ?";
         $stmt = $objDB->prepare($query);

@@ -19,7 +19,7 @@ class Product  extends DBConnection {
     public $viewCount;
     public $productImage;
     public $featured;
-    public $brand;
+    public $brandID;
 
 //    public $category;
 
