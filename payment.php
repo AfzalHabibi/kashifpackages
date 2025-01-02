@@ -371,55 +371,7 @@ class payment extends DBConnection {
         
         return $payments;
     }
-	
-    public function get_total_sales() {
-        $objDB = self::objDB();
-        $query = "SELECT SUM(gross_amount) as total_sales FROM orders";
-        $result = $objDB->query($query);
-        $data = $result->fetch_object();
-        return $data->total_sales;
-    }
     
-    public function get_total_purchases() {
-        $objDB = self::objDB();
-        $query = "SELECT SUM(gross_amount) as total_purchases FROM purchase";
-        $result = $objDB->query($query);
-        $data = $result->fetch_object();
-        return $data->total_purchases;
-    }
-    
-    public function get_total_sales_credits() {
-        $objDB = self::objDB();
-        $query = "SELECT SUM(credit) as total_credits FROM orders";
-        $result = $objDB->query($query);
-        $data = $result->fetch_object();
-        return $data->total_credits;
-    }
-    
-    public function get_total_sales_balance() {
-        $objDB = self::objDB();
-        $query = "SELECT SUM(balance) as total_balance FROM orders";
-        $result = $objDB->query($query);
-        $data = $result->fetch_object();
-        return $data->total_balance;
-    }
-    
-    public function get_total_purchases_credits() {
-        $objDB = self::objDB();
-        $query = "SELECT SUM(credit) as total_credits FROM purchase";
-        $result = $objDB->query($query);
-        $data = $result->fetch_object();
-        return $data->total_credits;
-    }
-    
-    public function get_total_purchases_balance() {
-        $objDB = self::objDB();
-        $query = "SELECT SUM(balance) as total_balance FROM purchase";
-        $result = $objDB->query($query);
-        $data = $result->fetch_object();
-        return $data->total_balance;
-    }
-
 	public function get_payment_by_month($month, $year,$type=0){
 			$query		=	"SELECT sum(payment_amount) as total_amount FROM `payments` where `payment_type`='$type' and year(payment_date)='$year'  and  month(payment_date)='$month'";
 			

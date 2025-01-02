@@ -9,7 +9,7 @@
 
 	
 	
-
+	define('ROOT_PATH', dirname(__DIR__));
 	ini_set('xdebug.max_nesting_level', 200);
 	ini_set("display_errors","on");
 	error_reporting(0);
@@ -19,7 +19,7 @@
 	include("utilities.class.php");
 	include("User.php");
 	include("branch.php");
-	include("payment.php");
+	include_once(ROOT_PATH . '/models/payment.php');
 	include("s.php");
 	include("Brand.php");
 	include("Product.php");

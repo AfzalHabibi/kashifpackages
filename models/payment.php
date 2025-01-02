@@ -999,7 +999,8 @@ where payment_meta.meta_key='order_id_payment' and  payment_meta.meta_value='$or
         if ($objDB->errno) {
             throw new Exception("Error in Deleting - $objDB->errno - $objDB->error");
         }
-    }		
+    }
+    // works in local only
     public function get_total_sales() {
         $objDB = self::objDB();
         $query = "SELECT SUM(gross_amount) as total_sales FROM orders";
