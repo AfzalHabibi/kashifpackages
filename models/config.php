@@ -12,7 +12,7 @@
 	define('ROOT_PATH', dirname(__DIR__));
 	ini_set('xdebug.max_nesting_level', 200);
 	ini_set("display_errors","on");
-	error_reporting(0);
+	error_reporting(1);
 	
 	require_once 'DBConnection.php';
 	include("DataModel.php");
