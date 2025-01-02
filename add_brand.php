@@ -38,12 +38,12 @@ $page_title  =  'Add Gategory';
       <!-- Content Header (Page header) -->
       <section class="content-header">
         <h1>
-          Add Product
+          Add Brand
         </h1>
         <ol class="breadcrumb">
           <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li><a href="brands.php">Category</a></li>
-          <li class="active">Add New Category</li>
+          <li><a href="brands.php">Brand</a></li>
+          <li class="active">Add New Brand</li>
         </ol>
       </section>
 
@@ -94,7 +94,7 @@ $page_title  =  'Add Gategory';
 
 
                   <div class="form-group col-md-6">
-                    <label for="brandName"><strong>Category Name:</strong> </label>
+                    <label for="brandName"><strong>Brand Name:</strong> </label>
                     <input id="brandName" type="text" name="brandName" class="form-control" placeholder="Category Name">
                     <?php
                     if (isset($errors['brandName'])) {

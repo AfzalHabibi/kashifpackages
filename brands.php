@@ -73,7 +73,7 @@
 
                 if (empty($brands)) {
                     // Show message if no categories found
-                    echo "<div class='text-center' style='padding:3rem 0; font-size:2.5rem;'><strong>There is No Brands</strong></div>";
+                    echo "<div class='text-center' style='padding:3rem 0; font-size:2.5rem;'><strong>Brands Not Found!!!</strong></div>";
                 } else {
                     // Show table only if there are categories
                     ?>

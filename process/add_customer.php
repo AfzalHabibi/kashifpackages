@@ -12,13 +12,6 @@ if(!empty($_POST['email'])){
         $errors['email'] = $ex->getMessage();
     }
 }
-if(!empty($_POST['password'])){
-    try {
-        $objcustomer->password = $_POST['password'];
-    } catch (Exception $ex) {
-        $errors['password'] = $ex->getMessage();
-    }
-}
 if(!empty($_POST['userName'])){
     try {
         $objcustomer->userName = $_POST['userName'];

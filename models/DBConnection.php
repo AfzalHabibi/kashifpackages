@@ -4,7 +4,7 @@
         $host = "localhost";
 
         $user = "root";
-        $password = "brk@1234";
+        $password = "";
 		$database = "kashifpackages";
 
       

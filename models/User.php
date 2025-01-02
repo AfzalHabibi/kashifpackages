@@ -104,7 +104,7 @@ class User extends DBConnection {
     }
 
     private function setUserName($userName) {
-        $reg = "/^[a-z][a-z0-9]{5,19}$/i";
+        $reg = "/^[A-Za-z0-9]{3,20}$/i";
 
         if (!preg_match($reg, $userName)) {
             throw new Exception("Invalid/Missing User Name");
