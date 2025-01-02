@@ -31,7 +31,7 @@ class Product  extends DBConnection {
     public function getProduct() {
         $objDB = self::objDB();
 
-        $query = "select products.*, brands.brandName, brands.brandImage "
+        $query = "select products.*, brands.brandName "
                 . " from products "
                 . " left join brands "
                 . " on products.brandID = brands.brandID "
@@ -65,7 +65,6 @@ class Product  extends DBConnection {
         $this->viewCount = $data->viewCount;
 		$this->saleprice = $data->saleprice;
 		$this->brand->brandID = $data->brandID;
-        $this->brand->brandImage = $data->brandImage;
         $this->brand->brandName = $data->brandName;
     }
 
@@ -73,7 +72,7 @@ class Product  extends DBConnection {
         $objDB = self::objDB();
         extract($config);
 		//print_r($config);
-        $query = "select products.*, brands.brandName, brands.brandImage "
+        $query = "select products.*, brands.brandName "
                 . " from products "
                 . " left join brands "
                 . " on products.brandID = brands.brandID ";

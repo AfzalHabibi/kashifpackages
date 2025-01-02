@@ -21,7 +21,8 @@
 	include("branch.php");
 	include_once(ROOT_PATH . '/models/payment.php');
 	include("s.php");
-	include("Brand.php");
+	include_once(ROOT_PATH . '/models/Brand.php');
+
 	include("Product.php");
 	
 	include("Cart.php");

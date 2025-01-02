@@ -1,7 +1,7 @@
 <?php
 include('models/config.php');
 
-$page_title  =  'Add Gategory';
+$page_title  =  'Add Brand';
 
 ?>
 <!DOCTYPE html>
@@ -53,7 +53,7 @@ $page_title  =  'Add Gategory';
         <!-- SELECT2 EXAMPLE -->
         <div class="box box-default">
           <div class="box-header with-border">
-            <h3 class="box-title">Add New Category</h3>
+            <h3 class="box-title">Add New Brand</h3>
 
             <div class="box-tools pull-right">
               <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
@@ -95,19 +95,10 @@ $page_title  =  'Add Gategory';
 
                   <div class="form-group col-md-6">
                     <label for="brandName"><strong>Brand Name:</strong> </label>
-                    <input id="brandName" type="text" name="brandName" class="form-control" placeholder="Category Name">
+                    <input id="brandName" type="text" name="brandName" class="form-control" placeholder="Brand Name">
                     <?php
                     if (isset($errors['brandName'])) {
                       echo $util->notification($errors['brandName'], "fail");
-                    }
-                    ?>
-                  </div>
-                  <div class="form-group col-md-6">
-                    <label for="brandImage"><strong>Category Image:</strong> </label>
-                    <input type="file" id="brandImage" name="brandImage" class="form-control" accept="image/*"  required placeholder="Description">
-                    <?php
-                    if (isset($errors['brandImage'])) {
-                      echo $util->notification($errors['brandImage'], "fail");
                     }
                     ?>
                   </div>

@@ -82,7 +82,6 @@
                             <tr>
                                 <th>Brand ID</th>
                                 <th>Name</th>
-                                <th>Image</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -93,7 +92,7 @@
                                 <tr>
                                     <td>{$b->brandID}</td>
                                     <td>{$b->brandName}</td>
-                                    <td><img src='upload/brand_imgs/{$b->brandImage}' width='80'></td>
+
                                     <td>
                                         <a href='javascript:;' onclick=\"showAjaxModal('modals/edit_brand.php?brandID={$b->brandID}');\">Edit <i class='entypo-user'></i></a> |
                                         <a href='javascript:;' onclick=\"confirm_delete({$b->brandID});\">Delete <i class='fa fa-fw fa-trash'></i></a>

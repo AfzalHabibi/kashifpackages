@@ -67,8 +67,7 @@ CREATE TABLE `branch_meta` (
 
 CREATE TABLE `brands` (
   `brandID` int(11) NOT NULL,
-  `brandName` varchar(255) NOT NULL,
-  `brandImage` varchar(255) NOT NULL
+  `brandName` varchar(255) NOT NULL
 ) ENGINE=MyISAM AVG_ROW_LENGTH=25 DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
