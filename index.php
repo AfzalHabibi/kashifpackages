@@ -176,13 +176,13 @@
                   echo number_format($total, 2);
                 ?>
               </h3>
-              <p>Net Profit</p>
+              <p>Sales - Purchase</p>
               <h4>
                 <?php
                   $total_sales_credits = $payment->get_total_sales_credits();
                   $total_purchases_credits = $payment->get_total_purchases_credits();
                   $total_credits = $total_sales_credits - $total_purchases_credits;
-                  echo "Credits: " . number_format($total_credits, 2);
+                  echo "S Credits - P Credits: " . number_format($total_credits, 2);
                 ?>
               </h4>
               <h4>
@@ -190,7 +190,7 @@
                   $total_sales_balance = $payment->get_total_sales_balance();
                   $total_purchases_balance = $payment->get_total_purchases_balance();
                   $total_balance = $total_sales_balance - $total_purchases_balance;
-                  echo "Balance: " . number_format($total_balance, 2);
+                  echo "S Balance - P Balance: " . number_format($total_balance, 2);
                 ?>
               </h4>
             </div>
