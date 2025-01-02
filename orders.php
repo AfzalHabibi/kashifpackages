@@ -311,13 +311,16 @@ if(isset($_SESSION['errors'])){
 
           <thead>
                 	<tr bgcolor="#CCCCCC">
-                    	<th>Order</th>
+                    	  <th>Order No</th>
+                    	  <th>Invoice No</th>
                         <th>Customer</th>
                         <th>Date</th>
                          <th>GATEPASS NO </th>
                         <th>GROSS AMOUNT </th>
                         <th>CREDIT	 </th>
                         <th>BALANCE	 </th>
+                        <th>PO	 </th>
+                        <th>Status	 </th>
                         <th>Action </th>
                        
                     </tr>
@@ -341,15 +344,20 @@ if(isset($_SESSION['errors'])){
                         
                     <tr > 
                     	<td>  <?php echo $order->orderID;?>  </td>
+
+                      <!-- if incoice number is zero or null show -->
+                      <td> <?php if($order->invoiceNumber==0 || $order->invoiceNumber==null){echo "-";}else{echo $order->invoiceNumber;}?>  </td>
                         
                         <td>  <?php echo $objUser->get_user_meta( $order->customer_id,  'full_name');?> </td>
                         
-                        <td> <?php $sst	=strtotime($order->delivery_date); echo date('M j Y',$sst);?></td>
+                        <td> <?php $sst	=strtotime($order->delivery_date); echo date('j M Y',$sst);?></td>
                        <td> <?php echo $order->gate_pass;?> </td>
                         
                         <td> <?php echo $order->gross_amount;?> </td>
                         <td> <?php echo $order->credit;?> </td>
                         <td> <?php echo $order->balance;?> </td>
+                        <td> <?php echo $order->po;?> </td>
+                        <td> <?php echo $order->orderSstatus;?> </td>
                         <td> <a href="order_details.php?orderID=<?php echo $order->orderID;?>">
                                                 <i class="entypo-user"></i>
                                                    Details
