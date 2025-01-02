@@ -19,6 +19,13 @@ if(!empty($_POST['userName'])){
         $errors['userName'] = $ex->getMessage();
     }
 }
+if(!empty($_POST['password'])){
+    try {
+        $objcustomer->password = $_POST['password'];
+    } catch (Exception $ex) {
+        $errors['password'] = $ex->getMessage();
+    }
+}
 
 // Check if the role is not empty
 try {

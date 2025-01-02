@@ -155,6 +155,7 @@ class User extends DBConnection {
             throw new Exception("Invalid/Missing Password");
         }
         $this->password = sha1($password);
+        
     }
 
     private function getPassword() {
@@ -585,16 +586,22 @@ class User extends DBConnection {
         $objDB = self::objDB();
         
         $query = "select users.branch_id, users.userName,users.user_id, users.email, users.active from users   ";
-		if($type=='all'){
-			$query .=	"where role!=3";
-			}
-		if($type>0){
-			$query .=	"where role=$type";
-			}
+        if ($type != 'all') {
+            if($type==0 || $type =="0"){
+
+                $query .= "WHERE role = '0'";
+            }else{
+                $query .= "WHERE role = $type";
+            }
+        } else {
+            $query .= "WHERE role != 3";
+        }
 		
         
 		
         $result = $objDB->query($query);
+
+        
         
                 $users = array();
 
@@ -606,7 +613,6 @@ class User extends DBConnection {
             $temp->user_id 		= $user->user_id;
             $users[] 			= $temp;
         }
-        
         return $users;
     }
 	

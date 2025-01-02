@@ -3,7 +3,12 @@
 		
 		$branch = new branch();
 		
-		$page_title	=	'Customers';
+		if($get["type"]==4){
+      $page_title	=	'Customers';
+    }
+		if($get["type"]==0){
+      $page_title	=	'Staffs';
+    }
 		
 		$users	=	   $objUser->get_users($get['type']);
 
@@ -38,6 +43,10 @@
   
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
+    <?php 
+    if($get["type"]==4){
+      
+    ?>
     <section class="content-header">
       <h1>
         Users
@@ -49,6 +58,27 @@
         <li class="active">Customers</li>
       </ol>
     </section>
+    <?php 
+    }
+    ?>
+    <?php 
+    if($get["type"]==0){
+      
+    ?>
+    <section class="content-header">
+      <h1>
+        Users
+        <small>List of Staff</small>
+      </h1> 
+      <ol class="breadcrumb">
+        <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
+       
+        <li class="active">Staffs</li>
+      </ol>
+    </section>
+    <?php 
+    }
+    ?>
 
     <!-- Main content -->
     <section class="content">
@@ -56,7 +86,20 @@
       <!-- Default box -->
       <div class="box">
         <div class="box-header with-border">
+          <?php 
+          if($get["type"]==4){
+          ?>
           <h3 class="box-title">Customers</h3>
+          <?php 
+          }
+          ?>
+          <?php 
+          if($get["type"]==0){
+          ?>
+          <h3 class="box-title">Staffs</h3>
+          <?php 
+          }
+          ?>
 
           <div class="box-tools pull-right">
             <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
@@ -109,7 +152,7 @@ if(isset($_SESSION['errors'])){
                     <tr > 
                     	<td><?php echo $single_users->user_id;?></td>
                        
-                        <td><?php echo $single_users->get_user_meta( $single_users->user_id,  'full_name');?></td>
+                        <td> <?php echo $single_users->userName;?></td>
                         
                         <td><?php echo $single_users->get_user_meta( $single_users->user_id,  'phone');?></td>
                         

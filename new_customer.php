@@ -1,11 +1,20 @@
 <?php
+
+use function PHPSTORM_META\type;
+
 include('models/config.php');
 
-$page_title  =  'Dashboard';
+
 if (isset($_SESSION['objcustomer'])) {
   $objcustomer = unserialize($_SESSION['objcustomer']);
 } else {
   $objcustomer = new User();
+}
+if($get['type']==0){
+  $page_title  =  'Staff Page';
+}
+if($get['type']==4){
+  $page_title  =  'Customers Page';
 }
 ?>
 <!DOCTYPE html>
@@ -40,6 +49,25 @@ if (isset($_SESSION['objcustomer'])) {
 
     <div class="content-wrapper">
       <!-- Content Header (Page header) -->
+      <?php
+      if($get['type']==0){
+      ?>
+      <section class="content-header">
+        <h1>
+          Add Staff
+        </h1>
+        <ol class="breadcrumb">
+          <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
+          <li><a href="customers.php">Staffs</a></li>
+          <li class="active">Add New Staff</li>
+        </ol>
+      </section>
+      <?php
+      }
+      ?>
+      <?php
+      if($get['type']==4){
+      ?>
       <section class="content-header">
         <h1>
           Add Customer
@@ -50,6 +78,9 @@ if (isset($_SESSION['objcustomer'])) {
           <li class="active">Add New Customer</li>
         </ol>
       </section>
+      <?php
+      }
+      ?>
 
       <!-- Main content -->
       <section class="content">
@@ -57,7 +88,20 @@ if (isset($_SESSION['objcustomer'])) {
         <!-- SELECT2 EXAMPLE -->
         <div class="box box-default">
           <div class="box-header with-border">
+            <?php
+            if($get["type"]==4){
+            ?>
             <h3 class="box-title">Add New Customer</h3>
+            <?php
+            }
+            ?>
+            <?php
+            if($get["type"]==0){
+            ?>
+            <h3 class="box-title">Add New Staff</h3>
+            <?php
+            }
+            ?>
 
             <div class="box-tools pull-right">
               <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
