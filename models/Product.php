@@ -193,7 +193,6 @@ class Product  extends DBConnection {
 		
 		//extract($objContact->);
        
-        
        $query = "INSERT INTO `products` (				`productID`,
 	   													`productName`,
 														`description`,
@@ -208,11 +207,12 @@ class Product  extends DBConnection {
 														'$this->unitPrice',
 														'$this->saleprice',
 														'$this->quantity',
-														'$this->brandID '
+														$this->brandID
 														)";
 
 
 
+//die($query);
         $resultAddress = $objDB->query($query);
         
 		if ($objDB->errno) {

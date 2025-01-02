@@ -63,16 +63,13 @@ try {
     $errors['quantity'] = $ex->getMessage();
 }
 
-// try {
-//     // Validate brandID
-//     if (empty($_POST['brandID'])) {
-//         throw new Exception("Brand is required.");
-//     }
-//     $product->brandID = $_POST['brandID'];
-// } catch (Exception $ex) {
-//     $errors['brandID'] = $ex->getMessage();
-// }
-
+if(!empty($_POST['brandID'])){
+    $product->brandID = $_POST['brandID'];
+}else{
+    $product->brandID = 'NULL';
+}
+//print_r($product);
+//die();
 if (!count($errors)) {
     // If no errors, proceed to add the product
     if (isset($_SESSION['product'])) {

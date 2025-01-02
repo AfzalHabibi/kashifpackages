@@ -250,8 +250,8 @@ CREATE TABLE `users` (
   `active` tinyint(1) NOT NULL DEFAULT 0,
   `resetCode` char(32) NULL,
   `role` enum('0','1','3','4') NOT NULL DEFAULT '3' COMMENT '0 user,1 admin, 3 customer, 4 puchaser',
-  `created` datetime NOT NULL,
-  `updated` datetime NOT NULL
+  `created` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB AVG_ROW_LENGTH=8192 DEFAULT CHARSET=latin1;
 
 --

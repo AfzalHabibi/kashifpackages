@@ -22,8 +22,8 @@
 	include_once(ROOT_PATH . '/models/payment.php');
 	include("s.php");
 	include_once(ROOT_PATH . '/models/Brand.php');
+	include_once(ROOT_PATH . '/models/Product.php');
 
-	include("Product.php");
 	
 	include("Cart.php");
 	include("Order.php");
