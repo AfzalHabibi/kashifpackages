@@ -10,11 +10,38 @@ try {
     }
     $brand->brandName = $_POST['brandName'];
     
-} catch (Exception $ex) {
-    //die('here');
-    $errors['brandName'] = $ex->getMessage();
-}
+    // Handle Image Upload
+    if (!empty($_FILES['brandImage']['name'])) {
+        $target_dir = "../upload/brand_imgs/";
+        $dbImgPath=basename($_FILES["brandImage"]["name"]);
+        $target_file = $target_dir .$dbImgPath;
+        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
 
+        // Validate image
+        $check = getimagesize($_FILES["brandImage"]["tmp_name"]);
+        if ($check === false) {
+            throw new Exception("File is not an image.");
+        }
+
+        // Allow certain file formats
+        $allowed_extensions = array("jpg", "jpeg", "png", "gif");
+        if (!in_array($imageFileType, $allowed_extensions)) {
+            throw new Exception("Only JPG, JPEG, PNG & GIF files are allowed.");
+        }
+
+        // Move uploaded file
+        if (!move_uploaded_file($_FILES["brandImage"]["tmp_name"], $target_file)) {
+            throw new Exception("Failed to upload image.");
+        }
+
+        $brand->brandImage = $dbImgPath;
+    } else {
+        throw new Exception("Brand image is required.");
+    }
+    
+} catch (Exception $ex) {
+    $errors['brandImage'] = $ex->getMessage();
+}
 
 if (!count($errors)) {
     unset($_SESSION['errors']);
@@ -23,7 +50,6 @@ if (!count($errors)) {
         $_SESSION['msg'] = "Congratulations! Brand is created";
         header("Location:../brands.php");
     } catch (Exception $ex) {
-        //die('here2');
         $_SESSION['msgErr'] = $ex->getMessage();
         header("Location:../add_brand.php");
     }

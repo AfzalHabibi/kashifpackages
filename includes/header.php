@@ -9,7 +9,7 @@
         <div class="pull-left info">
           <p> <?php echo $objUser->firstName;?>    <?php echo $objUser->lastName;?>
                   </p>
-          <a href="#"><i class="fa fa-circle text-success"></i> <?php if($objUser->role==0){echo 'User';}elseif($objUser->role==1){ echo 'Admin';} ?></a>
+          <a href="#"><i class="fa fa-circle text-success"></i> <?php if($objUser->role==0){echo 'Staff';}elseif($objUser->role==1){ echo 'Admin';} ?></a>
         </div>
       </div>
       <!-- search form -->
