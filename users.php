@@ -5,7 +5,7 @@
 		
 		$page_title	=	'Dashboard';
 		
-		$users	=	   $objUser->get_users();
+		$users	=	$objUser->get_users();
 
 ?>
 <!DOCTYPE html>

@@ -13,7 +13,6 @@ try {
 }
 
 try {
-	 $_POST['userName'];
     $objUser->userName = $_POST['userName'];
    
 } catch (Exception $ex) {

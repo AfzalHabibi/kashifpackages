@@ -582,7 +582,7 @@ class User extends DBConnection {
     }
 	
 	
-	public static function get_users($type	=	'all'){
+	public static function get_users($type	='all'){
         $objDB = self::objDB();
         
         $query = "select users.branch_id, users.userName,users.user_id, users.email, users.active from users   ";

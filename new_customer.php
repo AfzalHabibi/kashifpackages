@@ -1,7 +1,7 @@
 <?php
 include('models/config.php');
 
-$page_title  =  'Dashboard';
+$page_title  = ($get["type"]==0) ?  "Add Staff":"Add Customer";
 if (isset($_SESSION['objcustomer'])) {
   $objcustomer = unserialize($_SESSION['objcustomer']);
 } else {
@@ -42,12 +42,12 @@ if (isset($_SESSION['objcustomer'])) {
       <!-- Content Header (Page header) -->
       <section class="content-header">
         <h1>
-          Add Customer
+          <?php echo($get["type"]==0) ?  "Add Staff":"Add Customer" ?>
         </h1>
         <ol class="breadcrumb">
           <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li><a href="customers.php">Customers</a></li>
-          <li class="active">Add New Customer</li>
+          <li><a href="customers.php"><?php echo($get["type"]==0) ?  "Staff":"Customers" ?>Customers</a></li>
+          <li class="active">Add New  <?php echo($get["type"]==0) ?  "Staff":"Customer" ?></li>
         </ol>
       </section>
 
@@ -57,11 +57,10 @@ if (isset($_SESSION['objcustomer'])) {
         <!-- SELECT2 EXAMPLE -->
         <div class="box box-default">
           <div class="box-header with-border">
-            <h3 class="box-title">Add New Customer</h3>
+            <h3 class="box-title">Add New <?php echo($get["type"]==0) ?  "Staff":"Customer" ?></h3>
 
             <div class="box-tools pull-right">
               <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-              <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-remove"></i></button>
             </div>
 
           </div>
@@ -73,7 +72,7 @@ if (isset($_SESSION['objcustomer'])) {
               <div class="col-md-12">
 
 
-
+             
                 <form method="post" action="process/add_customer.php" enctype="multipart/form-data">
 
                   <?php
@@ -96,8 +95,8 @@ if (isset($_SESSION['objcustomer'])) {
                     //    unset($_SESSION['errors']);
                   }
                   ?>
-                  <?php echo (!empty($notification) ? $notification : ''); ?>
-
+                  <?php echo (!empty($notification) ? $notification : ''); 
+                  if($get["type"]==4 || $get["type"]==3){ ?>
 
 
                   <div class="form-group col-md-6">
@@ -137,33 +136,46 @@ if (isset($_SESSION['objcustomer'])) {
                     <label for="note"><strong>Address:</strong> </label>
                     <textarea name="address" class="form-control"></textarea>
                   </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                   <span class="clear clearfix"></span>
                   <div class="box-footer">
                     <button type="submit" class="btn btn-primary">Submit</button>
                   </div>
                 </form>
+                <?php } ?>  
 
-
+                <?php if($get["type"]==0){ ?>
+                  <div class="form-group col-md-6">
+                    <label for="userName"><strong>User Name:</strong> </label>
+                    <input type="text" name="userName" class="form-control" size="55" placeholder="User Name">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="full_name"><strong>Full Name:</strong> </label>
+                    <input type="text" name="full_name" id="full_name" class="form-control" size="55" placeholder="Full Name">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="email"><strong>Email:</strong> </label>
+                    <input type="text" name="email" id="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
+                    <?php
+                    if (isset($errors['email'])) {
+                      echo $util->notification($errors['email'], "fail");
+                    }
+                    ?>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="password"><strong>Password:</strong> </label>
+                    <input type="password" name="password" id="password" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
+                    <?php
+                    if (isset($errors['email'])) {
+                      echo $util->notification($errors['email'], "fail");
+                    }
+                    ?>
+                  </div>
+                  <span class="clear clearfix"></span>
+                  <div class="box-footer">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                  </div>
+                </form>
+                <?php }?>      
               </div>
             </div>
 

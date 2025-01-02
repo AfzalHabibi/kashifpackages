@@ -14,7 +14,7 @@ $order_date = isset($_GET['order_date']) ? $_GET['order_date'] : '';
 $orderSstatus = isset($_GET['orderSstatus']) ? $_GET['orderSstatus'] : '';
 
 
-$users          =     $objUser->get_users(3);
+$users= $objUser->get_users(3);
 ?>
 <!DOCTYPE html>
 <html>

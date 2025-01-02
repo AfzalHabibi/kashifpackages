@@ -143,8 +143,8 @@
             </span>
           </a>
           <ul class="treeview-menu">
-            <li><a href="new_user.php"><i class="fa fa-circle-o"></i> Add Staff</a></li> 
-           <li><a href="users.php"><i class="fa fa-circle-o"></i> Staff</a></li> 
+            <li><a href="new_customer.php?type=0"><i class="fa fa-circle-o"></i> Add Staff</a></li> 
+           <li><a href="customers.php?type=0"><i class="fa fa-circle-o"></i> Staff</a></li> 
           </ul>
         </li>
         <li class="treeview">

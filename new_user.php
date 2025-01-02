@@ -40,7 +40,7 @@
         </h1>
       <ol class="breadcrumb">
         <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li><a href="users.php">users</a></li>
+        <li><a href="users.php">Users</a></li>
         <li class="active">Add New User</li>
       </ol>
     </section>
@@ -55,7 +55,6 @@
 
           <div class="box-tools pull-right">
             <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-remove"></i></button>
           </div>
           
         </div>
@@ -68,39 +67,39 @@
            
           
            
-               <form method="post" action="staff/process/add_user.php" enctype="multipart/form-data">
+               <form method="post" action="process/add_user.php" enctype="multipart/form-data">
                
                <?php
 			   
 			 
-if(isset($_SESSION['msg'])){
-    $msg = $_SESSION['msg'];
-    echo $util->notification($msg);
-    unset($_SESSION['msg']);
-}
-if(isset($_SESSION['msgErr'])){
-    $msgErr = $_SESSION['msgErr'];
-   echo $util->notification($msgErr,"fail");
-    unset($_SESSION['msgErr']);
-}
-if(isset($_SESSION['errors'])){
-    $errors = $_SESSION['errors'];
-//    echo("<div>$errors</div>");
-//    unset($_SESSION['errors']);
-}
-?>
+                if(isset($_SESSION['msg'])){
+                    $msg = $_SESSION['msg'];
+                    echo $util->notification($msg);
+                    unset($_SESSION['msg']);
+                }
+                if(isset($_SESSION['msgErr'])){
+                    $msgErr = $_SESSION['msgErr'];
+                  echo $util->notification($msgErr,"fail");
+                    unset($_SESSION['msgErr']);
+                }
+                if(isset($_SESSION['errors'])){
+                    $errors = $_SESSION['errors'];
+                //    echo("<div>$errors</div>");
+                //    unset($_SESSION['errors']);
+                }
+                ?>
                <?php echo (!empty($notification)?$notification:''); ?>
                
                <div class="form-group col-md-6">
               
                     <label for="std_name"><strong>Branch Name:</strong> </label>
-	<input type="text" name="std_name" class="form-control" size="55" placeholder="Branch Name">
-               </div>
-               <div class="form-group col-md-6">
-                    <label for="std_phone"><strong>User Name:</strong> </label>
-			<input type="tel" name="userName" class="form-control" size="12"  value="<?php echo($objUser->userName);?>" placeholder="User Name">
-            <?php
-                    if(isset($errors['username'])){
+              <input type="text" name="std_name" class="form-control" size="55" placeholder="Branch Name">
+                          </div>
+                          <div class="form-group col-md-6">
+                                <label for="std_phone"><strong>User Name:</strong> </label>
+                  <input type="tel" name="userName" class="form-control" size="12"  value="<?php echo($objUser->userName);?>" placeholder="User Name">
+                        <?php
+                                if(isset($errors['username'])){
                       echo $util->notification($errors['username'],"fail");
                     }
                     ?>
@@ -131,7 +130,7 @@ if(isset($_SESSION['errors'])){
                <div class="form-group col-md-6">
                     <label for="contact_start"><strong>Contract Start:</strong> </label>
 	<div class="input-group">
-                    <input type="text" name="visit_date"  data-date-format="dd-mm-yyyy" class="form-control datepicker"  size="55"/>
+                    <input type="text" name="visit_date"  data-date-format="yyyy-mm-dd" class="form-control datepicker"  size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
@@ -144,7 +143,7 @@ if(isset($_SESSION['errors'])){
                <div class="form-group col-md-6">
                     <label for="note"><strong>Contract End:</strong> </label>
 	<div class="input-group">
-                    <input type="text" name="contract_end" data-date-format="dd-mm-yyyy" class="form-control datepicker"  size="55"/>
+                    <input type="text" name="contract_end" data-date-format="yyyy-mm-dd" class="form-control datepicker"  size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
