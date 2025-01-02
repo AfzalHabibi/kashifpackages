@@ -85,21 +85,11 @@
 
       <h1>
 
-      Kashif Packages
+      Dashboard
 
-        <small>it all starts here</small>
+        <small>Kashif Packages</small>
 
       </h1>
-
-      <ol class="breadcrumb">
-
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-
-        <li><a href="#">Examples</a></li>
-
-        <li class="active">Blank page</li>
-
-      </ol>
 
     </section>
 
@@ -173,6 +163,42 @@
           </div>
         </div>
         <!-- ./col -->
+         <!-- show one col for sales - purchases -->
+        <div class="col-lg-3 col-xs-6">
+          <!-- small box -->
+          <div class="small-box bg-yellow">
+            <div class="inner">
+              <h3>
+                <?php
+                  $total_sales = $payment->get_total_sales();
+                  $total_purchases = $payment->get_total_purchases();
+                  $total = $total_sales - $total_purchases;
+                  echo number_format($total, 2);
+                ?>
+              </h3>
+              <p>Net Profit</p>
+              <h4>
+                <?php
+                  $total_sales_credits = $payment->get_total_sales_credits();
+                  $total_purchases_credits = $payment->get_total_purchases_credits();
+                  $total_credits = $total_sales_credits - $total_purchases_credits;
+                  echo "Credits: " . number_format($total_credits, 2);
+                ?>
+              </h4>
+              <h4>
+                <?php
+                  $total_sales_balance = $payment->get_total_sales_balance();
+                  $total_purchases_balance = $payment->get_total_purchases_balance();
+                  $total_balance = $total_sales_balance - $total_purchases_balance;
+                  echo "Balance: " . number_format($total_balance, 2);
+                ?>
+              </h4>
+            </div>
+            <div class="icon">
+              <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="" class="small-box-footer">Balance<i class="fa fa-arrow-circle-right"></i></a>
+          </div>
       </div>
       <!-- end show Sales and Purchase cards -->
 

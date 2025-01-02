@@ -60,11 +60,11 @@ function backup_tables($host,$user,$pass,$name,$tables = '*')
 	require_once('class.phpmailer.php');
 	
 	$email = new PHPMailer();
-$email->From      = 'azmatchohan01@gmail.com';
-$email->FromName  = 'Azmat Rasheed';
+$email->From      = 'attachaudhury@gmail.com';
+$email->FromName  = 'Atta Rasul';
 $email->Subject   = 'Message Subject';
 $email->Body      = 'your Sql backup';
-$email->AddAddress( 'az_chohan01@yahoo.com' );
+$email->AddAddress( 'atta@devgiant.io' );
 
 $file_to_attach = $db_f_name;
 
