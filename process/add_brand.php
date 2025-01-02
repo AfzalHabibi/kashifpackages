@@ -6,7 +6,7 @@ $errors = array();
 
 try {
     if (empty($_POST['brandName'])) {
-        throw new Exception("Category name is required");
+        throw new Exception("Brand name is required");
     }
     $brand->brandName = $_POST['brandName'];
     
@@ -36,7 +36,7 @@ try {
 
         $brand->brandImage = $dbImgPath;
     } else {
-        throw new Exception("Category image is required.");
+        throw new Exception("Brand image is required.");
     }
     
 } catch (Exception $ex) {
@@ -47,7 +47,7 @@ if (!count($errors)) {
     unset($_SESSION['errors']);
     try {
         $brand_id = $brand->add_category();
-        $_SESSION['msg'] = "Congratulations! Category is created";
+        $_SESSION['msg'] = "Congratulations! Brand is created";
         header("Location:../brands.php");
     } catch (Exception $ex) {
         $_SESSION['msgErr'] = $ex->getMessage();
