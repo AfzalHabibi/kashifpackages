@@ -137,19 +137,6 @@
         </li>
         <li class="treeview">
           <a href="#">
-            <i class="fa fa-dashboard"></i> <span>Branch</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-           <li><a href="new_branch.php"><i class="fa fa-circle-o"></i> Add Branch</a></li> 
-           <li><a href="brands.php"><i class="fa fa-circle-o"></i> Branches</a></li> 
-           
-          </ul>
-        </li>
-        <li class="treeview">
-          <a href="#">
             <i class="fa fa-dashboard"></i> <span>Staff</span>
             <span class="pull-right-container">
               <i class="fa fa-angle-left pull-right"></i>

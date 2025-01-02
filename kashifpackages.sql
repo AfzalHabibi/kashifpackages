@@ -181,7 +181,7 @@ CREATE TABLE `products` (
   `viewCount` int(11) DEFAULT NULL,
   `productImage` varchar(255) DEFAULT NULL,
   `featured` tinyint(1) DEFAULT NULL,
-  `brandID` int(11) DEFAULT NULL,
+  `brandID` int(11) DEFAULT NULL
 ) ENGINE=MyISAM AVG_ROW_LENGTH=141 DEFAULT CHARSET=latin1;
 
 
