@@ -37,7 +37,7 @@ if (!count($errors)) {
     }
     
     try {
-        $actCode = md5(crypt(rand()));
+        $actCode = md5(crypt(rand(),uniqid()));
         $objUser->signup($actCode);
         $_SESSION['msg'] = "Congratualtions! your account is created";
         $msgEmail = "<a href='http://localhost/php322/project/activate.php?userID=$objUser->userID&actCode=$actCode' target='_blank'>ACTIVATE</a>";

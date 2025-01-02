@@ -93,7 +93,7 @@ $page_title  =  'Add Brand';
                   <?php echo (!empty($notification) ? $notification : ''); ?>
 
 
-                  <div class="form-group col-md-6">
+                  <div class="form-group col-md-12">
                     <label for="brandName"><strong>Brand Name:</strong> </label>
                     <input id="brandName" type="text" name="brandName" class="form-control" placeholder="Brand Name">
                     <?php

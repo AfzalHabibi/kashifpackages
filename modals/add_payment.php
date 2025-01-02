@@ -14,7 +14,7 @@
               <div class="form-group col-md-12">
                     <label for="info_source"><strong>Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="visit_date" id="datepicker" data-date-format="yyyy-mm-dd" class="form-control calendar" required size="55"/>
+                    <input type="text" name="visit_date" id="datepicker" data-date-format="dd-mm-yyyy" class="form-control calendar" required size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>

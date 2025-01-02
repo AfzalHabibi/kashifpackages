@@ -116,7 +116,7 @@ $users					=	   $objUser->get_users(3);
               <div class="form-group col-md-4">
                     <label for="info_source"><strong>Order Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="order_date" value="<?php echo $order_date;?>"  data-date-format="yyyy-mm-dd" class="form-control datepicker" size="55"/>
+                    <input type="text" name="order_date" value="<?php echo $order_date;?>"  data-date-format="dd-mm-yyyy" class="form-control datepicker" size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
@@ -165,7 +165,7 @@ $users					=	   $objUser->get_users(3);
               <div class="form-group col-md-3">
                     <label for="info_source"><strong>Start Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="start" value="<?php echo $get['start'];?>"  data-date-format="yyyy-mm-dd" class="form-control datepicker" size="55"/>
+                    <input type="text" name="start" value="<?php echo $get['start'];?>"  data-date-format="dd-mm-yyyy" class="form-control datepicker" size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
@@ -176,7 +176,7 @@ $users					=	   $objUser->get_users(3);
                 <div class="form-group col-md-3">
                     <label for="info_source"><strong>End Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="end" value="<?php echo $get['end'];?>"  data-date-format="yyyy-mm-dd" class="form-control datepicker" size="55"/>
+                    <input type="text" name="end" value="<?php echo $get['end'];?>"  data-date-format="dd-mm-yyyy" class="form-control datepicker" size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>

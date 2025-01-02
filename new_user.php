@@ -68,7 +68,7 @@
            
           
            
-               <form method="post" action="process/add_user.php" enctype="multipart/form-data">
+               <form method="post" action="staff/process/add_user.php" enctype="multipart/form-data">
                
                <?php
 			   
@@ -131,7 +131,7 @@ if(isset($_SESSION['errors'])){
                <div class="form-group col-md-6">
                     <label for="contact_start"><strong>Contract Start:</strong> </label>
 	<div class="input-group">
-                    <input type="text" name="visit_date"  data-date-format="yyyy-mm-dd" class="form-control datepicker"  size="55"/>
+                    <input type="text" name="visit_date"  data-date-format="dd-mm-yyyy" class="form-control datepicker"  size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
@@ -144,7 +144,7 @@ if(isset($_SESSION['errors'])){
                <div class="form-group col-md-6">
                     <label for="note"><strong>Contract End:</strong> </label>
 	<div class="input-group">
-                    <input type="text" name="contract_end" data-date-format="yyyy-mm-dd" class="form-control datepicker"  size="55"/>
+                    <input type="text" name="contract_end" data-date-format="dd-mm-yyyy" class="form-control datepicker"  size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>

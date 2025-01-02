@@ -374,7 +374,7 @@ if(isset($_SESSION['errors'])){
                <div class="form-group col-md-3">
                     <label for="info_source"><strong>Delivery  Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="delivery_date"   value="<?php echo $order->delivery_date;?>"  data-date-format="yyyy-mm-dd" class="form-control datepicker" required size="55"/>
+                    <input type="text" name="delivery_date"   value="<?php echo $order->delivery_date;?>"  data-date-format="dd-mm-yyyy" class="form-control datepicker" required size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
@@ -385,7 +385,7 @@ if(isset($_SESSION['errors'])){
                <div class="form-group col-md-3"> 
                     <label for="info_source"><strong>Order  Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="date_order" data-date-format="yyyy-mm-dd" class="form-control datepicker" value="<?php echo $order->date_order;?>" required size="55"/>
+                    <input type="text" name="date_order" data-date-format="dd-mm-yyyy" class="form-control datepicker" value="<?php echo $order->date_order;?>" required size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>

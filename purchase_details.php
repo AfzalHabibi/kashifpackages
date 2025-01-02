@@ -208,7 +208,7 @@ if(isset($_SESSION['errors'])){
               <div class="form-group col-md-6">
                     <label for="info_source"><strong>Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="payment_date"  data-date-format="yyyy-mm-dd" class="form-control datepicker" required size="55"/>
+                    <input type="text" name="payment_date"  data-date-format="dd-mm-yyyy" class="form-control datepicker" required size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>

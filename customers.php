@@ -3,7 +3,7 @@
 		
 		$branch = new branch();
 		
-		if($get["type"]==4){
+		if($get["type"]==4 || $get["type"]==3){
       $page_title	=	'Customers';
     }
 		if($get["type"]==0){
@@ -44,7 +44,7 @@
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <?php 
-    if($get["type"]==4){
+    if($get["type"]==4 || $get["type"]==3){
       
     ?>
     <section class="content-header">
@@ -87,7 +87,7 @@
       <div class="box">
         <div class="box-header with-border">
           <?php 
-          if($get["type"]==4){
+          if($get["type"]==4 || $get["type"]==3){
           ?>
           <h3 class="box-title">Customers</h3>
           <?php 
@@ -152,7 +152,7 @@ if(isset($_SESSION['errors'])){
                     <tr > 
                     	<td><?php echo $single_users->user_id;?></td>
                        
-                        <td> <?php echo $single_users->userName;?></td>
+                        <td><?php echo $single_users->get_user_meta( $single_users->user_id,  'full_name');?></td>
                         
                         <td><?php echo $single_users->get_user_meta( $single_users->user_id,  'phone');?></td>
                         

@@ -1,20 +1,11 @@
 <?php
-
-use function PHPSTORM_META\type;
-
 include('models/config.php');
 
-
+$page_title  =  'Dashboard';
 if (isset($_SESSION['objcustomer'])) {
   $objcustomer = unserialize($_SESSION['objcustomer']);
 } else {
   $objcustomer = new User();
-}
-if($get['type']==0){
-  $page_title  =  'Staff Page';
-}
-if($get['type']==4){
-  $page_title  =  'Customers Page';
 }
 ?>
 <!DOCTYPE html>
@@ -49,25 +40,6 @@ if($get['type']==4){
 
     <div class="content-wrapper">
       <!-- Content Header (Page header) -->
-      <?php
-      if($get['type']==0){
-      ?>
-      <section class="content-header">
-        <h1>
-          Add Staff
-        </h1>
-        <ol class="breadcrumb">
-          <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li><a href="customers.php">Staffs</a></li>
-          <li class="active">Add New Staff</li>
-        </ol>
-      </section>
-      <?php
-      }
-      ?>
-      <?php
-      if($get['type']==4){
-      ?>
       <section class="content-header">
         <h1>
           Add Customer
@@ -78,9 +50,6 @@ if($get['type']==4){
           <li class="active">Add New Customer</li>
         </ol>
       </section>
-      <?php
-      }
-      ?>
 
       <!-- Main content -->
       <section class="content">
@@ -88,23 +57,11 @@ if($get['type']==4){
         <!-- SELECT2 EXAMPLE -->
         <div class="box box-default">
           <div class="box-header with-border">
-            <?php
-            if($get["type"]==4){
-            ?>
             <h3 class="box-title">Add New Customer</h3>
-            <?php
-            }
-            ?>
-            <?php
-            if($get["type"]==0){
-            ?>
-            <h3 class="box-title">Add New Staff</h3>
-            <?php
-            }
-            ?>
 
             <div class="box-tools pull-right">
               <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
+              <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-remove"></i></button>
             </div>
 
           </div>
@@ -142,47 +99,43 @@ if($get['type']==4){
                   <?php echo (!empty($notification) ? $notification : ''); ?>
 
 
-                  <div class="form-group col-md-6">
-                    <label for="userName"><strong>User Name:</strong> </label>
-                    <input required type="text" name="userName" class="form-control" size="55" value="<?php echo ($objcustomer->userName); ?>" placeholder="User Name">
-                    <?php
-                    if (isset($errors['userName'])) {
-                      echo $util->notification($errors['userName'], "fail");
-                    }
-                    ?>
-                  </div>
+
                   <div class="form-group col-md-6">
                     <label for="std_address"><strong>Email:</strong> </label>
-                    <input required type="email" name="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
+                    <input type="text" name="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
                     <?php
                     if (isset($errors['email'])) {
                       echo $util->notification($errors['email'], "fail");
                     }
                     ?>
                   </div>
-                  
-                  <div class="form-group col-md-6">
-                    <label for="password"><strong>Password:</strong> </label>
-                    <input required type="password" name="password" class="form-control"  placeholder="Password">
-                   
-                  </div>
 
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>FullName:</strong> </label>
-                    <input required type="text" name="full_name" class="form-control" size="55" placeholder="Full Name">
+                    <label for="note"><strong>Name:</strong> </label>
+                    <input type="text" name="full_name" class="form-control" size="55" placeholder="Full Name">
                   </div>
 
                   <div class="form-group col-md-6">
                     <label for="note"><strong>Mobile No.:</strong> </label>
-                    <input required type="number" pattern="[0-9]{11}" maxlength="11" name="phone" class="form-control" placeholder="Mobile No." required>
-                    <input required type="hidden" name="role" class="form-control" value="<?php echo $get['type']; ?>">
+                    <input type="text" name="phone" class="form-control" size="55" placeholder="Mobile No.">
+                    <input type="hidden" name="role" class="form-control" value="<?php echo $get['type']; ?>">
+                  </div>
+
+                  <div class="form-group col-md-6">
+                    <label for="note"><strong>G.S.T:</strong> </label>
+                    <input type="text" name="gst" class="form-control" size="55" placeholder="G.S.T">
+                  </div>
+
+                  <div class="form-group col-md-6">
+                    <label for="note"><strong>N.T.N:</strong> </label>
+                    <input type="text" name="ntn" class="form-control" size="55" placeholder="N.T.N">
                   </div>
 
 
                   <div class="form-group col-md-6">
-                    <label for="address"><strong>Address:</strong> </label>
-                    <textarea name="address" id="address" class="form-control"></textarea>
+                    <label for="note"><strong>Address:</strong> </label>
+                    <textarea name="address" class="form-control"></textarea>
                   </div>
 
 

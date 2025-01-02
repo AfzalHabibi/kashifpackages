@@ -99,7 +99,7 @@
                <div class="form-group col-md-3">
                     <label for="info_source"><strong>Start  Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="start_date" data-date-format="yyyy-mm-dd" class="form-control datepicker" required size="55"/>
+                    <input type="text" name="start_date" data-date-format="dd-mm-yyyy" class="form-control datepicker" required size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
@@ -110,7 +110,7 @@
                <div class="form-group col-md-3">
                     <label for="info_source"><strong>End  Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="end_date" data-date-format="yyyy-mm-dd" class="form-control datepicker" required size="55"/>
+                    <input type="text" name="end_date" data-date-format="dd-mm-yyyy" class="form-control datepicker" required size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
