@@ -966,13 +966,4 @@ where payment_meta.meta_key='order_id_payment' and  payment_meta.meta_value='$or
     }		
 }
 
-
-
-
-
-
-
-
-
-
 ?>

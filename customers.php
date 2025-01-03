@@ -1,8 +1,6 @@
 <?php
 include('models/config.php');
 
-$branch = new branch();
-
 if ($get["type"] == 3) {
   $page_title  =  'Customers';
 }

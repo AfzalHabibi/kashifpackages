@@ -1,8 +1,6 @@
 <?php
 		include('models/config.php');
 		
-		$branch = new branch();
-		
 		$page_title	=	'Net Users';
 		
 		$user				=	   $data_model->get_net_user($get['net_user_id']);

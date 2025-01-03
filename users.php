@@ -1,8 +1,6 @@
 <?php
 		include('models/config.php');
 		
-		$branch = new branch();
-		
 		$page_title	=	'Dashboard';
 		
 		$users	=	$objUser->get_users();
