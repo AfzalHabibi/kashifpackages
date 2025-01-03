@@ -17,17 +17,16 @@
 	require_once 'DBConnection.php';
 	include("DataModel.php");
 	include("utilities.class.php");
-	include("User.php");
-	include("branch.php");
+	include_once(ROOT_PATH . '/models/User.php');
+	include_once(ROOT_PATH . '/models/branch.php');
 	include_once(ROOT_PATH . '/models/payment.php');
-	include("s.php");
+	include_once(ROOT_PATH . '/models/s.php');
 	include_once(ROOT_PATH . '/models/Brand.php');
 	include_once(ROOT_PATH . '/models/Product.php');
 
 	
-	include("Cart.php");
-	include("Order.php");
-	
+	include_once(ROOT_PATH . '/models/Cart.php');
+	include_once(ROOT_PATH . '/models/Order.php');
 	
 	
 	$data_model		=	new DataModel();

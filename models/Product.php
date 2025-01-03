@@ -5,7 +5,8 @@ require_once 'Brand.php';
 /**
  * @Details Hello
  */
-class Product  extends DBConnection {
+class Product  extends DBConnection
+{
 
 
     //put your code here
@@ -14,7 +15,7 @@ class Product  extends DBConnection {
     public $description;
     public $productFeatures;
     public $unitPrice;
-	public $saleprice;
+    public $saleprice;
     public $quantity;
     public $viewCount;
     public $productImage;
@@ -22,20 +23,22 @@ class Product  extends DBConnection {
     public $brandID;
     public $brand;
 
-//    public $category;
+    //    public $category;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->brand = new Brand();
     }
 
-    public function getProduct() {
+    public function getProduct()
+    {
         $objDB = self::objDB();
 
         $query = "select products.*, brands.brandName "
-                . " from products "
-                . " left join brands "
-                . " on products.brandID = brands.brandID "
-                . " where products.productID = $this->productID";
+            . " from products "
+            . " left join brands "
+            . " on products.brandID = brands.brandID "
+            . " where products.productID = $this->productID";
         $result = $objDB->query($query);
 
         if ($objDB->errno) {
@@ -50,8 +53,8 @@ class Product  extends DBConnection {
 
         $data->viewCount++;
         $queryUpdate = "update products set "
-                . " viewCount = (viewCount + 1)"
-                . " where productID = $this->productID";
+            . " viewCount = (viewCount + 1)"
+            . " where productID = $this->productID";
         $rUpdate = $objDB->query($queryUpdate);
 
         $this->description = $data->description;
@@ -63,25 +66,26 @@ class Product  extends DBConnection {
         $this->quantity = $data->quantity;
         $this->unitPrice = $data->unitPrice;
         $this->viewCount = $data->viewCount;
-		$this->saleprice = $data->saleprice;
-		$this->brand->brandID = $data->brandID;
+        $this->saleprice = $data->saleprice;
+        $this->brand->brandID = $data->brandID;
         $this->brand->brandName = $data->brandName;
     }
 
-    public static function getProducts($start, $count, $config = array()) {
+    public static function getProducts($start, $count, $config = array())
+    {
         $objDB = self::objDB();
         extract($config);
-		//print_r($config);
+        //print_r($config);
         $query = "select products.*, brands.brandName "
-                . " from products "
-                . " left join brands "
-                . " on products.brandID = brands.brandID ";
+            . " from products "
+            . " left join brands "
+            . " on products.brandID = brands.brandID ";
 
         if (isset($brandID) && $brandID > 0) {
             $query .= " where products.brandID = $brandID";
         }
-		
-		if (isset($search) && $search=='yes') {
+
+        if (isset($search) && $search == 'yes') {
             $query .= " where `productName` LIKE  '%$title%'";
         }
         $types = array("all", "top", "new");
@@ -100,8 +104,8 @@ class Product  extends DBConnection {
             $query .= " limit $start, $count ";
         }
 
-//        echo($query);
-//        die;
+        //        echo($query);
+        //        die;
 
         $result = $objDB->query($query);
 
@@ -116,10 +120,10 @@ class Product  extends DBConnection {
         $products = array();
         while ($data = $result->fetch_object()) {
 
-//            
-//            echo("<pre>");
-//            print_r($data);
-//            echo("</pre>");
+            //            
+            //            echo("<pre>");
+            //            print_r($data);
+            //            echo("</pre>");
             $temp = new Product();
             $temp->description = $data->description;
             $temp->featured = $data->featured;
@@ -130,14 +134,14 @@ class Product  extends DBConnection {
             $temp->quantity = $data->quantity;
             $temp->unitPrice = $data->unitPrice;
             $temp->viewCount = $data->viewCount;
-			$temp->saleprice = $data->saleprice;
+            $temp->saleprice = $data->saleprice;
             $products[] = $temp;
         }
-//        
-//        echo("<pre>");
-//        print_r($products);
-//        echo("</pre>");
-//        die;
+        //        
+        //        echo("<pre>");
+        //        print_r($products);
+        //        echo("</pre>");
+        //        die;
         return $products;
     }
 
@@ -152,18 +156,19 @@ class Product  extends DBConnection {
      * @return type array of page numbers and start indexes
      * @description '''
      */
-    public static function pagination($itemPerPage = 6, $brandID = 0) {
+    public static function pagination($itemPerPage = 6, $brandID = 0)
+    {
         //alias
         $query = "select count(*) 'count' from products";
         if ($brandID > 0) {
             $query .= " where brandID = $brandID";
         }
 
-//        if ($brandID > 0) {
-//            $query = "select count(*) 'count' from products where brandID = $brandID";
-//        } else {
-//            $query = "select count(*) 'count' from products";
-//        }
+        //        if ($brandID > 0) {
+        //            $query = "select count(*) 'count' from products where brandID = $brandID";
+        //        } else {
+        //            $query = "select count(*) 'count' from products";
+        //        }
 
         $objDB = self::objDB();
         $result = $objDB->query($query);
@@ -175,25 +180,24 @@ class Product  extends DBConnection {
         for ($i = 1, $j = 0; $i <= $toalPages; $i++, $j += $itemPerPage) {
             $pages[$i] = $j;
         }
-//        echo("<pre>");
-//        print_r($pages);
-//        echo("</pre>");
-//        die;
+        //        echo("<pre>");
+        //        print_r($pages);
+        //        echo("</pre>");
+        //        die;
         return $pages;
     }
 
-    public function getParts() {
-        
-    }
-	
-	 public function add_product() {
-		 
-		 
-		 $objDB = self::objDB();
-		
-		//extract($objContact->);
-       
-       $query = "INSERT INTO `products` (				`productID`,
+    public function getParts() {}
+
+    public function add_product()
+    {
+
+
+        $objDB = self::objDB();
+
+        //extract($objContact->);
+
+        $query = "INSERT INTO `products` (				`productID`,
 	   													`productName`,
 														`description`,
 														`unitPrice`,
@@ -212,31 +216,31 @@ class Product  extends DBConnection {
 
 
 
-//die($query);
+        //die($query);
         $resultAddress = $objDB->query($query);
-        
-		if ($objDB->errno) {
+
+        if ($objDB->errno) {
             throw new Exception("Failed to Add Product - $objDB->error - $objDB->errno");
         }
-		
-		
-		$product_id = $objDB->insert_id;
-		
-		return	$product_id;
-        
+
+
+        $product_id = $objDB->insert_id;
+
+        return    $product_id;
     }
-	
-	
-	
-	 public function update_product() {
-		 
-		 
-		 $objDB = self::objDB();
-		
-		//extract($objContact->);
-       
-        
-		$query = "UPDATE `products` SET `productName`='$this->productName',
+
+
+
+    public function update_product()
+    {
+
+
+        $objDB = self::objDB();
+
+        //extract($objContact->);
+
+
+        $query = "UPDATE `products` SET `productName`='$this->productName',
 										`description`='$this->description',
 										`unitPrice`='$this->unitPrice',
 										`saleprice`='$this->saleprice',
@@ -246,34 +250,26 @@ class Product  extends DBConnection {
 										";
 
 
-		
+
         $resultAddress = $objDB->query($query);
-        
-		if ($objDB->errno) {
+
+        if ($objDB->errno) {
             throw new Exception("Failed to Update Product - $objDB->error - $objDB->errno");
         }
-		
-		
-		
-        
     }
-    public function delete_product($productID) {
-    $objDB = self::objDB();
+    public function delete_product($productID)
+    {
+        $objDB = self::objDB();
 
-    // Delete the product
-    $query = "DELETE FROM products WHERE productID = $productID";
+        // Delete the product
+        $query = "DELETE FROM products WHERE productID = $productID";
 
-    $result = $objDB->query($query);
+        $result = $objDB->query($query);
 
-    if ($objDB->errno) {
-        throw new Exception("Error deleting product: " . $objDB->error);
+        if ($objDB->errno) {
+            throw new Exception("Error deleting product: " . $objDB->error);
+        }
+
+        return true;
     }
-
-    return true;
 }
-
-
-
-}
-
-?>

@@ -249,7 +249,7 @@ CREATE TABLE `users` (
   `password` char(40) DEFAULT NULL,
   `active` tinyint(1) NULL DEFAULT 0,
   `resetCode` char(32),
-  `role` enum('0','1','3','4') DEFAULT '3' COMMENT '0 user,1 admin, 3 customer, 4 puchaser',
+  `role` enum('0','1','3','4') DEFAULT '3' COMMENT '0 user,1 admin, 3 customer, 4 vendor',
   `created` datetime DEFAULT current_timestamp(),
   `updated` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB AVG_ROW_LENGTH=8192 DEFAULT CHARSET=latin1;
