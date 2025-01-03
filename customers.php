@@ -139,17 +139,35 @@ if(isset($_SESSION['errors'])){
 				<table class="table">
                 	<tr bgcolor="#CCCCCC">
                     	<th>User Id</th>
-                        
-                        <th>Name</th>
-                        <th>Phone</th>
-                        <th>Address</th>
+                        <th>Full Name</th>
+                        <th>User Name</th>
                         <th>Email</th>
                         <th>Action </th>
                        
                     </tr>
                     
-                    <?php foreach($users	as $single_users){?>
+                    <?php foreach($users	as $single_users){
+                      if($get["type"]==0){
+                      ?>
+                    
                     <tr > 
+                    	<td><?php echo $single_users->user_id;?></td>
+                       
+                        <td><?php echo $single_users->get_user_meta( $single_users->user_id,  'full_name');?></td>
+                        
+                        <td> <?php echo $single_users->userName;?></td>
+                        <td> <?php echo $single_users->email;?></td>
+                       	<td> 
+                        
+                        
+                        <a href="#" onclick="showAjaxModal('<?php $util->conf['site_url'];?>modals/edit_branch.php?customer_id=<?php echo $single_users->user_id;?>&type=<?php echo $get['type'];?>');">
+                                                <i class="entypo-user"></i>
+                                                   Edit
+                                                </a> </td>
+                    </tr>
+                  <?php 
+                      }else{?>
+                      <tr > 
                     	<td><?php echo $single_users->user_id;?></td>
                        
                         <td><?php echo $single_users->get_user_meta( $single_users->user_id,  'full_name');?></td>
@@ -166,8 +184,9 @@ if(isset($_SESSION['errors'])){
                                                    Edit
                                                 </a> </td>
                     </tr>
-                  <?php }?>
-                 
+                      
+                    <?php 
+                      }}?>
                  	</table>	           
            </div>
         </div>

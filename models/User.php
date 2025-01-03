@@ -304,7 +304,7 @@ class User extends DBConnection {
 
         $objDB = $this->objDB();
 
-        $signupDate = date("Y-m-d H:i:s");
+        $signupDate = date("d-m-Y H:i:s");
         $queryInsert = "insert into users "
                 . " (user_id, email, userName, password,active, resetCode, role,created) "
                 . " values  "

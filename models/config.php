@@ -33,8 +33,6 @@
 	$data_model		=	new DataModel();
 if(isset($_SESSION['objUser'])){
     $objUser = unserialize($_SESSION['objUser']);
-
-   
 }
 else{
     $objUser = new User();

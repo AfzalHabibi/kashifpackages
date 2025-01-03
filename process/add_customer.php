@@ -12,7 +12,7 @@ if(!empty($_POST['email'])){
         $errors['email'] = $ex->getMessage();
     }
 }
-if($get["type"]==0){
+if($_POST['role']==0 || $_POST['role']=="0"){
     
     try {
         $objcustomer->userName = $_POST['userName'];
@@ -30,8 +30,8 @@ if($get["type"]==0){
     
 }
 // Check if the role is not empty
-try {
-    $objcustomer->role = $_POST['role'];
+try { 
+    $objcustomer->role = intval($_POST['role']);
 } catch (Exception $ex) {
     $errors['role'] = $ex->getMessage();
 }
@@ -50,14 +50,15 @@ if (!count($errors)) {
     
     try {
         
-        if($get["type"]==0){ //Staff
+        if($_POST['role']==0 || $_POST['role']=="0"){ //Staff
         $actCode = md5(crypt(rand(),uniqid()));
-        $objcustomer->signup($actCode);
+        // $objcustomer->signup($actCode);
+        $objcustomer->signup_customer($actCode);
         $_SESSION['msg'] = "Congratualtions! your account is created";
         $objcustomer->update_user_meta($objcustomer->user_id, 'full_name', $_POST['full_name']);
-        $msgEmail = "<a href='http://localhost/php322/project/activate.php?userID=$objcustomer->userID&actCode=$actCode' target='_blank'>ACTIVATE</a>";
+        // $msgEmail = "<a href='http://localhost/php322/project/activate.php?userID=$objcustomer->userID&actCode=$actCode' target='_blank'>ACTIVATE</a>";
 //        $objcustomer->sendMail("Activation", $msgEmail);
-        $_SESSION['msgEmail'] = $msgEmail;
+        // $_SESSION['msgEmail'] = $msgEmail;
         }else if($get["type"]==4 || $get["type"]==3){  //customers
         // Generate activation code
         $actCode = md5(crypt(rand(), uniqid()));
