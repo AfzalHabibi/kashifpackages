@@ -40,7 +40,7 @@ if (!count($errors)) {
         $objUser->signup($actCode);
         $_SESSION['msg'] = "Congratualtions! your account is created";
         $msgEmail = "<a href='http://localhost/php322/project/activate.php?userID=$objUser->userID&actCode=$actCode' target='_blank'>ACTIVATE</a>";
-//        $objUser->sendMail("Activation", $msgEmail);
+       $objUser->sendMail("Activation", $msgEmail);
         $_SESSION['msgEmail'] = $msgEmail;
     } catch (Exception $ex) {
         $_SESSION['msgErr'] = $ex->getMessage();

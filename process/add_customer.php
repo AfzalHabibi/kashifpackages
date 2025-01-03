@@ -12,7 +12,23 @@ if(!empty($_POST['email'])){
         $errors['email'] = $ex->getMessage();
     }
 }
-
+if($get["type"]==0){
+    
+    try {
+        $objcustomer->userName = $_POST['userName'];
+       
+    } catch (Exception $ex) {
+        
+        $errors['username'] = $ex->getMessage();
+    }
+    
+    try {
+        $objcustomer->password = $_POST['password'];
+    } catch (Exception $ex) {
+        $errors['password'] = $ex->getMessage();
+    }
+    
+}
 // Check if the role is not empty
 try {
     $objcustomer->role = $_POST['role'];
@@ -21,6 +37,7 @@ try {
 }
 
 // If no errors, proceed with customer creation
+
 if (!count($errors)) {
     
     // Clear any previous session data
@@ -32,6 +49,16 @@ if (!count($errors)) {
     }
     
     try {
+        
+        if($get["type"]==0){ //Staff
+        $actCode = md5(crypt(rand(),uniqid()));
+        $objcustomer->signup($actCode);
+        $_SESSION['msg'] = "Congratualtions! your account is created";
+        $objcustomer->update_user_meta($objcustomer->user_id, 'full_name', $_POST['full_name']);
+        $msgEmail = "<a href='http://localhost/php322/project/activate.php?userID=$objcustomer->userID&actCode=$actCode' target='_blank'>ACTIVATE</a>";
+//        $objcustomer->sendMail("Activation", $msgEmail);
+        $_SESSION['msgEmail'] = $msgEmail;
+        }else if($get["type"]==4 || $get["type"]==3){  //customers
         // Generate activation code
         $actCode = md5(crypt(rand(), uniqid()));
         $objcustomer->signup_customer($actCode);
@@ -45,8 +72,11 @@ if (!count($errors)) {
         $objcustomer->update_user_meta($objcustomer->user_id, 'address', $_POST['address']);
         $objcustomer->update_user_meta($objcustomer->user_id, 'gst', $_POST['gst']);
         $objcustomer->update_user_meta($objcustomer->user_id, 'ntn', $_POST['ntn']);
+        }
     } catch (Exception $ex) {
         // Error message
+        // var_dump($objcustomer->role);
+        // die;
         $_SESSION['msgErr'] = $ex->getMessage();
         header("Location:../new_customer.php?type=$objcustomer->role");
         exit();

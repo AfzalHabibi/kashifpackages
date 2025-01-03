@@ -88,12 +88,12 @@
     <section class="content-header">
       <h1>
         Customers
-        <small>Sale Ladger</small>
+        <small>Sale ledger</small>
       </h1> 
       <ol class="breadcrumb">
         <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
        
-        <li class="active">Customers Sale Ladger</li>
+        <li class="active">Customers Sale ledger</li>
       </ol>
     </section>
 
@@ -103,7 +103,7 @@
       <!-- Default box -->
       <div class="box"  id="printablediv">
         <div class="box-header with-border">
-          <h3 class="box-title">Customers Sale Ladger</h3>
+          <h3 class="box-title">Customers Sale ledger</h3>
 
           <div class="box-tools pull-right">
             <button type="button"  onclick="javascript:printDiv('printablediv')" class="btn bg-orange btn-flat margin"><i class="fa fa-print"></i> Print</button>

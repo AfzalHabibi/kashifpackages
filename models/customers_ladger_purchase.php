@@ -3,7 +3,7 @@
 		
 		
 		
-		$page_title					=		'Customers Purchase Ladger';
+		$page_title					=		'Customers Purchase ledger';
 		
 		$users						=	   	$objUser->get_users(4);
 		

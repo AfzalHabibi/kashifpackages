@@ -73,7 +73,7 @@ if (isset($_SESSION['objcustomer'])) {
 
 
              
-                <form method="post" action="process/add_customer.php" enctype="multipart/form-data">
+                <form method="post" action="process/add_customer.php?type=<?php echo $get['type']?>" enctype="multipart/form-data">
 
                   <?php
 
@@ -146,7 +146,12 @@ if (isset($_SESSION['objcustomer'])) {
                 <?php if($get["type"]==0){ ?>
                   <div class="form-group col-md-6">
                     <label for="userName"><strong>User Name:</strong> </label>
-                    <input type="text" name="userName" class="form-control" size="55" placeholder="User Name">
+                    <input type="text" id="userName" name="userName" class="form-control" size="55" placeholder="User Name">
+                    <?php
+                    if (isset($errors['userName'])) {
+                      echo $util->notification($errors['userName'], "fail");
+                    }
+                    ?>
                   </div>
                   <div class="form-group col-md-6">
                     <label for="full_name"><strong>Full Name:</strong> </label>
@@ -163,10 +168,10 @@ if (isset($_SESSION['objcustomer'])) {
                   </div>
                   <div class="form-group col-md-6">
                     <label for="password"><strong>Password:</strong> </label>
-                    <input type="password" name="password" id="password" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
+                    <input type="password" name="password" id="password" class="form-control" size="55" placeholder="Password">
                     <?php
-                    if (isset($errors['email'])) {
-                      echo $util->notification($errors['email'], "fail");
+                    if (isset($errors['password'])) {
+                      echo $util->notification($errors['password'], "fail");
                     }
                     ?>
                   </div>

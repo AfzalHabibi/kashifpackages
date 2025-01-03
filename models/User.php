@@ -330,7 +330,7 @@ class User extends DBConnection {
 
         $objDB = $this->objDB();
 
-        $signupDate = date("Y-m-d H:i:s");
+        $signupDate = date("d-m-Y H:i:s");
         $queryInsert = "insert into users "
                 . " (user_id, email, userName, password,active, resetCode, role,created) "
                 . " values  "
@@ -686,7 +686,7 @@ class User extends DBConnection {
 			if($this->check_user_meta($user_id, $meta_key)){
 					$query	=	"UPDATE users_meta
 									SET
-										meta_value	=	'$meta_value', updated=now()
+										meta_value	=	'$meta_value', updated=current_timestamp()
 									WHERE
 										meta_key	=	'$meta_key'
 									AND
@@ -724,7 +724,8 @@ class User extends DBConnection {
 					$query	=	"INSERT INTO
 										users_meta 
 									values
-										(NULL,$user_id,'$meta_key','$meta_value',now(),'')";
+										(NULL,$user_id,'$meta_key','$meta_value',current_timestamp()
+,'')";
 				$objDB = self::objDB();
 					
 					
