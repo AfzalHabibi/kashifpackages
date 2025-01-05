@@ -71,7 +71,7 @@ if (!count($errors)) {
 		$payment->add_purchase_payment_meta($payment->payment_user_id,$payment->payment_id,$purchase_id);
 		$_SESSION['msg'] = "Congratualtions! Purchase   is added";
 		
-		header("Location:../purchase_details.php?purchase_id=$purchase_id");
+		header("Location:../purchases.php");
 								  
         
     } catch (Exception $ex) {

@@ -113,6 +113,27 @@ $users= $objUser->get_users(3);
             </div>
           </div>
           <div class="box-body">
+          <span class="clearfix"></span>
+            <?php
+            if (isset($_SESSION['msg'])) {
+              $msg = $_SESSION['msg'];
+              echo $util->notification($msg);
+              unset($_SESSION['msg']);
+            }
+            if (isset($_SESSION['msgErr'])) {
+              $msgErr = $_SESSION['msgErr'];
+              echo $util->notification($msgErr, "fail");
+              unset($_SESSION['msgErr']);
+            }
+            if (isset($_SESSION['errors'])) {
+              $errors = $_SESSION['errors'];
+              //    echo("<div>$errors</div>");
+              //    unset($_SESSION['errors']);
+            }
+            ?>
+            <?php echo (!empty($notification) ? $notification : ''); ?>
+
+            <span class="clear clearfix"></span>
             <form method="get" action="" enctype="multipart/form-data">
 
               <input type="hidden" name="action" value="search" />
@@ -246,7 +267,7 @@ $users= $objUser->get_users(3);
             </div>
             </form>
 
-            <span class="clearfix"></span>
+            
             <form method="get" action="invoiceSaleRegister.php" target="_blank" enctype="multipart/form-data">
 
               <input type="hidden" name="action" value="search" />
@@ -283,28 +304,7 @@ $users= $objUser->get_users(3);
 
               </div>
             </form>
-            <?php
-
-
-            if (isset($_SESSION['msg'])) {
-              $msg = $_SESSION['msg'];
-              echo $util->notification($msg);
-              unset($_SESSION['msg']);
-            }
-            if (isset($_SESSION['msgErr'])) {
-              $msgErr = $_SESSION['msgErr'];
-              echo $util->notification($msgErr, "fail");
-              unset($_SESSION['msgErr']);
-            }
-            if (isset($_SESSION['errors'])) {
-              $errors = $_SESSION['errors'];
-              //    echo("<div>$errors</div>");
-              //    unset($_SESSION['errors']);
-            }
-            ?>
-            <?php echo (!empty($notification) ? $notification : ''); ?>
-
-            <span class="clear clearfix"></span>
+            
 
 
 

@@ -1,6 +1,8 @@
 <?php
 include('models/config.php');
-
+function old($key, $default = '') {
+  return isset($_SESSION['old_data'][$key]) ? htmlspecialchars($_SESSION['old_data'][$key]) : htmlspecialchars($default);
+}
 $page_title  = ($get["type"]==0) ?  "Add Staff":"Add Customer";
 if (isset($_SESSION['objcustomer'])) {
   $objcustomer = unserialize($_SESSION['objcustomer']);
@@ -46,7 +48,7 @@ if (isset($_SESSION['objcustomer'])) {
         </h1>
         <ol class="breadcrumb">
           <li><a href="index.php"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li><a href="customers.php"><?php echo($get["type"]==0) ?  "Staff":"Customers" ?>Customers</a></li>
+          <li><a href="customers.php"><?php echo($get["type"]==0) ?  "Staff":"Customers" ?></a></li>
           <li class="active">Add New  <?php echo($get["type"]==0) ?  "Staff":"Customer" ?></li>
         </ol>
       </section>
@@ -100,8 +102,8 @@ if (isset($_SESSION['objcustomer'])) {
 
 
                   <div class="form-group col-md-6">
-                    <label for="std_address"><strong>Email:</strong> </label>
-                    <input type="text" name="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
+                    <label for="email"><strong>Email:</strong> </label>
+                    <input type="email" id="email" name="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email" required>
                     <?php
                     if (isset($errors['email'])) {
                       echo $util->notification($errors['email'], "fail");
@@ -111,30 +113,36 @@ if (isset($_SESSION['objcustomer'])) {
 
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>Full Name:</strong> </label>
-                    <input type="text" name="full_name" class="form-control" size="55" placeholder="Full Name">
+                    <label for="full_name"><strong>Full Name:</strong> </label>
+                    <input type="text" id="full_name" name="full_name" class="form-control" size="55" placeholder="Full Name"  value="<?php echo old('full_name'); ?>" required >
                   </div>
+                  <?php
+                    if (isset($errors['full_name'])) {
+                      echo $util->notification($errors['full_name'], "fail");
+                    }
+                    ?>
+                  
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>Mobile No.:</strong> </label>
-                    <input type="text" name="phone" class="form-control" size="55" placeholder="Mobile No.">
+                    <label for="phone"><strong>Mobile No.:</strong> </label>
+                    <input type="phone" id="phone" name="phone" class="form-control" size="55" placeholder="Mobile No." value="<?php echo old('phone'); ?>">
                     <input type="hidden" name="role" class="form-control" value="<?php echo $get['type']; ?>">
                   </div>
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>G.S.T:</strong> </label>
-                    <input type="text" name="gst" class="form-control" size="55" placeholder="G.S.T">
+                    <label for="gst"><strong>G.S.T:</strong> </label>
+                    <input type="text" id="gst" name="gst" class="form-control" size="55" placeholder="G.S.T" value="<?php echo old('gst'); ?>">
                   </div>
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>N.T.N:</strong> </label>
-                    <input type="text" name="ntn" class="form-control" size="55" placeholder="N.T.N">
+                    <label for="ntn"><strong>N.T.N:</strong> </label>
+                    <input type="text" id="ntn" name="ntn" class="form-control" size="55" placeholder="N.T.N" value="<?php echo old('ntn'); ?>">
                   </div>
 
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>Address:</strong> </label>
-                    <textarea name="address" class="form-control"></textarea>
+                    <label for="address"><strong>Address:</strong> </label>
+                    <textarea name="address" id="address" class="form-control"> <?php echo old('address'); ?></textarea>
                   </div>
                   <span class="clear clearfix"></span>
                   <div class="box-footer">
@@ -146,35 +154,45 @@ if (isset($_SESSION['objcustomer'])) {
                 <?php if($get["type"]==0){ ?>
                   <div class="form-group col-md-6">
                     <label for="userName"><strong>User Name:</strong> </label>
-                    <input type="text" id="userName" name="userName" class="form-control" size="55" placeholder="User Name">
+                    <input type="text" id="userName" name="userName" class="form-control" size="12"  value="<?php echo old('userName'); ?>" placeholder="User Name">
                     <?php
-                    if (isset($errors['userName'])) {
-                      echo $util->notification($errors['userName'], "fail");
+                    if (isset($errors['username'])) {
+                      echo $util->notification($errors['username'], "fail");
                     }
                     ?>
                   </div>
-                  <div class="form-group col-md-6">
-                    <label for="full_name"><strong>Full Name:</strong> </label>
-                    <input type="text" name="full_name" id="full_name" class="form-control" size="55" placeholder="Full Name">
-                  </div>
+
                   <div class="form-group col-md-6">
                     <label for="email"><strong>Email:</strong> </label>
-                    <input type="text" name="email" id="email" class="form-control" size="55" value="<?php echo ($objcustomer->email); ?>" placeholder="Email">
+                    <input type="email" name="email" class="form-control" required size="55" value="<?php echo old('email'); ?>" placeholder="Email">
                     <?php
                     if (isset($errors['email'])) {
                       echo $util->notification($errors['email'], "fail");
                     }
                     ?>
                   </div>
+
                   <div class="form-group col-md-6">
                     <label for="password"><strong>Password:</strong> </label>
-                    <input type="password" name="password" id="password" class="form-control" size="55" placeholder="Password">
+                    <input type="password" id="password" name="password" placeholder="Entwer Password" class="form-control" required>
                     <?php
                     if (isset($errors['password'])) {
                       echo $util->notification($errors['password'], "fail");
                     }
                     ?>
                   </div>
+
+                  <div class="form-group col-md-6">
+                    <label for="confirm_password"><strong>Confirm Password:</strong> </label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" class="form-control" required>
+                    <?php
+                    if (isset($errors['confirm_password'])) {
+                      echo $util->notification($errors['confirm_password'], "fail");
+                    }
+                    ?>
+                  </div>
+                  
+
                   <span class="clear clearfix"></span>
                   <div class="box-footer">
                     <button type="submit" class="btn btn-primary">Submit</button>

@@ -141,7 +141,29 @@ class User extends DBConnection
     {
         return $this->role;
     }
+    public function addUser($actCode) {
+        $reg = "/^[a-z0-9]{32}$/i";
+        if (!preg_match($reg, $actCode)) {
+            throw new Exception("Invalid/Missing Act Code");
+        }
 
+//        $singupDate = date("Y-m-d H:i:s");
+        $queryInsert = "insert into users "
+                . " (userID, email, userName, password, "
+                . " resetCode) "
+                . " values "
+                . " (NULL, '$this->email', '$this->userName', "
+                . " '$this->password', '$actCode') ";
+
+        $objDB = $this->getObjDB();
+        $objDB->query($queryInsert);
+
+        if ($objDB->errno) {
+            throw new Exception("Failed to insert new user - $objDB->error - $objDB->errno");
+        }
+
+        $this->userID = $objDB->insert_id;
+    }
     private function setbranch_id($branch_id)
     {
 
@@ -163,7 +185,7 @@ class User extends DBConnection
 
     private function setPassword($password)
     {
-        $reg = "/^[a-z][a-z0-9]{5,15}$/i";
+        $reg = "/^.{8,20}$/";
 
         if (!preg_match($reg, $password)) {
             throw new Exception("Invalid/Missing Password");
@@ -278,7 +300,7 @@ class User extends DBConnection
 
     public static function checkPassword($password)
     {
-        $reg = "/^[a-z][a-z0-9]{5,15}$/i";
+        $reg = "/^.{8,20}$/";
 
         if (!preg_match($reg, $password)) {
             throw new Exception("Invalid/Missing Password");
@@ -366,7 +388,49 @@ class User extends DBConnection
 
         $this->user_id = $objDB->insert_id;
     }
+    public function delete($user_id)
+    {
+        // Validate the user ID
+        if (!is_numeric($user_id) || $user_id <= 0) {
+            throw new Exception("Invalid User ID");
+        }
 
+        $objDB = $this->objDB();
+
+        // Delete the user from the database
+        $query = "DELETE FROM users WHERE user_id = '$user_id'";
+        $result = $objDB->query($query);
+
+        if ($objDB->errno) {
+            throw new Exception("Failed to delete user - $objDB->error");
+        }
+
+        if (!$objDB->affected_rows) {
+            throw new Exception("User not found or already deleted");
+        }
+
+        // Optionally, delete associated user meta data
+        $this->delete_user_meta($user_id);
+    }
+
+    /**
+     * Delete all user meta data for a given user.
+     *
+     * @param int $user_id The ID of the user whose meta data should be deleted.
+     * @throws Exception If the deletion fails.
+     */
+    private function delete_user_meta($user_id)
+    {
+        $objDB = $this->objDB();
+
+        // Delete all meta data for the user
+        $query = "DELETE FROM users_meta WHERE user_id = '$user_id'";
+        $result = $objDB->query($query);
+
+        if ($objDB->errno) {
+            throw new Exception("Failed to delete user meta data - $objDB->error");
+        }
+    }
     public function activate($actCode)
     {
         $reg = "/^[a-z0-9]{32}$/i";
@@ -503,18 +567,9 @@ class User extends DBConnection
     public function getProfile()
     {
         $objDB = $this->objDB();
-        //        $query = "select userprofiles.*, users.userName, "
-        //                . "users.email, users.active"
-        //                . " from users "
-        //                . " join userprofiles "
-        //                . " on users.user_id = userprofiles.user_id "
-        //                . " where user_id = '$this->user_id'";
-
-        $query = "select users.userName, "
-            . "users.email, users.active"
-            . " from users "
-            . " where user_id = '$this->user_id'";
-
+        $query = "SELECT userName, email, active 
+                  FROM users 
+                  WHERE user_id = '$this->user_id'";
         $result = $objDB->query($query);
 
         if ($objDB->errno) {
@@ -528,13 +583,13 @@ class User extends DBConnection
         $userData = $result->fetch_object();
 
         if (!$userData->active) {
-            throw new Exception("Your Account is disabled - Conatct Admin");
+            throw new Exception("Your Account is disabled - Contact Admin");
         }
-        $this->email         = $userData->email;
-        $this->active         = $userData->active;
-        $this->phone         = $this->get_user_meta($this->user_id, 'phone');
-        $this->firstName     = $this->get_user_meta($this->user_id, 'firstName');
-        $this->lastName     = $this->get_user_meta($this->user_id, 'lastName');
+
+        // Set properties
+        $this->userName = $userData->userName; // Ensure this line is present
+        $this->email = $userData->email;
+        $this->active = $userData->active;
     }
 
     public function get_customer_Profile()
@@ -583,26 +638,40 @@ class User extends DBConnection
         $this->update_user_meta($this->user_id, 'lastName', $this->lastName);
     }
 
-    public function updatePassword($newPassword)
+    public function updatePassword($oldPassword, $newPassword)
     {
-        $objDB = self::objDB();
-        $query = "select user_id from users "
-            . " where password = '$this->password' "
-            . " and userName = '$this->userName'";
+        // Verify the old password
+        $objDB = $this->objDB();
+        $query = "SELECT user_id FROM users 
+                  WHERE user_id = '$this->user_id' 
+                  AND password = '" . sha1($oldPassword) . "'";
         $result = $objDB->query($query);
+
         if (!$result->num_rows) {
-            throw new Exception("Password Failed");
+            throw new Exception("Old password is incorrect.");
         }
 
-        $update = "update users set "
-            . " password = '" . sha1($newPassword) . "' "
-            . " where user_id = '$this->user_id'";
+        // Validate the new password
+        $reg = "/^.{8,20}$/";
+        if (!preg_match($reg, $newPassword)) {
+            throw new Exception("Invalid/Missing Password. Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character.");
+        }
 
-        //        echo($update);
-        //        die;
-        $result2 = $objDB->query($update);
+        // Update the password
+        $updateQuery = "UPDATE users 
+                        SET password = '" . sha1($newPassword) . "' 
+                        WHERE user_id = '$this->user_id'";
+        $updateResult = $objDB->query($updateQuery);
 
-        $this->password = NULL;
+        if ($objDB->errno) {
+            throw new Exception("Failed to update password - $objDB->error");
+        }
+
+        if (!$objDB->affected_rows) {
+            throw new Exception("Password update failed. No rows affected.");
+        }
+
+        $this->password = NULL; // Clear the password property
     }
 
 

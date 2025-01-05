@@ -23,47 +23,8 @@ SET time_zone = "+00:00";
 
 -- --------------------------------------------------------
 
---
--- Table structure for table `branches`
---
 
-CREATE TABLE `branches` (
-  `branch_id` int(11) NOT NULL,
-  `branch_name` varchar(50) DEFAULT NULL,
-  `branch_owner` varchar(50) DEFAULT NULL,
-  `branch_address` varchar(75) DEFAULT NULL,
-  `branch_phone` varchar(255) DEFAULT NULL,
-  `branch_created` datetime DEFAULT current_timestamp(),
-  `branch_updated` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
---
--- Dumping data for table `branches`
---
-
-INSERT INTO `branches` (`branch_id`, `branch_name`, `branch_owner`, `branch_address`, `branch_phone`, `branch_created`, `branch_updated`) VALUES
-(1, 'Head Office', 'Kashif', 'Dhamkay', '03004496598', '2017-02-27 09:29:33', NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `branch_meta`
---
-
-CREATE TABLE `branch_meta` (
-  `id` int(15) NOT NULL,
-  `branch_id` int(15),
-  `meta_key` varchar(50),
-  `meta_value` int(11),
-  `created` datetime DEFAULT current_timestamp(),
-  `updated` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `brands`
---
 
 CREATE TABLE `brands` (
   `brandID` int(11) NOT NULL,
@@ -243,7 +204,6 @@ INSERT INTO `settings` (`id`, `var_name`, `var_value`, `group`, `type`, `options
 
 CREATE TABLE `users` (
   `user_id` int(11) NOT NULL,
-  `branch_id` int(11),
   `email` varchar(200) DEFAULT NULL,
   `userName` varchar(20) DEFAULT NULL,
   `password` char(40) DEFAULT NULL,
@@ -259,8 +219,8 @@ CREATE TABLE `users` (
 --
 
 -- password adminkashif
-INSERT INTO `users` (`user_id`, `branch_id`, `email`, `userName`, `password`, `active`, `resetCode`, `role`, `created`, `updated`) VALUES
-(1, NULL, 'attachaudhury@gmail.com', 'adminkashif', '37c7a4c122d15dbe8735d5a66e9074cb13975c2c', 1, '', '1', '0000-00-00 00:00:00', '0000-00-00 00:00:00');
+INSERT INTO `users` (`user_id`, `email`, `userName`, `password`, `active`, `resetCode`, `role`, `created`, `updated`) VALUES
+(1, 'attachaudhury@gmail.com', 'adminkashif', '37c7a4c122d15dbe8735d5a66e9074cb13975c2c', 1, '', '1', '0000-00-00 00:00:00', '0000-00-00 00:00:00');
 
 -- --------------------------------------------------------
 
@@ -290,17 +250,6 @@ INSERT INTO `users_meta` (`id`, `user_id`, `meta_key`, `meta_value`, `created`, 
 -- Indexes for dumped tables
 --
 
---
--- Indexes for table `branches`
---
-ALTER TABLE `branches`
-  ADD PRIMARY KEY (`branch_id`);
-
---
--- Indexes for table `branch_meta`
---
-ALTER TABLE `branch_meta`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `brands`
@@ -374,17 +323,7 @@ ALTER TABLE `users_meta`
 -- AUTO_INCREMENT for dumped tables
 --
 
---
--- AUTO_INCREMENT for table `branches`
---
-ALTER TABLE `branches`
-  MODIFY `branch_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
---
--- AUTO_INCREMENT for table `branch_meta`
---
-ALTER TABLE `branch_meta`
-  MODIFY `id` int(15) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `brands`
