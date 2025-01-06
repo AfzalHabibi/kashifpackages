@@ -7,6 +7,8 @@
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 7.4.29
 
+use kashifpackages;
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -220,7 +222,7 @@ CREATE TABLE `users` (
 
 -- password adminkashif
 INSERT INTO `users` (`user_id`, `email`, `userName`, `password`, `active`, `resetCode`, `role`, `created`, `updated`) VALUES
-(1, 'attachaudhury@gmail.com', 'adminkashif', '37c7a4c122d15dbe8735d5a66e9074cb13975c2c', 1, '', '1', '0000-00-00 00:00:00', '0000-00-00 00:00:00');
+(1, 'attachaudhury@gmail.com', 'admin', '37c7a4c122d15dbe8735d5a66e9074cb13975c2c', 1, '', '1', '0000-00-00 00:00:00', '0000-00-00 00:00:00');
 
 -- --------------------------------------------------------
 
