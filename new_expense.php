@@ -1,7 +1,7 @@
 <?php
 		include('models/config.php');
 		
-		$page_title	=	'New Branch';
+		$page_title	=	'New Expence';
 		
 		
 		

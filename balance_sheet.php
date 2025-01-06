@@ -2,14 +2,10 @@
 		include('models/config.php');
 		
 		$payment 			= new payment();
-		$branch 			= new branch();
 		
 		$page_title			=	'Balanse Sheet';
 		
 		$payments			=	   $payment->get_balance_sheet_payments($get);
-		
-		$branches			=	   $branch->get_branches();
-		$branch_id				=	0;
 		$payment_user_id		=	0;
 		$payment_category_id	=	0;
 		$payment_category_id_i	=	0;

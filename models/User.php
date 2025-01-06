@@ -15,7 +15,6 @@ class User extends DBConnection
     private $email;
     private $userName;
     private $role;
-    private $branch_id;
     private $password;
     private $firstName;
     private $lastName;
@@ -164,24 +163,7 @@ class User extends DBConnection
 
         $this->userID = $objDB->insert_id;
     }
-    private function setbranch_id($branch_id)
-    {
 
-
-        if (!is_numeric($branch_id)) {
-            throw new Exception("Invalid/Missing branch");
-        }
-        if ($this->role == 1) {
-            $this->branch_id = 0;
-        } else {
-            $this->branch_id = $branch_id;
-        }
-    }
-
-    private function getbranch_id()
-    {
-        return $this->branch_id;
-    }
 
     private function setPassword($password)
     {
@@ -536,7 +518,6 @@ class User extends DBConnection
 
         $this->user_id         = $data->user_id;
         $this->userName     = $data->userName;
-        $this->branch_id     = $data->branch_id;
         $this->role             = $data->role;
         $this->password     = NULL;
         $this->loginStatus     = TRUE;
@@ -679,7 +660,7 @@ class User extends DBConnection
     {
         $objDB = self::objDB();
 
-        $query = "select users.branch_id, users.userName,users.user_id, users.email, users.active from users   ";
+        $query = "select, users.userName,users.user_id, users.email, users.active from users   ";
         if ($type != 'all') {
             if ($type == 0 || $type == "0") {
 
@@ -701,7 +682,6 @@ class User extends DBConnection
 
         while ($user = $result->fetch_object()) {
             $temp = new User();
-            $temp->branch_id     = $user->branch_id;
             $temp->userName     = $user->userName;
             $temp->email         = $user->email;
             $temp->user_id         = $user->user_id;

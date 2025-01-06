@@ -319,9 +319,6 @@ class payment extends DBConnection {
 				$where[]	=	" payment_user_id='".$payment_user_id."' ";
 			}
 			
-			if(!empty($branch_id)){
-				$where[]	=	" branch_id='".$branch_id."' ";
-			}
 			
 			if(!empty($payment_category_id)){
 				$where[]	=	" payment_category_id='".$payment_category_id."' ";

@@ -49,11 +49,6 @@ try {
 } catch (Exception $ex) {
     $errors['payment_type'] = $ex->getMessage();
 }
-try {
-    $payment->branch_id = $objUser->branch_id;
-} catch (Exception $ex) {
-   echo  $ex->getMessage();
-}
 
 
 if (!count($errors)) {
