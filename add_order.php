@@ -126,6 +126,22 @@ $orders         =     new Order();
 
 
     };
+    document.addEventListener('DOMContentLoaded', function() {
+        const invoiceCheckbox = document.getElementById('invoiceCheckbox');
+        const invoiceText = document.getElementById('invoiceText');
+
+        // Toggle label text and value on checkbox change
+        invoiceCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                invoiceText.textContent = 'Yes';
+                this.value = '1'; // Set value to 1 when checked
+            } else {
+                invoiceText.textContent = 'No';
+                this.value = '0'; // Set value to 0 when unchecked
+            }
+        });
+    });
+
   </script>
 </head>
 
@@ -215,11 +231,11 @@ $orders         =     new Order();
                                                                             } else {
                                                                               echo " ";
                                                                             } ?> " <?php if ($customer_id == 0) {
-                                                                                                                                              echo " ";
-                                                                                                                                            } else {
-                                                                                                                                              echo " readonly";
-                                                                                                                                              $selected2 = ' disabled';
-                                                                                                                                            } ?>>
+                                                                                      echo " ";
+                                                                                    } else {
+                                                                                      echo " readonly";
+                                                                                      $selected2 = ' disabled';
+                                                                                    } ?>>
                     <option value="">Select Customer </option>
                     <?php foreach ($users  as $single_users) {
 
@@ -286,32 +302,23 @@ $orders         =     new Order();
                 </div>
 
                 <div class="form-group col-md-2">
-                  <label for="contact_start"><strong>Issue Number:</strong> </label>
+                  <label for="contact_start"><strong>Invoice Number:</strong> </label>
                   <span class="clearfix"></span>
-                  <label> No
-                    <input type="radio" name="invoice" value="0" checked>
-                  </label>
-                  <label> Yes
-                    <input type="radio" name="invoice" value="1">
+                  <label id="invoiceLabel">
+                    <input type="checkbox" name="invoice" value="1" id="invoiceCheckbox">
+                    <span id="invoiceText">No</span>
+                    <input type="hidden" name="invoice" value="0">
                   </label>
                 </div>
-
-
-
-
                 <div class="form-group col-md-4">
                   <label for="info_source"><strong>Invoice Number Issued:</strong> </label>
                   <div class="input-group">
                     <input type="text" name="invoiceNumber" readonly class="form-control" required size="55" value="<?php echo $orders->get_order_invoice_number(); ?>" />
                   </div>
-
                 </div>
-
-
                 <div class="form-group col-md-12">
                   <label for="std_address"><strong>Description:</strong> </label>
                   <textarea type="text" name="description" class="form-control" size="55" placeholder="Description"></textarea>
-
                 </div>
 
 
@@ -320,32 +327,32 @@ $orders         =     new Order();
 
 
                 <div class="col-md-12 form-inline">
-                  
+
                   <label><strong>Add Items:</strong> </label>
-                <select class="form-control select2" onChange="get_order_product(this.value)">
-                  <option value='0'>
-                    Select item</option>
-                  <?php
-                  try {
-                    $start = isset($_GET['start']) ? $_GET['start'] : 0;
-                    $count = isset($_GET['count']) ? $_GET['count'] : 0;
-                    $type = isset($_GET['type']) ? $_GET['type'] : "all";
-                    $brandID = isset($_GET['brandID']) ? $_GET['brandID'] : 0;
-                    $config = array();
-                    $config['type'] = $type;
-                    $config['brandID'] = $brandID;
-                    $products = Product::getProducts($start, $count, $config);
-                    foreach ($products as $p) {
-                      echo ("
+                  <select class="form-control select2" onChange="get_order_product(this.value)" required>
+                    <option value='0'>
+                      Select item</option>
+                    <?php
+                    try {
+                      $start = isset($_GET['start']) ? $_GET['start'] : 0;
+                      $count = isset($_GET['count']) ? $_GET['count'] : 0;
+                      $type = isset($_GET['type']) ? $_GET['type'] : "all";
+                      $brandID = isset($_GET['brandID']) ? $_GET['brandID'] : 0;
+                      $config = array();
+                      $config['type'] = $type;
+                      $config['brandID'] = $brandID;
+                      $products = Product::getProducts($start, $count, $config);
+                      foreach ($products as $p) {
+                        echo ("
 <option value='$p->productID'> 
                     	$p->productName</option>
 						"); ?>
 
-                    <?php  } ?>
-                </select>
-              </div>
-              <span class="clearfix"></span>
-              <br>
+                      <?php  } ?>
+                  </select>
+                </div>
+                <span class="clearfix"></span>
+                <br>
 
 
 
@@ -406,7 +413,7 @@ $orders         =     new Order();
 
                 <span class="clearfix"></span>
               <?php
-                    echo '</div>
+                      echo '</div>
         </div>
         <!-- /.box-body -->
         <div class="box-footer"> <span class="clear clearfix"></span>	
@@ -414,9 +421,9 @@ $orders         =     new Order();
                     <button type="submit" class="btn btn-primary">Submit</button>
                   
 				</form>';
-                  } catch (Exception $ex) {
-                    echo ($ex->getMessage());
-                  }
+                    } catch (Exception $ex) {
+                      echo ($ex->getMessage());
+                    }
               ?>
 
 
