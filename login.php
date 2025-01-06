@@ -28,7 +28,7 @@ if (!count($errors)) {
         $objUser->login($remember);
 
 
-        if($objUser->userName=='adminkashif'){
+        if($objUser->role==1){
          
 								header("Location:index.php");
 							}else{
