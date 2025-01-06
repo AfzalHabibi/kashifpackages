@@ -29,12 +29,6 @@ if(isset($_SESSION['errors'])){
 }
 ?>
                <?php echo (!empty($notification)?$notification:''); ?>
-               
-               <div class="form-group col-md-6">
-              
-                    <label for="std_name"><strong>Branch Name:</strong> </label>
-	<input type="text" name="std_name" class="form-control" size="55" placeholder="Branch Name">
-               </div>
                <div class="form-group col-md-6">
                     <label for="std_phone"><strong>User Name:</strong> </label>
 			<input type="tel" name="userName" class="form-control" size="12"  value="<?php echo($objUser->userName);?>" placeholder="User Name">

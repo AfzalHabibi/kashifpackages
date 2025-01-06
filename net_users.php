@@ -94,7 +94,6 @@ if(isset($_SESSION['errors'])){
 				<table class="table">
                 	<tr bgcolor="#CCCCCC">
                     	<th>User Id</th>
-                        <th>Branch Name </th>
                         <th>Status</th>
                         <th>Name / Phone</th>
                         <th>User Name/ Password</th>
@@ -109,15 +108,6 @@ if(isset($_SESSION['errors'])){
                     <?php foreach($users	as $single_users){?>
                     <tr > 
                     	<td><?php echo $single_users->net_user_id;?></td>
-                        <td><?php 
-						if($single_users->branch_id==0){echo 'Admin';}else{
-						$branch = new branch();
-						$branch->branch_id	=	$single_users->branch_id;
-						$branch->set_branch_data();
-						echo $branch->branch_name;
-						}
-						
-						?>  </td>
                         <td> <?php 
 								 	$status	=	$single_users->status;
 									
