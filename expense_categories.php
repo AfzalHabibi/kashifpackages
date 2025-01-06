@@ -116,7 +116,7 @@ if(isset($_SESSION['errors'])){
                         
                         <td><?php echo $category->category_name;?></td>
                        
-                       	<td> <a href="#" onclick="showAjaxModal('<?php $util->conf['site_url'];?>modals/edit_category.php?payment_category_id=<?php echo $category->payment_category_id;?>');">
+                       	<td> <a href="#" onclick="showAjaxModal('<?php $util->conf['site_url'];?>modals/edit_payment_category.php?payment_category_id=<?php echo $category->payment_category_id;?>');">
                                                 <i class="entypo-user"></i>
                                                   Edit 
                                                 </a> </td>

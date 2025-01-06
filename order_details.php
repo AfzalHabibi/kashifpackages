@@ -93,6 +93,14 @@ try {
             <div class="box-body table-responsive no-padding">
                 <div class="box-body">
                     <div class="col-md-12">
+                    <div class="row">
+                            <div class="col-md-6"><strong>Order Id:</strong></div>
+                            <div class="col-md-6"><?php echo $order->orderID; ?></div>
+                        </div>
+                    <div class="row">
+                            <div class="col-md-6"><strong>Invoice Number:</strong></div>
+                            <div class="col-md-6"><?php echo $order->invoiceNumber; ?></div>
+                        </div>
                         <div class="row">
                             <div class="col-md-6"><strong>Name:</strong></div>
                             <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'full_name'); ?></div>

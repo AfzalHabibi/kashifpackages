@@ -305,9 +305,8 @@ $orders         =     new Order();
                   <label for="contact_start"><strong>Invoice Number:</strong> </label>
                   <span class="clearfix"></span>
                   <label id="invoiceLabel">
-                    <input type="checkbox" name="invoice" value="1" id="invoiceCheckbox">
+                    <input type="checkbox" name="invoice" value="0" id="invoiceCheckbox">
                     <span id="invoiceText">No</span>
-                    <input type="hidden" name="invoice" value="0">
                   </label>
                 </div>
                 <div class="form-group col-md-4">

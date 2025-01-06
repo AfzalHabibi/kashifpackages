@@ -553,8 +553,29 @@ class payment extends DBConnection {
 
        
     }
-	
-	
+    public function edit_category_name($post = array()) {
+        // Extract the POST data
+        extract($post);
+
+        // Validate required fields
+        if (empty($payment_category_id) || empty($category_name)) {
+            throw new Exception("Category ID and Category Name are required.");
+        }
+
+        $objDB = $this->objDB();
+
+        // Update only the category name
+        $queryUpdate = "UPDATE payment_category 
+                        SET category_name = '$category_name' 
+                        WHERE payment_category_id = '$payment_category_id'";
+
+        $result = $objDB->query($queryUpdate);
+
+        if ($objDB->errno) {
+            throw new Exception("Failed to update category name - $objDB->error - $objDB->errno");
+        }
+    }
+
 	public function add_purchase($post	=	array()) {
        
 

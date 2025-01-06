@@ -5,6 +5,7 @@ include('../models/config.php');
 
 $category = new payment();
 $errors = array();
+$post=$_POST;
 
 
     

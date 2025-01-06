@@ -1261,10 +1261,13 @@ anBlZ1BLBQYAAAAABgAGAIUBAABlPAAAAAA=
  </tr>
  <tr height=54 style='mso-height-source:userset;height:40.5pt'>
   <td height=54 class=xl1512037 style='height:40.5pt'></td>
+  <?php  
+   if($order->invoiceNumber!=0){?>
   <td class=xl6312037 width=49 style='width:37pt'><font class="font612037">Serial
   No.</font></td>
   <td class=xl6412037><?php  
    echo $order->invoiceNumber;?></td>
+   <?php }?>
   <td class=xl6512037 width=141 style='width:106pt'></td>
   <td class=xl6512037 width=52 style='width:39pt'></td>
   <td class=xl6512037 width=68 style='width:51pt'></td>
@@ -1316,6 +1319,8 @@ anBlZ1BLBQYAAAAABgAGAIUBAABlPAAAAAA=
   <td class=xl6812037 width=64 style='width:48pt'></td>
   <td class=xl6812037 width=91 style='width:68pt'></td>
  </tr>
+ <?php
+ if($order->invoiceNumber!=0){?>
  <tr height=16 style='mso-height-source:userset;height:12.0pt'>
   <td height=16 class=xl1512037 style='height:12.0pt'></td>
   <td class=xl6612037 width=49 style='width:37pt'><font class="font612037">G.S.T
@@ -1340,6 +1345,7 @@ anBlZ1BLBQYAAAAABgAGAIUBAABlPAAAAAA=
   class="font612037">N.T.N. <?php echo $objUser->get_user_meta( $order->customer_id,  'ntn');?></font></td>
   <td class=xl6712037 width=91 style='width:68pt'></td>
  </tr>
+ <?php }?>
  <tr height=26 style='mso-height-source:userset;height:19.7pt'>
   <td height=26 class=xl1512037 style='height:19.7pt'></td>
   <td colspan=2 class=xl9012037 width=138 style='width:104pt'><font
