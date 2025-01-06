@@ -198,12 +198,7 @@ if(isset($_SESSION['errors'])){
                  
                  	</table>	           
            </div>
-        </div>
-        <!-- /.box-body -->
-        <div class="box-footer">
-          Footer
-        </div>
-        <!-- /.box-footer-->
+        </div> 
       </div>
       <!-- /.box -->
 

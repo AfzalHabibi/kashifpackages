@@ -127,17 +127,6 @@
                     
                     </select>
                </div>
-               
-               
-               
-               
-               
-                
-               
-               
-               
-             
-               
                  <div class="col-md-2 ">
                    <label for="contact_start"><strong>&nbsp;</strong> </label>
                     <input type="submit" value="Get Search" class="btn btn-block btn-primary">

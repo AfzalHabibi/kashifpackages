@@ -1,25 +1,31 @@
-<?php 
-	include('../models/config.php');
-		
-		
-		
-		$page_title	=	'Order Details';
-		
-		
-		
-		
-		
-		$purchase 					= 		new payment();
-		
-		
-		$orders						=	 	new Order();
-	
-		$order						=		$orders->get_order($get['orderID']);
-		$purchase_payments			=	   	$purchase->get_order_payments($get['orderID']);
-		
-		$categories					=	  	$purchase->get_categories(0);
-		
+<?php
+include('../models/config.php');
 
+$page_title = 'Order Details';
+
+$purchase = new payment();
+$orders = new Order();
+$error_message = '';
+
+try {
+    // Attempt to fetch order details
+    $order = $orders->get_order($get['orderID']);
+    $purchase_payments = $purchase->get_order_payments($get['orderID']);
+    $categories = $purchase->get_categories(0);
+
+    // Attempt to fetch order items
+    try {
+        $order_items = $orders->get_order_items($get['orderID']);
+    } catch (Exception $e) {
+        // Handle the exception for get_order_items
+		$error_message = 'Orders Item(s) Not Found';
+        $order_items = []; // Set to an empty array to avoid further errors
+    }
+
+} catch (Exception $e) {
+    // Handle any other exceptions that might occur
+	$error_message = "Error: " . $e->getMessage();
+}
 ?>
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -1376,7 +1382,8 @@ anBlZ1BLBQYAAAAABgAGAIUBAABlPAAAAAA=
 		 $order_total		=	0;
 		 $order_quantity	=	0;
 		 $total_tax 		= 	0;
-		 $n					=	1;
+		 $n					=	1; 
+		 if(!empty($order_items)){
 		 foreach($orders->get_order_items($get['orderID'])	as $item){
 						
 						?>
@@ -1403,6 +1410,7 @@ anBlZ1BLBQYAAAAABgAGAIUBAABlPAAAAAA=
  </tr>
 
  <?php  $n++;  }?>
+
  <tr height=43 style='mso-height-source:userset;height:32.25pt'>
   <td height=43 class=xl1512037 style='height:32.25pt'></td>
   <td class=xl8012037 width=49 style='border-top:none;width:37pt'>&nbsp;</td>
@@ -1522,6 +1530,11 @@ anBlZ1BLBQYAAAAABgAGAIUBAABlPAAAAAA=
   <td class=xl6712037 width=64 style='width:48pt'></td>
   <td class=xl8812037><?php $sst	=strtotime($order->delivery_date); echo date('j-m-Y',$sst);?></td>
  </tr>
+ <?php }else{?>
+	<div style="width: 100%; text-align:center; margin:1rem auto;" >
+		<?php echo $error_message?>
+	</div>
+	<?php }?>
  <![if supportMisalignedColumns]>
  <tr height=0 style='display:none'>
   <td width=56 style='width:42pt'></td>
@@ -1535,7 +1548,9 @@ anBlZ1BLBQYAAAAABgAGAIUBAABlPAAAAAA=
   <td width=91 style='width:68pt'></td>
  </tr>
  <![endif]>
+
 </table>
+
 
 </div>
 

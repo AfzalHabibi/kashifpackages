@@ -324,12 +324,7 @@ if(isset($_SESSION['errors'])){
                         
                                    
            </div>
-        </div>
-        <!-- /.box-body -->
-        <div class="box-footer">
-          Footer
-        </div>
-        <!-- /.box-footer-->
+        </div> 
       </div>
       <!-- /.box -->
 
