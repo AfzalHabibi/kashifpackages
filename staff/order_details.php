@@ -142,10 +142,10 @@ if(isset($_SESSION['errors'])){
             
             
             <div class="col-md-6"><strong>Order Date:</strong></div>	
-            <div class="col-md-6"><?php $sst	=strtotime($order->orderDdate); echo date('M j Y',$sst);?></div>
+            <div class="col-md-6"><?php $sst	=strtotime($order->orderDdate); echo date('d-m-Y',$sst);?></div>
             
             <div class="col-md-6"><strong>Delivery Date:</strong></div>	
-            <div class="col-md-6"><?php $sst	=strtotime($order->delivery_date); echo date('M j Y',$sst);?></div>
+            <div class="col-md-6"><?php $sst	=strtotime($order->delivery_date); echo date('d-m-Y',$sst);?></div>
             
             
             

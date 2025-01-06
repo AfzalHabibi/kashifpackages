@@ -173,7 +173,7 @@ if(isset($_SESSION['errors'])){
                     <tr > 
                     	<td>  #<?php echo $order->orderID;?>  </td>
                         
-                        <td> <?php $sst	=strtotime($order->orderDdate); echo date('M j Y',$sst);?></td>
+                        <td> <?php $sst	=strtotime($order->orderDdate); echo date('d-m-Y',$sst);?></td>
                        <td> <?php echo $order->gate_pass;?> </td>
                         
                         

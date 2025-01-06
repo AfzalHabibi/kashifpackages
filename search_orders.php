@@ -242,7 +242,7 @@ if(isset($_SESSION['errors'])){
                         
                         <td>  <?php echo $objUser->get_user_meta( $order->customer_id,  'full_name');?> </td>
                         
-                        <td> <?php $sst	=strtotime($order->delivery_date); echo date('M j Y',$sst);?></td>
+                        <td> <?php $sst	=strtotime($order->delivery_date); echo date('d-m-Y',$sst);?></td>
                        <td> <?php 
 					  $q_total	+=	$order->quantity;
 					  echo $order->quantity;?> </td>

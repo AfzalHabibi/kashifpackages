@@ -29,6 +29,14 @@ try {
 </head>
 <body class="hold-transition skin-blue sidebar-mini">
 <div class="wrapper">
+<script type="text/javascript">
+    function confirm_delete(id) {
+        var confirmDelete = confirm("Are you sure you want to delete?");
+        if (confirmDelete) {
+            location.href = "process/delete_purchase.php?action=delete&purchase_id=" + id;
+        }
+    }
+</script>
 
     <?php include('includes/messages.php') ?>
     <?php include('includes/header.php') ?>
@@ -79,14 +87,8 @@ try {
                                 <?php foreach ($purchases as $order) : ?>
                                     <tr>
                                         <td>#<?php echo $order->purchase_id; ?></td>
-                                        <td><?php echo date('M j Y', strtotime($order->purchaseDdate)); ?></td>
+                                        <td><?php echo date('d-m-Y', strtotime($order->purchaseDdate)); ?></td>
                                         <td>
-                                            <?php
-                                            $single_users = new User();
-                                            $single_users->user_id = $order->customer_id;
-                                            $single_users->get_customer_Profile();
-                                            ?>
-                                            <strong><?php echo $single_users->get_user_meta($single_users->user_id, 'full_name', true); ?></strong><br>
                                             <?php echo $order->purchase_title; ?>: <?php echo $order->description; ?>
                                         </td>
                                         <td><?php echo $order->quantity; ?></td>
@@ -98,7 +100,7 @@ try {
                                         <td>
                                             <a href="purchase_details.php?purchase_id=<?php echo $order->purchase_id; ?>">Details</a> |
                                             <a href="update_purchase.php?purchase_id=<?php echo $order->purchase_id; ?>">Edit</a> |
-                                            <a href="javascript:void(0);" onclick="confirm_delete('<?php echo $order->purchase_id; ?>')">Delete</a>
+                                            <a href="javascript:;" onclick="confirm_delete('<?php echo $order->purchase_id; ?>')">Delete</a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -116,14 +118,5 @@ try {
 
     <?php include('includes/footer.php'); ?>
 </div>
-
-<script type="text/javascript">
-    function confirm_delete(id) {
-        var confirmDelete = confirm("Are you sure you want to delete?");
-        if (confirmDelete) {
-            location.href = "process/delete_purchase.php?action=delete&purchase_id=" + id;
-        }
-    }
-</script>
 </body>
 </html>

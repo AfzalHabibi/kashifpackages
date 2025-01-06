@@ -73,7 +73,7 @@ if (!count($errors)) {
 		
 		$_SESSION['msg'] = "Congratualtions! Purchase   is updated";
 		
-		header("Location:../update_purchase.php?purchase_id=$purchase_id");
+		header("Location:../purchases.php");
 								  
         
     } catch (Exception $ex) {

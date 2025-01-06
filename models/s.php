@@ -476,7 +476,23 @@ class p_new extends DBConnection {
         $this->payment_id = $objDB->insert_id;
     }
 	
-	
+    public function get_payment_by_id($payment_id) {
+        $objDB = $this->objDB();
+    
+        $query = "SELECT * FROM payments WHERE payment_id = '$payment_id'";
+        $result = $objDB->query($query);
+    
+        if ($objDB->errno) {
+            throw new Exception("Failed to fetch payment - $objDB->error - $objDB->errno");
+        }
+    
+        if (!$result->num_rows) {
+            throw new Exception("Payment not found.");
+        }
+    
+        $payment = $result->fetch_object();
+        return $payment;
+    }
 	
 	public function update_payment() {
        
