@@ -116,13 +116,13 @@ $util->add_js("icheck.min.js", $util->conf['site_url'] . "plugins/iCheck");
 $util->add_js("custom.js", $util->conf['site_url'] . "dist/js");
 
 
-function checkRoleAccess($allowedRoles = [1])
+function checkRoleAccess()
 {
 	$userRole = $_SESSION["userrole"];
 	if ($userRole != 1 && $userRole == 0) {
 		// 	header("Location: login.php");
 		$url = explode('/', $_SERVER['PHP_SELF']);
-		if ($url[2] != "index.php" && $url[2] != "add_order.php" && $url[2] != "orders.php" && $url[2] != "order_details.php" && $url[2] != "tax_bill.php" && $url[2] != "bill.php" && $url[2] != "challan.php" ) {
+		if ($url[2] != "index.php" && $url[2] != "add_order.php" && $url[2] != "orders.php" && $url[2] != "order_details.php" && $url[2] != "tax_bill.php" && $url[2] != "bill.php" && $url[2] != "challan.php" && $url[2] != "logout.php" ) {
 			echo "<script>
            		 alert('You do not have access to this page. Redirecting to the home page...');
             	window.location.href = 'index.php';
