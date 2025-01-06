@@ -87,7 +87,7 @@ try {
                                 <?php foreach ($purchases as $order) : ?>
                                     <tr>
                                         <td>#<?php echo $order->purchase_id; ?></td>
-                                        <td><?php echo date('d-m-Y', strtotime($order->purchaseDdate)); ?></td>
+                                        <td><?php echo date('Y-m-d', strtotime($order->purchaseDdate)); ?></td>
                                         <td>
                                             <?php echo $order->purchase_title; ?>: <?php echo $order->description; ?>
                                         </td>

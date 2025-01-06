@@ -203,7 +203,7 @@ if(isset($_SESSION['errors'])){
             
             <?php if(isset($get['range'])){?>
             <h4><div class="col-md-6"><strong>Date:</strong></div>  	
-            <div class="col-md-6"><?php $sst	=strtotime($get['start_date']); echo date('d-m-Y',$sst);?> To <?php $sss	=strtotime($get['end_date']); echo date('d-m-Y',$sss);?>  </div>
+            <div class="col-md-6"><?php $sst	=strtotime($get['start_date']); echo date('Y-m-d',$sst);?> To <?php $sss	=strtotime($get['end_date']); echo date('Y-m-d',$sss);?>  </div>
             </div> </h4>
             
            
@@ -252,7 +252,7 @@ if(isset($_SESSION['errors'])){
                       
                     <tr > 
                     	
-                        <td><?php $sst	=strtotime($order->purchaseDdate); echo date('d-m-Y',$sst);?> </td>
+                        <td><?php $sst	=strtotime($order->purchaseDdate); echo date('Y-m-d',$sst);?> </td>
                         
                         
                        	<td> <?php echo $order->purchase_title;?>: <?php echo $order->description;?> </td>

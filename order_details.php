@@ -90,110 +90,135 @@ try {
               </div>
             </div>
             <div class="box-body" style="display: block;">
-              <div class="box-body table-responsive no-padding">
+            <div class="box-body table-responsive no-padding">
                 <div class="box-body">
-                  <div class="col-md-12">
-                    <div class="col-md-6"><strong>Name:</strong></div>
-                    <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'full_name'); ?></div>
-                    <div class="col-md-6"><strong>Phone:</strong></div>
-                    <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'phone'); ?></div>
-                    <div class="col-md-6"><strong>Address:</strong></div>
-                    <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'address'); ?></div>
-                    <div class="col-md-6"><strong>Order Date:</strong></div>
-                    <div class="col-md-6"><?php $sst = strtotime($order->date_order); echo date('d-m-Y', $sst); ?></div>
-                    <div class="col-md-6"><strong>Delivery Date:</strong></div>
-                    <div class="col-md-6"><?php $sst = strtotime($order->delivery_date); echo date('d-m-Y', $sst); ?></div>
-                    <div class="col-md-6"><strong>Description:</strong></div>
-                    <div class="col-md-6"><?php echo $order->description; ?></div>
-                    <div class="col-md-6"><strong>Quantity:</strong></div>
-                    <div class="col-md-6"><?php echo $order->quantity; ?></div>
-                    <div class="col-md-6"><strong>Gate Pass Number:</strong></div>
-                    <div class="col-md-6"><?php echo $order->gate_pass; ?></div>
-                    <div class="col-md-6"><strong>Purchase Order:</strong></div>
-                    <div class="col-md-6"><?php echo $order->po; ?></div>
-                    <div class="col-md-6"><strong>Gross Amount:</strong></div>
-                    <div class="col-md-6"><?php echo $order->gross_amount; ?></div>
-                    <div class="col-md-6"><strong>Credit:</strong></div>
-                    <div class="col-md-6"><?php echo $order->credit; ?></div>
-                    <div class="col-md-6"><strong>Balance:</strong></div>
-                    <div class="col-md-6"><?php echo $order->balance; ?></div>
-                    <span class="clearfix"></span>
                     <div class="col-md-12">
-                      <form method="post" action="<?php echo $util->conf['site_url']; ?>process/update_order.php" enctype="multipart/form-data">
-                        <input type="hidden" name="order_id" value="<?php echo $order->orderID; ?>" />
-                        <div class="form-group col-md-8">
-                          <label for="contact_start"><strong>Order Status:</strong> </label>
-                          <select name="orderstatus" class="form-control" required>
-                            <option value="">Please Select</option>
-                            <option value="new">Mature New Order</option>
-                            <option value="pending">Pending</option>
-                            <option value="delivered">Delivered</option>
-                            <option value="cancel">Cancel</option>
-                            <option value="complete">Complete</option>
-                          </select>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Name:</strong></div>
+                            <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'full_name'); ?></div>
                         </div>
-                        <div class="col-md-4">
-                          <label for="contact_start"><strong>&nbsp;</strong> </label>
-                          <input type="submit" value="Update" class="btn btn-block btn-primary" name="addStudent">
+                        <div class="row">
+                            <div class="col-md-6"><strong>Phone:</strong></div>
+                            <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'phone'); ?></div>
                         </div>
-                      </form>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Address:</strong></div>
+                            <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'address'); ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Order Date:</strong></div>
+                            <div class="col-md-6"><?php $sst = strtotime($order->date_order); echo date('Y-m-d', $sst); ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Delivery Date:</strong></div>
+                            <div class="col-md-6"><?php $sst = strtotime($order->delivery_date); echo date('Y-m-d', $sst); ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Description:</strong></div>
+                            <div class="col-md-6"><?php echo $order->description; ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Quantity:</strong></div>
+                            <div class="col-md-6"><?php echo $order->quantity; ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Gate Pass Number:</strong></div>
+                            <div class="col-md-6"><?php echo $order->gate_pass; ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Purchase Order:</strong></div>
+                            <div class="col-md-6"><?php echo $order->po; ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Gross Amount:</strong></div>
+                            <div class="col-md-6"><?php echo $order->gross_amount; ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Credit:</strong></div>
+                            <div class="col-md-6"><?php echo $order->credit; ?></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6"><strong>Balance:</strong></div>
+                            <div class="col-md-6"><?php echo $order->balance; ?></div>
+                        </div>
+                        <span class="clearfix"></span>
+                        <div class="col-md-12">
+                            <form method="post" action="<?php echo $util->conf['site_url']; ?>process/update_order.php" enctype="multipart/form-data">
+                                <input type="hidden" name="order_id" value="<?php echo $order->orderID; ?>" />
+                                <div class="form-group col-md-8">
+                                    <label for="contact_start"><strong>Order Status:</strong> </label>
+                                    <select name="orderstatus" class="form-control" required>
+                                        <option value="">Please Select</option>
+                                        <option value="new">Mature New Order</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="delivered">Delivered</option>
+                                        <option value="cancel">Cancel</option>
+                                        <option value="complete">Complete</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="contact_start"><strong>&nbsp;</strong> </label>
+                                    <input type="submit" value="Update" class="btn btn-block btn-primary" name="addStudent">
+                                </div>
+                            </form>
+                        </div>
+                        <span class="clearfix"></span>
                     </div>
                     <span class="clearfix"></span>
-                  </div>
-                  <span class="clearfix"></span>
-                  <div class="box box-primary box-solid" style="margin-bottom: 0;">
-                    <div class="box-header with-border">
-                      <div class="col-md-12">
-                        <h3 class="box-title"><i class="fa fa-fw fa-user"></i> Order Products</h3>
-                      </div>
+                    <div class="box box-primary box-solid" style="margin-bottom: 0;">
+                        <div class="box-header with-border">
+                            <div class="col-md-12">
+                                <h3 class="box-title"><i class="fa fa-fw fa-user"></i> Order Products</h3>
+                            </div>
+                        </div>
+                        <div class="box-body" style="display: block;">
+                            <div class="box-body table-responsive no-padding">
+                                <?php if (empty($order_items)) : ?>
+                                    <div class="alert alert-warning">Orders Item(s) Not Found</div>
+                                <?php else : ?>
+                                    <table class="table">
+                                        <thead>
+                                            <tr bgcolor="#CCCCCC">
+                                                <th class="item sortable" colspan="2" data-sort="string-ins">Item</th>
+                                                <th class="item_cost sortable" data-sort="float">Cost</th>
+                                                <th class="quantity sortable" data-sort="int">Qty Unit</th>
+                                                <th class="line_cost sortable" data-sort="float">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="order_refunds">
+                                            <?php
+                                            $order_total = 0;
+                                            $order_quantity = 0;
+                                            foreach ($order_items as $item) {
+                                                $objP = new Product();
+                                                $objP->productID = $item->productID;
+                                                $objP->getProduct();
+                                            ?>
+                                                <tr>
+                                                    <td class="item sortable" colspan="2" data-sort="string-ins"><?php echo $item->productID; ?> <?php echo $objP->productName; ?></td>
+                                                    <td class="item_cost sortable" data-sort="float"><?php echo $item->unitPrice; ?></td>
+                                                    <td class="quantity sortable" data-sort="int"><?php echo $item->quantity; ?>/<?php echo $item->unit; ?></td>
+                                                    <td class="line_cost sortable" data-sort="float"><?php echo $item->quantity * $item->unitPrice;
+                                                                                                            $order_total += $item->quantity * $item->unitPrice;
+                                                                                                            $order_quantity += $item->quantity;
+                                                                                                            ?></td>
+                                                </tr>
+                                            <?php } ?>
+                                            <tr>
+                                                <td class="item sortable" colspan="2" data-sort="string-ins"><strong>Order Total:</strong></td>
+                                                <td class="item_cost sortable" data-sort="float">&nbsp;</td>
+                                                <td class="quantity sortable" data-sort="int"><strong><?php echo $order_quantity; ?></strong></td>
+                                                <td class="line_cost sortable" data-sort="float"><strong><?php echo $order_total; ?></strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                <?php endif; ?>
+                            </div>
+                        </div>
                     </div>
-                    <div class="box-body" style="display: block;">
-                      <div class="box-body table-responsive no-padding">
-                        <?php if (empty($order_items)) : ?>
-                          <div class="alert alert-warning">Orders Item(s) Not Found</div>
-                        <?php else : ?>
-                          <table class="table">
-                            <thead>
-                              <tr bgcolor="#CCCCCC">
-                                <th class="item sortable" colspan="2" data-sort="string-ins">Item</th>
-                                <th class="item_cost sortable" data-sort="float">Cost</th>
-                                <th class="quantity sortable" data-sort="int">Qty Unit</th>
-                                <th class="line_cost sortable" data-sort="float">Total</th>
-                              </tr>
-                            </thead>
-                            <tbody id="order_refunds">
-                              <?php
-                              $order_total = 0;
-                              $order_quantity = 0;
-                              foreach ($order_items as $item) {
-                                $objP = new Product();
-                                $objP->productID = $item->productID;
-                                $objP->getProduct();
-                                ?>
-                                <tr>
-                                  <td class="item sortable" colspan="2" data-sort="string-ins"><?php echo $item->productID; ?> <?php echo $objP->productName; ?></td>
-                                  <td class="item_cost sortable" data-sort="float"><?php echo $item->unitPrice; ?></td>
-                                  <td class="quantity sortable" data-sort="int"><?php echo $item->quantity; ?>/<?php echo $item->unit; ?></td>
-                                  <td class="line_cost sortable" data-sort="float"><?php echo $item->quantity * $item->unitPrice;
-                                    $order_total += $item->quantity * $item->unitPrice;
-                                    $order_quantity += $item->quantity;
-                                    ?></td>
-                                </tr>
-                              <?php } ?>
-                              <tr>
-                                <td class="item sortable" colspan="2" data-sort="string-ins"><strong>Order Total:</strong></td>
-                                <td class="item_cost sortable" data-sort="float">&nbsp;</td>
-                                <td class="quantity sortable" data-sort="int"><strong><?php echo $order_quantity; ?></strong></td>
-                                <td class="line_cost sortable" data-sort="float"><strong><?php echo $order_total; ?></strong></td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        <?php endif; ?>
-                      </div>
-                    </div>
-                  </div>
                 </div>
-              </div>
+            </div>
+
             </div>
           </div>
         </div>

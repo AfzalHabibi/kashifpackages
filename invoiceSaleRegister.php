@@ -110,7 +110,7 @@ $users					=	   $objUser->get_users(3);
                     <tr > 
                     	<td>  <?php echo $sr; $sr++;?>  </td>
                       <td>  <?php echo $order->invoiceNumber;?>  </td>
-                      <td> <?php $sst =strtotime($order->date_order); echo date('d-m-Y',$sst);?></td>
+                      <td> <?php $sst =strtotime($order->date_order); echo date('Y-m-d',$sst);?></td>
                         
                         <td>  <?php echo $objUser->get_user_meta( $order->customer_id,  'full_name');?> </td>
                         <td>  <?php echo $objUser->get_user_meta( $order->customer_id,  'ntn');?> </td>

@@ -107,7 +107,7 @@
             <div class="col-md-6"><?php echo $order->streetAddress;?>  <?php echo $order->city;?> <?php echo $order->state;?> Pakistan  </div>
              
             <div class="col-md-6"><strong>Order Date:</strong></div>	
-            <div class="col-md-6"><?php $sst	=strtotime($order->orderDdate); echo date('d-m-Y',$sst);?></div>
+            <div class="col-md-6"><?php $sst	=strtotime($order->orderDdate); echo date('Y-m-d',$sst);?></div>
             
              	
             

@@ -89,20 +89,20 @@ $page_title  =  'Add Product';
                   </div>
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>Price:</strong> </label>
-                    <input type="text" name="unitPrice" class="form-control" size="55" placeholder="Unit Price"
+                    <label for="unitPrice"><strong>Price:</strong> </label>
+                    <input type="text" id="unitPrice" name="unitPrice" class="form-control" size="55" placeholder="Unit Price" required
                       value="<?php echo isset($_SESSION['old']['unitPrice']) ? htmlspecialchars($_SESSION['old']['unitPrice']) : ''; ?>">
                   </div>
 
                   <div class="form-group col-md-6">
-                    <label for="note"><strong>Minimum Price:</strong> </label>
-                    <input type="text" name="saleprice" class="form-control" size="55" placeholder="Unit Price"
+                    <label for="saleprice"><strong>Minimum Price:</strong> </label>
+                    <input type="text" id="saleprice" name="saleprice" class="form-control" size="55" placeholder="Min Price" required 
                       value="<?php echo isset($_SESSION['old']['saleprice']) ? htmlspecialchars($_SESSION['old']['saleprice']) : ''; ?>">
                   </div>
 
                   <div class="form-group col-md-6">
                     <label for="contact_start"><strong>Quantity:</strong> </label>
-                    <input type="text" name="quantity" class="form-control" size="55" placeholder="Quantity"
+                    <input type="text" name="quantity" class="form-control" size="55" placeholder="Quantity" required
                       value="<?php echo isset($_SESSION['old']['quantity']) ? htmlspecialchars($_SESSION['old']['quantity']) : ''; ?>">
                   </div>
 
