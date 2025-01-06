@@ -1,20 +1,6 @@
 <?php
 		include('models/config.php');
-
-		
-
 		$payment = new payment();
-
-		
-
-		
-
-		
-
-		
-
-		
-
 		$page_title	=	'Dashboard';
 
 		

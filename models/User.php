@@ -513,7 +513,7 @@ class User extends DBConnection
 
         $objDB = $this->objDB();
 
-        $querySelect = "select user_id,branch_id, active,role, userName "
+        $querySelect = "select user_id, active,role, userName "
             . "from users "
             . " where userName = '$this->userName' "
             . " and password = '$this->password'";

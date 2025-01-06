@@ -26,14 +26,14 @@ if (!count($errors)) {
     try {
         $remember = isset($_POST['remember']) ? TRUE : FALSE;
         $objUser->login($remember);
+        $_SESSION["userrole"]=$objUser->role;
 
-
-        if($objUser->role==1){
+        if($objUser->role==1 || $objUser->role==0 ){
          
-								header("Location:index.php");
+								header("Location:index.php?role=$objUser->role");
 							}else{
 
-								header("Location:staff/index.php");
+								echo("you cannot login");
 							}
     } catch (Exception $ex) {
        $_SESSION['msgErr'] = $ex->getMessage();
@@ -102,7 +102,7 @@ if(isset($_SESSION['errors'])){
 ?>
         <form action="" method="post" enctype="multipart/form-data">
           <div class="form-group has-feedback">
-            <input type="text" class="form-control" placeholder="User Name" name="_user_name">
+            <input type="text" class="form-control" placeholder="User Name" name="_user_name" required>
             <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
             <?php
                     if(isset($errors['userName'])){
@@ -111,7 +111,7 @@ if(isset($_SESSION['errors'])){
                     ?>
           </div>
           <div class="form-group has-feedback">
-            <input type="password" class="form-control" placeholder="Password" name="_passwd">
+            <input type="password" class="form-control" placeholder="Password" name="_passwd" required>
             <span class="glyphicon glyphicon-lock form-control-feedback"></span>
             <?php
                     if(isset($errors['password'])){

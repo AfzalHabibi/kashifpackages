@@ -18,6 +18,7 @@
       <!-- sidebar menu: : style can be found in sidebar.less -->
       <ul class="sidebar-menu">
         <li class="header">MAIN NAVIGATION</li>
+        <?php if($_SESSION["userrole"]==0){ ?>
         <li class="active treeview">
           <a href="index.php">
             <i class="fa fa-dashboard"></i> <span>Dashboard</span>
@@ -27,6 +28,19 @@
           </a>
           
         </li>
+        <li class="treeview">
+          <a href="#">
+            <i class="fa fa-dashboard"></i> <span>Sales</span>
+            <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+          </a>
+          <ul class="treeview-menu">
+           <li><a href="add_order.php"><i class="fa fa-circle-o"></i> Add Sale</a></li> 
+           <li><a href="orders.php"><i class="fa fa-circle-o"></i> Sales</a></li> 
+          </ul>
+        </li>
+        <?php }else if($_SESSION["userrole"]==1){ ?>
         <li class="treeview">
           <a href="#">
             <i class="fa fa-dashboard"></i> <span>Items</span>
@@ -40,11 +54,6 @@
            
           </ul>
         </li>
-       
-        
-        
-       
-        
          <li class="treeview">
           <a href="#">
             <i class="fa fa-dashboard"></i> <span>Quotations</span>
@@ -89,11 +98,6 @@
            <li><a href="customers_ladger_purchase.php?type=4"><i class="fa fa-circle-o"></i> Purchase Ledger</a></li>  
           </ul>
         </li>
-		
-        
-        
-		 
-        
         <li class="treeview">
           <a href="#">
             <i class="fa fa-dashboard"></i> <span>Payments</span>
@@ -158,6 +162,7 @@
                 <li><a href="settings.php?type=general"><i class="fa fa-circle-o"></i>General Settings</a></li>
                </ul>
             </li>
+            <?php }?>
                
       </ul>
     </section>
