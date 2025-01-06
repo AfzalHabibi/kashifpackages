@@ -383,7 +383,7 @@ $orders         =     new Order();
                     <th width="14%">
                       <div class="form-group">
 
-                        <input type="text" name="total_quantity" id="quantity" class="form-control" size="55" placeholder="Quantity">
+                        <input type="number" min="1" step="1" required name="total_quantity" id="quantity" class="form-control" size="55" placeholder="Quantity">
                       </div>
                     </th>
                     <th width="14%">Unit </th>

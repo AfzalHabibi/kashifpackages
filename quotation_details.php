@@ -139,7 +139,7 @@ try {
                       <div class="col-md-6"><strong>Address:</strong></div>
                       <div class="col-md-6"><?php echo $objUser->get_user_meta($order->customer_id, 'address'); ?></div>
                       <div class="col-md-6"><strong>Order Date:</strong></div>
-                      <div class="col-md-6"><?php $sst = strtotime($order->orderDdate); echo date('d-m-Y', $sst); ?></div>
+                      <div class="col-md-6"><?php $sst = strtotime($order->orderDdate); echo date('Y-m-d', $sst); ?></div>
                       <div class="col-md-6"><strong>Description:</strong></div>
                       <div class="col-md-6"><?php echo $order->description; ?></div>
                       <span class="clearfix"></span>

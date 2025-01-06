@@ -191,7 +191,7 @@ if(isset($_SESSION['errors'])){
                     <tr > 
                     	<td>  #<?php echo $order->orderID;?>  </td>
                          <td>  <?php echo $objUser->get_user_meta( $order->customer_id,  'full_name');?> </td>
-                        <td> <?php $sst	=strtotime($order->orderDdate); echo date('d-m-Y',$sst);?></td>
+                        <td> <?php $sst	=strtotime($order->orderDdate); echo date('Y-m-d',$sst);?></td>
                        <td> <?php echo $order->gate_pass;?> </td>
                         
                         <td> <?php echo $order->gross_amount;?> </td>

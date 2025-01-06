@@ -679,7 +679,7 @@ class User extends DBConnection
     {
         $objDB = self::objDB();
 
-        $query = "select users.branch_id, users.userName,users.user_id, users.email, users.active from users   ";
+        $query = "select users.userName,users.user_id, users.email, users.active from users   ";
         if ($type != 'all') {
             if ($type == 0 || $type == "0") {
 

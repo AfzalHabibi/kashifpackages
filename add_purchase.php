@@ -88,7 +88,6 @@ function	update_amount(){
 
           <div class="box-tools pull-right">
             <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-remove"></i></button>
           </div>
           
         </div>
@@ -144,7 +143,7 @@ if(isset($_SESSION['errors'])){
                <div class="form-group col-md-3">
                     <label for="info_source"><strong>Purchase Date:</strong> </label>
 					<div class="input-group">
-                    <input type="text" name="purchaseDdate" data-date-format="dd-mm-yyyy" class="form-control datepicker" required size="55"/>
+                    <input type="text" name="purchaseDdate" data-date-format="Y-m-d" class="form-control datepicker" required size="55"/>
                      
                      <span class="input-group-addon">
            <span class="glyphicon glyphicon-calendar"></span>
