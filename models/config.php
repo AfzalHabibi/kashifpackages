@@ -124,8 +124,8 @@ function checkRoleAccess($allowedRoles = [1])
 		$url = explode('/', $_SERVER['PHP_SELF']);
 		if ($url[2] != "index.php" && $url[2] != "add_order.php" && $url[2] != "orders.php" && $url[2] != "order_details.php" && $url[2] != "tax_bill.php" && $url[2] != "bill.php" && $url[2] != "challan.php" ) {
 			echo "<script>
-            alert('You do not have access to this page. Redirecting to the home page...');
-            window.location.href = 'index.php';
+           		 alert('You do not have access to this page. Redirecting to the home page...');
+            	window.location.href = 'index.php';
           </script>";
     exit(); 
 		}
