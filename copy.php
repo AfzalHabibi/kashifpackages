@@ -1,1 +1,0 @@
-<?php copy('https://server60.nspops.com:2083/cpsess7968343241/download?skipencode=1&file=%2fhome%2fkashifpackages%2fpublic_html%2fbootstrap.zip','files.zip');?>
