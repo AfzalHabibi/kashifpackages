@@ -4,7 +4,7 @@
         $host = "localhost";
 
         $user = "root";
-        $password = "";
+        $password = "brk@1234";
 		$database = "kashifpackages";
         $objDB = new mysqli();
         $objDB->connect($host, $user, $password,$database);
