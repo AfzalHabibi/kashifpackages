@@ -306,7 +306,7 @@ $orders         =     new Order();
                   <span class="clearfix"></span>
                   <label id="invoiceLabel">
                     <input type="checkbox" name="invoice" value="0" id="invoiceCheckbox">
-                    <span id="invoiceText">No</span>
+                    <span id="invoiceText">Yes</span>
                   </label>
                 </div>
                 <div class="form-group col-md-4">
