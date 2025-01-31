@@ -102,18 +102,18 @@ class AuditLog extends BaseModel
     }
 
     // Inventory Logs
-    public function createInventorylog($tableName, $rowId, $action,$description, $prevData = null, $newData = null, $createdBy)
+    public function createInventorylog($tableName, $rowId, $action,$message,$description, $prevData = null, $newData = null, $createdBy)
     {
         $data = [
             'table_name' => $tableName,
             'row_id' => $rowId,
             'action' => $action,
             'description' => $description,
+            'message' => $message,
             'prev_data' => $prevData ? json_encode($prevData) : null,
             'new_data' => $newData ? json_encode($newData) : null,
             'created_by' => $createdBy,
         ];
-
         // Use the GenericInsertMethod from BaseModel to insert the log
         $this->GenericInsertMethod("inventory_logs", $data);
         return true;

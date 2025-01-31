@@ -137,7 +137,6 @@ $Brand = new Brand();
                                 <th>Sale Price</th>
                                 <th>Purchase Price</th>
                                 <th>Quantity</th>
-                                <th class="hideOnPrint">Product type</th>
                                 <th>Ply</th>
                                 <th>S/P able</th>
                                 <th>Created By</th>
@@ -153,22 +152,12 @@ $Brand = new Brand();
                                 $brand = $Brand->getById($product["brandId"]);
                             ?>
                                 <tr>
-                                    <!-- <td>
-                                    <div class="d-flex align-items-center">
-                                        <img src="../assets/images/table/product/01.jpg" class="img-fluid rounded avatar-50 mr-3" alt="image">
-                                        <div>
-                                            Organic Cream
-                                            <p class="mb-0"><small>This is test Product</small></p>
-                                        </div>
-                                    </div>
-                                </td> -->
                                     <td><?= $product["productId"] ?></td>
                                     <td><?= $product["productName"] ?></td>
                                     <td><?= $product["sale_price"] ?></td>
                                     <td><?= $product["purchase_price"] ?></td>
                                     <td class="showOnPrint"> <span style="font-size: 14px;" class="showOnPrint <?= $product["quantity"]<=0?'badge badge-danger':'' ?>"><?= $product["quantity"] ?></span></td>
-                                    <td class="hideOnPrint"><?= $product["productType"] ?></td>
-                                    <td><?= $product["ply"] ?></td>
+                                    <td><?= $product["ply"]?$product["ply"]: "-" ?></td>
                                     <td><?php 
                                         if($product["sale_able"]==1 && $product["purchase_able"]==1){
                                             echo"Both";

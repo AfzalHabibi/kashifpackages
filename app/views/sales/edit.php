@@ -89,16 +89,23 @@ require_once __DIR__ . '/../layouts/header.php';
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Credit/Order Paid Amount</label>
-                                    <input type="number" id="credit" name="credit" class="form-control" placeholder="Enter Payment Amount" value="<?= $sale['credit'] ?>">
+                                    <label>Total Amount</label>
+                                    <input type="number" value="<?= $sale['gross_amount'] ?>" disabled class="form-control ">
+                                    <input type="hidden" name="gross_amount" value="<?= $sale['gross_amount'] ?>" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Remaining/total Amount</label>
-                                    <input type="number" name="balance" disabled class="form-control " id="remainingAmmount" placeholder="Enter Payment Amount" value="<?= $sale['balance'] ?>">
-                                    <input type="hidden" name="gross_amount" value="<?= $sale['gross_amount'] ?>">
+                                    <label>Remaining balance</label>
+                                    <input type="number" name="balance" disabled class="form-control " id="remainingAmmount" value="<?= $sale['balance'] ?>">
+                                    <div class="help-block with-errors"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Credit</label>
+                                    <input type="number" id="credit" name="credit" class="form-control" placeholder="Enter Payment Amount" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>

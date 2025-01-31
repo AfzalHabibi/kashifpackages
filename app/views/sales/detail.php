@@ -39,10 +39,10 @@ $productModel = new Product;
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td><?= $customer["fullName"] ?></td>
-                                            <td><?= $customer["phone"] ?></td>
-                                            <td><?= $customer["email"] ?></td>
-                                            <td><?= $customer["address"] ?></td>
+                                            <td><?= $customer["fullName"]?$customer["fullName"]:"-" ?></td>
+                                            <td><?= $customer["phone"]?$customer["phone"]:"-" ?></td>
+                                            <td><?= $customer["email"]?$customer["email"]:"-" ?></td>
+                                            <td><?= $customer["address"]?$customer["address"]:"-"  ?></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -115,16 +115,18 @@ $productModel = new Product;
                                     </thead>
                                     <tbody>
                                         <?php if (!empty($orderItems)) { ?>
-                                            <?php foreach ($orderItems as $orderItem) { ?>
+                                            <?php foreach ($orderItems as $orderItem) { 
+                                                $product=$productModel->getById($orderItem["productId"])
+                                                ?>
                                                 <tr>
                                                     <th class="text-center" scope="row"><?= $orderItem["orderItemId"] ?></th>
                                                     <td>
-                                                        <h6 class="mb-0"><?= $productModel->getById($orderItem["productId"])["productName"] ?></h6>
-                                                        <p class="mb-0"><?= $productModel->getById($orderItem["productId"])["description"] ?></p>
+                                                        <h6 class="mb-0"><?= $product["productName"] ?></h6>
+                                                        <p class="mb-0"><?= $product["description"] ?></p>
                                                     </td>
-                                                    <td class="text-center"><?= $productModel->getById($orderItem["productId"])["ply"] ?></td>
-                                                    <td class="text-center"><?= $productModel->getById($orderItem["productId"])["size"] ?></td>
-                                                    <td class="text-center"><?= $orderItem["quantity"] ?></td>
+                                                    <td class="text-center"><?= $product["ply"]?$product["ply"]:"-" ?></td>
+                                                    <td class="text-center"><?= $product["size"]?$product["size"]:"-" ?></td>
+                                                    <td class="text-center"><?= $orderItem["quantity"]." ".$product["qtyUnit"] ?></td>
                                                     <td class="text-center"><?= CURRENCY_SYMBOL . " " . $orderItem["sale_price"] ?></td>
                                                     <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $orderItem["subTotal"] ?></b></td>
                                                 </tr>
@@ -142,7 +144,7 @@ $productModel = new Product;
                     <div class="row">
                         <div class="col-sm-12">
                             <b class="text-danger">Notes:</b>
-                            <p class="mb-0"><?= $sale["description"] ?></p>
+                            <p class="mb-0"><?= $sale["description"]?$sale["description"]:"-" ?></p>
                         </div>
                     </div>
                     <div class="row mt-4 mb-3">
@@ -240,20 +242,6 @@ $productModel = new Product;
             credit.value = remainingAmmount; // Reset the input value to the max allowed
         }
     });
-        // Get the "Print Tex Bill" button
-        const printTexBillButton = document.getElementById('printTexBill');
-
-        // Add a click event listener to the button
-        printTexBillButton.addEventListener('click', function () {
-            // Redirect to the print route
-            const orderId = <?= $sale['orderId'] ?>; // Get the order ID from PHP
-            window.location.href = `<?= BASE_URL ?>/sales/print/${orderId}`;
-
-            // Open the print dialog after a short delay (to allow the page to load)
-            setTimeout(() => {
-                window.print();
-            }, 500); // Adjust the delay as needed
-        });
     });
 </script>
 

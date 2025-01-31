@@ -20,8 +20,6 @@
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/sales/store" method="POST" data-toggle="validator" id="orderForm">
                         <div class="row">
-                            <!-- Customer, Gate Pass, Purchase Order, Dates, Invoice, Description fields -->
-                            <!-- (Same as your original code) -->
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Customers *</label>
@@ -50,15 +48,15 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Delivery Date</label>
-                                    <input type="date" name="delivery_date" class="form-control currentDate" placeholder="Delivery Date">
+                                    <label>Delivery Date *</label>
+                                    <input type="date" name="delivery_date" class="form-control currentDate" placeholder="Delivery Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Order Date</label>
-                                    <input type="date" name="order_date" class="form-control currentDate" placeholder="Order Date">
+                                    <label>Order Date *</label>
+                                    <input type="date" name="order_date" class="form-control currentDate" placeholder="Order Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -73,7 +71,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Invoice Number</label>
-                                    <input type="text" name="invoiceNumberDisplay" value="<?=$invoiceNumber+1?>"  readonly class="form-control">
+                                    <input type="text" name="invoiceNumberDisplay" value="<?=$invoiceNumber?>"  readonly class="form-control">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -106,9 +104,10 @@
                                 <table class="data-table table mb-0 tbl-server-info">
                                     <thead class="bg-white text-uppercase">
                                         <tr class="ligth ligth-data">
-                                            <th>Product Id</th>
+                                            <th>Sr# </th>
                                             <th>Product Name</th>
-                                            <th>Add Quantity</th>
+                                            <th>Available Quantity</th>
+                                            <th>Quantity</th>
                                             <th>Sale Price</th>
                                             <th>Size</th>
                                             <th>Ply</th>
@@ -156,14 +155,29 @@
         const totalPriceSpan = document.getElementById('totalPrice');
         const form = document.getElementById('orderForm'); // Get the form element
 
+
+        function updateSerialNumbers() {
+            document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
+                row.querySelector('td:first-child').textContent = index + 1; // Update SR number
+            });
+        }
+
         // Function to calculate total price
         function calculateTotalPrice() {
             let total = 0;
+            
             document.querySelectorAll('#productTableBody tr').forEach(row => {
-                const quantityInput = row.querySelector('input[type="number"]');
+                
+                const quantityInput = row.querySelector('.entrquantity');
                 const quantity = quantityInput.value ? parseInt(quantityInput.value) : 0; // Default to 0 if empty
-                const price = row.querySelector('td:nth-child(4)').textContent; // Sale price column
-                const size = row.querySelector('td:nth-child(5)').textContent || 1; // Size column
+                const priceInput = row.querySelector('.entrsale_price'); // Sale price column
+                
+                
+                const price=priceInput.value ? parseInt(priceInput.value) : 0;
+             
+                const initialsize = row.querySelector('td:nth-child(5)').textContent || 1; // Size column
+                const size =(initialsize == 0 || !+initialsize )? 1:initialsize;
+                
                 total += quantity * price * size;
             });
             totalPriceSpan.textContent = total;
@@ -176,7 +190,8 @@
                 const productId = this.value;
                 const productName = this.options[this.selectedIndex].getAttribute('data-name');
                 const sale_price = this.options[this.selectedIndex].getAttribute('data-price');
-                const size = this.options[this.selectedIndex].getAttribute('data-size') || 1;
+                const initialsize = this.options[this.selectedIndex].getAttribute('data-size');
+                const size=(initialsize==0 || initialsize =="")?1:initialsize;
                 const ply = this.options[this.selectedIndex].getAttribute('data-ply');
                 let totalQuantity = parseInt(this.options[this.selectedIndex].getAttribute('data-quantity'));
 
@@ -186,19 +201,21 @@
                     alert('This product is already added.');
                     return;
                 }
-
                 // Create a new row for the table
                 const newRow = document.createElement('tr');
                 newRow.innerHTML = `
-                    <td>${productId}</td>
+                    <td></td>
                     <td>${productName}</td>
+                    <td>${totalQuantity}</td>
                     <td>
-                        <input type="number" class="form-control quantity" required value="1" min="1" max="${totalQuantity}">
+                        <input type="number" class="form-control quantity entrquantity"  required value="1" min="1" max="${totalQuantity}">
                     </td>
-                    <td>${sale_price}</td>
-                    <td>${size}</td>
+                    <td>
+                        <input type="number" class="form-control sale_price entrsale_price"  value='${sale_price}' required min="1"">
+                    </td>
+                    <td>${initialsize==0?"-":initialsize}</td>
                     <td>${ply || "-"}</td>
-                    <td id="sub-total">0</td>
+                    <td class="sub-total">0</td>
                     <td>
                         <a href="#" class="badge badge-danger mr-2 delete-btn" data-toggle="tooltip" data-placement="top" title="Delete">
                             <i class="ri-delete-bin-line mr-0"></i>
@@ -215,7 +232,7 @@
 
                 // Calculate total price
                 calculateTotalPrice();
-
+                updateSerialNumbers();
                 // Add event listener for quantity change
                 newRow.querySelector('.quantity').addEventListener('input', function () {
                     if (this.value < 0) {
@@ -227,22 +244,34 @@
                         submitBtn.disabled = false; // Enable the submit button
                     }
                     const quantityInput = this;
-                    const maxQuantity = parseInt(quantityInput.getAttribute('max'))>=0? parseInt(quantityInput.getAttribute('max')):0;
-                    const enteredQuantity = quantityInput.value ? parseInt(quantityInput.value) : 1; // Default to 0 if empty
+                    const enteredQuantity = quantityInput.value ? parseInt(quantityInput.value) : 0; // Default to 0 if empty
 
-                    // Ensure the entered quantity does not exceed the total quantity
-                    if (enteredQuantity > maxQuantity) {
-                        const confirmation = confirm(`You have only ${maxQuantity} Quantity in your Stock. Are you sure you want to proceed?`);
-                        if (!confirmation) {
-                            // Revert to the previous value
-                            quantityInput.value = maxQuantity;
-                        }
-                    }
 
                     // Update the subtotal and total price
-                    const price = sale_price;
-                    const subTotalCell = newRow.querySelector('#sub-total');
+                    const priceInput = newRow.querySelector('.entrsale_price'); // Sale price column
+                    const price=priceInput.value ? parseInt(priceInput.value) : 0;
+                    const subTotalCell = newRow.querySelector('.sub-total');
                     subTotalCell.textContent = enteredQuantity * price * size;
+                    calculateTotalPrice();
+                });
+                newRow.querySelector('.entrsale_price').addEventListener('input', function () {
+                    if (this.value < 0) {
+                        this.value = 1;
+                    }
+                    if (this.value == 0 || this.value == "") {
+                        submitBtn.disabled = true; // Disable the submit button
+                    } else {
+                        submitBtn.disabled = false; // Enable the submit button
+                    }
+                    const priceInput = this;
+                    const enteredPrice = priceInput.value ? parseInt(priceInput.value) : 0; // Default to 0 if empty
+
+
+                    // Update the subtotal and total price
+                    const quantityInput = newRow.querySelector('.quantity'); 
+                    const enteredQuantity=quantityInput.value ? parseInt(quantityInput.value) : 0;
+                    const subTotalCell = newRow.querySelector('.sub-total');
+                    subTotalCell.textContent = enteredQuantity * enteredPrice * size;
                     calculateTotalPrice();
                 });
 
@@ -251,7 +280,7 @@
                     e.preventDefault();
                     newRow.remove();
                     calculateTotalPrice();
-
+                    updateSerialNumbers();
                     // Hide table body and total price if no rows are left
                     if (tableBody.children.length === 0) {
                         tableBody.style.display = 'none';
@@ -271,9 +300,11 @@
             document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
                 const productId = row.querySelector('td:nth-child(1)').textContent;
                 const quantity = row.querySelector('.quantity').value;
-                const sale_price = row.querySelector('td:nth-child(4)').textContent;
+                const sale_price = row.querySelector('.entrsale_price').value;
+                
+                
                 const size = row.querySelector('td:nth-child(5)').textContent || 1;
-                const subTotal = row.querySelector('#sub-total').textContent;
+                const subTotal = row.querySelector('.sub-total').textContent;
 
                 products.push({
                     productId: productId,

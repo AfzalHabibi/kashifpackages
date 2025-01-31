@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backend-plugin.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backende209.css?v=1.0.0">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/%40fortawesome/fontawesome-free/css/all.min.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css">
+    <!-- <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css"> -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/remixicon/fonts/remixicon.css">
     <!-- Google Tag Manager -->
     <script>
@@ -57,11 +57,6 @@ function title($title)
     echo "<script>document.getElementById('title').innerText = '$fTitle';</script>";
 }
 
-function allowAny(array $permissions)
-{
-    $Gate = new Gate;
-    return $Gate->allowAny($permissions);
-}
 ?>
 <?php
 $productModel = new Product;
@@ -79,10 +74,17 @@ $productModel = new Product;
             font-size: 14px;
         }
         .Print-container{
-            max-width: 100%;
-            width: 100%;
+            max-width: 100% !important;
+            width: 100% !important;
         }
-
+        table{
+            width: 100% !important;
+        }
+        tr{ 
+            width: 100% !important;
+            display: flex !important ;
+            justify-content: space-between !important;
+        }
         .header-invoice {
             color: #000;
             text-align: center;
@@ -170,6 +172,9 @@ $productModel = new Product;
                             <h5 class="text-center my-3 px-3"> <?= COMPANY_FULL_ADDRESS ?></h5>
                             <h6 class="text-center my-3">Deal in: <?= COMPANY_DETAIL?></h6>
                         </div>
+                    <div class="">
+                            <h6 class="text-center text-primary">Invoice Number: <?= $sale["invoiceNumber"]?></h6>
+                        </div>
                     <div class="card-body">
                         <div class="row">
                             <div class="col-lg-6 col-sm-6">
@@ -201,15 +206,15 @@ $productModel = new Product;
                         </div>
                         <hr>
                         <div class="row my-3">
-                        <div class="col-sm-12">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
                             <h5 class="mb-3">Order Summary</h5>
                             <?php if($type=="tex"){?>
                                             <div class="table-responsive-sm">
-                                                <table class="table ">
+                                                <table class="table">
                                                     <thead>
                                                         <tr>
-                                                            <th class="text-center" scope="col">Serial No</th>
-                                                            <th class="text-center" scope="col">Description</th>
+                                                            <th class="text-center" scope="col">Sr#</th>
+                                                            <th class="text-center" scope="col">Name</th>
                                                             <th class="text-center" scope="col">QTY</th>
                                                             <th class="text-center" scope="col">Unit Price</th>
                                                             <th class="text-center" scope="col">Value Exclusive</th>
@@ -220,14 +225,17 @@ $productModel = new Product;
                                                     <tbody>
                                                         <?php if (!empty($orderItems)) {
                                                             $total=0;
+                                                            $sr=0;
                                                             ?>
                                                             <?php foreach ($orderItems as $orderItem) { 
+                                                                $sr+=1;
                                                                 $total+=$orderItem["subTotal"];
+                                                                $product=$productModel->getById($orderItem["productId"]);
                                                                 ?>
                                                                 <tr>
-                                                                    <th class="text-center" scope="row"><?= $orderItem["orderItemId"] ?></th>
-                                                                    <td class="text-center"> <?= $orderItem["p_desc"] ?></td>
-                                                                    <td class="text-center"><?= $orderItem["quantity"] ?></td>
+                                                                    <th class="text-center" scope="row"><?= $sr ?></th>
+                                                                    <th class="text-center" scope="row"><?= $product["productName"] ?></th>
+                                                                    <td class="text-center"><?= $orderItem["quantity"]." ".$product["qtyUnit"] ?></td>
                                                                     <td class="text-center"><?= CURRENCY_SYMBOL . " " . $orderItem["sale_price"] ?></td>
                                                                     <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $orderItem["subTotal"] ?></b></td>
                                                                     <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $orderItem["subTotal"]*0.18 ?></b></td>
@@ -270,7 +278,7 @@ $productModel = new Product;
                                             <table class="table">
                                                 <thead>
                                                     <tr>
-                                                        <th class="text-center" scope="col">Serial No</th>
+                                                        <th class="text-center" scope="col">Sr#</th>
                                                         <th class="text-center" scope="col">PARTICULARS</th>
                                                         <th class="text-center" scope="col">Ply</th>
                                                         <th class="text-center delQtyHeading" scope="col">Delivered Quantity</th>
@@ -283,19 +291,22 @@ $productModel = new Product;
                                                 <tbody>
                                                     <?php if (!empty($orderItems)) {
                                                         $total=0;
+                                                        $sr=0;
                                                         ?>
                                                         <?php foreach ($orderItems as $orderItem) { 
                                                             $total+=$orderItem["subTotal"];
+                                                            $sr+=1;
+                                                            $product=$productModel->getById($orderItem["productId"]);
                                                             ?>
                                                             <tr class="orders-tr">
-                                                                <th class="text-center" scope="row"><?= $orderItem["orderItemId"] ?></th>
-                                                                <td class="text-center"> <?= $orderItem["p_desc"] ?></td>
-                                                                <td class="text-center"> <?= $productModel->getById($orderItem["productId"])["ply"] ?></td>
+                                                                <th class="text-center" scope="row"><?= $sr ?></th>
+                                                                <td class="text-center"> <?= $orderItem["p_desc"]?$orderItem["p_desc"]:"-" ?></td>
+                                                                <td class="text-center"> <?= $product["ply"]?$product["ply"]:"-" ?></td>
 
                                                                 <td class="text-center delQty">
                                                                 <input type="number" name="QtyInput" class="QtyInput form-control" data-total-qty="<?= $orderItem['quantity'] ?>" value="<?= $orderItem['quantity'] ?>"></td>
-                                                                <td class="text-center"> <?= $productModel->getById($orderItem["productId"])["size"] ?></td>
-                                                                <td class="text-center" class="total-quantity"><?= $orderItem["quantity"] ?></td>
+                                                                <td class="text-center"> <?= $product["size"]?$product["size"]:"-" ?></td>
+                                                                <td class="text-center" class="total-quantity"><?= $orderItem["quantity"]." ".$product["qtyUnit"] ?></td>
                                                                 <td class="text-center"><?= CURRENCY_SYMBOL . " " . $orderItem["sale_price"] ?></td>
                                                                 <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $orderItem["subTotal"] ?></b></td>
                                                             </tr>

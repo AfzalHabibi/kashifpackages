@@ -24,6 +24,10 @@ class Product extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE productId = :id", [':id' => $id]);
     }
+    public function getByName($name)
+    {
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE productName = :name", [':name' => $name]);
+    }
 
     /**
      * Get saleable products.
@@ -83,7 +87,7 @@ class Product extends BaseModel
     public function update($id, $data)
     {
         if ($_SESSION["edittype"] == "editQuant") {
-            $set = "quantity = :quantity,description = :description, updated_by = :updated_by";
+            $set = "quantity = :quantity, updated_by = :updated_by";
         } else if ($_SESSION["edittype"] == "edit") {
             $set = "productName = :productName, description = :description, sale_price = :sale_price, qtyUnit = :qtyUnit,purchase_price = :purchase_price, brandId = :brandId, productType = :productType, ply = :ply, updated_by = :updated_by, size = :size, purchase_able = :purchase_able, sale_able = :sale_able";
         }

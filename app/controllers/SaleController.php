@@ -48,9 +48,6 @@ class SaleController extends BaseController
     {
         $this->tryCatch(function () {
             // Validate input data
-            
-            $allsettings=$this->homeModel->getAllSetting();
-            $invoiceNumber=$allsettings;
             $rules = [
                 'customer_id' => [
                     'required' => true,
@@ -61,10 +58,13 @@ class SaleController extends BaseController
             $errors = $this->validate($rules, $_POST);
 
             if (!empty($errors)) {
+                
+                $invoiceNumber = $this->saleModel->getLatestInvoiceNumber();
                 $customers = $this->extUserModel->getByUsertype('customer');
                 $products = $this->productModel->getBySaleAble();
                 $_SESSION["errors"]=$errors;
                 $this->view('sales/create', [
+                    'invoiceNumber'=>$invoiceNumber,
                     'customers' => $customers,
                     'products' => $products,
                     'errors' => $errors,
@@ -72,7 +72,7 @@ class SaleController extends BaseController
                 return;
             }
 
-           
+            // array(10) { ["customer_id"]=> string(1) "1" ["gate_pass"]=> string(0) "" ["orderId"]=> string(1) "2" ["purchase_order"]=> string(0) "" ["delivery_date"]=> string(10) "2025-01-31" ["order_date"]=> string(10) "2025-01-31" ["invoiceNumberDisplay"]=> string(3) "671" ["description"]=> string(0) "" ["product_id"]=> string(1) "2" ["products"]=> string(132) "[{"productId":"1","quantity":"34","sale_price":"34.00","size":"\n \n ","subTotal":"1156"}]" }
             $totalOrderPrice = 0;
             $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
             $products = json_decode($_POST['products'], true);
@@ -84,41 +84,8 @@ class SaleController extends BaseController
                 $prodcutQty=$previousProduct["quantity"];
                 // Update product quantity
                 $remainingQty = $prodcutQty - $enteredQty;
-                $data=['quantity' => $remainingQty];
-                // $previousProduct = $this->productModel->getById($product["productId"])["quantity"];
-                $rowId=$this->productModel->updateByOrderPlaced($product["productId"],$data );
-                // Log the action
-                // $newData = $this->productModel->getById($product["productId"]);
-                $this->auditLogModel->log(
-                    'products',
-                    $product["productId"],
-                    'update',
-                    [
-                        "quantity"=>$prodcutQty
-                    ],
-                    $data,
-                    $_SESSION['user_id']
-                );
-                // inventory Logs
-                $this->auditLogModel->createInventorylog(
-                    'products',
-                    $product["productId"],
-                    'update',
-                    "Quantity reduced in Sale",
-                    [
-                        "productName"=>$previousProduct["productName"],
-                       "quantity"=> $previousProduct["quantity"]
-                    ]
-                    ,
-                    [
-                        "productName"=>$previousProduct["productName"],
-                        "quantity"=> $remainingQty,
-                        
-                    ],
-                    $_SESSION['user_id']
-                );
-                // Create order item
-                $data=[
+                 // Create order item
+                 $data=[
                     'customer_id' => $_POST['customer_id'],
                     'orderId' => $_POST['orderId'],
                     'productId' => $product["productId"],
@@ -137,6 +104,43 @@ class SaleController extends BaseController
                     $data,
                     $_SESSION['user_id']
                 );
+
+                $data=['quantity' => $remainingQty];
+                $rowId=$this->productModel->updateByOrderPlaced($product["productId"],$data );
+                // Log the action
+                $this->auditLogModel->log(
+                    'products',
+                    $product["productId"],
+                    'update',
+                    [
+                        "quantity"=>$prodcutQty
+                    ],
+                    $data,
+                    $_SESSION['user_id']
+                );
+                $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for ".$this->extUserModel->getById($_POST['customer_id'])["fullName"]." order.";
+                // inventory Logs
+                $this->auditLogModel->createInventorylog(
+                    'products',
+                    $product["productId"],
+                    'update',
+                    $message,
+                    "Reduced on Sales.",
+                    [
+                        "productName"=>$previousProduct["productName"],
+                       "quantity"=> $previousProduct["quantity"],
+                       "qtyUnit"=> $previousProduct["qtyUnit"]
+                    ]
+                    ,
+                    [
+                        "productName"=>$previousProduct["productName"],
+                        "quantity"=> $remainingQty,
+                        "qtyUnit"=> $previousProduct["qtyUnit"]
+                        
+                    ],
+                    $_SESSION['user_id']
+                );
+               
             }
             
             
@@ -237,11 +241,9 @@ class SaleController extends BaseController
         });
     }
     public function update($id)
-    {   
+    { 
+       
         $errors=[];
-        // array(11) { ["cust_phone"]=> string(15) "032311034301222" ["customerId"]=> string(1) "1" ["gate_pass"]=> string(2) "20" ["purchase_order"]=> string(2) "12" ["delivery_date"]=> string(10) "2025-01-27" ["order_date"]=> string(10) "2025-01-27" ["orderStatus"]=> string(9) "completed" ["paymentStatus"]=> string(4) "paid" ["credit"]=> string(1) "0" ["gross_amount"]=> string(1) "0" ["description"]=> string(3) "des" }
-        // var_dump($_POST);
-        // die;
         $this->tryCatch(function () use ($id) {
             if (!empty($errors)) {
                 $sale = $this->saleModel->getById($id["id"]);
@@ -257,8 +259,10 @@ class SaleController extends BaseController
             }
 
             $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
-            $remBalance = $_POST['gross_amount'] - $credit;
-            if($id["type"]='updateOrder'){
+            $remBalance = intval($_POST['gross_amount']) - intval($credit);
+            if($id["type"]=='updateOrder'){
+                 var_dump($id);
+                    die;
                  $data = [
                     'credit' => $credit,
                     'balance' => $remBalance,

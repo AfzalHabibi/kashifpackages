@@ -3,7 +3,7 @@
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'kashifpackages');
 define('DB_USER', 'root');
-define('DB_PASS', 'brk@1234');
+define('DB_PASS', '');
 
 // Function to load settings from the database
 function loadSettingsFromDatabase() {
@@ -30,7 +30,7 @@ function loadSettingsFromDatabase() {
         define('COMPANY_EMAIL', 'NA');
         define('COMPANY_GST', 'NA');
         define('COMPANY_NTN', 'NA');
-        define('BASE_URL', 'https://kashifpackages.corelogix.dev');
+        define('BASE_URL', 'http://kashifpackages.local');
         return;
     }
 
@@ -56,7 +56,7 @@ function loadSettingsFromDatabase() {
     define('COMPANY_EMAIL', $settings['company_email'] ?? "NA");
     define('COMPANY_GST', $settings['company_gst'] ?? "NA");
     define('COMPANY_NTN', $settings['company_ntn'] ?? "NA");
-    define('BASE_URL', $settings['site_url'] ?? 'https://kashifpackages.corelogix.dev');
+    define('BASE_URL', $settings['site_url'] ?? 'http://kashifpackages.local');
 
     // Close the database connection
     $db->close();

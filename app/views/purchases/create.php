@@ -185,7 +185,7 @@
                     <input type="number" class="form-control purchase_price" value="${purchase_price}" step="0.01" required>
                 </td>
                 <td>
-                    <input readonly class="form-control size" value="${size ? size : "-"}" min="1" step="1">
+                    ${(!size || size==0) ? "-" : size}
                 </td>
                 <td class="subTotal">0</td>
                 <td>

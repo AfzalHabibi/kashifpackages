@@ -217,7 +217,7 @@ function allowAny(array $permissions)
                                     <?php if (allows("sales_ladger")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/sales/ladger">
-                                                <i class="las la-minus"></i><span>Sales Ladgers</span>
+                                                <i class="las la-minus"></i><span>Sales Ledgers</span>
                                             </a>
                                         </li>
                                     <?php } ?>

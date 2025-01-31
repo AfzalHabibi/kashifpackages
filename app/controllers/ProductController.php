@@ -36,17 +36,13 @@ class ProductController extends BaseController
             $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
             $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
             $quantity = isset($_POST["quantity"]) ? $_POST["quantity"] : 0;
-            $size = (isset($_POST["size"]) && $_POST["size"] > 1) ? $_POST["size"] : 1;
+            $size = isset($_POST["size"]) ? $_POST["size"] : 0;
 
             // Validate input data
             $rules = [
                 'productName' => [
                     'required' => true,
                     'message' => 'Product Name is required.',
-                ],
-                'productType' => [
-                    'required' => true,
-                    'message' => 'Product Type is required.',
                 ],
                 'sale_price' => [
                     'required' => true,
@@ -69,10 +65,18 @@ class ProductController extends BaseController
             if (!empty($errors)) {
                 $_SESSION['form_data'] = $_POST;
                 $_SESSION['errors'] = $errors;
-                $this->redirectBack();
+                $brands = $this->brandModel->getAll();
+                $this->view('products/create', ['brands' => $brands]);
                 return;
             }
-
+             // Check if the username already exists
+             if ($this->productModel->getByName($_POST['productName'])) {
+                $_SESSION['errors'] =['Product  already exists.'];
+                $errors['productName'] = 'Product  already exists.';
+                $brands = $this->brandModel->getAll();
+                $this->view('products/create', ['brands' => $brands,"errors"=>$errors]);
+                return;
+            }
             $data = [
                 'productName' => $_POST['productName'],
                 'description' => $_POST['description'],
@@ -81,7 +85,7 @@ class ProductController extends BaseController
                 'purchase_price' => $_POST['purchase_price'],
                 'quantity' => $quantity,
                 'brandId' => $_POST['brandId'],
-                'productType' => $_POST['productType'],
+                'productType' => $_POST['productType']??"NA",
                 'ply' => $_POST['ply'],
                 'purchase_able' => $purchase_able,
                 'sale_able' => $sale_able,
@@ -100,7 +104,9 @@ class ProductController extends BaseController
                 $data,
                 $_SESSION['user_id']
             );
-
+            $errors=[];
+           unset($_SESSION['form_data']);
+           unset($_SESSION['errors']);
             $_SESSION['success_message'] = 'Product created successfully!';
             $this->redirect('/products/view');
         });
@@ -132,6 +138,133 @@ class ProductController extends BaseController
             $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'type' => $type,'allInventoryLogs'=>$getAllInventoryLogs]);
         });
     }
+
+    public function update($id)
+    {
+        
+        
+        $this->tryCatch(function () use ($id) {
+            
+            // Validate input data
+            $rules = [];
+            if (isset($_POST['productName'])) {
+                $rules['productName'] = [
+                    'required' => true,
+                    'message' => 'Product Name is required.',
+                ];
+                $rules['sale_price'] = [
+                    'required' => true,
+                    'message' => 'Sale Price is required.',
+                    'numeric' => true,
+                ];
+            }
+
+            $errors = $this->validate($rules, $_POST);
+
+            if (!empty($errors)) {
+                $_SESSION['form_data'] = $_POST;
+                $_SESSION['errors'] = $errors;
+                
+                $type = $_SESSION["edittype"];
+                $product = $this->productModel->getById($id["id"]);
+                $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
+                $selectedBrand = $this->brandModel->getById($product["brandId"]);
+                $brands = $this->brandModel->getAll();
+                $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'type' => $type,'allInventoryLogs'=>$getAllInventoryLogs]);
+                return;
+            }
+            // Check if the ProductName already exists
+            if ($this->productModel->getByName($_POST['productName'])) {
+                $_SESSION['errors'] =['Product  already exists.'];
+                $errors['productName'] = 'Product  already exists.';
+                
+                $type = $_SESSION["edittype"];
+                $product = $this->productModel->getById($id["id"]);
+                $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
+                $selectedBrand = $this->brandModel->getById($product["brandId"]);
+                $brands = $this->brandModel->getAll();
+                $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'type' => $type,'allInventoryLogs'=>$getAllInventoryLogs]);
+                return;
+            }
+
+            $product = $this->productModel->getById($id["id"]);
+            $previusQty = $product["quantity"];
+            $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
+            $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
+            $quantity = isset($_POST["quantity"]) ? $_POST["quantity"] : 0;
+            if($_POST["addReduceQty"]=="addition"){
+                $newQty = $previusQty + $quantity;
+                $message="Manual Update ".$quantity." quantity added";
+            }else if($_POST["addReduceQty"]=="reduction"){
+                $newQty = $previusQty - $quantity;
+                $message="Manual Update ".$quantity." quantity reduced";
+            }
+            $size = (isset($_POST["size"]) && $_POST["size"] > 1) ? $_POST["size"] : 1;
+
+
+
+            if ($_SESSION["edittype"] == "edit") {
+                $data = [
+                    'productName' => $_POST['productName'],
+                    'description' => $_POST['description'],
+                    'qtyUnit' => $_POST['qtyUnit'],
+                    'sale_price' => $_POST['sale_price'],
+                    'purchase_price' => $_POST['purchase_price'],
+                    'brandId' => $_POST['brandId'],
+                    'productType' => $_POST['productType'] ??"NA",
+                    'ply' => $_POST['ply'],
+                    'purchase_able' => $purchase_able,
+                    'sale_able' => $sale_able,
+                    'size' => $size,
+                    'updated_by' => $_SESSION['user_id'],
+                ];
+            } else if ($_SESSION["edittype"] == "editQuant") {
+                $data = [
+                    'quantity' => $newQty,
+                    'updated_by' => $_SESSION['user_id'],
+                ];
+            }
+            
+            $description=$_POST["inventoryDesc"]?$_POST["inventoryDesc"]:"non";
+            $this->productModel->update($id["id"], $data);
+
+            // Log the action
+            $newData = $this->productModel->getById($id["id"]);
+            $this->auditLogModel->log(
+                'products',
+                $id["id"],
+                'update',
+                $product,
+                $newData,
+                $_SESSION['user_id']
+            );
+            $this->auditLogModel->createInventorylog(
+                'products',
+                $id["id"],
+                'update',
+                $message,
+                $description,
+                [
+                    "productName"=>$product["productName"],
+                   "quantity"=> $product["quantity"],
+                   "qtyUnit"=> $product["qtyUnit"]
+                ]
+                ,
+                [
+                    "productName"=>$newData["productName"],
+                    "quantity"=> $newData["quantity"],
+                    "qtyUnit"=> $newData["qtyUnit"],
+                    
+                ],
+                $_SESSION['user_id']
+            );
+
+            $_SESSION['success_message'] = 'Product updated successfully!';
+            $this->redirect('/products/view');
+        });
+    }
+
+
     public function production()
     {
         $this->tryCatch(function () {
@@ -189,104 +322,6 @@ class ProductController extends BaseController
         });
     }
 
-    public function update($id)
-    {
-        
-        
-        $this->tryCatch(function () use ($id) {
-            $product = $this->productModel->getById($id["id"]);
-            $previusQty = $product["quantity"];
-            $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
-            $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
-            $quantity = isset($_POST["quantity"]) ? $_POST["quantity"] : 0;
-            $newQty = $previusQty + $quantity;
-            $size = (isset($_POST["size"]) && $_POST["size"] > 1) ? $_POST["size"] : 1;
-
-            // Validate input data
-            $rules = [];
-            if (isset($_POST['productName'])) {
-                $rules['productName'] = [
-                    'required' => true,
-                    'message' => 'Product Name is required.',
-                ];
-                $rules['sale_price'] = [
-                    'required' => true,
-                    'message' => 'Sale Price is required.',
-                    'numeric' => true,
-                ];
-            }
-
-            $errors = $this->validate($rules, $_POST);
-
-            if (!empty($errors)) {
-                $_SESSION['form_data'] = $_POST;
-                $_SESSION['errors'] = $errors;
-                $this->redirectBack();
-                return;
-            }
-
-            if ($_SESSION["edittype"] == "edit") {
-                $data = [
-                    'productName' => $_POST['productName'],
-                    'description' => $_POST['description'],
-                    'qtyUnit' => $_POST['qtyUnit'],
-                    'sale_price' => $_POST['sale_price'],
-                    'purchase_price' => $_POST['purchase_price'],
-                    'brandId' => $_POST['brandId'],
-                    'productType' => $_POST['productType'],
-                    'ply' => $_POST['ply'],
-                    'purchase_able' => $purchase_able,
-                    'sale_able' => $sale_able,
-                    'size' => $size,
-                    'updated_by' => $_SESSION['user_id'],
-                ];
-            } else if ($_SESSION["edittype"] == "editQuant") {
-                $data = [
-                    'quantity' => $newQty,
-                    'description' => $_POST["inventoryDesc"],
-                    'updated_by' => $_SESSION['user_id'],
-                ];
-            }
-            
-            $description=$_POST["inventoryDesc"]?$_POST["inventoryDesc"]:"non";
-            $this->productModel->update($id["id"], $data);
-
-            // Log the action
-            $newData = $this->productModel->getById($id["id"]);
-            $this->auditLogModel->log(
-                'products',
-                $id["id"],
-                'update',
-                $product,
-                $newData,
-                $_SESSION['user_id']
-            );
-            $this->auditLogModel->createInventorylog(
-                'products',
-                $id["id"],
-                'update',
-                $description,
-                [
-                    "productName"=>$product["productName"],
-                    "description"=> $product["description"],
-                   "quantity"=> $product["quantity"],
-                   "qtyUnit"=> $product["qtyUnit"]
-                ]
-                ,
-                [
-                    "productName"=>$newData["productName"],
-                    "description"=>$newData["description"],
-                    "quantity"=> $newData["quantity"],
-                    "qtyUnit"=> $newData["qtyUnit"],
-                    
-                ],
-                $_SESSION['user_id']
-            );
-
-            $_SESSION['success_message'] = 'Product updated successfully!';
-            $this->redirect('/products/view');
-        });
-    }
 
     public function getRawProductData()
     {

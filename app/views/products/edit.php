@@ -39,23 +39,34 @@ $type = trim($type);
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Privious  Quantity  </label>
+                                    <label>Availble  Quantity  </label>
                                     <input type="number" readonly value="<?= $product["quantity"] ?>" class="form-control">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <?php if($product["sale_able"]==1 && $type=="editQuant"){?>
+
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Add new Quantity* </label>
-                                        <input type="number" id="quantity" name="quantity" min="1"  class="form-control" placeholder="Enter new Quantity" required>
-                                        <div class="help-block with-errors"></div>
+                                        <label>Quantity Add/Reduce* </label>
+                                        <select name="addReduceQty" class="selectpicker form-control" data-style="py-0" required>
+                                            <option value="" disabled selected > Select  </option>
+                                            <option value="addition" >Add Quantity</option>
+                                            <option value="reduction" >Reduce Quantity</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Add Description for adding qantity* </label>
-                                        <input type="text" name="inventoryDesc"  class="form-control" placeholder="Enter Reason for adding quantity" required>
+                                        <label>Add Quantity * </label>
+                                        <input type="number" id="quantity" name="quantity" min="1"  class="form-control" placeholder="Enter new Quantity" required>
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Give Reason * </label>
+                                        <input type="text" name="inventoryDesc"  class="form-control" placeholder="Product Lost/Produce/Steal" required>
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div>
@@ -79,18 +90,19 @@ $type = trim($type);
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Sale Price *</label>
-                                        <input type="number" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price." required>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div> 
-                                <div class="col-md-6">
-                                    <div class="form-group">
                                         <label>Purchase Price *</label>
                                         <input type="number" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price." required>
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div> 
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Sale Price *</label>
+                                        <input type="number" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price." required>
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div> 
+                                
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Brands </label>
@@ -108,18 +120,17 @@ $type = trim($type);
 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="product-type">Product Type * </label>
-                                        <select name="productType" id="product-type" class="selectpicker form-control" data-style="py-0" required>
+                                        <label for="product-type">Product Type  </label>
+                                        <select name="productType" id="product-type" class="selectpicker form-control" data-style="py-0" >
                                             <option value="" disabled selected> Select Product type</option>
                                             <option value="sizeable" <?=$product["productType"]=="sizeable"?"selected":"" ?>>Size Able</option>
-                                            <option value="notsizeable" <?=$product["productType"]=="notsizeable"?"selected":"" ?>> Not Size Able</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="input-size">Size </label>
-                                        <input type="number" id="input-size" value="<?=$product["size"] ?>" disabled name="size" class="form-control" placeholder="Enter Size of the Product">
+                                        <input type="number" id="input-size" value="<?= $product["size"]?$product["size"]:"NA" ?>" disabled name="size" class="form-control" placeholder="Enter Size of the Product">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -206,10 +217,7 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
                     <table class="data-tables table mb-0 tbl-server-info">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
-                                <th>ID</th>
-                                <th>Table Name</th>
-                                <th>Row ID</th>
-                                <th>Action</th>
+                                <th>Message</th>
                                 <th>Description</th>
                                 <th>Previous Data</th>
                                 <th>New Data</th>
@@ -223,10 +231,7 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
                                 $created_by = $BaseModel->getUserNameById($log["created_by"]);
                             ?>
                                 <tr>
-                                    <td><?= $log['id'] ?></td>
-                                    <td><?= $log['table_name'] ?></td>
-                                    <td><?= $log['row_id'] ?></td>
-                                    <td><?= ucfirst($log['action']) ?></td>
+                                    <td><?= $log['message'] ?></td>
                                     <td><?= $log['description'] ?></td>
                                     <td>
                                         <?php if ($log['prev_data']): ?>

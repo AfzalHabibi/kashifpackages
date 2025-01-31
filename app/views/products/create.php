@@ -28,9 +28,28 @@
                                     <div class="form-group">
                                         <label>Product Name *</label>
                                         <input type="text" name="productName" class="form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                        <?php if(isset($errors["productName"])){?>
+                                            <span class="text-danger"><?=$errors["productName"]?></span>
+                                        <?php }?>
                                         <div class="help-block with-errors"></div>
                                     </div>
-                                </div>   
+                                </div>  
+                                <div class="col-md-6">                                    
+                                    <div class="form-group">
+                                        <label>Unit of Quantity *</label>
+                                        <select name="qtyUnit" class="selectpicker form-control" data-style="py-0" required>
+                                            <option value="" disabled selected > Select Quantity unit </option>
+                                            <option value="Piece">Piece</option>
+                                            <option value="Carton">Carton </option>
+                                            <option value="Pack">Box/Pack </option>
+                                            <option value="Gram">Gram</option>
+                                            <option value="Liter">Liter  </option>
+                                            <option value="Meter">Meter</option>
+                                            <option value="SquareMeter">Square Meter </option>
+                                        </select>
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div> 
                                 <div class="col-md-6">                                    
                                     <div class="form-group">
                                         <label disabled>Purchase Price * </label>
@@ -45,6 +64,22 @@
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="product-type">Product Type </label>
+                                        <select name="productType" id="product-type" class="selectpicker form-control" data-style="py-0">
+                                            <option value="" disabled selected > Select Product type</option>
+                                            <option value="sizeable">Size Able</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="input-size">Size </label>
+                                        <input type="number" id="input-size"  disabled name="size" class="form-control" placeholder="Enter Size of the Product" >
+                                    </div>
+                                </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Brands </label>
@@ -56,38 +91,6 @@
                                                 <option value="<?=$brand["brandId"]  ?>"><?=$brand["brandName"]  ?></option>
                                             <?php }}?>
                                         </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="product-type">Product Type * </label>
-                                        <select name="productType" id="product-type" class="selectpicker form-control" data-style="py-0" required>
-                                            <option value="" disabled selected > Select Product type</option>
-                                            <option value="sizeable">Size Able</option>
-                                            <option value="notsizeable">Not Size Able</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="input-size">Size </label>
-                                        <input type="number" id="input-size"  disabled name="size" class="form-control" placeholder="Enter Size of the Product" >
-                                    </div>
-                                </div>
-                                <div class="col-md-6">                                    
-                                    <div class="form-group">
-                                        <label>Unit of Quantity</label>
-                                        <select name="qtyUnit" class="selectpicker form-control" data-style="py-0" required>
-                                            <option value="" disabled selected > Select Quantity unit </option>
-                                            <option value="Piece">Piece</option>
-                                            <option value="Carton">Carton </option>
-                                            <option value="Pack">Box/Pack </option>
-                                            <option value="Gram">Gram</option>
-                                            <option value="Liter">Liter  </option>
-                                            <option value="Meter">Meter</option>
-                                            <option value="SquareMeter">Square Meter </option>
-                                        </select>
-                                        <div class="help-block with-errors"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">                                    
