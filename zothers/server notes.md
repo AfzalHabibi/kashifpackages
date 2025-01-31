@@ -88,8 +88,7 @@ create a database
 mysql -u root -p
 create database kashifpackages
 ```
-upload db to var/www
-mysql -u root -p kashifpackages <./kashifpackages.sql
+
 
 
 # upload kashifpackages ngixn conf to etc/nginx/sites-available
@@ -105,17 +104,6 @@ unzip kashifpackages.zip -d ./kashifpackages
 
 sudo chmod -R 777 /var/www/kashifpackages
 
-sudo chown -R www-data:www-data /var/www/kashifpackages/
-sudo find /var/www/kashifpackages/ -type d -exec chmod 775 {} \;
-sudo find /var/www/kashifpackages/ -type f -exec chmod 664 {} \;
-
-composer install in admin folder
-
-
-requires ghost script
-sudo apt install ghostscript -y
-gs --version
-sudo apt install gsfonts -y
 
 
 # DNS record
