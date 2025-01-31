@@ -1,0 +1,93 @@
+<?php
+
+class User extends BaseModel
+{
+    protected $table = 'users'; // Name of the users table
+
+    /**
+     * Find a user by username.
+     *
+     * @param string $username
+     * @return array|null
+     */
+    public function findByUsername($username)
+    {
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE userName = ?", [$username]);
+    }
+
+    /**
+     * Get a user by ID.
+     *
+     * @param int $id
+     * @return array|null
+     */
+    public function getById($id)
+    {
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE user_id = ?", [$id]);
+    }
+
+    /**
+     * Get all users.
+     *
+     * @return array
+     */
+    public function getAll()
+    {
+        return $this->GenericFetchAll("SELECT * FROM $this->table");
+    }
+
+    /**
+     * Create a new user.
+     *
+     * @param array $data
+     * @return string
+     */
+    public function create($data)
+    {
+        return $this->GenericInsertMethod($this->table, $data);
+    }
+
+    /**
+     * Update a user.
+     *
+     * @param int $id
+     * @param array $data
+     * @return bool
+     */
+    public function update($id, $data)
+    {
+        $query = "
+            UPDATE $this->table SET 
+                email = ?, 
+                password = ?, 
+                userName = ?, 
+                role_id = ?, 
+                active = ?, 
+                updated_by = ? 
+            WHERE user_id = ?
+        ";
+        $params = [
+            $data['email'],
+            $data['password'],
+            $data['userName'],
+            $data['role_id'],
+            $data['active'],
+            $data['updated_by'],
+            $id,
+        ];
+        $this->executeQuery($query, $params);
+        return true;
+    }
+
+    /**
+     * Delete a user.
+     *
+     * @param int $id
+     * @return bool
+     */
+    public function delete($id)
+    {
+        $this->executeQuery("DELETE FROM $this->table WHERE user_id = ?", [$id]);
+        return true;
+    }
+}

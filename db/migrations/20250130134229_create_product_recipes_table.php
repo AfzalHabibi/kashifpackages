@@ -1,0 +1,21 @@
+<?php
+
+use Phinx\Migration\AbstractMigration;
+
+class CreateProductRecipesTable extends AbstractMigration
+{
+    public function change()
+    {
+        $table = $this->table('product_recipes', ['id' => false, 'primary_key' => ['id']]);
+        $table->addColumn('id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
+              ->addColumn('newProductId', 'integer', ['null' => true])
+              ->addColumn('rawProductId', 'integer', ['null' => true])
+              ->addColumn('quantity_required', 'float', ['null' => true])
+              ->addColumn('created_by', 'integer', ['null' => true])
+              ->addColumn('updated_by', 'integer', ['null' => true])
+              ->addColumn('created_at', 'datetime', ['default' => 'CURRENT_TIMESTAMP'])
+              ->addColumn('updated_at', 'datetime', ['default' => 'CURRENT_TIMESTAMP', 'update' => 'CURRENT_TIMESTAMP'])
+              ->addIndex(['newProductId', 'rawProductId']) // You can add indexes for better performance
+              ->create();
+    }
+}

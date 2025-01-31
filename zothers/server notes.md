@@ -132,3 +132,8 @@ sudo certbot delete --cert-name kashifpackages.corelogix.dev // to delete the ce
 atlast
 sudo systemctl restart nginx
 sudo systemctl restart php8.3-fpm
+
+
+vendor/bin/phinx migrate
+vendor/bin/phinx seed:run
+
