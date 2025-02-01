@@ -335,21 +335,133 @@ class ProductController extends BaseController
 
 
     public function getRawProductData()
-    {
-        $this->tryCatch(function () {
-            if($_SERVER["REQUEST_METHOD"]="POST"){
-                // die;
+{
+    $this->tryCatch(function () {
+        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+            $createdQty=$_POST["createdQty"];
+            $newProId=$_POST["id"];
+            $newProduct=$this->productModel->getById($newProId);
+            $resultQty=$newProduct["quantity"]+$createdQty;
+            $data=['quantity' => $resultQty];
+
+                $this->productModel->updateByOrderPlaced($newProId,$data );
+                // Log the action
+                $this->auditLogModel->log(
+                    'products',
+                    $newProId,
+                    'update',
+                    [
+                        "quantity"=>$createdQty
+                    ],
+                    $data,
+                    $_SESSION['user_id']
+                );
+                $message="Added ".$createdQty ." ".$newProduct["qtyUnit"]."   during Production.";
+                // inventory Logs
+                $this->auditLogModel->createInventorylog(
+                    'products',
+                    $newProId,
+                    'update',
+                    $message,
+                    "Added on Production.",
+                    [
+                        "productName"=>$newProduct["productName"],
+                       "quantity"=> $newProduct["quantity"],
+                       "qtyUnit"=> $newProduct["qtyUnit"]
+                    ]
+                    ,
+                    [
+                        "productName"=>$newProduct["productName"],
+                        "quantity"=> $createdQty,
+                        "qtyUnit"=> $newProduct["qtyUnit"]
+                        
+                    ],
+                    $_SESSION['user_id']
+                );
+                // Get raw products related to the new product ID
+            $rawProducts = $this->productModel->getRawProduct_recipes($_POST["id"]);
+
+            foreach ($rawProducts as $rawProduct) { 
+                $rawReqQty=$rawProduct["quantity_required"];
+                $rawrawProductId=$rawProduct["rawProductId"];
+                $newProductId=$rawProduct["newProductId"];
+                $RawPreQty=$this->productModel->getById($rawrawProductId);
+                $newProduct=$this->productModel->getById($newProductId);
+
+                
+                $totalReq=$createdQty * $rawReqQty;
+                $remainingQty=$RawPreQty["quantity"]-$totalReq;
+                
+                
+                $data=['quantity' => $remainingQty];
+                $this->productModel->updateByOrderPlaced($rawrawProductId,$data);
+                // Log the action
+                $this->auditLogModel->log(
+                    'products',
+                    $rawrawProductId,
+                    'update',
+                    [
+                        "quantity"=>$totalReq
+                    ],
+                    $data,
+                    $_SESSION['user_id']
+                );
+                $message="Deducted ".$totalReq." ".$RawPreQty["qtyUnit"]."  for ".$newProduct["productName"]." during Production.";
+                // inventory Logs
+                $this->auditLogModel->createInventorylog(
+                    'products',
+                    $rawrawProductId,
+                    'update',
+                    $message,
+                    "Reduced on production.",
+                    [
+                        "productName"=>$RawPreQty["productName"],
+                       "quantity"=> $RawPreQty["quantity"],
+                       "qtyUnit"=> $RawPreQty["qtyUnit"]
+                    ]
+                    ,
+                    [
+                        "productName"=>$RawPreQty["productName"],
+                        "quantity"=> $remainingQty,
+                        "qtyUnit"=> $RawPreQty["qtyUnit"]
+                        
+                    ],
+                    $_SESSION['user_id']
+                );
+
             }
-            $newid = $_GET['id'] ?? null;
+            $_SESSION['success_message'] = 'Quantity production successfully execute';
+            $this->redirect('/products/view');
             
-            $rawProducts = $this->productModel->getRawProduct_recipes($newid);
-            
-            $jsonData = json_encode($rawProducts);
-            $newProduct=$this->productModel->getById($rawProducts[0]["newProductId"]);
-    
-            $this->view('products/executeProduction',["jsonData"=>$jsonData,"newProduct"=>$newProduct]);
-        });
-    }
+        }
+
+        $newid = $_GET['id'] ?? null;
+
+        // Get raw products related to the new product ID
+        $rawProducts = $this->productModel->getRawProduct_recipes($newid);
+
+        // Combine raw product data with available quantity
+        foreach ($rawProducts as &$rawProduct) { // Use & to modify the original array
+            $rawAvailQty = $this->productModel->getById($rawProduct["rawProductId"])["quantity"] ?? 0;
+            $rawPorductName = $this->productModel->getById($rawProduct["rawProductId"])["productName"];
+            $rawProduct["rawAvailQty"] = $rawAvailQty;  // Add the available quantity to the array
+            $rawProduct["rawPorductName"] = $rawPorductName;  // Add the available quantity to the array
+        }
+
+        // Convert the updated array to JSON
+        $jsonData = json_encode($rawProducts);
+        // Get new product details
+        $newProduct = $this->productModel->getById($rawProducts[0]["newProductId"]);
+
+        // Pass data to the view
+        $this->view('products/executeProduction', [
+            "jsonData" => $jsonData,
+            "newProduct" => $newProduct
+        ]);
+    });
+
+}
+
 
 
     public function delete($id)
