@@ -261,8 +261,6 @@ class SaleController extends BaseController
             $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
             $remBalance = intval($_POST['gross_amount']) - intval($credit);
             if($id["type"]=='updateOrder'){
-                 var_dump($id);
-                    die;
                  $data = [
                     'credit' => $credit,
                     'balance' => $remBalance,

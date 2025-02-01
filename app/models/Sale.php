@@ -75,49 +75,8 @@ class Sale extends BaseModel
      */
     public function create($data)
     {
-        // $data['invoiceNumber'] = $this->getLatestInvoiceNumber();
         return $this->GenericInsertMethod($this->table, $data);
     }
-
-    /**
-     * Update a sale.
-     *
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
-    // public function update($id, $data)
-    // {
-    //     $query = "
-    //         UPDATE $this->table SET 
-    //             delivery_date = ?, 
-    //             description = ?, 
-    //             gate_pass = ?,
-    //             credit = ?, 
-    //             balance = ?, 
-    //             orderStatus = ?, 
-    //             paymentStatus = ?, 
-    //             purchase_order = ?, 
-    //             order_date = ?, 
-    //             updated_by = ? 
-    //         WHERE orderId = ?
-    //     ";
-    //     $params = [
-    //         $data['delivery_date'],
-    //         $data['description'],
-    //         $data['gate_pass'],
-    //         $data['credit'],
-    //         $data['balance'],
-    //         $data['orderStatus'],
-    //         $data['paymentStatus'],
-    //         $data['purchase_order'],
-    //         $data['order_date'],
-    //         $data['updated_by'],
-    //         $id,
-    //     ];
-    //     $this->executeQuery($query, $params);
-    //     return true;
-    // }
 
     public function update($id, $data)
     {
@@ -262,28 +221,11 @@ class Sale extends BaseModel
      */
     public function updateQuotation($id, $data)
     {
-        $query = "
-            UPDATE quotations SET 
-                orderId = ?, 
-                quotationNumber = ?, 
-                quotationDate = ?, 
-                description = ?, 
-                totalAmount = ?, 
-                status = ?, 
-                updated_by = ? 
-            WHERE quotationId = ?
-        ";
-        $params = [
-            $data['orderId'],
-            $data['quotationNumber'],
-            $data['quotationDate'],
-            $data['description'],
-            $data['totalAmount'],
-            $data['status'],
-            $data['updated_by'],
-            $id,
-        ];
-        $this->executeQuery($query, $params);
+        $where = "quotationId  = :quotationId";
+        $params = ['quotationId' => $id];
+        
+        $this->GenericUpdateMthod("quotations", $data, $where, $params);
+
         return true;
     }
 
@@ -297,5 +239,76 @@ class Sale extends BaseModel
     {
         $this->executeQuery("DELETE FROM quotations WHERE quotationId = ?", [$id]);
         return true;
+    }
+
+
+
+    /**
+     * Create a new order item.
+     *
+     * @param array $data
+     * @return string
+     */
+    public function createQuotationItem($data)
+    {
+        return $this->GenericInsertMethod(' quotationitems', $data);
+    }
+
+    /**
+     * Get all order items.
+     *
+     * @return array
+     */
+    public function getAllQuotationItems()
+    {
+        return $this->GenericFetchAll("SELECT * FROM  quotationitems");
+    }
+
+    /**
+     * Get an order item by ID.
+     *
+     * @param int $id
+     * @return array|null
+     */
+    public function getQuotationItemById($id)
+    {
+        return $this->GenericFetchOne("SELECT * FROM  quotationitems WHERE quotationItemId = ?", [$id]);
+    }
+
+    /**
+     * Update an order item.
+     *
+     * @param int $id
+     * @param array $data
+     * @return bool
+     */
+    public function updateQuotationItem($id, $data)
+    {
+        $where = "quotationItemId = :quotationItemId";
+        $params = ['quotationItemId' => $id];
+
+        $this->GenericUpdateMthod("quotationitems", $data, $where, $params);
+
+        return true;
+    }
+
+    public function getQuotationItemsByQuotationId($quotationId )
+    {
+        return $this->GenericFetchAll("SELECT * FROM quotationitems WHERE quotationId = :quotationId ORDER BY quotationId  DESC", [':quotationId' => $quotationId]);
+    }
+    /**
+     * Delete an order item.
+     *
+     * @param int $id
+     * @return bool
+     */
+    public function deleteQuotationItem($id)
+    {
+        $this->executeQuery("DELETE FROM  quotationitems WHERE quotationItemId = ?", [$id]);
+        return true;
+    }
+    public function getQuotationItemsByQoutId($quotationItemId)
+    {
+        return $this->GenericFetchAll("SELECT * FROM  quotationitems WHERE quotationItemId = :quotationItemId ORDER BY quotationItemId  DESC", [':quotationItemId' => $quotationItemId]);
     }
 }

@@ -80,10 +80,10 @@
                                 <table class="data-table table mb-0 tbl-server-info">
                                     <thead class="bg-white text-uppercase">
                                         <tr class="ligth ligth-data">
-                                            <th>Product Id</th>
+                                            <th>Sr#</th>
                                             <th>Product Name</th>
-                                            <th>Privious Quantity</th>
-                                            <th>Add Quantity</th>
+                                            <th>Available Quantity</th>
+                                            <th>Quantity</th>
                                             <th>Sale Price</th>
                                             <th>Purchase Price</th>
                                             <th>Size</th>
@@ -133,13 +133,22 @@
     const form = document.querySelector('#orderForm'); // Get the form element
     const submitButton = form.querySelector('#submitBtn'); // Get the submit button
 
+    function updateSerialNumbers() {
+            document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
+                row.querySelector('.sr').textContent = index + 1; // Update SR number
+            });
+        }
     // Function to calculate total price
     function calculateTotalPrice() {
         let total = 0;
         document.querySelectorAll('#productTableBody tr').forEach(row => {
+            
             const quantity = row.querySelector('.quantity').value ? parseFloat(row.querySelector('.quantity').value) : 0;
             const purchase_price = row.querySelector('.purchase_price').value ? parseFloat(row.querySelector('.purchase_price').value) : 0;
-            const size = row.querySelector('.size').value ? parseFloat(row.querySelector('.size').value) : 1;
+            const initialsize = row.querySelector('.size').innerText;
+            const size=  (isNaN(initialsize)|| initialsize==0)?1: parseFloat(initialsize);
+            
+            
             const subTotal = quantity * purchase_price * size;
             row.querySelector('.subTotal').textContent = subTotal.toFixed(2);
             total += subTotal;
@@ -152,6 +161,8 @@
         if (this.value) {
             // Get selected product details
             const productId = this.value;
+            
+            
             const productName = this.options[this.selectedIndex].getAttribute('data-name');
             const quantity = this.options[this.selectedIndex].getAttribute('data-quantity');
             const productType = this.options[this.selectedIndex].getAttribute('data-productType');
@@ -161,7 +172,7 @@
             const totalQuantity = this.options[this.selectedIndex].getAttribute('data-quantity');
 
             // Check if the product is already in the table
-            const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.querySelector('td:nth-child(1)').textContent === productId);
+            const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.querySelector('.productId').value === productId);
             if (existingRow) {
                 alert('This product is already added.');
                 return;
@@ -170,7 +181,8 @@
             // Create a new row for the table
             const newRow = document.createElement('tr');
             newRow.innerHTML = `
-                <td>${productId}</td>
+                <input type="hidden" class="productId" value="${productId}"/>
+                <td class="sr"></td>
                 <td>${productName}</td>
                 <td>
                     <input readonly class="form-control" min="0" value="${quantity}">
@@ -184,7 +196,7 @@
                 <td>
                     <input type="number" class="form-control purchase_price" value="${purchase_price}" step="0.01" required>
                 </td>
-                <td>
+                <td class="size">
                     ${(!size || size==0) ? "-" : size}
                 </td>
                 <td class="subTotal">0</td>
@@ -204,7 +216,7 @@
 
             // Calculate total price
             calculateTotalPrice();
-
+            updateSerialNumbers();
             // Add event listeners for quantity, unit price, and size changes
             newRow.querySelector('.quantity').addEventListener('input', calculateTotalPrice);
             newRow.querySelector('.quantity').addEventListener('input',function(){
@@ -250,7 +262,7 @@
                 e.preventDefault();
                 newRow.remove();
                 calculateTotalPrice();
-
+                updateSerialNumbers();
                 // Hide table body and total price if no rows are left
                 if (tableBody.children.length === 0) {
                     tableBody.style.display = 'none';
@@ -268,7 +280,7 @@
         // Collect data from the table
         const products = [];
         document.querySelectorAll('#productTableBody tr').forEach(row => {
-            const productId = row.querySelector('td:nth-child(1)').textContent;
+            const productId = row.querySelector('.productId').value;
             const quantity = row.querySelector('.quantity').value;
             const purchase_price = row.querySelector('.purchase_price').value;
             const size = row.querySelector('.size').value;

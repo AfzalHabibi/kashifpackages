@@ -68,7 +68,8 @@ return [
     '/quotations/single/{id}' => 'quotations_single',
     '/quotations/update/{id}' => 'quotations_edit',
     '/quotations/delete/{id}' => 'quotations_delete',
-
+    '/quotations/detail/{id}' => 'quotations_detail',
+    '/quotations/print/{id}' => 'quotations_print',
     // Purchases routes
     '/purchases/view' => 'purchases_view',
     '/purchases/create' => 'purchases_create',

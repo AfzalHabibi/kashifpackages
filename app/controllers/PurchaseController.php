@@ -36,6 +36,7 @@ class PurchaseController extends BaseController
     public function store()
     {
         $this->tryCatch(function () {
+          
             // Validate input data
             $rules = [
                 'customer_id' => [
@@ -52,11 +53,10 @@ class PurchaseController extends BaseController
                 $this->view('purchases/create', ['customers' => $customers, 'products' => $products, 'errors' => $errors]);
                 return;
             }
-
-            // array(9) { ["customer_id"]=> string(2) "14" ["purchaseDate"]=> string(10) "2025-01-23" ["purchase_id"]=> string(2) "11" ["gate_pass"]=> string(2) "20" ["purchase_title"]=> string(35) "The Product Purchase from that user" ["description"]=> string(2) "12" ["product_id"]=> string(2) "38" ["quantity"]=> string(3) "200" ["products"]=> array(1) { [0]=> array(5) { ["productId"]=> string(2) "38" ["newquantity"]=> string(3) "200" ["purchase_price"]=> string(3) "100" ["size"]=> string(1) "1" ["subTotal"]=> string(8) "20000.00" } } }
-            $totalPurchasePrice = 0;
+            // array(9) { ["customer_id"]=> string(1) "2" ["purchaseDate"]=> string(10) "2025-01-31" ["purchase_id"]=> string(1) "1" ["gate_pass"]=> string(0) "" ["purchase_title"]=> string(0) "" ["description"]=> string(0) "" ["product_id"]=> string(1) "4" ["quantity"]=> string(2) "20" ["products"]=> array(1) { [0]=> array(5) { ["productId"]=> string(1) "4" ["newquantity"]=> string(2) "20" ["purchase_price"]=> string(2) "12" ["size"]=> string(9) "undefined" ["subTotal"]=> string(6) "240.00" } } }
+             $totalPurchasePrice = 0;
             $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
-
+            
             foreach ($_POST["products"] as $product) {
                 $totalPurchasePrice += $product["subTotal"];
                 // Update product quantity and purchase price
@@ -65,39 +65,7 @@ class PurchaseController extends BaseController
                 $addedQuantity = $product["newquantity"];
                 $updatedQuantity = $previousQty + $addedQuantity;
 
-                $data = [
-                    'quantity' => $updatedQuantity,
-                    'purchase_price' => $product['purchase_price'],
-                ];
-                $this->productModel->updateByPurchase($product["productId"], $data);
-
-                // Log the action
-                $newData = $this->productModel->getById($product["productId"]);
-                $this->auditLogModel->log(
-                    'products',
-                    $product["productId"],
-                    'update',
-                    $previousProduct,
-                    $newData,
-                    $_SESSION['user_id']
-                );  
-                $this->auditLogModel->createInventorylog(
-                    'products',
-                    $product["productId"],
-                    'update',
-                    "Quantity added in Purchase",
-                    [
-                        "productName"=>$previousProduct["productName"],
-                       "quantity"=> $previousProduct["quantity"]
-                    ]
-                    ,
-                    [
-                        "productName"=>$newData["productName"],
-                        "quantity"=> $newData["quantity"],
-                        
-                    ],
-                    $_SESSION['user_id']
-                );
+                
 
                 // Create purchase item
                 $data = [
@@ -119,6 +87,45 @@ class PurchaseController extends BaseController
                     'create',
                     null,
                     $data,
+                    $_SESSION['user_id']
+                );
+
+
+
+                $data = [
+                    'quantity' => $updatedQuantity,
+                ];
+                $this->productModel->updateByPurchase($product["productId"], $data);
+
+                // Log the action
+                $newData = $this->productModel->getById($product["productId"]);
+                $this->auditLogModel->log(
+                    'products',
+                    $product["productId"],
+                    'update',
+                    $previousProduct,
+                    $newData,
+                    $_SESSION['user_id']
+                );  
+                $massage="Added ".$addedQuantity." ".$newData["qtyUnit"]." from vendor ".$this->extUserModel->getById($_POST["customer_id"])["fullName"]."." ;
+                $this->auditLogModel->createInventorylog(
+                    'products',
+                    $product["productId"],
+                    'update',
+                    $massage,
+                    "Added in Purchase",
+                    [
+                        "productName"=>$previousProduct["productName"],
+                       "quantity"=> $previousProduct["quantity"],
+                       "qtyUnit"=> $previousProduct["qtyUnit"]
+                    ]
+                    ,
+                    [
+                        "productName"=>$newData["productName"],
+                        "quantity"=> $newData["quantity"],
+                        "qtyUnit"=> $newData["qtyUnit"],
+                        
+                    ],
                     $_SESSION['user_id']
                 );
                 
@@ -178,15 +185,6 @@ class PurchaseController extends BaseController
     public function update($id)
     {
         $this->tryCatch(function () use ($id) {
-            // Validate input data
-            $rules = [
-                'purchaseTitle' => [
-                    'required' => true,
-                    'message' => 'Purchase Title is required.',
-                ],
-            ];
-
-            $errors = $this->validate($rules, $_POST);
 
             if (!empty($errors)) {
                 $purchase = $this->purchaseModel->getById($id["id"]);

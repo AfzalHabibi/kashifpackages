@@ -173,19 +173,30 @@ class ProductController extends BaseController
                 $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'type' => $type,'allInventoryLogs'=>$getAllInventoryLogs]);
                 return;
             }
-            // Check if the ProductName already exists
-            if ($this->productModel->getByName($_POST['productName'])) {
-                $_SESSION['errors'] =['Product  already exists.'];
-                $errors['productName'] = 'Product  already exists.';
-                
-                $type = $_SESSION["edittype"];
-                $product = $this->productModel->getById($id["id"]);
-                $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
-                $selectedBrand = $this->brandModel->getById($product["brandId"]);
-                $brands = $this->brandModel->getAll();
-                $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'type' => $type,'allInventoryLogs'=>$getAllInventoryLogs]);
-                return;
+            $existingProduct = $this->productModel->getByName($_POST['productName']);
+            // Check if the ProductName already exists for a different product
+            if ($existingProduct) {
+                if ($existingProduct["productId"] != $id["id"]) { // Ensure it's not the same product being updated
+                    $_SESSION['errors'] = ['Product already exists.'];
+                    $errors['productName'] = 'Product already exists.';
+
+                    $type = $_SESSION["edittype"];
+                    $product = $this->productModel->getById($id["id"]);
+                    $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
+                    $selectedBrand = $this->brandModel->getById($product["brandId"]);
+                    $brands = $this->brandModel->getAll();
+                    
+                    $this->view('products/edit', [
+                        'product' => $product,
+                        'selectedBrand' => $selectedBrand,
+                        'brands' => $brands,
+                        'type' => $type,
+                        'allInventoryLogs' => $getAllInventoryLogs
+                    ]);
+                    return;
+                }
             }
+
 
             $product = $this->productModel->getById($id["id"]);
             $previusQty = $product["quantity"];

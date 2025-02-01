@@ -87,7 +87,8 @@ require_once __DIR__ . '/../layouts/header.php';
                                 <div class="form-group">
                                     <label>Remaining</label>
                                     <input type="number" disabled class="form-control" placeholder="Enter Payment Amount" value="<?= $purchase['balance'] ?>">
-                                    <input type="hidden" name="balance" value="<?= $purchase['balance'] ?>">
+                                    <input type="hidden" name="balance" id="remainingAmmount" value="<?= $purchase['balance'] ?>">
+                                    
                                     
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -96,8 +97,8 @@ require_once __DIR__ . '/../layouts/header.php';
                            
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Credit/Pay Reamining Amount</label>
-                                    <input type="number" name="newcredit" class="form-control" placeholder="Enter Payment Amount">
+                                    <label>Credit/Pay </label>
+                                    <input type="number" name="newcredit" id="credit" class="form-control" placeholder="Enter remaining Amount">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -129,6 +130,23 @@ require_once __DIR__ . '/../layouts/header.php';
     for (let i = 0; i < dateInputs.length; i++) {
         dateInputs[i].value = today;
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+    const remainingAmmount = parseInt(document.getElementById("remainingAmmount").getAttribute("value"), 10);
+
+    const credit = document.getElementById("credit");
+    credit.addEventListener('input', function () {
+
+        // Parse the value of the credit input as a number
+        let creditValue = credit.value ? parseInt(credit.value, 10) : 0; // Default to 0 if empty
+
+        // Ensure the entered credit does not exceed the remaining amount
+        if (creditValue > remainingAmmount) {
+            alert(`Your remaining amount is ${remainingAmmount}. You cannot enter a value greater than this.`);
+            credit.value = remainingAmmount; // Reset the input value to the max allowed
+        }
+    });
+});
 </script>
 <!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

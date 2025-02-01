@@ -126,7 +126,7 @@ class Product extends BaseModel
      */
     public function updateByPurchase($id, $data)
     {
-        $query = "UPDATE $this->table SET quantity = :quantity, purchase_price = :purchase_price WHERE productId = :id";
+        $query = "UPDATE $this->table SET quantity = :quantity WHERE productId = :id";
         $data[':id'] = $id;
         $this->executeQuery($query, $data);
         return true;

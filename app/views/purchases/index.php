@@ -74,16 +74,8 @@ $extUser = new ExtUser();
                     <table class="data-tables table mb-0 tbl-server-info">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
-                                <th class="hideOnPrint">
-                                    <div class="checkbox d-inline-block">
-                                        <input type="checkbox" class="checkbox-input" id="checkbox1">
-                                        <label for="checkbox1" class="mb-0"></label>
-                                    </div>
-                                </th>
-                                <th>Purchase Id</th>
-                                <!-- <th>Purchase Title</th> -->
-                                <th>Customer</th>
-                                <th class="hideOnPrint">Gate Pass Number</th>
+                                <th>Sr#</th>
+                                <th>Vendor</th>
                                 <th>Gross Amount</th>
                                 <th>Credit</th>
                                 <th>Balance</th>
@@ -94,20 +86,16 @@ $extUser = new ExtUser();
                             </tr>
                         </thead>
                         <tbody class="ligth-body">
-                            <?php foreach ($purchases as $purchase):
+                            <?php
+                            $sr=0;
+                             foreach ($purchases as $purchase):
                                 $created_by=$user->getById($purchase["created_by"])["userName"];
                                 $customer = $extUser->getById($purchase["customer_id"]);
+                                $sr+=1;
                             ?>
                                 <tr>
-                                    <td class="hideOnPrint">
-                                        <div class="checkbox d-inline-block">
-                                            <input type="checkbox" class="checkbox-input" id="checkbox2">
-                                            <label for="checkbox2" class="mb-0"></label>
-                                        </div>
-                                    </td>
-                                    <td><?= $purchase["purchase_id"] ?></td>
+                                    <td><?= $sr ?></td>
                                     <td><?= $customer ? $customer["fullName"] : "-" ?></td>
-                                    <td class="hideOnPrint"><?= $purchase["gate_pass"] ?></td>
                                     <td><?= $purchase["gross_amount"] ?></td>
                                     <td><?= $purchase["credit"] ?></td>
                                     <td><?= $purchase["balance"] ?></td>

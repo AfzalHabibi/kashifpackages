@@ -14,7 +14,7 @@ $type = trim($type);
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Product</a>
+                <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>All Products</a>
             </div>
         </div>
     </div>
@@ -326,6 +326,8 @@ checkboxes.forEach(checkbox => {
     checkbox.addEventListener('change', validateCheckboxes);
 });
 validateCheckboxes();
+if(document.getElementById('quantity')){
+    
 document.getElementById('quantity').addEventListener('input', function () {
     // console.log(this.value);
     
@@ -338,6 +340,7 @@ document.getElementById('quantity').addEventListener('input', function () {
         submitBtn.disabled = false; // Enable the submit button
     }
 });
+}
 });
 </script>
 

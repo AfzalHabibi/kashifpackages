@@ -64,6 +64,8 @@ return [
     '/quotations/update/{id}' => ['controller' => 'QuotationController', 'middleware' => ['auth'], 'method' => 'update'],
     '/quotations/delete/{id}' => ['controller' => 'QuotationController', 'middleware' => ['auth'], 'method' => 'delete'],
     '/quotations/detail/{id}' => ['controller' => 'QuotationController', 'middleware' => ['auth'], 'method' => 'detail'],
+    '/quotations/print/{id}' => ['controller' => 'QuotationController', 'middleware' => ['auth'], 'method' => 'print'],
+    
     // Purchases routes
     '/purchases/view' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'index'],
     '/purchases/create' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'create'],
