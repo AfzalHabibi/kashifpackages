@@ -68,9 +68,9 @@ class BrandController extends BaseController
                     'brands',
                     $rowId,
                     'create',
+                    $_SESSION['user_id'],
                     null,
-                    $data,
-                    $_SESSION['user_id']
+                    $data
                 );
                 $_SESSION['success_message'] = 'Product created successfully!';
                 unset($_SESSION['form_data']);
@@ -136,9 +136,9 @@ class BrandController extends BaseController
                 'brands',
                 $id["id"],
                 'update',
+                $_SESSION['user_id'],
                 $prevData,
                 $newData,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Brand updated successfully!';
@@ -159,9 +159,9 @@ class BrandController extends BaseController
                 'brands',
                 $id["id"],
                 'delete',
+                $_SESSION['user_id'],
                 $prevData,
                 null,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Brand deleted successfully!';

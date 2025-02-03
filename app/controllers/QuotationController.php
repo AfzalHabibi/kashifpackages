@@ -88,9 +88,9 @@ class QuotationController extends BaseController
                     'quotationitems',
                     $rowId,
                     'create',
+                    $_SESSION['user_id'],
                     null,
                     $data,
-                    $_SESSION['user_id']
                 );
                
             }
@@ -118,9 +118,9 @@ class QuotationController extends BaseController
                 'quotations',
                 $rowId,
                 'create',
+                $_SESSION['user_id'],
                 null,
                 $data,
-                $_SESSION['user_id']
             );
             $_SESSION['success_message'] = 'Sale created successfully!';
             $this->redirect('/quotations/view');
@@ -190,9 +190,9 @@ class QuotationController extends BaseController
                     'orders',
                     $id["id"],
                     'update',
+                    $_SESSION['user_id'],
                     $previousData,
                     $newData,
-                    $_SESSION['user_id']
                 );
     
                 $_SESSION['success_message'] = 'Quotation updated successfully!';
@@ -221,9 +221,9 @@ class QuotationController extends BaseController
                 'orders',
                 $id["id"],
                 'update',
+                $_SESSION['user_id'],
                 $previousData,
                 $newData,
-                $_SESSION['user_id']
             );
             $oldData=$this->extUserModel->getById($_POST["customerId"])["phone"];
             $data=[
@@ -234,9 +234,9 @@ class QuotationController extends BaseController
                 'external_users',
                 $_POST["customerId"],
                 'update',
+                $_SESSION['user_id'],
                 $oldData,
                 $data,
-                $_SESSION['user_id']
             );
             
             $_SESSION['success_message'] = 'Quotations updated successfully!';
@@ -289,9 +289,9 @@ class QuotationController extends BaseController
                 'quotations',
                 $id["id"],
                 'delete',
+                $_SESSION['user_id'],
                 $sale,
                 null,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Quotation deleted successfully!';

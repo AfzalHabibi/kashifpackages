@@ -15,7 +15,7 @@ class AuditLog extends BaseModel
      * @param int $createdBy User ID who performed the action.
      * @return bool True on success, false on failure.
      */
-    public function log($tableName, $rowId, $action, $prevData = null, $newData = null, $createdBy)
+    public function log($tableName, $rowId, $action, $createdBy, $prevData = null, $newData = null,)
     {
         $data = [
             'table_name' => $tableName,
@@ -102,7 +102,7 @@ class AuditLog extends BaseModel
     }
 
     // Inventory Logs
-    public function createInventorylog($tableName, $rowId, $action,$message,$description, $prevData = null, $newData = null, $createdBy)
+    public function createInventorylog($tableName, $rowId, $action,$message,$description,$createdBy, $prevData = null, $newData = null)
     {
         $data = [
             'table_name' => $tableName,

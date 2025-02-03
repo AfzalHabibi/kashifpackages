@@ -19,18 +19,18 @@ function loadSettingsFromDatabase() {
     $checkTable = $db->query("SHOW TABLES LIKE 'settings'");
     if ($checkTable->num_rows == 0) {
         // Table doesn't exist, set default values
-        define('PACKAGE_NAME', 'kashifpackages');
-        define('CURRENCY_SYMBOL', 'Rs');
-        define('INVOICE_NUMBER', 670);
-        define('COMPANY_ADDRESS', 'NA');
-        define('COMPANY_DETAIL', 'NA');
-        define('COMPANY_FULL_ADDRESS', 'NA');
-        define('COMPANY_PHONE1', 'NA');
-        define('COMPANY_PHONE2', 'NA');
-        define('COMPANY_EMAIL', 'NA');
-        define('COMPANY_GST', 'NA');
-        define('COMPANY_NTN', 'NA');
-        define('BASE_URL', 'http://kashifpackages.local');
+        defineConstant('PACKAGE_NAME', 'kashifpackages');
+        defineConstant('CURRENCY_SYMBOL', 'Rs');
+        defineConstant('INVOICE_NUMBER', 670);
+        defineConstant('COMPANY_ADDRESS', 'NA');
+        defineConstant('COMPANY_DETAIL', 'NA');
+        defineConstant('COMPANY_FULL_ADDRESS', 'NA');
+        defineConstant('COMPANY_PHONE1', 'NA');
+        defineConstant('COMPANY_PHONE2', 'NA');
+        defineConstant('COMPANY_EMAIL', 'NA');
+        defineConstant('COMPANY_GST', 'NA');
+        defineConstant('COMPANY_NTN', 'NA');
+        defineConstant('BASE_URL', 'http://kashifpackages.local');
         return;
     }
 
@@ -45,22 +45,30 @@ function loadSettingsFromDatabase() {
     }
 
     // Define constants based on the fetched settings
-    define('PACKAGE_NAME', $settings['package_name'] ?? 'kashifpackages');
-    define('CURRENCY_SYMBOL', $settings['currency_symbol'] ?? 'Rs');
-    define('INVOICE_NUMBER', $settings['invoice_start_number'] ?? 670);
-    define('COMPANY_ADDRESS', $settings['company_address'] ?? "NA");
-    define('COMPANY_DETAIL', $settings['company_detail'] ?? "NA");
-    define('COMPANY_FULL_ADDRESS', $settings['company_full_address'] ?? "NA");
-    define('COMPANY_PHONE1', $settings['company_phone1'] ?? "NA");
-    define('COMPANY_PHONE2', $settings['company_phone2'] ?? "NA");
-    define('COMPANY_EMAIL', $settings['company_email'] ?? "NA");
-    define('COMPANY_GST', $settings['company_gst'] ?? "NA");
-    define('COMPANY_NTN', $settings['company_ntn'] ?? "NA");
-    define('BASE_URL', $settings['site_url'] ?? 'http://kashifpackages.local');
+    defineConstant('PACKAGE_NAME', $settings['package_name'] ?? 'kashifpackages');
+    defineConstant('CURRENCY_SYMBOL', $settings['currency_symbol'] ?? 'Rs');
+    defineConstant('INVOICE_NUMBER', $settings['invoice_start_number'] ?? 670);
+    defineConstant('COMPANY_ADDRESS', $settings['company_address'] ?? "NA");
+    defineConstant('COMPANY_DETAIL', $settings['company_detail'] ?? "NA");
+    defineConstant('COMPANY_FULL_ADDRESS', $settings['company_full_address'] ?? "NA");
+    defineConstant('COMPANY_PHONE1', $settings['company_phone1'] ?? "NA");
+    defineConstant('COMPANY_PHONE2', $settings['company_phone2'] ?? "NA");
+    defineConstant('COMPANY_EMAIL', $settings['company_email'] ?? "NA");
+    defineConstant('COMPANY_GST', $settings['company_gst'] ?? "NA");
+    defineConstant('COMPANY_NTN', $settings['company_ntn'] ?? "NA");
+    defineConstant('BASE_URL', $settings['site_url'] ?? 'http://kashifpackages.local');
 
     // Close the database connection
     $db->close();
 }
 
+// Helper function to safely define constants
+function defineConstant($name, $value) {
+    if (!defined($name)) {
+        define($name, $value);
+    }
+}
+
 // Load the settings
 loadSettingsFromDatabase();
+?>

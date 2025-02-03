@@ -66,9 +66,9 @@ class ExtUserController extends BaseController
                 'external_users',
                 $rowId,
                 'create',
+                $_SESSION['user_id'],
                 null,
                 $data,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' created successfully!';
@@ -135,9 +135,9 @@ class ExtUserController extends BaseController
                 'external_users',
                 $id["id"],
                 'update',
+                $_SESSION['user_id'],
                 $this->extUserModel->getById($id["id"]),
                 $newData,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' updated successfully!';
@@ -156,9 +156,9 @@ class ExtUserController extends BaseController
                 'external_users',
                 $id["id"],
                 'delete',
+                $_SESSION['user_id'],
                 $ext_user,
                 null,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = $id["type"] . ' deleted successfully!';

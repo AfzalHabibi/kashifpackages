@@ -85,9 +85,9 @@ class PurchaseController extends BaseController
                     'purchaseitems',
                     $rowId,
                     'create',
+                    $_SESSION['user_id'],
                     null,
                     $data,
-                    $_SESSION['user_id']
                 );
 
 
@@ -103,9 +103,9 @@ class PurchaseController extends BaseController
                     'products',
                     $product["productId"],
                     'update',
+                    $_SESSION['user_id'],
                     $previousProduct,
                     $newData,
-                    $_SESSION['user_id']
                 );  
                 $massage="Added ".$addedQuantity." ".$newData["qtyUnit"]." from vendor ".$this->extUserModel->getById($_POST["customer_id"])["fullName"]."." ;
                 $this->auditLogModel->createInventorylog(
@@ -114,6 +114,7 @@ class PurchaseController extends BaseController
                     'update',
                     $massage,
                     "Added in Purchase",
+                    $_SESSION['user_id'],
                     [
                         "productName"=>$previousProduct["productName"],
                        "quantity"=> $previousProduct["quantity"],
@@ -126,7 +127,6 @@ class PurchaseController extends BaseController
                         "qtyUnit"=> $newData["qtyUnit"],
                         
                     ],
-                    $_SESSION['user_id']
                 );
                 
             }
@@ -153,9 +153,9 @@ class PurchaseController extends BaseController
                 'purchase',
                 $rowId,
                 'create',
+                $_SESSION['user_id'],
                 null,
                 $data,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Purchase created successfully!';
@@ -218,9 +218,9 @@ class PurchaseController extends BaseController
                 'purchase',
                 $id["id"],
                 'update',
+                $_SESSION['user_id'],
                 $this->purchaseModel->getById($id["id"]),
                 $newData,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Purchase updated successfully!';
@@ -239,9 +239,9 @@ class PurchaseController extends BaseController
                 'purchase',
                 $id["id"],
                 'delete',
+                $_SESSION['user_id'],
                 $purchase,
                 null,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Purchase deleted successfully!';

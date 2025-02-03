@@ -146,7 +146,9 @@ class BaseController
             error_log($e->getMessage());
 
             // Set an error message in the session for the view
-            $_SESSION['errors'] = $e->getMessage();
+            // $_SESSION['errors'] = $e->getMessage();
+            $_SESSION['errors'] = [$e->getMessage()]; // Wrap the message in an array
+
 
             // Handle the exception (redirect back or show a custom error page)
             $this->handleError($e->getMessage());

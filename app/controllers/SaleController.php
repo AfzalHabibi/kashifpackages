@@ -100,9 +100,9 @@ class SaleController extends BaseController
                     'orderitems',
                     $rowId,
                     'create',
+                    $_SESSION['user_id'],
                     null,
                     $data,
-                    $_SESSION['user_id']
                 );
 
                 $data=['quantity' => $remainingQty];
@@ -111,12 +111,12 @@ class SaleController extends BaseController
                 $this->auditLogModel->log(
                     'products',
                     $product["productId"],
+                    $_SESSION['user_id'],
                     'update',
                     [
                         "quantity"=>$prodcutQty
                     ],
                     $data,
-                    $_SESSION['user_id']
                 );
                 $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for ".$this->extUserModel->getById($_POST['customer_id'])["fullName"]." order.";
                 // inventory Logs
@@ -126,6 +126,7 @@ class SaleController extends BaseController
                     'update',
                     $message,
                     "Reduced on Sales.",
+                    $_SESSION['user_id'],
                     [
                         "productName"=>$previousProduct["productName"],
                        "quantity"=> $previousProduct["quantity"],
@@ -138,7 +139,6 @@ class SaleController extends BaseController
                         "qtyUnit"=> $previousProduct["qtyUnit"]
                         
                     ],
-                    $_SESSION['user_id']
                 );
                
             }
@@ -168,9 +168,9 @@ class SaleController extends BaseController
                 'orders',
                 $rowId,
                 'create',
+                $_SESSION['user_id'],
                 null,
                 $data,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Sale created successfully!';
@@ -278,9 +278,9 @@ class SaleController extends BaseController
                     'orders',
                     $id["id"],
                     'update',
+                    $_SESSION['user_id'],
                     $previousData,
                     $newData,
-                    $_SESSION['user_id']
                 );
     
                 $_SESSION['success_message'] = 'Sale updated successfully!';
@@ -310,9 +310,9 @@ class SaleController extends BaseController
                 'orders',
                 $id["id"],
                 'update',
+                $_SESSION['user_id'],
                 $previousData,
                 $newData,
-                $_SESSION['user_id']
             );
             $oldData=$this->extUserModel->getById($_POST["customerId"])["phone"];
             $data=[
@@ -323,9 +323,9 @@ class SaleController extends BaseController
                 'external_users',
                 $_POST["customerId"],
                 'update',
+                $_SESSION['user_id'],
                 $oldData,
                 $data,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Sale updated successfully!';
@@ -344,9 +344,9 @@ class SaleController extends BaseController
                 'orders',
                 $id["id"],
                 'delete',
+                $_SESSION['user_id'],
                 $sale,
                 null,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Sale deleted successfully!';

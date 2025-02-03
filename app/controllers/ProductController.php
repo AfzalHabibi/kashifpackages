@@ -100,9 +100,9 @@ class ProductController extends BaseController
                 'products',
                 $rowId,
                 'create',
+                $_SESSION['user_id'],
                 null,
                 $data,
-                $_SESSION['user_id']
             );
             $errors=[];
            unset($_SESSION['form_data']);
@@ -245,9 +245,9 @@ class ProductController extends BaseController
                 'products',
                 $id["id"],
                 'update',
+                $_SESSION['user_id'],
                 $product,
                 $newData,
-                $_SESSION['user_id']
             );
             $this->auditLogModel->createInventorylog(
                 'products',
@@ -255,6 +255,7 @@ class ProductController extends BaseController
                 'update',
                 $message,
                 $description,
+                $_SESSION['user_id'],
                 [
                     "productName"=>$product["productName"],
                    "quantity"=> $product["quantity"],
@@ -267,7 +268,6 @@ class ProductController extends BaseController
                     "qtyUnit"=> $newData["qtyUnit"],
                     
                 ],
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Product updated successfully!';
@@ -323,9 +323,9 @@ class ProductController extends BaseController
                 'product_recipes',
                 $rowId,
                 'create',
+                $_SESSION['user_id'],
                 null,
                 $data,
-                $_SESSION['user_id']
             );
             }
             $_SESSION['success_message'] = 'Product Recipie Generated successfully!';
@@ -350,11 +350,11 @@ class ProductController extends BaseController
                     'products',
                     $newProId,
                     'update',
+                    $_SESSION['user_id'],
                     [
                         "quantity"=>$createdQty
                     ],
                     $data,
-                    $_SESSION['user_id']
                 );
                 $message="Added ".$createdQty ." ".$newProduct["qtyUnit"]."   during Production.";
                 // inventory Logs
@@ -364,6 +364,7 @@ class ProductController extends BaseController
                     'update',
                     $message,
                     "Added on Production.",
+                    $_SESSION['user_id'],
                     [
                         "productName"=>$newProduct["productName"],
                        "quantity"=> $newProduct["quantity"],
@@ -376,7 +377,6 @@ class ProductController extends BaseController
                         "qtyUnit"=> $newProduct["qtyUnit"]
                         
                     ],
-                    $_SESSION['user_id']
                 );
                 // Get raw products related to the new product ID
             $rawProducts = $this->productModel->getRawProduct_recipes($_POST["id"]);
@@ -399,12 +399,12 @@ class ProductController extends BaseController
                 $this->auditLogModel->log(
                     'products',
                     $rawrawProductId,
+                    $_SESSION['user_id'],
                     'update',
                     [
                         "quantity"=>$totalReq
                     ],
                     $data,
-                    $_SESSION['user_id']
                 );
                 $message="Deducted ".$totalReq." ".$RawPreQty["qtyUnit"]."  for ".$newProduct["productName"]." during Production.";
                 // inventory Logs
@@ -414,6 +414,7 @@ class ProductController extends BaseController
                     'update',
                     $message,
                     "Reduced on production.",
+                    $_SESSION['user_id'],
                     [
                         "productName"=>$RawPreQty["productName"],
                        "quantity"=> $RawPreQty["quantity"],
@@ -426,7 +427,6 @@ class ProductController extends BaseController
                         "qtyUnit"=> $RawPreQty["qtyUnit"]
                         
                     ],
-                    $_SESSION['user_id']
                 );
 
             }
@@ -475,9 +475,9 @@ class ProductController extends BaseController
                 'products',
                 $id["id"],
                 'delete',
+                $_SESSION['user_id'],
                 $product,
                 null,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Product deleted successfully!';

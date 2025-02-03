@@ -67,9 +67,9 @@ class RoleController extends BaseController
                 'roles',
                 $rowId,
                 'create',
+                $_SESSION['user_id'],
                 null,
                 $data,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Role created successfully!';
@@ -126,9 +126,9 @@ class RoleController extends BaseController
                 'roles',
                 $id["id"],
                 'update',
+                $_SESSION['user_id'],
                 $this->roleModel->getById($id["id"]),
                 $newData,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Role updated successfully!';
@@ -147,9 +147,9 @@ class RoleController extends BaseController
                 'roles',
                 $id["id"],
                 'delete',
+                $_SESSION['user_id'],
                 $role,
                 null,
-                $_SESSION['user_id']
             );
 
             $_SESSION['success_message'] = 'Role deleted successfully!';

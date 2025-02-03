@@ -585,7 +585,7 @@ function allowAny(array $permissions)
                     <?php
                         unset($_SESSION["error_message"]);
                     } ?>
-                    <?php if (isset($_SESSION['errors'])): ?>
+                    <?php if (isset($_SESSION['errors']) && is_array($_SESSION['errors'])): ?>
                         <div class="alert col-md-6 text-white bg-danger" role="alert">
                             <ul class="mb-0">
                                 <?php foreach ($_SESSION['errors'] as $field => $error): ?>
