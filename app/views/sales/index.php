@@ -73,12 +73,12 @@ $extUser = new ExtUser();
 </style>
 <!-- header  -->
 <!-- main -->
-<div class="container-fluid card">
-    <div class="row card-header">
+<div class="container-fluid card p-3">
+    <div class="row">
         <div class="col-2">
             <h4 class="text-left"><?= empty($search) ? "Sales List" : $search ?></h4>
         </div>
-        <div class="col-10 d-flex flex-wrap mb-4" style="justify-content: flex-end;">
+        <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
             <div>
                 <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary mr-2">
                     <i class="las la-plus mr-2"></i>Add Sale
@@ -93,26 +93,23 @@ $extUser = new ExtUser();
         </div>
         <!-- Page end  -->
     </div>
+    <hr class="m-3">
     <div class="row">
         <div class="col-sm-12 hideOnPrint">
             <form action="<?= BASE_URL ?>/sales/view?type=search" method="POST" data-toggle="validator" id="orderForm">
-                <div class="row">
-                    <div class="col-md-1">
-                        <div class="form-group">
-                            <label>&nbsp;</label>
-                            <p>Search</p>
-                        </div>
+                <div class="row align-items-center"> <!-- Added align-items-center -->
+                    <div class="col-md-1 d-flex align-items-center">
+                        <h5>Search</h5>
                     </div>
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label>Order Date</label>
+                    <div class="col-md-3">
+                        <div class="form-group d-flex align-items-center mb-0"> <!-- Added d-flex and mb-0 -->
+                            <label class="mr-2 mb-0">Date:</label>
                             <input type="date" id="order_date" name="order_date" class="form-control">
-                            <div class="help-block with-errors"></div>
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label>Customer</label>
+                    <div class="col-md-3">
+                        <div class="form-group d-flex align-items-center mb-0">
+                            <label class="mr-2 mb-0">Customer:</label>
                             <select name="customer_id" id="customer_id" class="selectpicker form-control" data-style="py-0">
                                 <option value="" selected disabled>Select Customer</option>
                                 <?php foreach ($customers as $customer) { ?>
@@ -121,9 +118,9 @@ $extUser = new ExtUser();
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <div class="form-group">
-                            <label>Order Status</label>
+                    <div class="col-md-3">
+                        <div class="form-group d-flex align-items-center mb-0">
+                            <label class="mr-2 mb-0">Status:</label>
                             <select name="orderStatus" id="orderStatus" class="selectpicker form-control" data-style="py-0">
                                 <option value="">Select</option>
                                 <option value="delivered">Delivered</option>
@@ -134,12 +131,7 @@ $extUser = new ExtUser();
                         </div>
                     </div>
                     <div class="col-md-2">
-                        <div class="form-group">
-                            <label>&nbsp;</label>
-                            <div>
-                                <button type="submit" id="searchBtn" class="btn btn-primary mr-2 ">Search</button>
-                            </div>
-                        </div>
+                        <button type="submit" id="searchBtn" class="btn btn-primary">Search</button>
                     </div>
                 </div>
             </form>
@@ -155,7 +147,7 @@ $extUser = new ExtUser();
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($sales)): ?>
-                            <table class="data-tables table mb-0 tbl-server-info">
+                            <table class="data-ttables table mb-0 tbl-server-info">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Order Number</th>

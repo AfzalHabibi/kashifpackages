@@ -195,7 +195,7 @@
                     <td>${productName}</td>
                     <td>${totalQuantity}</td>
                     <td>
-                        <input maxlength="50" type="number" step="any" class="form-control quantity entrquantity"  required min="1" max="${totalQuantity}">
+                        <input maxlength="50" type="number" step="any" class="form-control quantity entrquantity"  required min="1" value="1">
                     </td>
                     <td>
                         <input maxlength="50" type="number" step="any" class="form-control sale_price entrsale_price"  value='${sale_price}' required min="1"">
