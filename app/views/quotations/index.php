@@ -133,6 +133,7 @@ $extUser = new ExtUser();
 <script>
     document.addEventListener("DOMContentLoaded", function() {
             const printBtn = document.getElementById("print-ladger");
+if(printBtn !=null){
             printBtn.addEventListener("click", function() {
                 
                 // Set the current date and time in the invoice
@@ -142,7 +143,9 @@ $extUser = new ExtUser();
 
                 // Print the invoice
                 window.print();
-            });
+            }); 
+}
+
         });
 </script>
 <!-- footer -->

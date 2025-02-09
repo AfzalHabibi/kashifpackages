@@ -215,6 +215,7 @@ $Brand = new Brand();
 <script>
     document.addEventListener("DOMContentLoaded", function() {
             const printBtn = document.getElementById("print-ladger");
+if(printBtn !=null){
             printBtn.addEventListener("click", function() {
                 
                 // Set the current date and time in the invoice
@@ -224,7 +225,9 @@ $Brand = new Brand();
 
                 // Print the invoice
                 window.print();
-            });
+            }); 
+}
+
     const addProductQtyButtons = document.querySelectorAll(".addProductQty");
     const modal = document.getElementById("addQty");
     const availQtyfeild = document.getElementById("availQty");
