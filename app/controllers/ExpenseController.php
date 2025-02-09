@@ -150,6 +150,8 @@ class ExpenseController extends BaseController
     }
     public function storeCategory($params)
     {
+        var_dump($_POST);
+        die;
             $rules = [
                 'amount' => [
                     'required' => true,

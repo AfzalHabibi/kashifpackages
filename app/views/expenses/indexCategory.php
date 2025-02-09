@@ -55,8 +55,9 @@ $user = new User();
     <?php if(allows("expensesCategory_create")){ ?> 
         <div class="col-lg-6">
             <div class="d-flex  flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/expensesCategory/create" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add Expense Category</a>
-            </div>
+                <a data-toggle="modal" data-target="#addExpense" class="btn btn-primary add-list" 
+                ><i class="las la-plus mr-3"></i>Add Expense Category</a>
+        </div>
         </div>
         <?php }?>
         <?php if (!empty($exCategories)){ ?>
@@ -125,6 +126,34 @@ $user = new User();
     </div>
     <!-- Page end  -->
 </div>
+
+
+<div class="modal fade bd-example-modal-lg" id="addExpense" tabindex="-1" role="dialog"  aria-hidden="true">
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Add Expense Category </h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+        <form  action="<?= BASE_URL?>/expensesCategory/store" method="post" data-toggle="validator">
+            <div class="row">
+                <div class="form-group col-12">
+                    <label>Expense Category Name </label>
+                    <input type="text" name="exCategoryName" class="form-control">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Add Category</button>
+            </div>
+        </form>
+        </div>
+    </div>
+</div>
+</div>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
             const printBtn = document.getElementById("print-ladger");
@@ -133,8 +162,6 @@ $user = new User();
                 // Set the current date and time in the invoice
                 const now = new Date();
                 const formattedDateTime = now.toLocaleString(); // Format: "MM/DD/YYYY, HH:MM:SS AM/PM"
-                // document.getElementById("invoiceDateTime").textContent = formattedDateTime;
-
                 // Print the invoice
                 window.print();
 
