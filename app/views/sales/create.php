@@ -87,7 +87,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect" class="selectpicker form-control" data-style="py-0" required>
+                                <select name="product_id" id="productSelect" class="selectpicker form-control" data-style="py-0">
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['productId'] ?>" data-name="<?= $product['productName'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
@@ -122,8 +122,9 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <div class="form-group total_price" style="display: flex; justify-content: end;">
-                                Total Price: <span id="totalPrice">0</span>
+                            <div class="form-group total_price" style="display: flex; justify-content: flex-end; align-items: center;">
+                                <h3 class="mr-2" id="totalPrice" style="font-weight: bold; color:rgb(0, 0, 0);">0</h3>
+                                <h5>Total</h5>
                             </div>
                         </div>
                         <button type="submit" id="submitBtn" class="btn btn-primary mr-2">Add Sale</button>
@@ -171,7 +172,7 @@
             // Calculate total price across all rows
             const total = Array.from(tableBody.querySelectorAll('.sub-total'))
                 .reduce((sum, cell) => sum + (parseFloat(cell.textContent) || 0), 0);
-            totalPriceSpan.textContent = total.toFixed(2);
+            totalPriceSpan.textContent = total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
             // Enable/disable submit button based on all rows being valid
             const allRowsValid = Array.from(tableBody.querySelectorAll('tr'))
@@ -188,6 +189,21 @@
 
             const selectedOption = this.options[this.selectedIndex];
             const productId = this.value;
+            
+            // Check for duplicate product using proper ID comparison
+            const existingRows = Array.from(tableBody.querySelectorAll('tr'));
+            const isDuplicate = existingRows.some(row => {
+                const rowProductId = row.querySelector('td:first-child').textContent;
+                return rowProductId === productId;
+            });
+
+            if (isDuplicate) {
+                alert('This product is already added to the sale.');
+                this.value = ''; // Reset select to default
+                $(this).selectpicker('refresh'); // Refresh bootstrap-select if using it
+                return;
+            }
+
             const productData = {
                 name: selectedOption.getAttribute('data-name'),
                 price: selectedOption.getAttribute('data-price'),
@@ -195,13 +211,6 @@
                 size: selectedOption.getAttribute('data-size'),
                 ply: selectedOption.getAttribute('data-ply')
             };
-
-            // Check for duplicate product
-            if (Array.from(tableBody.querySelectorAll('tr'))
-                .some(row => row.querySelector('td:first-child').textContent === productId)) {
-                alert('This product is already added.');
-                return;
-            }
 
             const newRow = document.createElement('tr');
             newRow.innerHTML = `
@@ -243,6 +252,10 @@
 
             updateSerialNumbers();
             updateRowCalculations(newRow);
+            
+            // Reset product select to default option
+            this.value = '';
+            $(this).selectpicker('refresh'); // If using bootstrap-select
         });
 
         // ... rest of your form submission code ...
