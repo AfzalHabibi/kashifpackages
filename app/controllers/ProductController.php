@@ -36,7 +36,7 @@ class ProductController extends BaseController
         // echo $_POST['sale_price'];
         // exit;   
         $this->tryCatch(function () {
-            $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
+            $purchase_able = isset($_POST["purchase_able"]) ? 1 : 0;
             $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
             $sale_price = 0;
             if(isset($_POST["sale_price"]) && $_POST["sale_price"] != "") {
@@ -241,16 +241,17 @@ class ProductController extends BaseController
 
 
             $product = $this->productModel->getById($id["id"]);
-            $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
+            $purchase_able = isset($_POST["purchase_able"]) ? 1 : 0;
             $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
-            
+            $sale_price = isset($_POST["sale_price"]) ? $_POST["sale_price"] : 0;
+            $purchase_price = isset($_POST["purchase_price"]) ? $_POST["purchase_price"] : 0;
             $size = (isset($_POST["size"]) && $_POST["size"] > 1) ? $_POST["size"] : 0;
                 $data = [
                     'productName' => $_POST['productName'],
                     'description' => $_POST['description'],
                     'qtyUnit' => !empty($_POST['qtyUnit']) ? $_POST['qtyUnit'] : null,
-                    'sale_price' => $_POST['sale_price'],
-                    'purchase_price' => $_POST['purchase_price'],
+                    'sale_price' => $sale_price,
+                    'purchase_price' => $purchase_price,
                     'brandId'=> !empty($_POST['brandId']) ? $_POST['brandId'] : null, 
                     'productType' => $_POST['productType'] ??"NA",
                     'ply' => $_POST['ply'],

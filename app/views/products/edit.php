@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/products/update/<?= $product["productId"] ?>" method="post" data-toggle="validator">
+                    <form action="<?= BASE_URL ?>/products/update/<?= $product["productId"] ?>" id="addProductForm" method="post" data-toggle="validator">
                     
                         <div class="row">
                             <div class="col-md-6">
@@ -53,14 +53,14 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Purchase Price</label>
-                                        <input maxlength="50" type="number" step="any" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price.">
+                                        <input maxlength="50" type="number" step="any" id="purchase_price" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price.">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div> 
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Sale Price</label>
-                                        <input maxlength="50" type="number" step="any" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price.">
+                                        <input maxlength="50" type="number" id="sale_price" step="any" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price.">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div> 
@@ -107,8 +107,8 @@
                                         <div class="form-group">
                                             
                                             <div class="custom-control custom-checkbox custom-control-inline">
-                                                <input maxlength="50" type="checkbox" name="purchse_able" <?=(isset($product["purchase_able"]) && $product["purchase_able"]==1)?"checked":"" ?> value="true" class="custom-control-input checkboxes" id="purchse_able">
-                                                <label class="custom-control-label" for="purchse_able">Purchase able</label>
+                                                <input maxlength="50" type="checkbox" name="purchase_able" <?=(isset($product["purchase_able"]) && $product["purchase_able"]==1)?"checked":"" ?> value="true" class="custom-control-input checkboxes" id="purchase_able">
+                                                <label class="custom-control-label" for="purchase_able">Purchase able</label>
                                             </div>
                                             <div class="custom-control custom-checkbox custom-control-inline">
                                                 <input maxlength="50" type="checkbox" name="sale_able" <?=(isset($product["sale_able"]) && $product["sale_able"]==1)?"checked":"" ?> value="true" class="custom-control-input checkboxes" id="sale_able">
@@ -124,7 +124,7 @@
                                     </div>
                                 </div>
                             </div>
-                        <button type="submit" id="submitBtn"   class="btn btn-primary mr-2">Update Product</button>
+                        <button type="button" onclick="submitForm(event)" id="submitBtn"   class="btn btn-primary mr-2">Update Product</button>
                     </form>
                 </div>
             </div>
@@ -207,7 +207,6 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
     </div>
 </div>
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
     var productType = document.getElementById('product-type');
     if (productType) { 
         productType.addEventListener('change', function() {
@@ -240,21 +239,45 @@ checkboxes.forEach(checkbox => {
 validateCheckboxes();
 if(document.getElementById('quantity')){
     
-document.getElementById('quantity').addEventListener('input', function () {
-    // console.log(this.value);
-    
-    if (this.value < 0) {
-        this.value = 1;
-    }
-    if (this.value == 0 || this.value == "") {
-        submitBtn.disabled = true; // Disable the submit button
-    } else {
-        submitBtn.disabled = false; // Enable the submit button
-    }
-});
+    document.getElementById('quantity').addEventListener('input', function () {
+        // console.log(this.value);
+        
+        if (this.value < 0) {
+            this.value = 1;
+        }
+        if (this.value == 0 || this.value == "") {
+            submitBtn.disabled = true; // Disable the submit button
+        } else {
+            submitBtn.disabled = false; // Enable the submit button
+        }
+    });
 }
-});
+
+
+function submitForm(evt){
+    const saleAbleCheckbox = document.getElementById('sale_able');
+    const purchaseAbleCheckbox = document.getElementById('purchase_able');
+    const salePrice = document.getElementById('sale_price');
+    const purchasePrice = document.getElementById('purchase_price');
+    let isValid = true;
+
+    if (saleAbleCheckbox.checked && (!salePrice.value || salePrice.value <= 0)) {
+        alert('Sale price is required when Sale able is checked');
+        isValid = false;
+    }
+
+    if (purchaseAbleCheckbox.checked && (!purchasePrice.value || purchasePrice.value <= 0)) {
+        alert('Purchase price is required when Purchase able is checked');
+        isValid = false;
+    }
+
+    if (isValid) {
+        
+        document.getElementById('addProductForm').submit();
+    }
+}
 </script>
+
 
 <!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

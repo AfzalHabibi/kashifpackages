@@ -1,7 +1,6 @@
 <!-- header  -->
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
 <?php title("Add Product"); ?>
-
 <!-- main -->
 <div class="container-fluid add-form-list">
         <div class="row">
@@ -102,7 +101,7 @@
                                         <label>Check one of them * </label>
                                         <div class="form-group">
                                             <div class="custom-control custom-checkbox custom-control-inline">
-                                                <input type="checkbox" id="purchase_able" name="purchse_able" value="true"  class="custom-control-input checkboxes">
+                                                <input type="checkbox" id="purchase_able" name="purchase_able" value="true"  class="custom-control-input checkboxes">
                                                 <label class="custom-control-label" for="purchase_able">Purchase able</label>
                                             </div>
                                             <div class="custom-control custom-checkbox custom-control-inline">
