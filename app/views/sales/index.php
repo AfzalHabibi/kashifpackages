@@ -63,31 +63,36 @@ $extUser = new ExtUser();
                 <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add Sale</a>
             </div>
         </div>
-        <div class="col-lg-6">
-            <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
+        <div class="col-lg-6 d-flex justify-content-end">
+            <div class="mr-2">
+                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary">All Sales</a>
+            </div>
+            <div class="ms-2">
                 <button id="print-ladger" class="btn btn-primary-dark add-list"><i class="ri-printer-line"></i>Print</button>
             </div>
+            
         </div>
         <div class="col-sm-12 hideOnPrint">
             <div class="card">
-                <div class="card-header d-flex justify-content-center">
-                    <div class="header-title text-center">
-                        <h4 class="card-title text-center">Search Sale</h4> 
-                    </div>
-                </div>
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/sales/view?type=search" method="POST" data-toggle="validator" id="orderForm">
                         <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-1">
                                 <div class="form-group">
-                                    <label>By Order Date</label>
+                                    <label>&nbsp;</label>
+                                    <p>Search</p>
+                                </div>
+                            </div>
+                        <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Order Date</label>
                                     <input type="date" id="order_date" name="order_date" class="form-control"  >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>By Customers</label>
+                                    <label>Customer</label>
                                     <select name="customer_id" id="customer_id" class="selectpicker form-control" data-style="py-0" >
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
@@ -96,9 +101,9 @@ $extUser = new ExtUser();
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>By Order Status </label>
+                                    <label>Order Status</label>
                                     <select name="orderStatus" id="orderStatus" class="selectpicker form-control" data-style="py-0">
                                         <option value="">Select</option>
                                         <option value="delivered">Delivered</option>
@@ -108,10 +113,17 @@ $extUser = new ExtUser();
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <div>
+                                        <button type="submit" id="searchBtn" class="btn btn-primary mr-2 ">Search</button>
+                                    </div>
+                                </div>
+                            </div>
                             
                         </div>
-                        <button type="submit" id="searchBtn" class="btn btn-primary mr-2">Search Sale</button>
-                        <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary">All Sales</a>
+                        
                     </form>
                 </div>
             </div>
@@ -267,6 +279,7 @@ $extUser = new ExtUser();
 <script>
     document.addEventListener("DOMContentLoaded", function() {
             const printBtn = document.getElementById("print-ladger");
+if(printBtn !=null){
             printBtn.addEventListener("click", function() {
                 
                 // Set the current date and time in the invoice
@@ -276,7 +289,9 @@ $extUser = new ExtUser();
 
                 // Print the invoice
                 window.print();
-            });
+            }); 
+}
+
 
 
             // Search button functionality start
