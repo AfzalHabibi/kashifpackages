@@ -210,32 +210,39 @@ class RoleController extends BaseController
     });
 }
 
-    public function getGroupedPermissions($permissions)
-    {
-        $groupedPermissions = [
-            'crud' => [],
-            'nonCrud' => [],
-        ];
+public function getGroupedPermissions($permissions)
+{
+    $groupedPermissions = [
+        'crud' => [],
+        'nonCrud' => [],
+    ];
 
-        foreach ($permissions as $permission) {
-            if (!is_string($permission['name'])) {
-                continue; // Skip invalid entries
-            }
-
-            if (preg_match('/^(\w+?)_(create|edit|delete|view)$/', $permission['name'], $matches)) {
-                $module = $matches[1];
-                $action = $matches[2];
-
-                if (!isset($groupedPermissions['crud'][$module])) {
-                    $groupedPermissions['crud'][$module] = [];
-                }
-
-                $groupedPermissions['crud'][$module][] = $action;
-            } else {
-                $groupedPermissions['nonCrud'][$permission['name']] = true;
-            }
+    foreach ($permissions as $permission) {
+        if (!isset($permission['name']) || !is_string($permission['name'])) {
+            continue; // Skip invalid entries
         }
 
-        return $groupedPermissions;
+        // Check if permission follows the CRUD pattern (module_action)
+        if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print)$/', $permission['name'], $matches)) {
+            $module = $matches[1];
+            $action = $matches[2];
+
+            if (!isset($groupedPermissions['crud'][$module])) {
+                $groupedPermissions['crud'][$module] = [];
+            }
+
+            // Prevent duplicate actions
+            if (!in_array($action, $groupedPermissions['crud'][$module])) {
+                $groupedPermissions['crud'][$module][] = $action;
+            }
+        } else {
+            // If permission doesn't match CRUD pattern, add it to nonCrud
+            $groupedPermissions['nonCrud'][$permission['name']] = true;
+        }
     }
+
+    return $groupedPermissions;
+}
+
+
 }
