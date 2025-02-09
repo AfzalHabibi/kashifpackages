@@ -82,8 +82,8 @@ $Brand = new Brand();
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>
                                         <th>Product Name</th>
-                                        <th>Product Price</th>
-                                        <th>Product Cost</th>
+                                        <th>Purchase Price</th>
+                                        <th>Sale Price</th>
                                         <th>Quantity</th>
                                         <th>Ply</th>
                                         <th>S/P able</th>
@@ -103,8 +103,8 @@ $Brand = new Brand();
                                         <tr>
                                             <td><?= $sr ?></td>
                                             <td><?= $product["productName"] ?></td>
-                                            <td><?= $product["sale_price"] ?></td>
                                             <td><?= $product["purchase_price"] ?></td>
+                                            <td><?= $product["sale_price"] ?></td>
                                             <td class="showOnPrint"> <span style="font-size: 14px;" class="showOnPrint <?= $product["quantity"]<=0?'badge badge-danger':'' ?>"><?= $product["quantity"] ?></span></td>
                                             <td><?= $product["ply"]?$product["ply"]: "-" ?></td>
                                             <td><?php 

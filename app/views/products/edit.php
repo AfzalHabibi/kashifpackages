@@ -52,15 +52,15 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Product Cost *</label>
-                                        <input maxlength="50" type="number" step="any" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price." required>
+                                        <label>Purchase Price</label>
+                                        <input maxlength="50" type="number" step="any" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price.">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div> 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Product Price *</label>
-                                        <input maxlength="50" type="number" step="any" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price." required>
+                                        <label>Sale Price</label>
+                                        <input maxlength="50" type="number" step="any" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price.">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div> 
@@ -69,7 +69,7 @@
                                         <label for="product-type">Product Type  </label>
                                         <select name="productType" id="product-type" class="selectpicker form-control" data-style="py-0" >
                                             <option value="" disabled selected> Select Product type</option>
-                                            <option value="sizeable" <?=$product["productType"]=="sizeable"?"selected":"" ?>>Size Able</option>
+                                            <option value="sizeable" <?=$product["productType"]=="sizeable"?"selected":"" ?>>Size able</option>
                                         </select>
                                     </div>
                                 </div>
@@ -105,13 +105,14 @@
                                     <div>
                                         <label>Check one of them </label>
                                         <div class="form-group">
-                                            <div class="custom-control custom-checkbox custom-control-inline">
-                                                <input maxlength="50" type="checkbox" name="sale_able" <?=(isset($product["sale_able"]) && $product["sale_able"]==1)?"checked":"" ?> value="true" class="custom-control-input checkboxes" id="sale_able">
-                                                <label class="custom-control-label"  for="sale_able">Sale able</label>
-                                            </div>
+                                            
                                             <div class="custom-control custom-checkbox custom-control-inline">
                                                 <input maxlength="50" type="checkbox" name="purchse_able" <?=(isset($product["purchase_able"]) && $product["purchase_able"]==1)?"checked":"" ?> value="true" class="custom-control-input checkboxes" id="purchse_able">
                                                 <label class="custom-control-label" for="purchse_able">Purchase able</label>
+                                            </div>
+                                            <div class="custom-control custom-checkbox custom-control-inline">
+                                                <input maxlength="50" type="checkbox" name="sale_able" <?=(isset($product["sale_able"]) && $product["sale_able"]==1)?"checked":"" ?> value="true" class="custom-control-input checkboxes" id="sale_able">
+                                                <label class="custom-control-label"  for="sale_able">Sale able</label>
                                             </div>
                                         </div>
                                     </div>

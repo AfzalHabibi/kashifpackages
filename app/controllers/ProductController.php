@@ -32,9 +32,21 @@ class ProductController extends BaseController
 
     public function store()
     {
+        //print_r($_POST);
+        // echo $_POST['sale_price'];
+        // exit;   
         $this->tryCatch(function () {
             $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
             $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
+            $sale_price = 0;
+            if(isset($_POST["sale_price"]) && $_POST["sale_price"] != "") {
+                $sale_price = $_POST["sale_price"];
+            }
+            $purchase_price = 0;
+            if(isset($_POST["purchase_price"]) && $_POST["purchase_price"] != "") {
+                $purchase_price = $_POST["purchase_price"];
+            }
+        
             $quantity = isset($_POST["quantity"]) ? $_POST["quantity"] : 0;
             $size = (isset($_POST["size"]) && !empty($_POST["size"])) ? $_POST["size"] : 0;
 
@@ -43,16 +55,6 @@ class ProductController extends BaseController
                 'productName' => [
                     'required' => true,
                     'message' => 'Product Name is required.',
-                ],
-                'sale_price' => [
-                    'required' => true,
-                    'message' => 'Sale Price is required.',
-                    'numeric' => true,
-                ],
-                'purchase_price' => [
-                    'required' => true,
-                    'message' => 'Purchase Price is required.',
-                    'numeric' => true,
                 ]
             ];
 
@@ -76,9 +78,9 @@ class ProductController extends BaseController
             $data = [
                 'productName' => $_POST['productName'],
                 'description' => $_POST['description'],
-                'sale_price' => $_POST['sale_price'],
+                'sale_price' => $sale_price,
                 'qtyUnit' => !empty($_POST['qtyUnit']) ? $_POST['qtyUnit'] : null,
-                'purchase_price' => $_POST['purchase_price'],
+                'purchase_price' =>  $purchase_price,
                 'quantity' => $quantity,
                 'brandId'=> !empty($_POST['brandId']) ? $_POST['brandId'] : null, 
                 'productType' => $_POST['productType']??"NA",
@@ -88,6 +90,8 @@ class ProductController extends BaseController
                 'size' => $size,
                 'created_by' => $_SESSION['user_id'],
             ];
+            // print_r($data);
+            // die();
             
             $rowId = $this->productModel->create($data);
            
