@@ -7,7 +7,7 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i> Sales List</a>
+                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i> New Sales</a>
             </div>
         </div>
         <div class="col-sm-12">
@@ -20,9 +20,9 @@
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/sales/store" method="POST" data-toggle="validator" id="orderForm">
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Customers *</label>
+                                    <label>Customer</label>
                                     <select name="customer_id" class="selectpicker form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
@@ -31,7 +31,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
                                     <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No">
@@ -39,21 +39,21 @@
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Purchase Order</label>
                                     <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control" placeholder="Enter Purchase Order No">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Delivery Date *</label>
                                     <input maxlength="50" type="date" name="delivery_date" class="form-control currentDate" placeholder="Delivery Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Order Date *</label>
                                     <input maxlength="50" type="date" name="order_date" class="form-control currentDate" placeholder="Order Date" required>
