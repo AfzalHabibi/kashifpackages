@@ -50,15 +50,15 @@
                                 </div> 
                                 <div class="col-md-6">                                    
                                     <div class="form-group">
-                                        <label disabled>Product Cost * </label>
-                                        <input type="number" maxlength="15" step="any" name="purchase_price" required class="form-control" placeholder="Enter Purchase Price">
+                                        <label disabled>Product Cost </label>
+                                        <input type="number" maxlength="15" step="any" id="purchase_price" name="purchase_price" required class="form-control" placeholder="Enter Purchase Price">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Product Price *</label>
-                                        <input type="number" maxlength="15" step="any" name="sale_price" class="form-control" placeholder="Enter Sale Price" data-errors="Please Enter Price." required>
+                                        <label>Product Price </label>
+                                        <input type="number" maxlength="15" step="any" id="sale_price" name="sale_price" class="form-control" placeholder="Enter Sale Price" data-errors="Please Enter Price." >
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div>
@@ -153,7 +153,11 @@ function validateCheckboxes() {
     submitButton.disabled = !isAtLeastOneChecked;
 }
 checkboxes.forEach(checkbox => {
-    checkbox.addEventListener('change', validateCheckboxes);
+    checkbox.addEventListener('change',function(){
+
+        validateCheckboxes
+
+    });
 });
 validateCheckboxes();
 </script>
