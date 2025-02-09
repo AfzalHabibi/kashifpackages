@@ -185,6 +185,7 @@
         }
 
         productSelect.addEventListener('change', function () {
+            console.log(this.value);
             if (!this.value) return;
 
             const selectedOption = this.options[this.selectedIndex];
@@ -193,8 +194,9 @@
             // Check for duplicate product using proper ID comparison
             const existingRows = Array.from(tableBody.querySelectorAll('tr'));
             const isDuplicate = existingRows.some(row => {
-                const rowProductId = row.querySelector('td:first-child').textContent;
-                return rowProductId === productId;
+                const rowProductId = row.id;
+                // console.log(rowProductId)
+                return rowProductId === "product-"+productId;
             });
 
             if (isDuplicate) {
@@ -213,6 +215,7 @@
             };
 
             const newRow = document.createElement('tr');
+            newRow.id = `product-${productId}`;
             newRow.innerHTML = `
                 <td></td>
                 <td>${productData.name}</td>
