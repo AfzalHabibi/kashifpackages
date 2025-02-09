@@ -54,7 +54,7 @@ class InitialDataSeeder extends AbstractSeed
 
         // Insert or update settings
         $settings = [
-            ['site_url', 'http://kashifpackages.local', 'general'],
+            ['site_url', 'https://kashifpackages.corelogix.dev', 'general'],
             ['currency_symbol', 'Rs', 'general'],
             ['package_name', 'kashifpackages', 'general'],
             ['company_address', '22 Km Lahore Jaranwala Rad Dhamkay Opp Hanif Flour Mill', 'general'],
