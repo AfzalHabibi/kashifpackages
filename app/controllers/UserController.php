@@ -87,7 +87,7 @@ class UserController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
 
             $_SESSION['success_message'] = 'User created successfully!';
@@ -183,8 +183,7 @@ class UserController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $this->userModel->getById($id["id"]),
-                $newData,
-            );
+                $newData);
 
             $_SESSION['success_message'] = 'User updated successfully!';
             $this->redirect('/users/view');
@@ -204,8 +203,7 @@ class UserController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $user,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'User deleted successfully!';
             $this->redirect('/users/view');

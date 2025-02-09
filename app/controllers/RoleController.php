@@ -69,7 +69,7 @@ class RoleController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
 
             $_SESSION['success_message'] = 'Role created successfully!';
@@ -128,8 +128,7 @@ class RoleController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $this->roleModel->getById($id["id"]),
-                $newData,
-            );
+                $newData);
 
             $_SESSION['success_message'] = 'Role updated successfully!';
             $this->redirect('/roles/view');
@@ -149,8 +148,7 @@ class RoleController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $role,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Role deleted successfully!';
             $this->redirect('/roles/view');

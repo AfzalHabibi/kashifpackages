@@ -98,7 +98,7 @@ class ProductController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
             $errors=[];
            unset($_SESSION['form_data']);
@@ -152,8 +152,7 @@ class ProductController extends BaseController
                     $qty="-".$quantity;
                 }
                 $data=[
-                    "quantity"=>$newQty,
-                ];
+                    "quantity"=>$newQty];
                 $description=$_POST["inventoryDesc"]?$_POST["inventoryDesc"]:"non";
                 $this->productModel->update($id["id"], $data);
 
@@ -166,15 +165,15 @@ class ProductController extends BaseController
                     [
                         "productName"=>$product["productName"],
                         "quantity"=>$product["quantity"],
-                        "qtyUnit"=>$product["qtyUnit"],
+                        "qtyUnit"=>$product["qtyUnit"]
                     ],
                     [
                         "productName"=>$newData["productName"],
                         "quantity"=>$newData["quantity"],
                         "qtyUnit"=>$newData["qtyUnit"],
                         "message"=>$message,
-                        "description"=>$description,
-                    ],
+                        "description"=>$description
+                    ]
                 );
                 $this->auditLogModel->createInventorylog(
                     $id["id"],
@@ -196,13 +195,11 @@ class ProductController extends BaseController
             if (isset($_POST['productName'])) {
                 $rules['productName'] = [
                     'required' => true,
-                    'message' => 'Product Name is required.',
-                ];
+                    'message' => 'Product Name is required.'];
                 $rules['sale_price'] = [
                     'required' => true,
                     'message' => 'Sale Price is required.',
-                    'numeric' => true,
-                ];
+                    'numeric' => true];
             }
 
             $errors = $this->validate($rules, $_POST);
@@ -256,8 +253,7 @@ class ProductController extends BaseController
                     'purchase_able' => $purchase_able,
                     'sale_able' => $sale_able,
                     'size' => $size,
-                    'updated_by' => $_SESSION['user_id'],
-                ];
+                    'updated_by' => $_SESSION['user_id']];
             
             // $description=$_POST["inventoryDesc"]?$_POST["inventoryDesc"]:"non";
             $this->productModel->update($id["id"], $data);
@@ -270,8 +266,7 @@ class ProductController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $product,
-                $newData,
-            );
+                $newData);
 
             $_SESSION['success_message'] = 'Product updated successfully!';
             $this->redirect('/products/view');
@@ -330,7 +325,7 @@ class ProductController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
             }
             $_SESSION['success_message'] = 'Product Recipie Generated successfully!';
@@ -370,8 +365,7 @@ class ProductController extends BaseController
                         "massage"=>$message,
                         "Description"=>"Added on Production.",
                     ]
-                    ,
-                );
+                    );
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
                     $newProId,
@@ -417,8 +411,7 @@ class ProductController extends BaseController
                         "qtyUnit"=>$RawPreQty["qtyUnit"],
                         "message"=>$message,
                         "Description"=>"Reduced on production.",
-                    ],
-                );
+                    ]);
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
                     $rawrawProductId,
@@ -477,8 +470,7 @@ class ProductController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $product,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Product deleted successfully!';
             $this->redirect('/products/view');

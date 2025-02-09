@@ -15,7 +15,7 @@ class AuditLog extends BaseModel
      * @param int $createdBy User ID who performed the action.
      * @return bool True on success, false on failure.
      */
-    public function log($tableName, $rowId, $action, $createdBy, $prevData = null, $newData = null,)
+    public function log($tableName, $rowId, $action, $createdBy, $prevData = null, $newData = null)
     {
         $data = [
             'table_name' => $tableName,

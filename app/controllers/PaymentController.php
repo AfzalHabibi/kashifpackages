@@ -67,8 +67,7 @@ class PaymentController extends BaseController
                     "status"=>$_POST["payment_status"],
                     "reference_number"=>$_POST["reference_number"],
                     "description"=>$_POST["description"],
-                    "created_by"=>$_SESSION['user_id'],
-                ];
+                    "created_by"=>$_SESSION['user_id']];
             
                 // Use tryCatch to handle database errors
                 $this->tryCatch(function () use ($data) {
@@ -129,8 +128,7 @@ class PaymentController extends BaseController
                     "status"=>$_POST["payment_status"],
                     "reference_number"=>$_POST["reference_number"],
                     "description"=>$_POST["description"],
-                    "created_by"=>$_SESSION['user_id'],
-                ];
+                    "created_by"=>$_SESSION['user_id']];
             
                 // Use tryCatch to handle database errors
                 $this->tryCatch(function () use ($data) {
@@ -190,8 +188,7 @@ class PaymentController extends BaseController
                     "status"=>$_POST["payment_status"],
                     "reference_number"=>$_POST["reference_number"],
                     "description"=>$_POST["description"],
-                    "created_by"=>$_SESSION['user_id'],
-                ];
+                    "created_by"=>$_SESSION['user_id']];
             
                 // Use tryCatch to handle database errors
                 $this->tryCatch(function () use ($data) {
@@ -296,8 +293,7 @@ class PaymentController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $prevData,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Payment deleted successfully!';
             $this->redirect('/payments/view');

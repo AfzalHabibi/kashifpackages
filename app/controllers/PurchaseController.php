@@ -77,7 +77,7 @@ class PurchaseController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
             // Create purchase item
             foreach ($products as $product) {
@@ -94,8 +94,7 @@ class PurchaseController extends BaseController
                     'quantity' => $addedQuantity,
                     'subTotal' => $product["subTotal"],
                     'p_desc' => $_POST['description'],
-                    'created_by' => $_SESSION['user_id'],
-                ];
+                    'created_by' => $_SESSION['user_id']];
 
                 $rowId =$this->purchaseModel->createPurchaseItem($data);
                 // Log the action
@@ -105,14 +104,13 @@ class PurchaseController extends BaseController
                     'create',
                     $_SESSION['user_id'],
                     null,
-                    $data,
+                    $data
                 );
 
 
 
                 $data = [
-                    'quantity' => $updatedQuantity,
-                ];
+                    'quantity' => $updatedQuantity];
                 $this->productModel->updateByPurchase($product["productId"], $data);
 
                 // Log the action
@@ -134,8 +132,7 @@ class PurchaseController extends BaseController
                         "qtyUnit"=>$previousProduct["qtyUnit"],
                         "massage"=>$massage,
                         "Description"=>"Added in Purchase",
-                    ],
-                );  
+                    ]);  
                 $this->auditLogModel->createInventorylog(
                     $product["productId"],
                     'update',
@@ -199,8 +196,7 @@ class PurchaseController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $this->purchaseModel->getById($id["id"]),
-                $newData,
-            );
+                $newData);
 
             $_SESSION['success_message'] = 'Purchase updated successfully!';
             $this->redirect('/purchases/view');
@@ -220,8 +216,7 @@ class PurchaseController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $purchase,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Purchase deleted successfully!';
             $this->redirect('/purchases/view');

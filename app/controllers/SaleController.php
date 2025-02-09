@@ -83,7 +83,7 @@ class SaleController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
             foreach ($quotationItems as $quotationItem) {
                 $enteredQty=$quotationItem["quantity"];
@@ -100,8 +100,7 @@ class SaleController extends BaseController
                     'quantity' => $enteredQty,
                     'subTotal' => $quotationItem["subTotal"],
                     'sale_price' => $quotationItem["sale_price"],
-                    'created_by' => $_SESSION['user_id'],
-                ];
+                    'created_by' => $_SESSION['user_id']];
                 $rowId=$this->saleModel->createOrderItem($data);
                 $this->auditLogModel->log(
                     'orderitems',
@@ -109,7 +108,7 @@ class SaleController extends BaseController
                     'create',
                     $_SESSION['user_id'],
                     null,
-                    $data,
+                    $data
                 );
 
                 $data=['quantity' => $remainingQty];
@@ -132,8 +131,7 @@ class SaleController extends BaseController
                         $previousProduct["qtyUnit"],
                         $message,
                         "Reduced on Sales.",
-                    ],
-                );
+                    ]);
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
                     $previousProduct["productId"],
@@ -208,7 +206,7 @@ class SaleController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
 
             
@@ -228,8 +226,7 @@ class SaleController extends BaseController
                     'subTotal' => $product["subTotal"],
                     'sale_price' => $product["sale_price"],
                     'p_desc' => $_POST['description'],
-                    'created_by' => $_SESSION['user_id'],
-                ];
+                    'created_by' => $_SESSION['user_id']];
                 $rowId=$this->saleModel->createOrderItem($data);
                 $this->auditLogModel->log(
                     'orderitems',
@@ -237,7 +234,7 @@ class SaleController extends BaseController
                     'create',
                     $_SESSION['user_id'],
                     null,
-                    $data,
+                    $data
                 );
 
                 $data=['quantity' => $remainingQty];
@@ -257,8 +254,7 @@ class SaleController extends BaseController
                         "productName"=>$previousProduct["productName"],
                         'quantity' => $remainingQty,
                         $previousProduct["qtyUnit"]
-                    ],
-                );
+                    ]);
                 $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for invoice number".$_POST['invoiceNumberDisplay']." and ".$this->extUserModel->getById($_POST['customer_id'])["fullName"]." order.";
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
@@ -369,8 +365,7 @@ class SaleController extends BaseController
                     'balance' => $remBalance,
                     'orderStatus' => $_POST['orderStatus'],
                     'paymentStatus' => $_POST['paymentStatus'],
-                    'updated_by' => $_SESSION['user_id'],
-                ];
+                    'updated_by' => $_SESSION['user_id']];
                 $previousData=$this->saleModel->getById($id["id"]);
 
                 $this->saleModel->update($id["id"], $data);
@@ -383,8 +378,7 @@ class SaleController extends BaseController
                     'update',
                     $_SESSION['user_id'],
                     $previousData,
-                    $newData,
-                );
+                    $newData);
     
                 $_SESSION['success_message'] = 'Sale updated successfully!';
                 $this->redirect('/sales/detail/'.$id["id"]);
@@ -415,8 +409,7 @@ class SaleController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $previousData,
-                $newData,
-            );
+                $newData);
 
             $_SESSION['success_message'] = 'Sale updated successfully!';
             $this->redirect('/sales/view');
@@ -436,8 +429,7 @@ class SaleController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $sale,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Sale deleted successfully!';
             $this->redirect('/sales/view');

@@ -138,8 +138,7 @@ class BrandController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $prevData,
-                $newData,
-            );
+                $newData);
 
             $_SESSION['success_message'] = 'Brand updated successfully!';
             unset($_SESSION['form_data']);
@@ -161,8 +160,7 @@ class BrandController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $prevData,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Brand deleted successfully!';
             $this->redirect('/brands/view');

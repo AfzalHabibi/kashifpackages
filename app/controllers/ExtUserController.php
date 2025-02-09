@@ -68,7 +68,7 @@ class ExtUserController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' created successfully!';
@@ -137,8 +137,7 @@ class ExtUserController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $this->extUserModel->getById($id["id"]),
-                $newData,
-            );
+                $newData);
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' updated successfully!';
             $this->redirect('/customers/view?type=' . $_POST['usertype']);
@@ -158,8 +157,7 @@ class ExtUserController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $ext_user,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = $id["type"] . ' deleted successfully!';
             $this->redirect('/customers/view?type=' . $id["type"]);

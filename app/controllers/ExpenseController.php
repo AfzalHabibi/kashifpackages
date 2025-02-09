@@ -127,8 +127,7 @@ class ExpenseController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $prevData,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Expense deleted successfully!';
             $this->redirect('/expenses/view');
@@ -259,8 +258,7 @@ class ExpenseController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $prevData,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Expense deleted successfully!';
             $this->redirect('/expenses/view');

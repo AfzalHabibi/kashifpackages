@@ -94,7 +94,7 @@ class QuotationController extends BaseController
                 'create',
                 $_SESSION['user_id'],
                 null,
-                $data,
+                $data
             );
 
             foreach ($products as $product) {
@@ -108,8 +108,7 @@ class QuotationController extends BaseController
                     'subTotal' => $product["subTotal"],
                     'sale_price' => $product["sale_price"],
                     'p_desc' => $_POST['description'],
-                    'created_by' => $_SESSION['user_id'],
-                ];
+                    'created_by' => $_SESSION['user_id']];
                 $rowId=$this->saleModel->createQuotationItem($data);
                 $this->auditLogModel->log(
                     'quotationitems',
@@ -117,7 +116,7 @@ class QuotationController extends BaseController
                     'create',
                     $_SESSION['user_id'],
                     null,
-                    $data,
+                    $data
                 );
                
             }
@@ -177,8 +176,7 @@ class QuotationController extends BaseController
                     'credit' => $credit,
                     'balance' => $remBalance,
                     'quotationStatus' => $_POST['quotationStatus'],
-                    'updated_by' => $_SESSION['user_id'],
-                ];
+                    'updated_by' => $_SESSION['user_id']];
                 $previousData=$this->saleModel->getQuotationById($id["id"]);
 
                 $this->saleModel->updateQuotation($id["id"], $data);
@@ -191,8 +189,7 @@ class QuotationController extends BaseController
                     'update',
                     $_SESSION['user_id'],
                     $previousData,
-                    $newData,
-                );
+                    $newData);
     
                 $_SESSION['success_message'] = 'Quotation updated successfully!';
                 $this->redirect('/quotations/detail/'.$id["id"]);
@@ -222,8 +219,7 @@ class QuotationController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $previousData,
-                $newData,
-            );
+                $newData);
             
             $_SESSION['success_message'] = 'Quotations updated successfully!';
             $this->redirect('/quotations/view');
@@ -277,8 +273,7 @@ class QuotationController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $sale,
-                null,
-            );
+                null);
 
             $_SESSION['success_message'] = 'Quotation deleted successfully!';
             $this->redirect('/quotations/view');
