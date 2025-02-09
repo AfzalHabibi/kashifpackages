@@ -8,7 +8,7 @@ class CreatePermissionsTable extends AbstractMigration
     {
         $table = $this->table('permissions', ['id' => false, 'primary_key' => ['id']]);
         $table->addColumn('id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
-              ->addColumn('name', 'string', ['limit' => 50, 'null' => true])
+              ->addColumn('name', 'string', ['limit' => 100, 'null' => true])
               ->addIndex(['id'], ['unique' => true])
               ->create();
     }

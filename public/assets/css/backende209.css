@@ -10408,6 +10408,8 @@ body.tab-horizontal .iq-footer {
 
 .iq-card-body.banner-box {
   padding-bottom: 0; }
+  .iq-sidebar-logo2 {
+    display: none !important; }
 
 @media (min-width: 1300px) {
   body.sidebar-main .iq-footer {
@@ -10437,10 +10439,13 @@ body.tab-horizontal .iq-footer {
   clear: both; }
 
 @media (min-width: 1300px) {
+  
   .iq-menu-horizontal .iq-sidebar-menu li .iq-submenu.iq-submenu-data {
     position: static; }
   .iq-menu-horizontal .iq-sidebar-menu .iq-sidebar-logo {
     display: none !important; }
+    .iq-sidebar-logo2 {
+      display: flex !important; }
   .iq-menu-horizontal .iq-sidebar-menu .iq-menu li:first-child a {
     padding-left: 0px; }
   .iq-menu-horizontal .iq-sidebar-menu .iq-menu li a:hover {

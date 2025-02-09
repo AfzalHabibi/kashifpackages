@@ -14,6 +14,37 @@ class Sale extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM $this->table");
     }
 
+    public function searchSales($params)
+{
+    // Ensure at least one parameter is provided
+    if (empty($params['order_date']) && empty($params['customer_id']) && empty($params['orderStatus'])) {
+        return []; // Return empty result if all fields are missing
+    }
+
+    // Base query
+    $query = "SELECT * FROM $this->table WHERE 1=1";
+    $queryParams = [];
+
+    // Append conditions dynamically using LIKE
+    if (!empty($params['order_date'])) {
+        $query .= " AND order_date LIKE :order_date";
+        $queryParams[':order_date'] = "%" . $params['order_date'] . "%";
+    }
+
+    if (!empty($params['customer_id'])) {
+        $query .= " AND customer_id LIKE :customer_id";
+        $queryParams[':customer_id'] = "%" . $params['customer_id'] . "%";
+    }
+
+    if (!empty($params['orderStatus'])) {
+        $query .= " AND orderStatus LIKE :orderStatus";
+        $queryParams[':orderStatus'] = "%" . $params['orderStatus'] . "%";
+    }
+
+    // Execute the query
+    return $this->GenericFetchAll($query, $queryParams);
+}
+
     /**
      * Get the next order ID.
      *
@@ -22,6 +53,7 @@ class Sale extends BaseModel
     public function getNextOrderId()
     {
         $tableStatus = $this->GenericFetchOne("SHOW TABLE STATUS LIKE '$this->table'");
+        
         return $tableStatus['Auto_increment'];
     }
     /**
@@ -66,7 +98,15 @@ class Sale extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE orderId = ?", [$id]);
     }
-
+    public function getOrdersByDateMonthWise($month=null)
+    {
+        if ($month === null) {
+            $month = date('n'); // 'n' returns the current month without leading zeros (1-12)
+        }
+    
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE MONTH(order_date)= ?", [$month]);
+    }
+    
     /**
      * Create a new sale.
      *

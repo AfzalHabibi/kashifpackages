@@ -7,11 +7,13 @@
 <!-- main -->
 <div class="container-fluid add-form-list">
         <div class="row">
+        <?php if(allows("brands_view")){ ?>
             <div class="col-lg-12">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/brands/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Brand</a>
+                    <a href="<?= BASE_URL?>/brands/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Brands List</a>
                 </div>
             </div>
+            <?php } ?>    
         </div>
         <div class="row">
             <div class="col-sm-12">
@@ -34,12 +36,6 @@
                                         <?php } ?>
                                     </div>
                                 </div>   
-                                <!-- <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Image</label>
-                                        <input type="file" class="form-control image-file" name="pic" accept="image/*">
-                                    </div>
-                                </div> -->
                             </div>                            
                             <button type="submit" class="btn btn-primary mr-2">Edit Brand</button>
                         </form>

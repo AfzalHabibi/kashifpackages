@@ -1,13 +1,13 @@
 <!-- header -->
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
 <!-- main -->
-<?php title("Add Quotations"); ?>
+<?php title("Add Quotation"); ?>
 
 <div class="container-fluid add-form-list">
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/quotations/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>All Quotations</a>
+                <a href="<?= BASE_URL ?>/quotations/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Quotations List</a>
             </div>
         </div>
         <div class="col-sm-12">
@@ -34,22 +34,22 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Quotation Number</label>
-                                    <input type="number" name="quotation_number" class="form-control" placeholder="Enter Quotation No">
-                                    <input type="hidden" name="nextquotationId" value="<?=$nextquotationId?>">
+                                    <input maxlength="50" type="number" step="any" name="quotation_number" class="form-control" placeholder="Enter Quotation No">
+                                    <input maxlength="50" type="hidden" name="nextquotationId" value="<?=$nextquotationId?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Quotation Date *</label>
-                                    <input type="date" name="quotation_date" class="form-control currentDate" placeholder="Quotation Date" required>
+                                    <input maxlength="50" type="date" name="quotation_date" class="form-control currentDate" placeholder="Quotation Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Valid Until *</label>
-                                    <input type="date" name="valid_until" class="form-control currentDate" placeholder="Valid Until" required>
+                                    <input maxlength="50" type="date" name="valid_until" class="form-control currentDate" placeholder="Valid Until" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -186,10 +186,10 @@
                     <td>${productName}</td>
                     <td>${totalQuantity}</td>
                     <td>
-                        <input type="number" class="form-control quantity entrquantity"  required value="1" min="1" max="${totalQuantity}">
+                        <input maxlength="50" type="number" step="any" class="form-control quantity entrquantity"  required  min="1" max="${totalQuantity}">
                     </td>
                     <td>
-                        <input type="number" class="form-control sale_price entrsale_price"  value='${sale_price}' required min="1"">
+                        <input maxlength="50" type="number" step="any" class="form-control sale_price entrsale_price"  value='${sale_price}' required min="1"">
                     </td>
                     <td>${initialsize==0?"-":initialsize}</td>
                     <td>${ply || "-"}</td>
@@ -212,6 +212,10 @@
                 calculateTotalPrice();
                 updateSerialNumbers();
                 // Add event listener for quantity change
+                if(newRow.querySelector('.quantity').value==0 || newRow.querySelector('.quantity').value==""){
+                    submitBtn.disabled = true;
+                }
+                    
                 newRow.querySelector('.quantity').addEventListener('input', function () {
                     if (this.value < 0) {
                         this.value = 1;
@@ -279,7 +283,7 @@
                 const productId = row.querySelector('td:nth-child(1)').textContent;
                 const quantity = row.querySelector('.quantity').value;
                 const sale_price = row.querySelector('.entrsale_price').value;
-                
+                const total_price= document.getElementById("totalPrice").innerText;
                 
                 const size = row.querySelector('td:nth-child(5)').textContent || 1;
                 const subTotal = row.querySelector('.sub-total').textContent;
@@ -289,7 +293,8 @@
                     quantity: quantity,
                     sale_price: sale_price,
                     size: size,
-                    subTotal: subTotal
+                    subTotal: subTotal,
+                    total_price: total_price
                 });
             });
 

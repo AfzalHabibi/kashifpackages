@@ -31,18 +31,18 @@ class HomeController extends BaseController
     public function stock()
     {
         $this->tryCatch(function () {
-            $this->view('others/stock');
+            $this->view('others/stocks');
         });
     }
 
     public function report()
     {
         $this->tryCatch(function () {
-            $this->view('others/report');
+            $this->view('others/reports');
         });
     }
 
-    public function showLogs()
+    public function activity_logs()
     {
         
         $this->tryCatch(function () {
@@ -54,35 +54,23 @@ class HomeController extends BaseController
 {
 
     $this->tryCatch(function () {
-        // Fetch logs for orders, products, and purchases
-        $orderLogs = $this->auditLogModel->getLogsByTable('orders');
-        $orderitemsLogs = $this->auditLogModel->getLogsByTable('orderitems');
-        $purchaseitemsLogs = $this->auditLogModel->getLogsByTable('purchaseitems');
-        $purchaseLogs = $this->auditLogModel->getLogsByTable('purchase');
-
-        // Combine all logs into a  single array
-        $inventoryLogs = array_merge($orderLogs, $orderitemsLogs,$purchaseitemsLogs, $purchaseLogs);
-
-        // Sort logs by created_at timestamp (most recent first)
-        usort($inventoryLogs, function ($a, $b) {
-            return strtotime($b['created_at']) - strtotime($a['created_at']);
-        });
-        // Pass logs to the view
-        $this->view('inventory/logs', ['logs' => $inventoryLogs]);
+        
+        $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
+        $this->view('others/inventory_logs', ['allInventoryLogs' => $getAllInventoryLogs]);
     });
 }
 
-    public function challanDetail()
+    public function challan_detail()
     {
         $this->tryCatch(function () {
-            $this->view('others/challanDetail');
+            $this->view('others/challan_detail');
         });
     }
 
-    public function deliveryDetail()
+    public function delivery_detail()
     {
         $this->tryCatch(function () {
-            $this->view('others/deliveryDetail');
+            $this->view('others/delivery_detail');
         });
     }
 

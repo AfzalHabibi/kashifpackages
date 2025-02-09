@@ -3,13 +3,13 @@
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'kashifpackages');
 define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_PASS', 'brk@1234');
 
 // Function to load settings from the database
 function loadSettingsFromDatabase() {
     // Connect to the database
     $db = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-
+    
     // Check connection
     if ($db->connect_error) {
         die("Connection failed: " . $db->connect_error);
@@ -20,7 +20,7 @@ function loadSettingsFromDatabase() {
     if ($checkTable->num_rows == 0) {
         // Table doesn't exist, set default values
         defineConstant('PACKAGE_NAME', 'kashifpackages');
-        defineConstant('CURRENCY_SYMBOL', 'Rs');
+        defineConstant('CURRENCY_SYMBOL1', 'Rs');
         defineConstant('INVOICE_NUMBER', 670);
         defineConstant('COMPANY_ADDRESS', 'NA');
         defineConstant('COMPANY_DETAIL', 'NA');
@@ -43,10 +43,10 @@ function loadSettingsFromDatabase() {
             $settings[$row['var_name']] = $row['var_value'];
         }
     }
-
+    
     // Define constants based on the fetched settings
     defineConstant('PACKAGE_NAME', $settings['package_name'] ?? 'kashifpackages');
-    defineConstant('CURRENCY_SYMBOL', $settings['currency_symbol'] ?? 'Rs');
+    defineConstant('CURRENCY_SYMBOL1', $settings['currency_symbol'] ?? "Rs");
     defineConstant('INVOICE_NUMBER', $settings['invoice_start_number'] ?? 670);
     defineConstant('COMPANY_ADDRESS', $settings['company_address'] ?? "NA");
     defineConstant('COMPANY_DETAIL', $settings['company_detail'] ?? "NA");
@@ -57,7 +57,7 @@ function loadSettingsFromDatabase() {
     defineConstant('COMPANY_GST', $settings['company_gst'] ?? "NA");
     defineConstant('COMPANY_NTN', $settings['company_ntn'] ?? "NA");
     defineConstant('BASE_URL', $settings['site_url'] ?? 'http://kashifpackages.local');
-
+ 
     // Close the database connection
     $db->close();
 }

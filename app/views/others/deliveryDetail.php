@@ -6,7 +6,7 @@
 
 <!-- main -->
 <div class="container-fluid">
-    <h1> deliveryDetail detail</h1>
+    <h1> delivery_detail detail</h1>
 </div>
 
 

@@ -6,23 +6,26 @@
 <?php title("Add ".$usertype); ?>
 <!-- main -->
 <div class="container-fluid add-form-list">
+    <?php if(allows("customers_view")){ ?>
         <div class="row">
             <div class="col-lg-12">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/ext_users/view?type=<?= $usertype?>" class="btn btn-primary add-list " style="text-transform:capitalize" ><i class="las la-plus mr-3"></i><?= $usertype?></a>
+                    <a href="<?= BASE_URL?>/customers/view?type=<?= $usertype?>" class="btn btn-primary add-list " ><i class="las la-plus mr-3"></i><span style="text-transform: capitalize;"><?= $usertype?> List</span></a>
                 </div>
             </div>
+
         </div>
+        <?php }?>
         <div class="row">
             <div class="col-sm-12">
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <div class="header-title">
-                            <h4 class="card-title" style="text-transform:capitalize">Add <?= $usertype?></h4>
+                            <h4 class="card-title">Add <span style="text-transform: capitalize;"><?= $usertype?></span></h4>
                         </div>
                     </div>
                     <div class="card-body">
-                        <form action="<?= BASE_URL?>/ext_users/store" method="post" data-toggle="validator">
+                        <form action="<?= BASE_URL?>/customers/store" method="post" data-toggle="validator">
                             <div class="row">
                                 <div class="col-md-6">                      
                                     <div class="form-group">

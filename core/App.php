@@ -101,7 +101,7 @@ class App
     {
         // Define public routes
         $publicRoutes = ['/login', '/logout', '/authenticate', '/unauthorized', '/error_404'];
-
+        
         // Get the requested URL
         $requestedUrl = $this->getRequestedUrl();
         
@@ -123,10 +123,10 @@ class App
         }
         // Load the static permissions array
         $permissions = require_once __DIR__ . '/../config/permissions.php';
-        
+       
         // Get the permission name for the requested route
         $permissionName = $this->getPermissionNameForRoute($requestedUrl, $permissions);
-        
+       
        
         if ($permissionName) {
             
@@ -138,20 +138,19 @@ class App
             // }
 
             // Check if the user has the permission to access the route
-            
-            if (!Gate::allows($permissionName)) {
+            // if (!Gate::allows($permissionName)) {
                 
-                $allowedPermissions = $this->roleModel->getPermissionsByRoleId($_SESSION['role_id']);
-                if ($allowedPermissions) {
-                    echo "<script>
-                    alert('You are not allowed to this Route. Redirecting to Dashboard.');
-                    window.location.href = '$this->baseUrl/dashboard';
-                </script>";
-                    exit();
-                }
+                // $allowedPermissions = $this->roleModel->getPermissionsByRoleId($_SESSION['role_id']);
+                // if ($allowedPermissions) {
+                //     echo "<script>
+                //     alert('You are not allowed to this Route. Redirecting to Dashboard.');
+                //     window.location.href = '$this->baseUrl/dashboard';
+                // </script>";
+                //     exit();
+                // }
                 // header("Location: $this->baseUrl/unauthorized");
                 // exit();
-            }
+            // }
         }
     }
 

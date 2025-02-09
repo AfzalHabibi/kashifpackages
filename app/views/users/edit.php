@@ -7,7 +7,7 @@
 <div class="container-fluid add-form-list">
     <div class="col-lg-12">
         <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-            <a href="<?= BASE_URL?>/users/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Users</a>
+            <a href="<?= BASE_URL?>/users/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Users List</a>
         </div>
     </div>
     <div class="row">
@@ -15,7 +15,7 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between">
                     <div class="header-title">
-                        <h4 class="card-title">Update Users</h4>
+                        <h4 class="card-title">Update User</h4>
                     </div>
                 </div>
                 <div class="card-body">
@@ -24,7 +24,7 @@
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Name *</label>
-                                    <input type="text" name="userName" class="form-control" value="<?= $user["userName"]?>" placeholder="Enter User Name" required>
+                                    <input maxlength="50" type="text" name="userName" class="form-control" value="<?= $user["userName"]?>" placeholder="Enter User Name" required>
                                     <!-- Display error message for userName if it exists -->
                                     <?php if (isset($_SESSION["errors"]['userName'])): ?>
                                         <div class="help-block with-errors text-danger"><?= $_SESSION["errors"]['userName'] ?></div>
@@ -34,14 +34,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Email </label>
-                                    <input type="email" name="email" value="<?= $user["email"]?>"  class="form-control" placeholder="Enter Email">
+                                    <input maxlength="50" type="email" name="email" value="<?= $user["email"]?>"  class="form-control" placeholder="Enter Email">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>Old Password </label>
-                                    <input type="password" name="oldpassword" class="form-control" placeholder="Enter Old Password" >
+                                    <input maxlength="50" type="password" name="oldpassword" class="form-control" placeholder="Enter Old Password" >
                                     <div class="help-block with-errors"></div>
                                     <?php if (isset($_SESSION["errors"]['oldpassword'])): ?>
                                         <div class="help-block with-errors text-danger"><?= $_SESSION["errors"]['oldpassword'] ?></div>
@@ -52,14 +52,14 @@
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>New Password </label>
-                                    <input type="password" name="newpasword" class="form-control" placeholder="New Password" >
+                                    <input maxlength="50" type="password" name="newpasword" class="form-control" placeholder="New Password" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>Confirm New Password </label>
-                                    <input type="password" name="confirmPassword" class="form-control" placeholder="Confirm New Password" >
+                                    <input maxlength="50" type="password" name="confirmPassword" class="form-control" placeholder="Confirm New Password" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                                 <?php if (isset($_SESSION["errors"]['confirmPassword'])): ?>

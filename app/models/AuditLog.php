@@ -21,9 +21,9 @@ class AuditLog extends BaseModel
             'table_name' => $tableName,
             'row_id' => $rowId,
             'action' => $action,
+            'created_by' => $createdBy,
             'prev_data' => $prevData ? json_encode($prevData) : null,
             'new_data' => $newData ? json_encode($newData) : null,
-            'created_by' => $createdBy,
         ];
 
         // Use the GenericInsertMethod from BaseModel to insert the log
@@ -102,17 +102,16 @@ class AuditLog extends BaseModel
     }
 
     // Inventory Logs
-    public function createInventorylog($tableName, $rowId, $action,$message,$description,$createdBy, $prevData = null, $newData = null)
+    public function createInventorylog( $rowId, $action,$message,$description,$createdBy, $qty)
     {
         $data = [
-            'table_name' => $tableName,
             'row_id' => $rowId,
             'action' => $action,
-            'description' => $description,
             'message' => $message,
-            'prev_data' => $prevData ? json_encode($prevData) : null,
-            'new_data' => $newData ? json_encode($newData) : null,
+            'description' => $description,
             'created_by' => $createdBy,
+            'qty' => $qty,
+
         ];
         // Use the GenericInsertMethod from BaseModel to insert the log
         $this->GenericInsertMethod("inventory_logs", $data);
@@ -130,8 +129,9 @@ class AuditLog extends BaseModel
      * @param string $tableName Name of the table.
      * @return array Array of audit logs for the specified table.
      */
-    public function getInventoryLogsByTable($tableName)
+    public function getInventoryLogsByProductId($productId)
     {
-        return $this->GenericFetchAll("SELECT * FROM 'inventory_logs' WHERE table_name = :table_name ORDER BY created_at DESC", [':table_name' => $tableName]);
+        return $this->GenericFetchAll("SELECT * FROM `inventory_logs` WHERE row_id = :row_id ORDER BY created_at DESC", [':row_id' => $productId]);
     }
+
 }

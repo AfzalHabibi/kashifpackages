@@ -7,7 +7,7 @@ $user = new User();
 $extUser = new ExtUser();
 
 ?>
-<?php title("Orders"); ?>
+<?php title("Quotations"); ?>
 <style>
     #invoice{
         display: none;
@@ -68,50 +68,63 @@ $extUser = new ExtUser();
         </div>
         <?php } ?>
         <div class="col-lg-12">
-            <div class="table-responsive rounded mb-3">
-                <?php if (!empty($quotations)): ?>
-                    <table class="data-tables table mb-0 tbl-server-info">
-                        <thead class="bg-white text-uppercase">
-                            <tr class="ligth ligth-data">
-                                <th>Quotation Number</th>
-                                <th>Customer</th>
-                                <th>Gross Amount</th>
-                                <th>Credit</th>
-                                <th>Balance</th>
-                                <th>Quotation Status</th>
-                                <th class="ladger-action">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody class="ligth-body">
-                            <?php foreach ($quotations as $quotation):
-                                $customer = $extUser->getById($quotation["customer_id"]);
-                            ?>
-                                <tr>
-                                    <td><?= $quotation["quotationId"] ?></td>
-                                    <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
-                                    <td><?= $quotation["gross_amount"] ?></td>
-                                    <td><?= $quotation["credit"] ?></td>
-                                    <td><?= $quotation["balance"] ?></td>
-                                    <td><?= $quotation["quotationStatus"] ?></td>
-                                    <td>
-                                        <div class="d-flex align-items-center list-action">
-                                            
-                                            <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
-                                                href="<?= BASE_URL ?>/quotations/detail/<?= $quotation['quotationId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
-                                            <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Update"
-                                                href="<?= BASE_URL ?>/quotations/edit/<?= $quotation['quotationId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
-                                            <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                href="<?= BASE_URL ?>/quotations/delete/<?= $quotation['quotationId'] ?>"
-                                                onclick="return confirm('Are you sure you want to delete this quotation?')"><i class="ri-delete-bin-line mr-0"></i></a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                <?php else: ?>
-                    <h2>No quotations found.</h2>
-                <?php endif; ?>
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <div class="header-title text-center">  
+                        <h4 class="card-title text-center"><?= empty($search)? "Sales List": $search?></h4> 
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive rounded mb-3">
+                        <?php
+                        if (!empty($quotations)): ?>
+                            <table class="data-tables table mb-0 tbl-server-info">
+                                <thead class="bg-white text-uppercase">
+                                    <tr class="ligth ligth-data">
+                                        <th>Sr#</th>
+                                        <th>Customer</th>
+                                        <th>Grand Total</th>
+                                        <th>Quotation Status</th>
+                                        <th class="ladger-action">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="ligth-body">
+                                    <?php
+                                    $sr=0;
+                                    foreach ($quotations as $quotation):
+                                        $sr+=1;
+                                        $customer = $extUser->getById($quotation["customer_id"]);
+                                    ?>
+                                        <tr>
+                                            <td><?= $sr ?></td>
+                                            <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
+                                            <td><?= $quotation["gross_amount"] ?></td>
+                                            <td><?= $quotation["quotationStatus"] ?></td>
+                                            <td>
+                                                <div class="d-flex align-items-center list-action">
+                                                    
+                                                <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Create Sale"
+                                                        href="<?= BASE_URL ?>/sales/store?quotationId=<?= $quotation['quotationId'] ?>"><i class="ri-money-dollar-circle-line mr-0"></i></a>
+                                                <?php if(allows("quotations_detail")){ ?>
+                                                    <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
+                                                        href="<?= BASE_URL ?>/quotations/detail/<?= $quotation['quotationId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                        <?php } ?>
+                                                        <?php if(allows("quotations_delete")){ ?>
+                                                    <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        href="<?= BASE_URL ?>/quotations/delete/<?= $quotation['quotationId'] ?>"
+                                                        onclick="return confirm('Are you sure you want to delete this quotation?')"><i class="ri-delete-bin-line mr-0"></i></a>
+                                                        <?php }?>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        <?php else: ?>
+                            <h5 class="text-center">No quotations found.</h5>
+                        <?php endif; ?>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

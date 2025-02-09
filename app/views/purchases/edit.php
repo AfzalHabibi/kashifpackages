@@ -9,7 +9,7 @@ require_once __DIR__ . '/../layouts/header.php';
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>All Purchases</a>
+                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Purchases List</a>
             </div>
         </div>
         <div class="col-sm-12">
@@ -25,35 +25,28 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Vendor Name</label>
-                                    <input readonly class="form-control" value="<?= $customer['fullName'] ?>">
-                                    <div class="help-block with-errors"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label>Vendor Number</label>
-                                    <input readonly class="form-control" value="<?= $customer['phone'] ?>">
+                                    <input maxlength="50" readonly class="form-control" value="<?= $customer['fullName'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
-                                    <input type="number" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
+                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Title</label>
-                                    <input type="text" name="purchaseTitle" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
+                                    <input maxlength="50" type="text" name="purchaseTitle" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Date</label>
-                                    <input type="date" name="purchaseDate" class="form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
+                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -65,41 +58,6 @@ require_once __DIR__ . '/../layouts/header.php';
                                         <option value="completed" <?= $purchase['purchaseStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
                                         <option value="canceled" <?= $purchase['purchaseStatus'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
                                     </select>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label>Total Amount</label>
-                                    <input type="number" readonly class="form-control"  value="<?= $purchase['gross_amount'] ?>">
-                                    <input type="hidden" name="gross_amount" value="<?= $purchase['gross_amount'] ?>">
-                                    <div class="help-block with-errors"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label>Paid Amount</label>
-                                    <input type="number" readonly class="form-control" value="<?= $purchase['credit'] ?>">
-                                    <input type="hidden" name="priviosCredit" value="<?= $purchase['credit'] ?>">
-                                    <div class="help-block with-errors"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label>Remaining</label>
-                                    <input type="number" disabled class="form-control" placeholder="Enter Payment Amount" value="<?= $purchase['balance'] ?>">
-                                    <input type="hidden" name="balance" id="remainingAmmount" value="<?= $purchase['balance'] ?>">
-                                    
-                                    
-                                    <div class="help-block with-errors"></div>
-                                </div>
-                            </div>
-                           
-                           
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label>Credit/Pay </label>
-                                    <input type="number" name="newcredit" id="credit" class="form-control" placeholder="Enter remaining Amount">
-                                    <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-12">

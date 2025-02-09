@@ -21,11 +21,11 @@ class CreateUsersTable extends AbstractMigration
             'null' => false,
         ])
         ->addColumn('email', 'string', [
-            'limit' => 200,
+            'limit' => 100,
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('userName', 'string', [
-            'limit' => 20,
+            'limit' => 30,
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('password', 'string', [
@@ -36,7 +36,7 @@ class CreateUsersTable extends AbstractMigration
             'default' => 0, // DEFAULT 0
         ])
         ->addColumn('resetCode', 'char', [
-            'limit' => 32,
+            'limit' => 255,
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('role_id', 'integer', [

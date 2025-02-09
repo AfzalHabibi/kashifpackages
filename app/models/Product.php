@@ -83,18 +83,13 @@ class Product extends BaseModel
      * @param array $data
      * @return bool
      */
-    // protected function GenericUpdateMthod($table, $data, $where, $params = []);
     public function update($id, $data)
     {
-        if ($_SESSION["edittype"] == "editQuant") {
-            $set = "quantity = :quantity, updated_by = :updated_by";
-        } else if ($_SESSION["edittype"] == "edit") {
-            $set = "productName = :productName, description = :description, sale_price = :sale_price, qtyUnit = :qtyUnit,purchase_price = :purchase_price, brandId = :brandId, productType = :productType, ply = :ply, updated_by = :updated_by, size = :size, purchase_able = :purchase_able, sale_able = :sale_able";
-        }
+        $where = "productId = :productId";
+        $params = ['productId' => $id];
 
-        $query = "UPDATE $this->table SET $set WHERE productId = :id";
-        $data[':id'] = $id;
-        $this->executeQuery($query, $data);
+        $this->GenericUpdateMthod($this->table, $data, $where, $params);
+
         return true;
     }
 

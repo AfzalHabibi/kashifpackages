@@ -17,7 +17,7 @@
                     <tr>
                         <td colspan="5" class="text-center">
                             <b>Give All Permissions</b>
-                            <input type="checkbox" id="allcheck" name="allcheck">
+                            <input maxlength="50" type="checkbox" id="allcheck" name="allcheck">
                         </td>
                     </tr>
                         <tr>
@@ -25,7 +25,7 @@
                             <th colspan="4" class="text-center"><b>Permissions</b></th>
                         </tr>
                         <tr>
-                            <td>View</td>
+                            <td>All List</td>
                             <td>Create</td>
                             <td>Edit</td>
                             <td>Delete</td>
@@ -42,7 +42,7 @@
                                      ?>
                                     <td>
                                        
-                                        <input type="checkbox" 
+                                        <input maxlength="50" type="checkbox" 
                                                name="permissions[]" 
                                                value="<?= htmlspecialchars($module."_".$action) ?>"
                                                class="permission-checkbox"
@@ -55,13 +55,13 @@
                         <!-- Non-CRUD Permissions -->
                         <tr>
                             <td>Others Permissions</td>
-                        <td colspan="4">
-                        <?php foreach ($allPermissions['nonCrud'] as $permission => $value): ?>
-                             <b class="m-2"><?= htmlspecialchars(str_replace('_', ' ', $permission)) ?>
-                                    <input type="checkbox" class="permission-checkbox" name="permissions[]" value="<?= htmlspecialchars($permission) ?>" 
-                                           <?= in_array(htmlspecialchars($permission),array_column($assignedPermissions, 'name'))  ? 'checked' : '' ?> >
-                                    </b>
-                        <?php endforeach; ?>
+                        <td colspan="4" >
+                            <?php foreach ($allPermissions['nonCrud'] as $permission => $value): ?>
+                                <b style="display:inline-block;width:20%;margin:10px"><?= htmlspecialchars(str_replace('_', ' ', $permission)) ?>
+                                        <input maxlength="50" type="checkbox" class="permission-checkbox" name="permissions[]" value="<?= htmlspecialchars($permission) ?>" 
+                                            <?= in_array(htmlspecialchars($permission),array_column($assignedPermissions, 'name'))  ? 'checked' : '' ?> >
+                                        </b>
+                            <?php endforeach; ?>
                         </td>
                         </tr>
                     </tbody>

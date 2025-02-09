@@ -2,14 +2,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Text Bill</title>
+    <title>Quotation Invoices</title>
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="https://templates.iqonic.design/product/lite/posdash/htmlassets/images/favicon.ico" />
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backend-plugin.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backende209.css?v=1.0.0">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/%40fortawesome/fontawesome-free/css/all.min.css">
-    <!-- <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css"> -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/remixicon/fonts/remixicon.css">
     <!-- Google Tag Manager -->
     <script>
@@ -48,13 +47,6 @@ function allows($permission)
 {
     $Gate = new Gate;
     return $Gate->allows($permission);
-}
-function title($title)
-{
-    // Escape the title to prevent JS injection or syntax errors
-    // $escapedTitle =   htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
-    $fTitle = "Kashifpackages | $title";
-    echo "<script>document.getElementById('title').innerText = '$fTitle';</script>";
 }
 
 ?>
@@ -152,11 +144,11 @@ $productModel = new Product;
 
                 <div class="card card-block card-stretch card-height print rounded">
                     <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn"  class="btn btn-primary-dark mr-2">
-                            <i class="ri-printer-line"></i> Print <?=($type == "bill") ? "Bill" : (($type == "tex") ? "Tex Bill" : (($type == "challan") ? "Challan" : "None"))?>
+                            <i class="ri-printer-line"></i> Print <?=($type == "bill") ? "Bill" : (($type == "tex") ? "Tex Bill" : (($type == "challan") ? "Delivery Challan" : "None"))?>
                     </button></div>
                     <div class="pt-3">
                         <h4 class="text-center">
-                        <?=($type == "bill") ? "Quotaion Bill" : (($type == "tex") ? "Sales Tex Invoice" : (($type == "challan") ? "Quotaion Challan" : "None"))?>
+                        <?=($type == "bill") ? "Quotaion Bill" : (($type == "tex") ? "Sales Tex Invoice" : (($type == "challan") ? "Quotaion Delivery Challan" : "None"))?>
                         </h4>
                     </div>
                     <div class="card-header d-flex justify-content-center bg-white header-invoice">
@@ -236,10 +228,10 @@ $productModel = new Product;
                                                                     <th class="text-center" scope="row"><?= $sr ?></th>
                                                                     <th class="text-center" scope="row"><?= $product["productName"] ?></th>
                                                                     <td class="text-center"><?= $quotaionItem["quantity"]." ".$product["qtyUnit"] ?></td>
-                                                                    <td class="text-center"><?= CURRENCY_SYMBOL . " " . $quotaionItem["sale_price"] ?></td>
-                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $quotaionItem["subTotal"] ?></b></td>
-                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $quotaionItem["subTotal"]*0.18 ?></b></td>
-                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $quotaionItem["subTotal"]*0.18+$quotaionItem["subTotal"] ?></b></td>
+                                                                    <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sale_price"] ?></td>
+                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"] ?></b></td>
+                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"]*0.18 ?></b></td>
+                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"]*0.18+$quotaionItem["subTotal"] ?></b></td>
                                                                 </tr>
                                                             <?php }
                                                         } else { ?>
@@ -259,15 +251,15 @@ $productModel = new Product;
                                                     <h5 class="mb-3">Quotaion Details</h5>
                                                     <div class="mb-2">
                                                         <h6>Total Tex:</h6>
-                                                        <p><?= CURRENCY_SYMBOL . " " . $total*0.18?></p>
+                                                        <p><?= CURRENCY_SYMBOL1 . " " . $total*0.18?></p>
                                                     </div>
                                                     <div class="mb-2">
                                                         <h6>Total Value including S.T & FED:</h6>
-                                                        <p><?= CURRENCY_SYMBOL . " " .$total + $total*0.18 ?></p>
+                                                        <p><?= CURRENCY_SYMBOL1 . " " .$total + $total*0.18 ?></p>
                                                 </div>
                                                 <div class="ttl-amt py-2 px-3 d-flex justify-content-between align-items-center">
                                                     <h6>Total Value Exclusive:</h6>
-                                                    <h3 class="text-primary font-weight-700"><?=CURRENCY_SYMBOL . " " . $total ?></h3>
+                                                    <h3 class="text-primary font-weight-700"><?=CURRENCY_SYMBOL1 . " " . $total ?></h3>
                                                 </div>
                                             </div>
                                         </div>
@@ -304,11 +296,11 @@ $productModel = new Product;
                                                                 <td class="text-center"> <?= $product["ply"]?$product["ply"]:"-" ?></td>
 
                                                                 <td class="text-center delQty">
-                                                                <input type="number" name="QtyInput" class="QtyInput form-control" data-total-qty="<?= $quotaionItem['quantity'] ?>" value="<?= $quotaionItem['quantity'] ?>"></td>
+                                                                <input maxlength="50" type="number" step="any" name="QtyInput" class="QtyInput form-control" data-total-qty="<?= $quotaionItem['quantity'] ?>" value="<?= $quotaionItem['quantity'] ?>"></td>
                                                                 <td class="text-center"> <?= $product["size"]?$product["size"]:"-" ?></td>
                                                                 <td class="text-center" class="total-quantity"><?= $quotaionItem["quantity"]." ".$product["qtyUnit"] ?></td>
-                                                                <td class="text-center"><?= CURRENCY_SYMBOL . " " . $quotaionItem["sale_price"] ?></td>
-                                                                <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $quotaionItem["subTotal"] ?></b></td>
+                                                                <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sale_price"] ?></td>
+                                                                <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"] ?></b></td>
                                                             </tr>
                                                         <?php }
                                                     } else { ?>
@@ -326,7 +318,7 @@ $productModel = new Product;
                                         <div class="or-detail rounded">
                                             <div class="ttl-amt py-2 px-3 d-flex justify-content-between align-items-center">
                                                 <h6>Total Amount:</h6>
-                                                <h3 class="text-primary font-weight-700"><?=CURRENCY_SYMBOL . " " . $total ?></h3>
+                                                <h3 class="text-primary font-weight-700"><?=CURRENCY_SYMBOL1 . " " . $total ?></h3>
                                             </div>
                                         </div>
                                     </div>
@@ -356,7 +348,6 @@ $productModel = new Product;
                     }
                 });
 
-                // If all inputs are at totalQty, hide the heading, otherwise show it
                 if (allFull) {
                     delQtyHeading.classList.add("hideOnPrint");
                 } else {

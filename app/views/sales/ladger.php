@@ -7,7 +7,7 @@ $user = new User();
 $extUser = new ExtUser();
 
 ?>
-<?php title("Orders"); ?>
+<?php title("Sales Ledger"); ?>
 <style>
     #invoice{
         display: none;
@@ -60,7 +60,7 @@ $extUser = new ExtUser();
     <div class="row">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>All Sales</a>
+                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i> Sales List</a>
             </div>
         </div>
         <?php if (!empty($sales)){ ?>

@@ -20,8 +20,21 @@ class SaleController extends BaseController
     }
 
     public function index()
-    {
+    { 
         $this->tryCatch(function () {
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                // Retrieve input values from the form
+                $params = [
+                    'order_date'   => $_POST['order_date'] ?? '',
+                    'customer_id'  => $_POST['customer_id'] ?? '',
+                    'orderStatus'  => $_POST['orderStatus'] ?? ''
+                ];
+                $sales = $this->saleModel->searchSales($params);
+                $search="Searched Sale";
+                $customers=$this->extUserModel->getByUsertype("customer");
+                $this->view('sales/index', ['sales' => $sales,"customers"=>$customers,"search"=>$search]);
+            }
+
             $sales = $this->saleModel->getAll();
             $customers=$this->extUserModel->getByUsertype("customer");
             $this->view('sales/index', ['sales' => $sales,"customers"=>$customers]);
@@ -31,7 +44,7 @@ class SaleController extends BaseController
     public function create()
     {  
         $this->tryCatch(function () {
-            $nextOrderId = $this->BaseModel->GenericGetRowId("orders");
+            $nextOrderId = $this->BaseModel->GenericGetRowId("orders")??1;
             $invoiceNumber = $this->saleModel->getLatestInvoiceNumber();
             $customers = $this->extUserModel->getByUsertype('customer');
             $products = $this->productModel->getBySaleAble();
@@ -44,9 +57,103 @@ class SaleController extends BaseController
         });
     }
 
-    public function store()
+    public function store($params)
     {
+        // Qoutation to Sale Conversion
+        if (isset($params["quotationId"])) {
+            $quotation=$this->saleModel->getQuotationById($params["quotationId"]);
+            
+            $quotationItems=$this->saleModel->getQuotationItemsByQuotationId($params["quotationId"]);
+            $invoiceNumber=$this->saleModel->getLatestInvoiceNumber();
+            $data = [
+                'customer_id' => $quotation['customer_id'],
+                'order_date' => date('Y-m-d', strtotime($quotation['quotation_date'])),
+                'order_date' => date('Y-m-d', strtotime($quotation['quotation_date'])),
+                'description' => "Qotation to Sale Conversion",
+                'invoiceNumber' => $invoiceNumber,
+                'gross_amount' => $quotation["gross_amount"],
+                'created_by' => $_SESSION['user_id'],
+            ];
+            
+            $orderId = $this->saleModel->create($data);
+            // Log the action
+            $this->auditLogModel->log(
+                'orders',
+                $orderId,
+                'create',
+                $_SESSION['user_id'],
+                null,
+                $data,
+            );
+            foreach ($quotationItems as $quotationItem) {
+                $enteredQty=$quotationItem["quantity"];
+                $productId=$quotationItem["productId"];
+                $previousProduct=$this->productModel->getById($productId);
+                $prodcutQty=$previousProduct["quantity"];
+                // Update product quantity
+                $remainingQty = $prodcutQty - $enteredQty;
+                 // Create order item
+                 $data=[
+                    'customer_id' => $quotation['customer_id'],
+                    'orderId' => intval($orderId),
+                    'productId' => intval($quotationItem["productId"]),
+                    'quantity' => $enteredQty,
+                    'subTotal' => $quotationItem["subTotal"],
+                    'sale_price' => $quotationItem["sale_price"],
+                    'created_by' => $_SESSION['user_id'],
+                ];
+                $rowId=$this->saleModel->createOrderItem($data);
+                $this->auditLogModel->log(
+                    'orderitems',
+                    $rowId,
+                    'create',
+                    $_SESSION['user_id'],
+                    null,
+                    $data,
+                );
+
+                $data=['quantity' => $remainingQty];
+                $rowId=$this->productModel->updateByOrderPlaced($product["productId"],$data );
+                // Log the action
+                $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for invoice number".$invoiceNumber." and ".$this->extUserModel->getById($quotation['customer_id'])["fullName"]." order.";
+                $this->auditLogModel->log(
+                    'products',
+                    $quotationItem["productId"],
+                    'update',
+                    $_SESSION['user_id'],
+                    [
+                        "productName"=>$previousProduct["productName"],
+                        "quantity"=>$prodcutQty,
+                        $previousProduct["qtyUnit"]
+                    ],
+                    [
+                        "productName"=>$previousProduct["productName"],
+                        'quantity' => $remainingQty,
+                        $previousProduct["qtyUnit"],
+                        $message,
+                        "Reduced on Sales.",
+                    ],
+                );
+                // inventory Logs
+                $this->auditLogModel->createInventorylog(
+                    $previousProduct["productId"],
+                    'update',
+                    $message,
+                    "Reduced on Sales.",
+                    $_SESSION['user_id'],
+                    "-".$enteredQty
+                );
+               
+            }
+            $_SESSION['success_message'] = 'Sale created from Quotation successfully!';
+            $this->redirect('/sales/view');
+        
+        }
         $this->tryCatch(function () {
+
+            
+
+
             // Validate input data
             $rules = [
                 'customer_id' => [
@@ -72,12 +179,40 @@ class SaleController extends BaseController
                 return;
             }
 
-            // array(10) { ["customer_id"]=> string(1) "1" ["gate_pass"]=> string(0) "" ["orderId"]=> string(1) "2" ["purchase_order"]=> string(0) "" ["delivery_date"]=> string(10) "2025-01-31" ["order_date"]=> string(10) "2025-01-31" ["invoiceNumberDisplay"]=> string(3) "671" ["description"]=> string(0) "" ["product_id"]=> string(1) "2" ["products"]=> string(132) "[{"productId":"1","quantity":"34","sale_price":"34.00","size":"\n \n ","subTotal":"1156"}]" }
-            $totalOrderPrice = 0;
-            $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
             $products = json_decode($_POST['products'], true);
+            $totalOrderPrice =$products[0]["total_price"];
+            $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
+            $remBalance = $totalOrderPrice - $credit;
+
+            // Create sale
+            $data = [
+                'customer_id' => $_POST['customer_id'],
+                'delivery_date' => date('Y-m-d', strtotime($_POST['delivery_date'])),
+                'description' => $_POST['description'],
+                'invoiceNumber' => $_POST['invoiceNumberDisplay'],
+                'gate_pass'=> !empty($_POST['gate_pass']) ? $_POST['gate_pass'] : null,
+                'gross_amount' => $totalOrderPrice,
+                'credit' => $credit,
+                'balance' => $remBalance,
+                'purchase_order' => $_POST['purchase_order'],
+                'order_date' => date('Y-m-d', strtotime($_POST['order_date'])),
+                'created_by' => $_SESSION['user_id'],
+            ];
+            
+            $orderId = $this->saleModel->create($data);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'orders',
+                $orderId,
+                'create',
+                $_SESSION['user_id'],
+                null,
+                $data,
+            );
+
+            
             foreach ($products as $product) {
-                $totalOrderPrice += $product["subTotal"];
                 $enteredQty=$product["quantity"];
                 $productId=$product["productId"];
                 $previousProduct=$this->productModel->getById($productId);
@@ -87,8 +222,8 @@ class SaleController extends BaseController
                  // Create order item
                  $data=[
                     'customer_id' => $_POST['customer_id'],
-                    'orderId' => $_POST['orderId'],
-                    'productId' => $product["productId"],
+                    'orderId' => intval($orderId),
+                    'productId' => intval($product["productId"]),
                     'quantity' => $enteredQty,
                     'subTotal' => $product["subTotal"],
                     'sale_price' => $product["sale_price"],
@@ -111,67 +246,34 @@ class SaleController extends BaseController
                 $this->auditLogModel->log(
                     'products',
                     $product["productId"],
-                    $_SESSION['user_id'],
                     'update',
+                    $_SESSION['user_id'],
                     [
-                        "quantity"=>$prodcutQty
+                        "productName"=>$previousProduct["productName"],
+                        "quantity"=>$prodcutQty,
+                        $previousProduct["qtyUnit"]
                     ],
-                    $data,
+                    [
+                        "productName"=>$previousProduct["productName"],
+                        'quantity' => $remainingQty,
+                        $previousProduct["qtyUnit"]
+                    ],
                 );
-                $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for ".$this->extUserModel->getById($_POST['customer_id'])["fullName"]." order.";
+                $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for invoice number".$_POST['invoiceNumberDisplay']." and ".$this->extUserModel->getById($_POST['customer_id'])["fullName"]." order.";
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
-                    'products',
                     $product["productId"],
                     'update',
                     $message,
                     "Reduced on Sales.",
                     $_SESSION['user_id'],
-                    [
-                        "productName"=>$previousProduct["productName"],
-                       "quantity"=> $previousProduct["quantity"],
-                       "qtyUnit"=> $previousProduct["qtyUnit"]
-                    ]
-                    ,
-                    [
-                        "productName"=>$previousProduct["productName"],
-                        "quantity"=> $remainingQty,
-                        "qtyUnit"=> $previousProduct["qtyUnit"]
-                        
-                    ],
+                    "-".$enteredQty
                 );
                
             }
             
             
-            $remBalance = $totalOrderPrice - $credit;
-
-            // Create sale
-            $data = [
-                'customer_id' => $_POST['customer_id'],
-                'delivery_date' => $_POST['delivery_date'],
-                'description' => $_POST['description'],
-                'invoiceNumber' => $_POST['invoiceNumberDisplay'],
-                'gate_pass' => $_POST['gate_pass'],
-                'gross_amount' => $totalOrderPrice,
-                'credit' => $credit,
-                'balance' => $remBalance,
-                'purchase_order' => $_POST['purchase_order'],
-                'order_date' => $_POST['order_date'],
-                'created_by' => $_SESSION['user_id'],
-            ];
             
-            $rowId = $this->saleModel->create($data);
-
-            // Log the action
-            $this->auditLogModel->log(
-                'orders',
-                $rowId,
-                'create',
-                $_SESSION['user_id'],
-                null,
-                $data,
-            );
 
             $_SESSION['success_message'] = 'Sale created successfully!';
             $this->redirect('/sales/view');
@@ -207,11 +309,12 @@ class SaleController extends BaseController
             $sale = $this->saleModel->getById($id["id"]);
             $customer = $this->extUserModel->getById($sale["customer_id"]);
             $orderItems=$this->saleModel->getOrderItemsByOrder($id["id"]);
-            // $products = $this->productModel->getBySaleAble();
+            $products = $this->productModel->getBySaleAble();
             $this->view('sales/detail', [
                 'sale' => $sale,
                 'customer' => $customer,
                 'orderItems' => $orderItems,
+                'products' => $products,
             ]);
         });
     }
@@ -288,15 +391,15 @@ class SaleController extends BaseController
             }
             // Update sale
             $data = [
-                'delivery_date' => $_POST['delivery_date'],
+                'delivery_date' => date('Y-m-d', strtotime($_POST['delivery_date'])),
                 'description' => $_POST['description'],
-                'gate_pass' => $_POST['gate_pass'],
+                'gate_pass'=> !empty($_POST['gate_pass']) ? $_POST['gate_pass'] : null,
                 'credit' => $credit,
                 'balance' => $remBalance,
                 'orderStatus' => $_POST['orderStatus'],
                 'paymentStatus' => $_POST['paymentStatus'],
                 'purchase_order' => $_POST['purchase_order'],
-                'order_date' => $_POST['order_date'],
+                'order_date' => date('Y-m-d', strtotime($_POST['order_date'])),
                 'updated_by' => $_SESSION['user_id'],
             ];
             
@@ -313,19 +416,6 @@ class SaleController extends BaseController
                 $_SESSION['user_id'],
                 $previousData,
                 $newData,
-            );
-            $oldData=$this->extUserModel->getById($_POST["customerId"])["phone"];
-            $data=[
-                "phone"=>$_POST["cust_phone"]
-            ];
-            $this->BaseModel->GenericUpdateMthod("external_users",$data,"ext_userId=:ext_userId ",[":ext_userId" =>$_POST['customerId']]);
-            $this->auditLogModel->log(
-                'external_users',
-                $_POST["customerId"],
-                'update',
-                $_SESSION['user_id'],
-                $oldData,
-                $data,
             );
 
             $_SESSION['success_message'] = 'Sale updated successfully!';

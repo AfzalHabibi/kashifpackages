@@ -46,31 +46,49 @@ class PurchaseController extends BaseController
             ];
 
             $errors = $this->validate($rules, $_POST);
-
             if (!empty($errors)) {
                 $customers = $this->extUserModel->getByUsertype('vendor');
                 $products = $this->productModel->getByPurchaseAble();
                 $this->view('purchases/create', ['customers' => $customers, 'products' => $products, 'errors' => $errors]);
                 return;
             }
-            // array(9) { ["customer_id"]=> string(1) "2" ["purchaseDate"]=> string(10) "2025-01-31" ["purchase_id"]=> string(1) "1" ["gate_pass"]=> string(0) "" ["purchase_title"]=> string(0) "" ["description"]=> string(0) "" ["product_id"]=> string(1) "4" ["quantity"]=> string(2) "20" ["products"]=> array(1) { [0]=> array(5) { ["productId"]=> string(1) "4" ["newquantity"]=> string(2) "20" ["purchase_price"]=> string(2) "12" ["size"]=> string(9) "undefined" ["subTotal"]=> string(6) "240.00" } } }
-             $totalPurchasePrice = 0;
-            $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
+            $products = json_decode($_POST['products'], true);
+            $totalPurchasePrice =$products[0]["total_price"];
             
-            foreach ($_POST["products"] as $product) {
-                $totalPurchasePrice += $product["subTotal"];
-                // Update product quantity and purchase price
+            // Create purchase
+            $data = [
+                'customer_id' => $_POST['customer_id'],
+                'purchaseDate' => $_POST['purchaseDate'],
+                'description' => $_POST['description'],
+                'purchaseTitle' => $_POST['purchase_title'],
+                'gate_pass' => $_POST['gate_pass']?$_POST['gate_pass']:null,
+                'gross_amount' => $totalPurchasePrice,
+                'credit' => 0,
+                'balance' => $totalPurchasePrice,
+                'created_by' => $_SESSION['user_id'],
+            ];
+            
+            $purchaseId = $this->purchaseModel->create($data);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'purchase',
+                $purchaseId,
+                'create',
+                $_SESSION['user_id'],
+                null,
+                $data,
+            );
+            // Create purchase item
+            foreach ($products as $product) {
                 $previousProduct = $this->productModel->getById($product["productId"]);
                 $previousQty = $previousProduct["quantity"];
-                $addedQuantity = $product["newquantity"];
+                $addedQuantity = $product["quantity"];
                 $updatedQuantity = $previousQty + $addedQuantity;
-
-                
-
                 // Create purchase item
                 $data = [
                     'customer_id' => $_POST['customer_id'],
-                    'purchaseId' => $_POST['purchase_id'],
+                    'purchaseId' => $purchaseId,
                     'productId' => $product["productId"],
                     'purchase_price' => $product["purchase_price"],
                     'quantity' => $addedQuantity,
@@ -99,65 +117,34 @@ class PurchaseController extends BaseController
 
                 // Log the action
                 $newData = $this->productModel->getById($product["productId"]);
+                $massage="Added ".$addedQuantity." ".$newData["qtyUnit"]."for purchase# ".$purchaseId."  from vendor ".$this->extUserModel->getById($_POST["customer_id"])["fullName"]."." ;
                 $this->auditLogModel->log(
                     'products',
                     $product["productId"],
                     'update',
                     $_SESSION['user_id'],
-                    $previousProduct,
-                    $newData,
+                    [
+                        "productName"=>$previousProduct["productName"],
+                        "quantity"=>$previousProduct["quantity"],
+                        "qtyUnit"=>$previousProduct["qtyUnit"],
+                    ],
+                    [
+                        "productName"=>$previousProduct["productName"],
+                        "quantity"=>$updatedQuantity,
+                        "qtyUnit"=>$previousProduct["qtyUnit"],
+                        "massage"=>$massage,
+                        "Description"=>"Added in Purchase",
+                    ],
                 );  
-                $massage="Added ".$addedQuantity." ".$newData["qtyUnit"]." from vendor ".$this->extUserModel->getById($_POST["customer_id"])["fullName"]."." ;
                 $this->auditLogModel->createInventorylog(
-                    'products',
                     $product["productId"],
                     'update',
                     $massage,
                     "Added in Purchase",
                     $_SESSION['user_id'],
-                    [
-                        "productName"=>$previousProduct["productName"],
-                       "quantity"=> $previousProduct["quantity"],
-                       "qtyUnit"=> $previousProduct["qtyUnit"]
-                    ]
-                    ,
-                    [
-                        "productName"=>$newData["productName"],
-                        "quantity"=> $newData["quantity"],
-                        "qtyUnit"=> $newData["qtyUnit"],
-                        
-                    ],
+                    "+".$addedQuantity
                 );
-                
             }
-
-            $remBalance = $totalPurchasePrice - $credit;
-
-            // Create purchase
-            $data = [
-                'customer_id' => $_POST['customer_id'],
-                'purchaseDate' => $_POST['purchaseDate'],
-                'description' => $_POST['description'],
-                'purchaseTitle' => $_POST['purchase_title'],
-                'gate_pass' => $_POST['gate_pass'],
-                'gross_amount' => $totalPurchasePrice,
-                'credit' => $credit,
-                'balance' => $remBalance,
-                'created_by' => $_SESSION['user_id'],
-            ];
-
-            $rowId = $this->purchaseModel->create($data);
-
-            // Log the action
-            $this->auditLogModel->log(
-                'purchase',
-                $rowId,
-                'create',
-                $_SESSION['user_id'],
-                null,
-                $data,
-            );
-
             $_SESSION['success_message'] = 'Purchase created successfully!';
             $this->redirect('/purchases/view');
         });
@@ -193,19 +180,11 @@ class PurchaseController extends BaseController
                 return;
             }
 
-            $newAddedCredit = $_POST['newcredit'] ? $_POST['newcredit'] : 0;
-            $priviosCredit = $_POST['priviosCredit'] ? $_POST['priviosCredit'] : 0;
-            $updatedCredit = $newAddedCredit + $priviosCredit;
-            $remainAmount = $_POST['gross_amount'] - $updatedCredit;
-
             $data = [
                 'purchaseTitle' => $_POST['purchaseTitle'],
                 'purchaseDate' => $_POST['purchaseDate'],
                 'description' => $_POST['description'],
                 'gate_pass' => $_POST['gate_pass'],
-                'gross_amount' => $_POST['gross_amount'],
-                'credit' => $updatedCredit,
-                'balance' => $remainAmount,
                 'purchaseStatus' => $_POST['purchaseStatus'],
                 'updated_by' => $_SESSION['user_id'],
             ];

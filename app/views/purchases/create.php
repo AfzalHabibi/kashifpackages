@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>All Purchases</a>
+                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i> Purchases List</a>
             </div>
         </div>
         <div class="col-sm-12">
@@ -33,22 +33,22 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Date</label>
-                                    <input type="date" name="purchaseDate" class="form-control currentDate" placeholder="Purchase Date">
-                                    <input type="hidden" name="purchase_id" value="<?=$nextPurchaseId?>">
+                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control currentDate" placeholder="Purchase Date">
+                                    <input maxlength="50" type="hidden" name="purchase_id" value="<?=$nextPurchaseId?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
-                                    <input type="number" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No">
+                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Title</label>
-                                    <input type="text" name="purchase_title" class="form-control" placeholder="Enter Purchase Title">
+                                    <input maxlength="50" type="text" name="purchase_title" class="form-control" placeholder="Enter Purchase Title">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -114,24 +114,12 @@
 </div>
 
 <script>
-    // Get the current date in the format YYYY-MM-DD
-    const today = new Date().toISOString().split('T')[0];
-
-    // Get all elements with the class 'currentDate'
-    const dateInputs = document.getElementsByClassName('currentDate');
-
-    // Loop through all elements and set their value to the current date
-    for (let i = 0; i < dateInputs.length; i++) {
-        dateInputs[i].value = today;
-    }
-</script>
-<script>
     document.addEventListener('DOMContentLoaded', function () {
     const productSelect = document.getElementById('productSelect');
     const tableBody = document.getElementById('productTableBody');
     const totalPriceSpan = document.getElementById('totalPrice');
     const form = document.querySelector('#orderForm'); // Get the form element
-    const submitButton = form.querySelector('#submitBtn'); // Get the submit button
+    const submitBtn = form.querySelector('#submitBtn'); // Get the submit button
 
     function updateSerialNumbers() {
             document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
@@ -167,8 +155,9 @@
             const quantity = this.options[this.selectedIndex].getAttribute('data-quantity');
             const productType = this.options[this.selectedIndex].getAttribute('data-productType');
             const sale_price = parseFloat(this.options[this.selectedIndex].getAttribute('data-price')) || 0;
-            const purchase_price = parseFloat(this.options[this.selectedIndex].getAttribute('data-PurchasePrice')) || 0; // Default to 0 if no value
-            const size = this.options[this.selectedIndex].getAttribute('data-size');
+            const purchase_price = parseFloat(this.options[this.selectedIndex].getAttribute('data-PurchasePrice')) || 0; 
+            const initialsize = this.options[this.selectedIndex].getAttribute('data-size');
+                const size=(initialsize==0 || initialsize =="")?1:initialsize;
             const totalQuantity = this.options[this.selectedIndex].getAttribute('data-quantity');
 
             // Check if the product is already in the table
@@ -181,20 +170,20 @@
             // Create a new row for the table
             const newRow = document.createElement('tr');
             newRow.innerHTML = `
-                <input type="hidden" class="productId" value="${productId}"/>
+                <input maxlength="50" type="hidden" class="productId" value="${productId}"/>
                 <td class="sr"></td>
                 <td>${productName}</td>
                 <td>
-                    <input readonly class="form-control" min="0" value="${quantity}">
+                    <input maxlength="50" readonly class="form-control" min="0" value="${quantity}">
                 </td>
                 <td>
-                    <input type="number" name='quantity' class="form-control quantity" min="0">
+                    <input maxlength="50" type="number" step="any" name='quantity' class="form-control quantity" min="0">
                 </td>
                 <td>
-                    <input readonly class="form-control sale_price" value="${sale_price}">
+                    <input maxlength="50" readonly class="form-control sale_price" value="${sale_price}">
                 </td>
                 <td>
-                    <input type="number" class="form-control purchase_price" value="${purchase_price}" step="0.01" required>
+                    <input maxlength="50" type="number" step="any" class="form-control purchase_price" value="${purchase_price}" step="0.01" required>
                 </td>
                 <td class="size">
                     ${(!size || size==0) ? "-" : size}
@@ -217,18 +206,28 @@
             // Calculate total price
             calculateTotalPrice();
             updateSerialNumbers();
-            // Add event listeners for quantity, unit price, and size changes
-            newRow.querySelector('.quantity').addEventListener('input', calculateTotalPrice);
+            if(newRow.querySelector('.quantity').value==0|| newRow.querySelector('.quantity').value==""){
+                    submitBtn.disabled = true;
+                }
             newRow.querySelector('.quantity').addEventListener('input',function(){
                 if (this.value < 0) {
-                    this.value = 1;
-                }
-                if (this.value == 0 || this.value == "") {
-                    submitBtn.disabled = true; // Disable the submit button
-                } else {
-                    submitBtn.disabled = false; // Enable the submit button
-                }
-                calculateTotalPrice;
+                        this.value = 1;
+                    }
+                    if (this.value == 0 || this.value == "") {
+                        submitBtn.disabled = true; // Disable the submit button
+                    } else {
+                        submitBtn.disabled = false; // Enable the submit button
+                    }
+                    const quantityInput = this;
+                    const enteredQuantity = quantityInput.value ? parseFloat(quantityInput.value) : 0; // Default to 0 if empty
+
+
+                    // Update the subtotal and total price
+                    const priceInput = newRow.querySelector('.purchase_price'); // Sale price column
+                    const price=priceInput.value ? parseFloat(priceInput.value) : 0;
+                    const subTotalCell = newRow.querySelector('.subTotal');
+                subTotalCell.textContent = enteredQuantity * price * size;
+                calculateTotalPrice();
             } 
             );
             newRow.querySelector('.purchase_price').addEventListener('input', function () {
@@ -255,7 +254,6 @@
                 // Recalculate total price
                 calculateTotalPrice();
             });
-            newRow.querySelector('.size').addEventListener('input', calculateTotalPrice);
 
             // Add event listener for delete button
             newRow.querySelector('.delete-btn').addEventListener('click', function (e) {
@@ -265,6 +263,7 @@
                 updateSerialNumbers();
                 // Hide table body and total price if no rows are left
                 if (tableBody.children.length === 0) {
+                    submitBtn.disabled = true;
                     tableBody.style.display = 'none';
                     document.querySelector('.col-md-12 .total_price').style.display = 'none';
                 }
@@ -276,12 +275,15 @@
     form.addEventListener('submit', function (e) {
         // Prevent the default form submission
         e.preventDefault();
-
+        if (submitBtn.disabled) {
+                return; // Stop form submission
+            }
         // Collect data from the table
         const products = [];
         document.querySelectorAll('#productTableBody tr').forEach(row => {
             const productId = row.querySelector('.productId').value;
             const quantity = row.querySelector('.quantity').value;
+            const total_price=document.getElementById('totalPrice').innerText;
             const purchase_price = row.querySelector('.purchase_price').value;
             const size = row.querySelector('.size').value;
             const subTotal = row.querySelector('.subTotal').textContent;
@@ -290,45 +292,19 @@
                 productId: productId,
                 quantity: quantity,
                 purchase_price: purchase_price,
-                size: size,
-                subTotal: subTotal
+                size: size?size:0,
+                subTotal: subTotal,
+                total_price:total_price
             });
         });
+        // Create a hidden input for the products array
+        const productsInput = document.createElement('input');
+            productsInput.type = 'hidden';
+            productsInput.name = 'products';
+            productsInput.value = JSON.stringify(products);
 
-        // Create hidden inputs for each product
-        products.forEach((product, index) => {
-            const productIdInput = document.createElement('input');
-            productIdInput.type = 'hidden';
-            productIdInput.name = `products[${index}][productId]`;
-            productIdInput.value = product.productId;
-
-            const quantityInput = document.createElement('input');
-            quantityInput.type = 'hidden';
-            quantityInput.name = `products[${index}][newquantity]`;
-            quantityInput.value = product.quantity;
-
-            const purchase_priceInput = document.createElement('input');
-            purchase_priceInput.type = 'hidden';
-            purchase_priceInput.name = `products[${index}][purchase_price]`;
-            purchase_priceInput.value = product.purchase_price;
-
-            const sizeInput = document.createElement('input');
-            sizeInput.type = 'hidden';
-            sizeInput.name = `products[${index}][size]`;
-            sizeInput.value = product.size;
-
-            const subTotalInput = document.createElement('input');
-            subTotalInput.type = 'hidden';
-            subTotalInput.name = `products[${index}][subTotal]`;
-            subTotalInput.value = product.subTotal;
-
-            // Append the hidden inputs to the form
-            form.appendChild(productIdInput);
-            form.appendChild(quantityInput);
-            form.appendChild(purchase_priceInput);
-            form.appendChild(sizeInput);
-            form.appendChild(subTotalInput);
-        });
+            // Append the hidden input to the form
+            form.appendChild(productsInput);
 
         // Submit the form
         form.submit();

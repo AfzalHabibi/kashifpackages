@@ -72,7 +72,7 @@ class ExtUserController extends BaseController
             );
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' created successfully!';
-            $this->redirect('/ext_users/view?type=' . $_POST['usertype']);
+            $this->redirect('/customers/view?type=' . $_POST['usertype']);
         });
     }
 
@@ -141,7 +141,7 @@ class ExtUserController extends BaseController
             );
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' updated successfully!';
-            $this->redirect('/ext_users/view?type=' . $_POST['usertype']);
+            $this->redirect('/customers/view?type=' . $_POST['usertype']);
         });
     }
 
@@ -162,7 +162,7 @@ class ExtUserController extends BaseController
             );
 
             $_SESSION['success_message'] = $id["type"] . ' deleted successfully!';
-            $this->redirect('/ext_users/view?type=' . $id["type"]);
+            $this->redirect('/customers/view?type=' . $id["type"]);
         });
     }
 }

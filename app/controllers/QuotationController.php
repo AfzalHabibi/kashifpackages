@@ -67,15 +67,42 @@ class QuotationController extends BaseController
                 ]);
                 return;
             }
-            $totalQoutationPrice = 0;
-            $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
             $products = json_decode($_POST['products'], true);
+            $totalQoutationPrice = $products[0]["total_price"];
+            $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
+            $remBalance = $totalQoutationPrice - $credit;
+
+            // Create sale
+            $data = [
+                'customer_id' => $_POST['customer_id'],
+                'quotation_date' => $_POST['quotation_date'],
+                'description' => $_POST['description'],
+                'quotation_number'=> !empty($_POST['quotation_number']) ? intval($_POST['quotation_number']) : null, // ✅ Fix here
+                'gross_amount' => $totalQoutationPrice,
+                'credit' => $credit,
+                'balance' => $remBalance,
+                'valid_until' => $_POST['valid_until'],
+                'created_by' => $_SESSION['user_id'],
+            ];
+            
+            $quotId = $this->saleModel->createQuotation($data);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'quotations',
+                $quotId,
+                'create',
+                $_SESSION['user_id'],
+                null,
+                $data,
+            );
+
             foreach ($products as $product) {
                 $totalQoutationPrice += $product["subTotal"];
                  // Create order item
                  $data=[
                     'customer_id' => $_POST['customer_id'],
-                    'quotationId' => $_POST['nextquotationId'],
+                    'quotationId'=> $quotId,
                     'productId' => $product["productId"],
                     'quantity' => $product["quantity"],
                     'subTotal' => $product["subTotal"],
@@ -94,35 +121,7 @@ class QuotationController extends BaseController
                 );
                
             }
-            
-            
-            $remBalance = $totalQoutationPrice - $credit;
-
-            // Create sale
-            $data = [
-                'customer_id' => $_POST['customer_id'],
-                'quotation_date' => $_POST['quotation_date'],
-                'description' => $_POST['description'],
-                'quotation_number' => $_POST['quotation_number'],
-                'gross_amount' => $totalQoutationPrice,
-                'credit' => $credit,
-                'balance' => $remBalance,
-                'valid_until' => $_POST['valid_until'],
-                'created_by' => $_SESSION['user_id'],
-            ];
-            
-            $rowId = $this->saleModel->createQuotation($data);
-
-            // Log the action
-            $this->auditLogModel->log(
-                'quotations',
-                $rowId,
-                'create',
-                $_SESSION['user_id'],
-                null,
-                $data,
-            );
-            $_SESSION['success_message'] = 'Sale created successfully!';
+            $_SESSION['success_message'] = 'Quotation created successfully!';
             $this->redirect('/quotations/view');
         });
     }
@@ -205,7 +204,7 @@ class QuotationController extends BaseController
                 'credit' => $credit,
                 'balance' => $remBalance,
                 'quotationStatus' => $_POST['quotationStatus'],
-                'quotation_number' => intval($_POST['quotation_number']),
+                'quotation_number'=> !empty($_POST['quotation_number']) ? intval($_POST['quotation_number']) : null, // ✅ Fix here
                 'quotation_date' => $_POST['quotation_date'],
                 'updated_by' => $_SESSION['user_id'],
             ];
@@ -224,19 +223,6 @@ class QuotationController extends BaseController
                 $_SESSION['user_id'],
                 $previousData,
                 $newData,
-            );
-            $oldData=$this->extUserModel->getById($_POST["customerId"])["phone"];
-            $data=[
-                "phone"=>$_POST["cust_phone"]
-            ];
-            $this->BaseModel->GenericUpdateMthod("external_users",$data,"ext_userId=:ext_userId ",[":ext_userId" =>$_POST['customerId']]);
-            $this->auditLogModel->log(
-                'external_users',
-                $_POST["customerId"],
-                'update',
-                $_SESSION['user_id'],
-                $oldData,
-                $data,
             );
             
             $_SESSION['success_message'] = 'Quotations updated successfully!';

@@ -31,7 +31,7 @@ class BaseModel
             error_log("Database Error: " . $e->getMessage());
             $_SESSION["errors"]=$e->getMessage();
             // Throw a custom exception with a user-friendly message
-            throw new Exception("A database error occurred. Please try again later.");
+            throw $e;
         }
     }
 
@@ -109,16 +109,11 @@ class BaseModel
         $query = "DELETE FROM {$table} WHERE {$where}";
         $this->executeQuery($query, $params);
     }
-
-
-
-
     public function GenericGetRowId($tableName)
     {
         // Fetch the next AUTO_INCREMENT value for the 'orders' table
         $stmt = $this->conn->query("SHOW TABLE STATUS LIKE '$tableName'");
         $tableStatus = $stmt->fetch(PDO::FETCH_ASSOC);
-
         // Return the next AUTO_INCREMENT value
         return $tableStatus['Auto_increment'];
     }

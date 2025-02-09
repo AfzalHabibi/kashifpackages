@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../layouts/header.php';
 $productModel = new Product;
+title("Sale detail");
 ?>
 <div class="container-fluid">
     <div class="row">
@@ -18,7 +19,7 @@ $productModel = new Product;
                             <i class="ri-printer-line"></i> Print Tex Bill
                         </a>
                         <a href="<?= BASE_URL ?>/sales/print/<?=$sale['orderId']?>?type=challan" target="_blank" type="button" class="btn btn-primary-dark">
-                            <i class="ri-file-download-line"></i> Print Challan
+                            <i class="ri-file-download-line"></i> Print delivery Challan
                         </a>
                     </div>
                 </div>
@@ -69,8 +70,8 @@ $productModel = new Product;
                                     <tbody>
                                         <tr>
                                             <td><?= $sale['orderId'] ?></td>
-                                            <td><?= $sale["order_date"] ?></td>
-                                            <td><?= $sale['delivery_date'] ?></td>
+                                            <td><?=  $sale['order_date']?date('d-m-Y', strtotime($sale['order_date'])):"-" ?></td>
+                                            <td><?=  $sale['delivery_date']?date('d-m-Y', strtotime($sale['delivery_date'])):"-" ?></td>
                                             <td>
                                                 <span class="badge <?=
                                                                     ($sale['orderStatus'] == 'pending') ? 'badge-danger' : (($sale['orderStatus'] == 'completed') ? 'badge-success' : (($sale['orderStatus'] == 'cancel') ? 'badge-danger' : (($sale['orderStatus'] == 'delivered') ? 'badge-info' : 'badge-secondary')))
@@ -116,7 +117,7 @@ $productModel = new Product;
                                     <tbody>
                                         <?php if (!empty($orderItems)) { ?>
                                             <?php foreach ($orderItems as $orderItem) { 
-                                                $product=$productModel->getById($orderItem["productId"])
+                                                $product=$productModel->getById($orderItem["productId"]);
                                                 ?>
                                                 <tr>
                                                     <th class="text-center" scope="row"><?= $orderItem["orderItemId"] ?></th>
@@ -127,8 +128,8 @@ $productModel = new Product;
                                                     <td class="text-center"><?= $product["ply"]?$product["ply"]:"-" ?></td>
                                                     <td class="text-center"><?= $product["size"]?$product["size"]:"-" ?></td>
                                                     <td class="text-center"><?= $orderItem["quantity"]." ".$product["qtyUnit"] ?></td>
-                                                    <td class="text-center"><?= CURRENCY_SYMBOL . " " . $orderItem["sale_price"] ?></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL . " " . $orderItem["subTotal"] ?></b></td>
+                                                    <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $orderItem["sale_price"] ?></td>
+                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["subTotal"] ?></b></td>
                                                 </tr>
                                             <?php }
                                         } else { ?>
@@ -154,20 +155,20 @@ $productModel = new Product;
                                     <h5 class="mb-3">Order Details</h5>
                                     <div class="mb-2">
                                         <h6>Order Date</h6>
-                                        <p><?= $sale["order_date"] ?></p>
+                                        <p><?= date('d-m-Y', strtotime($sale["order_date"])) ?></p>
                                     </div>
                                     <div class="mb-2">
                                         <h6>Paid</h6>
-                                        <p><?= CURRENCY_SYMBOL . " " . $sale["credit"] ?></p>
+                                        <p><?= CURRENCY_SYMBOL1 . " " . ($sale["credit"]?$sale["credit"]:"0") ?></p>
                                     </div>
                                     <div>
                                         <h6>Remaining Amount</h6>
-                                        <p><?= CURRENCY_SYMBOL . " " . $sale["balance"] ?></p>
+                                        <p><?= CURRENCY_SYMBOL1 . " " . ($sale["balance"]?$sale["balance"]:"0") ?></p>
                                     </div>
                                 </div>
                                 <div class="ttl-amt py-2 px-3 d-flex justify-content-between align-items-center">
                                     <h6>Total</h6>
-                                    <h3 class="text-primary font-weight-700"><?= CURRENCY_SYMBOL . " " . $sale["gross_amount"] ?></h3>
+                                    <h3 class="text-primary font-weight-700"><?= CURRENCY_SYMBOL1 . " " . $sale["gross_amount"] ?></h3>
                                 </div>
                             </div>
                         </div>
@@ -175,10 +176,50 @@ $productModel = new Product;
                     <hr>
                     <div class="col-sm-12">
                         <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <div class="header-title">
+                                    <h4 class="card-title text-dark">Update Sale</h4>
+                                </div>
+                            </div>
                             <div class="card-body">
-                                <form action="<?= BASE_URL ?>/sales/update/<?= $sale['orderId']?>?type=updateOrder" method="POST" data-toggle="validator">
+                                <form action="<?= BASE_URL ?>/sales/update/<?= $sale['orderId'] ?>" method="POST" data-toggle="validator">
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Customer Name</label>
+                                                <input maxlength="50"  readonly class="form-control" value="<?= $customer['fullName'] ?>">
+                                                <div class="help-block with-errors"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Gate Pass</label>
+                                                <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No" value="<?= $sale['gate_pass'] ?>">
+                                                <div class="help-block with-errors"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Purchase Order</label>
+                                                <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control" placeholder="Enter Purchase Order No" value="<?= $sale['purchase_order'] ?>">
+                                                <div class="help-block with-errors"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Delivery Date</label>
+                                                <input maxlength="50" type="date" name="delivery_date" class="form-control" value="<?= date('Y-m-d', strtotime($sale['delivery_date'])) ?>">
+                                                <div class="help-block with-errors"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Order Date </label>
+                                                <input maxlength="50" type="date" name="order_date" class="form-control" value="<?= date('Y-m-d', strtotime($sale['order_date']))  ?>">
+                                                <div class="help-block with-errors"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Order Status </label>
                                                 <select name="orderStatus" class="selectpicker form-control" data-style="py-0">
@@ -189,34 +230,41 @@ $productModel = new Product;
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Payment Status </label>
-                                                <select name="paymentStatus" class="selectpicker form-control" data-style="py-0">
+                                                <label>Payment Status</label>
+                                                <select name="paymentStatus" class="selectpicker form-control" data-style="py-0" id="paymentStatus">
                                                     <option value="pending" <?= $sale['paymentStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                                     <option value="due" <?= $sale['paymentStatus'] == 'due' ? 'selected' : '' ?>>Due</option>
-                                                    <option value="paid" <?= $sale['paymentStatus'] == 'paid' ? 'selected' : '' ?>>Paid</option>
+                                                    <option value="paid" <?= ($sale['balance'] == 0) ? 'selected' : ($sale['paymentStatus'] == 'paid' ? 'selected' : '') ?>>Paid</option>
                                                 </select>
+                                                <input maxlength="50" type="hidden" name="paymentStatus" value="<?= ($sale['balance'] == 0) ? 'paid' : $sale['paymentStatus'] ?>" id="hiddenPaymentStatus">
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Remaining Amount</label>
-                                                <input type="number" name="balance" disabled class="form-control " id="remainingAmmount" placeholder="Enter Payment Amount" value="<?= $sale['balance'] ?>">
-                                                <input type="hidden" name="gross_amount" value="<?= $sale['gross_amount'] ?>">
+                                                <label>Grand Total</label>
+                                                <input maxlength="50" type="number" step="any" value="<?= $sale['gross_amount'] ?>" disabled class="form-control ">
+                                                <input maxlength="50" type="hidden" name="gross_amount" value="<?= $sale['gross_amount'] ?>" >
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Credit/Order Paid Amount</label>
-                                                <input type="number" id="credit" name="credit" class="form-control" placeholder="Enter Payment Amount" value="<?= $sale['credit'] ?>">
+                                                <label>Due</label>
+                                                <input maxlength="50" type="number" step="any" name="balance" disabled class="form-control " id="remainingAmmount" value="<?= $sale['balance'] ?>">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
-                                        
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Description</label>
+                                                <textarea class="form-control" name="description" rows="2"><?= $sale['description'] ?></textarea>
+                                                <div class="help-block with-errors"></div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <button type="submit" class="btn btn-primary mr-2">Update Order</button>
+                                    <button type="submit" class="btn btn-primary mr-2">Update Sale</button>
                                 </form>
                             </div>
                         </div>
@@ -226,24 +274,4 @@ $productModel = new Product;
         </div>
     </div>
 </div>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-    const remainingAmmount = parseInt(document.getElementById("remainingAmmount").getAttribute("value"), 10);
-
-    const credit = document.getElementById("credit");
-    credit.addEventListener('input', function () {
-
-        // Parse the value of the credit input as a number
-        let creditValue = credit.value ? parseInt(credit.value, 10) : 0; // Default to 0 if empty
-
-        // Ensure the entered credit does not exceed the remaining amount
-        if (creditValue > remainingAmmount) {
-            alert(`Your remaining amount is ${remainingAmmount}. You cannot enter a value greater than this.`);
-            credit.value = remainingAmmount; // Reset the input value to the max allowed
-        }
-    });
-    });
-</script>
-
-</script>
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

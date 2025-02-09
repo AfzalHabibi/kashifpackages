@@ -45,21 +45,11 @@ class Purchase extends BaseModel
      */
     public function update($id, $data)
     {
-        $query = "
-            UPDATE $this->table SET 
-                purchaseTitle = :purchaseTitle, 
-                purchaseDate = :purchaseDate, 
-                description = :description, 
-                gate_pass = :gate_pass, 
-                gross_amount = :gross_amount, 
-                credit = :credit, 
-                balance = :balance, 
-                purchaseStatus = :purchaseStatus, 
-                updated_by = :updated_by 
-            WHERE purchase_id = :id
-        ";
-        $data[':id'] = $id;
-        $this->executeQuery($query, $data);
+        $where = "purchase_id = :purchase_id";
+        $params = ['purchase_id' => $id];
+
+        $this->GenericUpdateMthod($this->table, $data, $where, $params);
+
         return true;
     }
 

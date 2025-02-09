@@ -36,7 +36,7 @@ class ProductController extends BaseController
             $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
             $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
             $quantity = isset($_POST["quantity"]) ? $_POST["quantity"] : 0;
-            $size = isset($_POST["size"]) ? $_POST["size"] : 0;
+            $size = (isset($_POST["size"]) && !empty($_POST["size"])) ? $_POST["size"] : 0;
 
             // Validate input data
             $rules = [
@@ -53,11 +53,7 @@ class ProductController extends BaseController
                     'required' => true,
                     'message' => 'Purchase Price is required.',
                     'numeric' => true,
-                ],
-                'qtyUnit' => [
-                    'required' => true,
-                    'message' => 'Qunatity unit is required.',
-                ],
+                ]
             ];
 
             $errors = $this->validate($rules, $_POST);
@@ -81,10 +77,10 @@ class ProductController extends BaseController
                 'productName' => $_POST['productName'],
                 'description' => $_POST['description'],
                 'sale_price' => $_POST['sale_price'],
-                'qtyUnit' => $_POST['qtyUnit'],
+                'qtyUnit' => !empty($_POST['qtyUnit']) ? $_POST['qtyUnit'] : null,
                 'purchase_price' => $_POST['purchase_price'],
                 'quantity' => $quantity,
-                'brandId' => $_POST['brandId'],
+                'brandId'=> !empty($_POST['brandId']) ? $_POST['brandId'] : null, 
                 'productType' => $_POST['productType']??"NA",
                 'ply' => $_POST['ply'],
                 'purchase_able' => $purchase_able,
@@ -129,13 +125,11 @@ class ProductController extends BaseController
     public function edit($id)
     {
         $this->tryCatch(function () use ($id) {
-            $type = $id['type'];
-            $_SESSION["edittype"] = $type;
             $product = $this->productModel->getById($id["id"]);
-            $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
+            $getAllInventoryLogs = $this->auditLogModel->getInventoryLogsByProductId($id["id"]);
             $selectedBrand = $this->brandModel->getById($product["brandId"]);
             $brands = $this->brandModel->getAll();
-            $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'type' => $type,'allInventoryLogs'=>$getAllInventoryLogs]);
+            $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands,'allInventoryLogs'=>$getAllInventoryLogs]);
         });
     }
 
@@ -144,7 +138,59 @@ class ProductController extends BaseController
         
         
         $this->tryCatch(function () use ($id) {
-            
+            if($id["type"]=="addQty"){
+                $product = $this->productModel->getById($id["id"]);
+                $previusQty = $product["quantity"];
+                $quantity = isset($_POST["quantity"]) ? $_POST["quantity"] : 0;
+                if($_POST["addReduceQty"]=="addition"){
+                    $newQty = $previusQty + $quantity;
+                    $message="Manual Update ".$quantity." quantity added";
+                    $qty="+".$quantity;
+                }else if($_POST["addReduceQty"]=="reduction"){
+                    $newQty = $previusQty - $quantity;
+                    $message="Manual Update ".$quantity." quantity reduced";
+                    $qty="-".$quantity;
+                }
+                $data=[
+                    "quantity"=>$newQty,
+                ];
+                $description=$_POST["inventoryDesc"]?$_POST["inventoryDesc"]:"non";
+                $this->productModel->update($id["id"], $data);
+
+                $newData = $this->productModel->getById($id["id"]);
+                $this->auditLogModel->log(
+                    'products',
+                    $id["id"],
+                    'update',
+                    $_SESSION['user_id'],
+                    [
+                        "productName"=>$product["productName"],
+                        "quantity"=>$product["quantity"],
+                        "qtyUnit"=>$product["qtyUnit"],
+                    ],
+                    [
+                        "productName"=>$newData["productName"],
+                        "quantity"=>$newData["quantity"],
+                        "qtyUnit"=>$newData["qtyUnit"],
+                        "message"=>$message,
+                        "description"=>$description,
+                    ],
+                );
+                $this->auditLogModel->createInventorylog(
+                    $id["id"],
+                    'update',
+                    $message,
+                    $description,
+                    $_SESSION['user_id'],
+                    $qty
+                );
+                $_SESSION['success_message'] = 'Product Quantity Added successfully!';
+                $this->redirect('/products/view');
+                return;
+            }
+
+
+
             // Validate input data
             $rules = [];
             if (isset($_POST['productName'])) {
@@ -164,13 +210,11 @@ class ProductController extends BaseController
             if (!empty($errors)) {
                 $_SESSION['form_data'] = $_POST;
                 $_SESSION['errors'] = $errors;
-                
-                $type = $_SESSION["edittype"];
                 $product = $this->productModel->getById($id["id"]);
                 $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
                 $selectedBrand = $this->brandModel->getById($product["brandId"]);
                 $brands = $this->brandModel->getAll();
-                $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'type' => $type,'allInventoryLogs'=>$getAllInventoryLogs]);
+                $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands,'allInventoryLogs'=>$getAllInventoryLogs]);
                 return;
             }
             $existingProduct = $this->productModel->getByName($_POST['productName']);
@@ -179,8 +223,6 @@ class ProductController extends BaseController
                 if ($existingProduct["productId"] != $id["id"]) { // Ensure it's not the same product being updated
                     $_SESSION['errors'] = ['Product already exists.'];
                     $errors['productName'] = 'Product already exists.';
-
-                    $type = $_SESSION["edittype"];
                     $product = $this->productModel->getById($id["id"]);
                     $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
                     $selectedBrand = $this->brandModel->getById($product["brandId"]);
@@ -190,7 +232,6 @@ class ProductController extends BaseController
                         'product' => $product,
                         'selectedBrand' => $selectedBrand,
                         'brands' => $brands,
-                        'type' => $type,
                         'allInventoryLogs' => $getAllInventoryLogs
                     ]);
                     return;
@@ -199,29 +240,17 @@ class ProductController extends BaseController
 
 
             $product = $this->productModel->getById($id["id"]);
-            $previusQty = $product["quantity"];
             $purchase_able = isset($_POST["purchse_able"]) ? 1 : 0;
             $sale_able = isset($_POST["sale_able"]) ? 1 : 0;
-            $quantity = isset($_POST["quantity"]) ? $_POST["quantity"] : 0;
-            if($_POST["addReduceQty"]=="addition"){
-                $newQty = $previusQty + $quantity;
-                $message="Manual Update ".$quantity." quantity added";
-            }else if($_POST["addReduceQty"]=="reduction"){
-                $newQty = $previusQty - $quantity;
-                $message="Manual Update ".$quantity." quantity reduced";
-            }
-            $size = (isset($_POST["size"]) && $_POST["size"] > 1) ? $_POST["size"] : 1;
-
-
-
-            if ($_SESSION["edittype"] == "edit") {
+            
+            $size = (isset($_POST["size"]) && $_POST["size"] > 1) ? $_POST["size"] : 0;
                 $data = [
                     'productName' => $_POST['productName'],
                     'description' => $_POST['description'],
-                    'qtyUnit' => $_POST['qtyUnit'],
+                    'qtyUnit' => !empty($_POST['qtyUnit']) ? $_POST['qtyUnit'] : null,
                     'sale_price' => $_POST['sale_price'],
                     'purchase_price' => $_POST['purchase_price'],
-                    'brandId' => $_POST['brandId'],
+                    'brandId'=> !empty($_POST['brandId']) ? $_POST['brandId'] : null, 
                     'productType' => $_POST['productType'] ??"NA",
                     'ply' => $_POST['ply'],
                     'purchase_able' => $purchase_able,
@@ -229,14 +258,8 @@ class ProductController extends BaseController
                     'size' => $size,
                     'updated_by' => $_SESSION['user_id'],
                 ];
-            } else if ($_SESSION["edittype"] == "editQuant") {
-                $data = [
-                    'quantity' => $newQty,
-                    'updated_by' => $_SESSION['user_id'],
-                ];
-            }
             
-            $description=$_POST["inventoryDesc"]?$_POST["inventoryDesc"]:"non";
+            // $description=$_POST["inventoryDesc"]?$_POST["inventoryDesc"]:"non";
             $this->productModel->update($id["id"], $data);
 
             // Log the action
@@ -249,26 +272,6 @@ class ProductController extends BaseController
                 $product,
                 $newData,
             );
-            $this->auditLogModel->createInventorylog(
-                'products',
-                $id["id"],
-                'update',
-                $message,
-                $description,
-                $_SESSION['user_id'],
-                [
-                    "productName"=>$product["productName"],
-                   "quantity"=> $product["quantity"],
-                   "qtyUnit"=> $product["qtyUnit"]
-                ]
-                ,
-                [
-                    "productName"=>$newData["productName"],
-                    "quantity"=> $newData["quantity"],
-                    "qtyUnit"=> $newData["qtyUnit"],
-                    
-                ],
-            );
 
             $_SESSION['success_message'] = 'Product updated successfully!';
             $this->redirect('/products/view');
@@ -276,16 +279,18 @@ class ProductController extends BaseController
     }
 
 
-    public function production()
+    public function production($params)
     {
-        $this->tryCatch(function () {
             $PurchaseAbleproducts = $this->productModel->getByPurchaseAble();
             $SaleAbleproducts = $this->productModel->getByOnlySaleAble();
             $product_recipes = $this->productModel->getAllProduct_recipes();
-            $this->view('products/production', ['PurchaseAbleproducts' => $PurchaseAbleproducts,"SaleAbleproducts"=>$SaleAbleproducts,'product_recipes'=>$product_recipes]);
-        });
+            if($params["type"]=="prList"){
+                $this->view('products/production_list', ['PurchaseAbleproducts' => $PurchaseAbleproducts,"SaleAbleproducts"=>$SaleAbleproducts,'product_recipes'=>$product_recipes]);
+            }else if($params["type"]=="addProduction"){
+                $this->view('products/production_create', ['PurchaseAbleproducts' => $PurchaseAbleproducts,"SaleAbleproducts"=>$SaleAbleproducts,'product_recipes'=>$product_recipes]);
+            }
     }
-    public function productionCreate()
+    public function execute_production()
     {
         $this->tryCatch(function () {
             // Validate input data
@@ -329,12 +334,12 @@ class ProductController extends BaseController
             );
             }
             $_SESSION['success_message'] = 'Product Recipie Generated successfully!';
-            $this->redirect('/products/view');
+            $this->redirect("/products/production?type=prList");
         });
     }
 
 
-    public function getRawProductData()
+    public function raw_products()
 {
     $this->tryCatch(function () {
         if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -346,37 +351,35 @@ class ProductController extends BaseController
 
                 $this->productModel->updateByOrderPlaced($newProId,$data );
                 // Log the action
+                
+                $message="Added ".$createdQty ." ".$newProduct["qtyUnit"]."   during Production.";
                 $this->auditLogModel->log(
                     'products',
                     $newProId,
                     'update',
                     $_SESSION['user_id'],
                     [
-                        "quantity"=>$createdQty
+                        "productName"=>$newProduct["productName"],
+                        "quantity"=>$newProduct["quantity"],
+                        "qtyUnit"=>$newProduct["qtyUnit"],
                     ],
-                    $data,
+                    [   
+                        "productName"=>$newProduct["productName"],
+                        "quantity"=>$resultQty,
+                        "qtyUnit"=>$newProduct["qtyUnit"],
+                        "massage"=>$message,
+                        "Description"=>"Added on Production.",
+                    ]
+                    ,
                 );
-                $message="Added ".$createdQty ." ".$newProduct["qtyUnit"]."   during Production.";
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
-                    'products',
                     $newProId,
                     'update',
                     $message,
                     "Added on Production.",
                     $_SESSION['user_id'],
-                    [
-                        "productName"=>$newProduct["productName"],
-                       "quantity"=> $newProduct["quantity"],
-                       "qtyUnit"=> $newProduct["qtyUnit"]
-                    ]
-                    ,
-                    [
-                        "productName"=>$newProduct["productName"],
-                        "quantity"=> $createdQty,
-                        "qtyUnit"=> $newProduct["qtyUnit"]
-                        
-                    ],
+                    "+".$createdQty
                 );
                 // Get raw products related to the new product ID
             $rawProducts = $this->productModel->getRawProduct_recipes($_POST["id"]);
@@ -396,42 +399,39 @@ class ProductController extends BaseController
                 $data=['quantity' => $remainingQty];
                 $this->productModel->updateByOrderPlaced($rawrawProductId,$data);
                 // Log the action
+                
+                $message="Deducted ".$totalReq." ".$RawPreQty["qtyUnit"]."  for ".$newProduct["productName"]." during Production.";
                 $this->auditLogModel->log(
                     'products',
                     $rawrawProductId,
-                    $_SESSION['user_id'],
                     'update',
+                    $_SESSION['user_id'],
                     [
-                        "quantity"=>$totalReq
+                        "productName"=>$RawPreQty["productName"],
+                        "quantity"=>$RawPreQty["quantity"],
+                        "qtyUnit"=>$RawPreQty["qtyUnit"],
                     ],
-                    $data,
+                    [
+                        "productName"=>$RawPreQty["productName"],
+                        'quantity' => $remainingQty,
+                        "qtyUnit"=>$RawPreQty["qtyUnit"],
+                        "message"=>$message,
+                        "Description"=>"Reduced on production.",
+                    ],
                 );
-                $message="Deducted ".$totalReq." ".$RawPreQty["qtyUnit"]."  for ".$newProduct["productName"]." during Production.";
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
-                    'products',
                     $rawrawProductId,
                     'update',
                     $message,
                     "Reduced on production.",
                     $_SESSION['user_id'],
-                    [
-                        "productName"=>$RawPreQty["productName"],
-                       "quantity"=> $RawPreQty["quantity"],
-                       "qtyUnit"=> $RawPreQty["qtyUnit"]
-                    ]
-                    ,
-                    [
-                        "productName"=>$RawPreQty["productName"],
-                        "quantity"=> $remainingQty,
-                        "qtyUnit"=> $RawPreQty["qtyUnit"]
-                        
-                    ],
+                    "-".$totalReq
                 );
 
             }
             $_SESSION['success_message'] = 'Quantity production successfully execute';
-            $this->redirect('/products/view');
+            $this->redirect('/products/production?type=prList');
             
         }
 
@@ -482,24 +482,6 @@ class ProductController extends BaseController
 
             $_SESSION['success_message'] = 'Product deleted successfully!';
             $this->redirect('/products/view');
-        });
-    }
-    public function logs()
-    {
-    
-        $this->tryCatch(function () {
-            // Fetch logs for orders, products, and purchases
-            $productsLogs = $this->auditLogModel->getLogsByTable('products');
-    
-            // Combine all logs into a  single array
-            $productsLogs = array_merge($productsLogs);
-    
-            // Sort logs by created_at timestamp (most recent first)
-            usort($productsLogs, function ($a, $b) {
-                return strtotime($b['created_at']) - strtotime($a['created_at']);
-            });
-            // Pass logs to the view
-            $this->view('products/logs', ['logs' => $productsLogs]);
         });
     }
 }

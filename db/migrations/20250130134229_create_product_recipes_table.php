@@ -10,7 +10,7 @@ class CreateProductRecipesTable extends AbstractMigration
         $table->addColumn('id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
               ->addColumn('newProductId', 'integer', ['null' => true])
               ->addColumn('rawProductId', 'integer', ['null' => true])
-              ->addColumn('quantity_required', 'float', ['null' => true])
+              ->addColumn('quantity_required', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
               ->addColumn('created_by', 'integer', ['null' => true])
               ->addColumn('updated_by', 'integer', ['null' => true])
               ->addColumn('created_at', 'datetime', ['default' => 'CURRENT_TIMESTAMP'])

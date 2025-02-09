@@ -7,7 +7,7 @@
         <div class="col-lg-12">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
                 <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary add-list">
-                    <i class="las la-plus mr-3"></i>All Products
+                    <i class="las la-plus mr-3"></i>Products List
                 </a>
             </div>
         </div>
@@ -19,27 +19,27 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <form id="productionForm" action="<?= BASE_URL?>/products/getRawProductData" method="POST">
+                    <form id="productionForm" action="<?= BASE_URL?>/products/raw_products" method="POST">
                        <div class="row">
                        <div class="col-md-6">                      
                             <div class="form-group">
                                 <label>Product Name</label>
-                                <input readonly value="<?=$newProduct["productName"]?>"  class="form-control" >
-                                <input  type="hidden" name="id" value="<?=$newProduct["productId"]?>"  class="form-control" >
+                                <input maxlength="50" readonly value="<?=$newProduct["productName"]?>"  class="form-control" >
+                                <input maxlength="50"  type="hidden" name="id" value="<?=$newProduct["productId"]?>"  class="form-control" >
                                 <div class="help-block with-errors"></div>
                             </div>
                         </div> 
                         <div class="col-md-6">                      
                             <div class="form-group">
                                 <label>Quantity Unit</label>
-                                <input readonly value="<?=$newProduct["qtyUnit"]?>"  class="form-control" >
+                                <input maxlength="50" readonly value="<?=$newProduct["qtyUnit"]?>"  class="form-control" >
                                 <div class="help-block with-errors"></div>
                             </div>
                         </div> 
                         <div class="col-md-12">                      
                             <div class="form-group">
                                 <label for="createdQty">Enter the quantity *</label>
-                                <input type="number" id="createdQty" 
+                                <input maxlength="50" type="number" step="any" id="createdQty" 
                                 data-rawProduct='<?= htmlspecialchars($jsonData, ENT_QUOTES, "UTF-8") ?>' 
                                 name="createdQty" class="form-control" 
                                 placeholder="Enter Quantity" 
@@ -61,62 +61,29 @@
 $productModel= new Product;
 
 ?>
+
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        var createdQty = document.getElementById('createdQty');
-        var productionForm = document.getElementById('productionForm');
-        var submitBtn = document.getElementById('submitBtn');
-        var jsonData = createdQty.getAttribute('data-rawProduct');
-        var parsedData = JSON.parse(jsonData);
-
-        submitBtn.disabled = true; // Initially disable the submit button
-
-        // Function to validate quantity and toggle button
-        function validateQuantity() {
-            var enteredQty = parseInt(createdQty.value);
-            let isInsufficient = false; // Reset flag
-
-            // Check against each raw product's available quantity
-            parsedData.some((item) => {
-                const requiredQty = item.quantity_required;
-                const rawPorductName = item.rawPorductName;
-                const rawAvailQty = item.rawAvailQty;
-                const totalReqQty = enteredQty * requiredQty;
-
-                if (rawAvailQty < totalReqQty) {
-                    alert(`${rawPorductName} has Insufficient Qty in stock. ${totalReqQty} required, but only ${rawAvailQty} available.`);
-                    isInsufficient = true;
-                    createdQty.value = 0; // Reset input field to 0
-                    submitBtn.disabled = true; // Disable submit button
-                    return true; // Stop loop if condition is met
+    const qtyInput=document.getElementById("createdQty");
+    const submitBtn=document.getElementById("submitBtn");
+    qtyInput.addEventListener('input', function () {
+                let value = parseFloat(this.value);
+                submitBtn.disabled=true;
+                if (!isNaN(value) && this.value !== '' && value !== 0) {
+                    submitBtn.disabled=false;
                 }
-
-                return false;
             });
 
-            // If entered quantity is 0, disable the submit button
-            if (enteredQty === 0 || enteredQty=="") {
-                submitBtn.disabled = true;
-            } else if (!isInsufficient) {
-                submitBtn.disabled = false; // Enable submit button if validation passes
-            }
-        }
+            // Validate on blur (when the user leaves the input field)
+            qtyInput.addEventListener('blur', function () {
+                let value = parseFloat(this.value);
 
-        // Add input event listener to validate on change
-        createdQty.addEventListener("input", function() {
-            validateQuantity();
-        });
-
-        // Prevent form submission if the button is disabled
-        productionForm.addEventListener("submit", function(event) {
-            if (submitBtn.disabled) {
-                event.preventDefault();
-            }
-        });
-    });
+                // Convert exact 0 or empty input to 1
+                if (this.value === '0' || value === 0 || this.value.trim() === '') {
+                    this.value = 1;
+                    submitBtn.disabled=false;
+                }
+            });
 </script>
-
-
 
 
 <!-- footer -->

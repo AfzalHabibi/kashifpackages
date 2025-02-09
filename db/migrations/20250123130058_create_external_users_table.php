@@ -21,11 +21,12 @@ class CreateExternalUsersTable extends AbstractMigration
             'null' => false,
         ])
         ->addColumn('email', 'string', [
-            'limit' => 255,
+            'limit' => 100,
             'null' => true, // DEFAULT NULL
         ])
+        ->addColumn('payments', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
         ->addColumn('fullName', 'string', [
-            'limit' => 255,
+            'limit' => 50,
             'null' => true, // NOT NULL
         ])
         ->addColumn('gst', 'string', [
@@ -36,11 +37,12 @@ class CreateExternalUsersTable extends AbstractMigration
             'limit' => 15,
             'null' => true, // DEFAULT NULL
         ])
-        ->addColumn('address', 'text', [
+        ->addColumn('address', 'string', [
+            'limit' => 100, // Limit to 50 characters
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('usertype', 'string', [
-            'limit' => 11,
+            'limit' => 20,
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('phone', 'string', [

@@ -8,7 +8,7 @@ class CreateAuditLogsTable extends AbstractMigration
     {
         $table = $this->table('audit_logs', ['id' => false, 'primary_key' => ['id']]);
         $table->addColumn('id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
-              ->addColumn('table_name', 'string', ['limit' => 255, 'null' => true])
+              ->addColumn('table_name', 'string', ['limit' => 50, 'null' => true])
               ->addColumn('row_id', 'integer', ['null' => true])
               ->addColumn('action', 'enum', ['values' => ['create', 'update', 'delete'], 'null' => true])
               ->addColumn('prev_data', 'text', ['null' => true, 'limit' => \Phinx\Db\Adapter\MysqlAdapter::TEXT_LONG])

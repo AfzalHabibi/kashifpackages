@@ -10,7 +10,7 @@
         <div class="row">
             <div class="col-lg-6">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/roles/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Roles</a>
+                    <a href="<?= BASE_URL?>/roles/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Roles List</a>
                 </div>
             </div>
             <?php 
@@ -41,7 +41,7 @@
                                 <div class="col-md-12">                      
                                     <div class="form-group">
                                         <label>Role Name *</label>
-                                        <input type="text" name="roleName" class="form-control" placeholder="Enter Name" data-errors="Please Enter Name." value="<?= isset($_POST['roleName']) ? $_POST['roleName'] : '' ?>" required>
+                                        <input maxlength="50" type="text" name="roleName" class="form-control" placeholder="Enter Name" data-errors="Please Enter Name." value="<?= isset($_POST['roleName']) ? $_POST['roleName'] : '' ?>" required>
                                         <div class="help-block with-errors"></div>
                                         <?php if (isset($errors['roleName'])) { ?>
                                             <div class="text-danger"><?= $errors['roleName'] ?></div>

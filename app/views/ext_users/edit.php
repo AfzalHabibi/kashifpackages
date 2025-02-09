@@ -6,13 +6,15 @@
 <?php title("Update ".$ext_user["usertype"]); ?>
 <!-- main -->
 <div class="container-fluid add-form-list">
+    <?php if(allows("customers_view")){ ?>
         <div class="row">
             <div class="col-lg-12">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/ext_users/view?type=<?= $ext_user["usertype"]?>" class="btn btn-primary add-list " style="text-transform:capitalize" ><i class="las la-plus mr-3"></i><?= $ext_user["usertype"]?></a>
+                    <a href="<?= BASE_URL?>/customers/view?type=<?= $ext_user["usertype"]?>" class="btn btn-primary add-list " style="text-transform:capitalize" ><i class="las la-plus mr-3"></i><?= $ext_user["usertype"]?> List</a>
                 </div>
             </div>
         </div>
+        <?php }?>
         <div class="row">
             <div class="col-sm-12">
                 <div class="card">
@@ -22,7 +24,7 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <form action="<?= BASE_URL?>/ext_users/update/<?=$ext_user["ext_userId"]?>" method="post" data-toggle="validator">
+                        <form action="<?= BASE_URL?>/customers/update/<?=$ext_user["ext_userId"]?>" method="post" data-toggle="validator">
                             <div class="row">
                                 <div class="col-md-6">                      
                                     <div class="form-group">
