@@ -30,7 +30,7 @@ function loadSettingsFromDatabase() {
         defineConstant('COMPANY_EMAIL', 'NA');
         defineConstant('COMPANY_GST', 'NA');
         defineConstant('COMPANY_NTN', 'NA');
-        defineConstant('BASE_URL', 'http://kashifpackages.local');
+        defineConstant('BASE_URL', 'https://kashifpackages.corelogix.dev');
         return;
     }
 
@@ -56,7 +56,7 @@ function loadSettingsFromDatabase() {
     defineConstant('COMPANY_EMAIL', $settings['company_email'] ?? "NA");
     defineConstant('COMPANY_GST', $settings['company_gst'] ?? "NA");
     defineConstant('COMPANY_NTN', $settings['company_ntn'] ?? "NA");
-    defineConstant('BASE_URL', $settings['site_url'] ?? 'http://kashifpackages.local');
+    defineConstant('BASE_URL', $settings['site_url'] ?? 'https://kashifpackages.corelogix.dev');
  
     // Close the database connection
     $db->close();
