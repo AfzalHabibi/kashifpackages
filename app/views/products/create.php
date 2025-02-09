@@ -51,7 +51,7 @@
                                 <div class="col-md-6">                                    
                                     <div class="form-group">
                                         <label disabled>Product Cost </label>
-                                        <input type="number" maxlength="15" step="any" id="purchase_price" name="purchase_price" required class="form-control" placeholder="Enter Purchase Price">
+                                        <input type="number" maxlength="15" step="any" id="purchase_price" name="purchase_price" class="form-control" placeholder="Enter Purchase Price">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div>
@@ -121,7 +121,7 @@
                                     </div>
                                 </div>
                             </div>                            
-                            <button type="submit" id="submitBtn" class="btn btn-primary mr-2">Add Product</button>
+                            <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary mr-2">Add Product</button>
                         </form>
                     </div>
                 </div>
@@ -153,13 +153,13 @@ function validateCheckboxes() {
     submitButton.disabled = !isAtLeastOneChecked;
 }
 checkboxes.forEach(checkbox => {
-    checkbox.addEventListener('change',function(){
-
-        validateCheckboxes
-
-    });
+    checkbox.addEventListener('change', validateCheckboxes);
 });
 validateCheckboxes();
+
+function submitForm(evt){
+    //if sale able is check then sale price is required, if purchase able is check then purchase price is required
+}
 </script>
 <!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>
