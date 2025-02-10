@@ -4,22 +4,20 @@
 <?php title("Add Sale"); ?>
 
 <div class="container-fluid add-form-list">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card  p-3">
-                    <div class="row">
-                        <div class="col-2">
-                            <h4 class="text-left">New Sale</h4>
-                        </div>
-                        <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
-                            <div>
-                                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">
-                                    <i class="las la-plus mr-2"></i>All Sales
-                                </a>
-                            </div>
-                        </div>
-                    <!-- Page end  -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="container-fluid card p-3">
+                <div class="row">
+                    <div class="col-2">
+                        <h5 class="text-left">New Sale</h5>
                     </div>
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                            <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
+                        </div>
+                    </div>
+                    <!-- Page end  -->
+                </div>
                 <hr class="m-3">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/sales/store" method="POST" data-toggle="validator" id="orderForm">
@@ -35,7 +33,7 @@
                                     </select>
                                 </div>
                             </div>
-                            
+
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Purchase Order</label>
@@ -60,7 +58,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Invoice Number</label>
-                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?=$invoiceNumber?>"  readonly class="form-control-sm form-control">
+                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?= $invoiceNumber ?>" readonly class="form-control-sm form-control">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -72,12 +70,12 @@
                                     </div>
                                 </div>
                             </div>
-                           
+
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
                                     <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
-                                    <input maxlength="50" type="hidden" name="orderId" value="<?=$nextOrderId?>">
+                                    <input maxlength="50" type="hidden" name="orderId" value="<?= $nextOrderId ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -97,7 +95,7 @@
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['productId'] ?>" data-name="<?= $product['productName'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
-                                        data-size="<?= $product['size'] ?>" data-ply="<?= $product['ply'] ?>">
+                                            data-size="<?= $product['size'] ?>" data-ply="<?= $product['ply'] ?>">
                                             <?= $product['productName'] ?>
                                         </option>
                                     <?php } ?>
@@ -143,7 +141,7 @@
     <!-- Page end  -->
 </div>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const productSelect = document.getElementById('productSelect');
         const tableBody = document.getElementById('productTableBody');
         const totalPriceSpan = document.getElementById('totalPrice');
@@ -160,7 +158,7 @@
             const quantityInput = row.querySelector('.entrquantity');
             const priceInput = row.querySelector('.entrsale_price');
             const subTotalCell = row.querySelector('.sub-total');
-            
+
             const quantity = parseFloat(quantityInput.value) || 0;
             const price = parseFloat(priceInput.value) || 0;
             const initialSize = row.querySelector('td:nth-child(6)').textContent;
@@ -190,19 +188,19 @@
             submitBtn.disabled = !allRowsValid || tableBody.children.length === 0;
         }
 
-        productSelect.addEventListener('change', function () {
+        productSelect.addEventListener('change', function() {
             console.log(this.value);
             if (!this.value) return;
 
             const selectedOption = this.options[this.selectedIndex];
             const productId = this.value;
-            
+
             // Check for duplicate product using proper ID comparison
             const existingRows = Array.from(tableBody.querySelectorAll('tr'));
             const isDuplicate = existingRows.some(row => {
                 const rowProductId = row.id;
                 // console.log(rowProductId)
-                return rowProductId === "product-"+productId;
+                return rowProductId === "product-" + productId;
             });
 
             if (isDuplicate) {
@@ -264,12 +262,12 @@
 
             updateSerialNumbers();
             updateRowCalculations(newRow);
-            
+
             // Reset product select to default option
             this.value = '';
             $(this).selectpicker('refresh'); // If using bootstrap-select
         });
-        form.addEventListener('submit', function (e) {
+        form.addEventListener('submit', function(e) {
             // Prevent the default form submission
             e.preventDefault();
 
@@ -279,8 +277,8 @@
                 const productId = row.querySelector('.productIdinput').value;
                 const quantity = row.querySelector('.entrquantity').value;
                 const sale_price = row.querySelector('.entrsale_price').value;
-                
-                
+
+
                 const size = row.querySelector('td:nth-child(5)').textContent || 1;
                 const subTotal = row.querySelector('.sub-total').textContent;
                 const totalPrice = document.getElementById("totalPrice").innerText;
@@ -291,7 +289,7 @@
                     sale_price: sale_price,
                     size: size,
                     subTotal: subTotal,
-                    total_price:totalPrice
+                    total_price: totalPrice
                 });
             });
 

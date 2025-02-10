@@ -57,24 +57,23 @@ $Brand = new Brand();
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between">
-                    <div class="col-lg-6">
-                        <div class="header-title text-center">
-                            <b class="card-title text-center">Products List</b>
-                        </div>
+        <div class="container-fluid card p-3">
+                <div class="row">
+                    <div class="col-2">
+                        <h5 class="text-left">Products List</h5>
                     </div>
-                    <div class="col-lg-6">
-                        <div class="d-flex  flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                            <a href="<?= BASE_URL ?>/products/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Product</a>
-                        </div>
-                        <?php if (!empty($products)) { ?>
-                            <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                            <a href="<?= BASE_URL ?>/products/create" class="btn btn-primary btn-sm mr-0">Add Product</a>
+                            <?php if (!empty($products)) { ?>
                                 <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
-                            </div>
+                            
                         <?php } ?>
+                        </div>
                     </div>
+                    <!-- Page end  -->
                 </div>
+                <hr class="m-3">
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($products)): ?>

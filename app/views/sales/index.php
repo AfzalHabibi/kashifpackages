@@ -76,16 +76,14 @@ $extUser = new ExtUser();
 <div class="container-fluid card p-3">
     <div class="row">
         <div class="col-2">
-            <h4 class="text-left"><?= empty($search) ? "Sales List" : $search ?></h4>
+            <h5 class="text-left"><?= empty($search) ? "Sales List" : $search ?></h5>
         </div>
-        <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
-            <div>
+        <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+            <div class="d-flex" style="gap: 5px;">
                 <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary btn-sm mr-0">
                     <i class="las la-plus mr-2"></i>Add Sale
                 </a>
                 <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
-            </div>
-            <div>
                 <button id="print-ladger" class="btn btn-primary btn-sm">
                     <i class="ri-printer-line mr-2"></i>Print
                 </button>

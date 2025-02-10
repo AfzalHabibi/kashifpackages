@@ -1,7 +1,8 @@
 <html lang="en">
-<?php 
+<?php
 require_once __DIR__ . '/../../../config/config.php';
 ?>
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -34,19 +35,14 @@ require_once __DIR__ . '/../../../config/config.php';
         window.tag_manager_product = 'Posdash';
     </script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-        // Get the current date in the format YYYY-MM-DD
-        const today = new Date().toISOString().split('T')[0];
-        console.log(today);
-        
-        // Get all elements with the class 'currentDate'
-        const dateInputs = document.getElementsByClassName('currentDate');
-
-        // Loop through all elements and set their value to the current date
-        for (let i = 0; i < dateInputs.length; i++) {
-            dateInputs[i].value = today;
-        }
-    });
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            console.log(today);
+            const dateInputs = document.getElementsByClassName('currentDate');
+            for (let i = 0; i < dateInputs.length; i++) {
+                dateInputs[i].value = today;
+            }
+        });
     </script>
     <!-- End Google Tag Manager -->
 </head>
@@ -68,7 +64,7 @@ function allows($permission)
 }
 function title($title)
 {
-    $fTitle= "Kashifpackages | $title";
+    $fTitle = "Kashifpackages | $title";
     echo "<script>document.getElementById('title').innerText = '$fTitle';</script>";
 }
 
@@ -104,13 +100,12 @@ function allowAny(array $permissions)
                     <ul id="iq-sidebar-toggle" class="iq-menu">
                         <li class="active">
                             <a href="<?= BASE_URL ?>/dashboard" class="svg-icon">
-                            <svg class="svg-icon" id="dashboard-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="7" height="7" rx="1" ry="1"></rect>
-                                <rect x="14" y="3" width="7" height="7" rx="1" ry="1"></rect>
-                                <rect x="14" y="14" width="7" height="7" rx="1" ry="1"></rect>
-                                <rect x="3" y="14" width="7" height="7" rx="1" ry="1"></rect>
-                            </svg>
-
+                                <svg class="svg-icon" id="dashboard-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1" ry="1"></rect>
+                                    <rect x="14" y="3" width="7" height="7" rx="1" ry="1"></rect>
+                                    <rect x="14" y="14" width="7" height="7" rx="1" ry="1"></rect>
+                                    <rect x="3" y="14" width="7" height="7" rx="1" ry="1"></rect>
+                                </svg>
                                 <span class="ml-4">Dashboards</span>
                             </a>
                         </li>
@@ -126,14 +121,12 @@ function allowAny(array $permissions)
                         ])) { ?>
                             <li class=" ">
                                 <a href="#product" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="inventory-product-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                                    <rect x="8" y="14" width="8" height="6" rx="1" ry="1"></rect>
-                                </svg>
-
-
+                                    <svg class="svg-icon" id="inventory-product-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                        <rect x="8" y="14" width="8" height="6" rx="1" ry="1"></rect>
+                                    </svg>
                                     <span class="ml-4">Inventory</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
@@ -169,7 +162,7 @@ function allowAny(array $permissions)
                                                 <i class="ri-minus-line"></i><span>Add Brand</span>
                                             </a>
                                         </li>
-                                    <?php }?>
+                                    <?php } ?>
                                 </ul>
                             </li>
                         <?php } ?>
@@ -180,13 +173,13 @@ function allowAny(array $permissions)
                         ])) { ?>
                             <li class=" ">
                                 <a href="#manufacture" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="manufacturing-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="10" width="18" height="11" rx="2" ry="2"></rect>
-                                    <rect x="5" y="4" width="3" height="6"></rect>
-                                    <circle cx="16" cy="15.5" r="3"></circle>
-                                    <line x1="16" y1="12" x2="16" y2="19"></line>
-                                    <line x1="13" y1="15.5" x2="19" y2="15.5"></line>
-                                </svg>
+                                    <svg class="svg-icon" id="manufacturing-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="10" width="18" height="11" rx="2" ry="2"></rect>
+                                        <rect x="5" y="4" width="3" height="6"></rect>
+                                        <circle cx="16" cy="15.5" r="3"></circle>
+                                        <line x1="16" y1="12" x2="16" y2="19"></line>
+                                        <line x1="13" y1="15.5" x2="19" y2="15.5"></line>
+                                    </svg>
                                     <span class="ml-4">Manufacturing</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
@@ -216,15 +209,13 @@ function allowAny(array $permissions)
                         <?php if (allowAny(["purchases_view", "purchases_create", "purchases_edit", "purchases_delete"])) { ?>
                             <li class=" ">
                                 <a href="#purchase" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="purchases-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="9" cy="21" r="1"></circle>
-                                    <circle cx="20" cy="21" r="1"></circle>
-                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                                    <path d="M16 10l-2 2-2-2"></path>
-                                    <path d="M14 12V8"></path>
-                                </svg>
-
-
+                                    <svg class="svg-icon" id="purchases-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="9" cy="21" r="1"></circle>
+                                        <circle cx="20" cy="21" r="1"></circle>
+                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                        <path d="M16 10l-2 2-2-2"></path>
+                                        <path d="M14 12V8"></path>
+                                    </svg>
                                     <span class="ml-4">Purchases</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
@@ -252,14 +243,12 @@ function allowAny(array $permissions)
                         <?php if (allowAny(["sales_view", "sales_create", "sales_edit", "sales_delete"])) { ?>
                             <li class=" ">
                                 <a href="#sale" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="sales-order-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M6 2l1.5 4h9L18 2"></path>
-                                    <path d="M3 6h18l-1.5 14h-15z"></path>
-                                    <circle cx="9" cy="20" r="1"></circle>
-                                    <circle cx="15" cy="20" r="1"></circle>
-                                </svg>
-
-
+                                    <svg class="svg-icon" id="sales-order-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 2l1.5 4h9L18 2"></path>
+                                        <path d="M3 6h18l-1.5 14h-15z"></path>
+                                        <circle cx="9" cy="20" r="1"></circle>
+                                        <circle cx="15" cy="20" r="1"></circle>
+                                    </svg>
                                     <span class="ml-4">Sales</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
@@ -281,22 +270,18 @@ function allowAny(array $permissions)
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["expenses_view", "expenses_create", "expenses_edit", "expenses_delete","expensesCategory_view", "expensesCategory_create", "expensesCategory_edit", "expensesCategory_delete"])) { ?>
+                        <?php if (allowAny(["expenses_view", "expenses_create", "expenses_edit", "expenses_delete", "expensesCategory_view", "expensesCategory_create", "expensesCategory_edit", "expensesCategory_delete"])) { ?>
                             <li class=" ">
                                 <a href="#expenses" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="expenses-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                    <path d="M7 9h10"></path>
-                                    <path d="M7 13h10"></path>
-                                    <path d="M16 16l3-3-3-3"></path> 
-                                </svg>
-
-
-
+                                    <svg class="svg-icon" id="expenses-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <path d="M7 9h10"></path>
+                                        <path d="M7 13h10"></path>
+                                        <path d="M16 16l3-3-3-3"></path>
+                                    </svg>
                                     <span class="ml-4">Expenses</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
@@ -325,25 +310,23 @@ function allowAny(array $permissions)
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    
+
                                 </ul>
                             </li>
                         <?php } ?>
-                        
+
                         <?php if (allowAny(["quotations_view", "quotations_create", "quotations_edit", "quotations_delete"])) { ?>
                             <li class=" ">
                                 <a href="#quotations" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="quotations-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                    <path d="M7 9h5"></path>
-                                    <path d="M7 13h7"></path>
-                                    <path d="M15 8c0.5-1 2-1 2 0s-1 2-2 2"></path>
-                                    <path d="M15 12c0.5-1 2-1 2 0s-1 2-2 2"></path>
-                                    <path d="M5 8c0.5-1 2-1 2 0s-1 2-2 2"></path>
-                                    <path d="M5 12c0.5-1 2-1 2 0s-1 2-2 2"></path>
-                                </svg>
-
-
+                                    <svg class="svg-icon" id="quotations-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <path d="M7 9h5"></path>
+                                        <path d="M7 13h7"></path>
+                                        <path d="M15 8c0.5-1 2-1 2 0s-1 2-2 2"></path>
+                                        <path d="M15 12c0.5-1 2-1 2 0s-1 2-2 2"></path>
+                                        <path d="M5 8c0.5-1 2-1 2 0s-1 2-2 2"></path>
+                                        <path d="M5 12c0.5-1 2-1 2 0s-1 2-2 2"></path>
+                                    </svg>
                                     <span class="ml-4">Quotations</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
@@ -371,18 +354,17 @@ function allowAny(array $permissions)
                         <?php if (allowAny(["payments_view", "payments_create", "payments_edit", "payments_delete"])) { ?>
                             <li class=" ">
                                 <a href="#payments" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="payments-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                    <path d="M7 9h10"></path>
-                                    <path d="M7 13h10"></path>
-                                    <path d="M8 16l-3-3 3-3"></path> 
-                                </svg>
-
-                                <span class="ml-4">Payments</span>
-                                <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="10 15 15 20 20 15"></polyline>
-                                    <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
-                                </svg>
+                                    <svg class="svg-icon" id="payments-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <path d="M7 9h10"></path>
+                                        <path d="M7 13h10"></path>
+                                        <path d="M8 16l-3-3 3-3"></path>
+                                    </svg>
+                                    <span class="ml-4">Payments</span>
+                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="10 15 15 20 20 15"></polyline>
+                                        <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
+                                    </svg>
                                 </a>
                                 <ul id="payments" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("payments_view")) { ?>
@@ -403,7 +385,7 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
 
-                        <?php if (allowAny(["users_view", "users_create","users_edit","users_delete", "customers_view", "customers_create","customers_edit","customers_delete"])) { ?>
+                        <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", "customers_view", "customers_create", "customers_edit", "customers_delete"])) { ?>
                             <li class=" ">
                                 <a href="#people" class="collapsed" data-toggle="collapse" aria-expanded="false">
                                     <svg class="svg-icon" id="p-dash8" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -465,53 +447,72 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
 
-                        <?php if (allowAny(["roles_view", "activity_logs","inventory_logs", "general_setting"])) { ?>
+                        <?php if (allowAny(["roles_view", "activity_logs", "inventory_logs", "general_setting"])) { ?>
                             <li class=" ">
                                 <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                                </svg>
-
-                                    <span class="ml-4">Setting</span>
-                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="10 15 15 20 20 15"></polyline>
-                                        <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
+                                    <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                                     </svg>
+                                    <span class="ml-4">Setting</span>
+                                    <?php if (allows("customers_create")) { ?>
+                            <li class="">
+                                <a href="<?= BASE_URL ?>/customers/create?type=vendor">
+                                    <i class="ri-minus-line"></i><span>Add Vendor</span>
                                 </a>
-                                <ul id="setting" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("roles_view")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/roles/view">
-                                                <i class="ri-minus-line"></i><span>Roles and Permission</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("activity_logs")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/activity_logs">
-                                                <i class="ri-minus-line"></i><span>Activity Logs</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("inventory_logs")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/inventory/logs">
-                                                <i class="ri-minus-line"></i><span>Inventory Logs</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("general_setting")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/settings/general_setting">
-                                                <i class="ri-minus-line"></i><span>General Setting</span>
-                                            </a>
-                                        </li>
-                                    <?php }?>
-                                </ul>
                             </li>
                         <?php } ?>
                     </ul>
+                    </li>
+                <?php } ?>
+
+                <?php if (allowAny(["roles_view", "activity_logs", "inventory_logs", "general_setting"])) { ?>
+                    <li class=" ">
+                        <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+
+                            <span class="ml-4">Setting</span>
+                            <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="10 15 15 20 20 15"></polyline>
+                                <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
+                            </svg>
+                        </a>
+                        <ul id="setting" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                            <?php if (allows("roles_view")) { ?>
+                                <li class="">
+                                    <a href="<?= BASE_URL ?>/roles/view">
+                                        <i class="ri-minus-line"></i><span>Roles and Permission</span>
+                                    </a>
+                                </li>
+                            <?php } ?>
+                            <?php if (allows("activity_logs")) { ?>
+                                <li class="">
+                                    <a href="<?= BASE_URL ?>/activity_logs">
+                                        <i class="ri-minus-line"></i><span>Activity Logs</span>
+                                    </a>
+                                </li>
+                            <?php } ?>
+                            <?php if (allows("inventory_logs")) { ?>
+                                <li class="">
+                                    <a href="<?= BASE_URL ?>/inventory/logs">
+                                        <i class="ri-minus-line"></i><span>Inventory Logs</span>
+                                    </a>
+                                </li>
+                            <?php } ?>
+                            <?php if (allows("general_setting")) { ?>
+                                <li class="">
+                                    <a href="<?= BASE_URL ?>/settings/general_setting">
+                                        <i class="ri-minus-line"></i><span>General Setting</span>
+                                    </a>
+                                </li>
+                            <?php } ?>
+                        </ul>
+                    </li>
+                <?php } ?>
+                </ul>
                 </nav>
                 <div class="p-3"></div>
             </div>
@@ -528,25 +529,28 @@ function allowAny(array $permissions)
                         </a>
                     </div>
                     <div class="iq-search-bar device-search">
-                    <div class="iq-search-bar device-search">
-                    <h5>
-        <?php
-        if (isset($pageTitle)) {
-            echo htmlspecialchars($pageTitle);
-        } else {
-            // Get current URL path
-            $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-            // Remove base path if exists
-            $path = str_replace(parse_url(BASE_URL, PHP_URL_PATH), '', $path);
-            // Clean and format the path
-            $path = trim($path, '/');
-            $path = ucwords(str_replace(['/', '-', '_'], ' ', $path));
-            echo htmlspecialchars($path);
-        }
-        ?>
-    </h5>
-                  </div>
-                  </div>
+                        <div class="iq-search-bar device-search">
+                            <h5>
+                                <?php
+                                if (isset($pageTitle)) {
+                                    echo htmlspecialchars($pageTitle);
+                                } else {
+                                    // Get current URL path
+                                    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+                                    // Remove base path if exists
+                                    $basePath = parse_url(BASE_URL, PHP_URL_PATH);
+                                    if ($basePath !== null) {
+                                        $path = str_replace($basePath, '', $path);
+                                    }
+                                    // Clean and format the path
+                                    $path = trim($path, '/');
+                                    $path = ucwords(str_replace(['/', '-', '_'], ' ', $path));
+                                    echo htmlspecialchars($path);
+                                }
+                                ?>
+                            </h5>
+                        </div>
+                    </div>
                     <div class="d-flex align-items-center">
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"

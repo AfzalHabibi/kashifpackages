@@ -18,18 +18,22 @@
 <?php title("Production Plan"); ?>
 <div class="container-fluid add-form-list">
     <div class="row">
-    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-        <a href="<?= BASE_URL ?>/products/production?type=addProduction" class="btn btn-primary btn-sm add-list">
-            <i class="las la-plus mr-3"></i>Add Production
-        </a>
-    </div>
         <div class="col-lg-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between">
-                    <div class="header-title text-center">  
-                        <h4 class="card-title text-center">Recipies List</h4> 
+            <div class="card p-3">
+                <div class="row">
+                    <div class="col-2">
+                        <h5 class="text-left">Recipies List</h5>
                     </div>
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                            <a href="<?= BASE_URL ?>/products/production?type=addProduction" class="btn btn-primary btn-sm add-list">
+                                <i class="las la-plus mr-3"></i>Add Production
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Page end  -->
                 </div>
+                <hr class="m-3">
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($product_recipes)): ?>
@@ -76,10 +80,10 @@
                                             </td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                            <a href="<?= BASE_URL?>/products/raw_products?id=<?=$newProductId?>"  type="button" class="btn btn-primary btn-sm mt-2" >
-                                                Execute
-                                            </a>
-                                        </td>
+                                                <a href="<?= BASE_URL ?>/products/raw_products?id=<?= $newProductId ?>" type="button" class="btn btn-primary btn-sm mt-2">
+                                                    Execute
+                                                </a>
+                                            </td>
 
                                         </tr>
                                     <?php } ?>

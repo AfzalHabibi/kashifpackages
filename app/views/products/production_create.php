@@ -3,21 +3,23 @@
 <!-- main -->
 <?php title("Production Create"); ?>
 <div class="container-fluid add-form-list">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/products/production?type=prList" class="btn btn-primary btn-sm add-list">
+        <div class="col-sm-12">
+                <div class="card p-3">
+                <div class="row">
+                    <div class="col-4">
+                        <h5 class="text-left">Create Recipe for New Product</h5>
+                    </div>
+                    <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                        <a href="<?= BASE_URL ?>/products/production?type=prList" class="btn btn-primary btn-sm add-list">
                     <i class="las la-plus mr-3"></i>Productions List
                 </a>
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between">
-                    <div class="header-title">
-                        <h4 class="card-title">Create Recipe for New Product</h4>
+
+                        </div>
                     </div>
+                    <!-- Page end  -->
                 </div>
+                <hr class="m-3">
                 <div class="card-body">
                     <form id="productionForm" action="<?= BASE_URL ?>/products/execute_production" method="POST">
                         <div class="row">
