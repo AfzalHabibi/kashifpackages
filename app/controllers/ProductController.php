@@ -17,8 +17,7 @@ class ProductController extends BaseController
     {
         $this->tryCatch(function () {
             $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-            $limit = PAGINATION_LIMIT; // Number of products per page
-            
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
             $offset = ($page - 1) * $limit;
 
             $products = $this->productModel->getPaginated($limit, $offset);

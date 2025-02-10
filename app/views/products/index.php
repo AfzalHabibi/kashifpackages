@@ -94,7 +94,7 @@ $Brand = new Brand();
                                 <tbody class="ligth-body">
 
                                     <?php
-                                    $sr = 0;
+                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($products as $product):
                                         $sr += 1;
                                         $created_by = $user->getById($product["created_by"])["userName"];
