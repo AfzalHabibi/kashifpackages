@@ -97,11 +97,11 @@ $extUser = new ExtUser();
                                 </thead>
                                 <tbody class="ligth-body">
                                     <?php
-                                    $sr = 0;
+                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($purchases as $purchase):
+                                        $sr += 1;
                                         $created_by = $user->getById($purchase["created_by"])["userName"];
                                         $customer = $extUser->getById($purchase["customer_id"]);
-                                        $sr += 1;
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
@@ -136,6 +136,37 @@ $extUser = new ExtUser();
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
+                            <?php if ($totalPages > 1): ?>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination" style=" justify-self: end;">
+                                        <?php if ($currentPage > 1): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage - 1 ?>" aria-label="Previous">
+                                                    <span aria-hidden="true">&laquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                        <?php
+                                        if ($currentPage > 2) {
+                                            echo '<li class="page-item"><a class="page-link" href="?page=1">1</a></li>';
+                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                        }
+                                        echo '<li class="page-item active"><a class="page-link" href="?page=' . $currentPage . '">' . $currentPage . '</a></li>';
+                                        if ($currentPage < $totalPages - 1) {
+                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                            echo '<li class="page-item"><a class="page-link" href="?page=' . $totalPages . '">' . $totalPages . '</a></li>';
+                                        }
+                                        ?>
+                                        <?php if ($currentPage < $totalPages): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
+                                                    <span aria-hidden="true">&raquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                    </ul>
+                                </nav>
+                            <?php endif; ?>
                         <?php else: ?>
                             <h5 class="text-center">No purchases found.</h5>
                         <?php endif; ?>

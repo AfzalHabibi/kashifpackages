@@ -138,4 +138,34 @@ class Purchase extends BaseModel
         $this->executeQuery($query, [':id' => $id]);
         return true;
     }
+
+    /**
+     * Get paginated purchases.
+     *
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginated($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM $this->table ORDER BY purchase_id DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    /**
+     * Get total purchase count.
+     *
+     * @return int
+     */
+    public function getTotalCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->table");
+        return $result['count'];
+    }
 }

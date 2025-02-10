@@ -35,7 +35,35 @@ class Expense extends BaseModel
         return true;
     }
 
+    /**
+     * Get paginated expenses.
+     *
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginated($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
 
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM $this->table ORDER BY expenseId DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    /**
+     * Get total expense count.
+     *
+     * @return int
+     */
+    public function getTotalCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->table");
+        return $result['count'];
+    }
 
     // Expense Category
 

@@ -20,10 +20,21 @@ class QuotationController extends BaseController
     public function index()
     {
         $this->tryCatch(function () {
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+            $offset = ($page - 1) * $limit;
 
-            $quotations = $this->saleModel->getAllQuotations();
-            $customers=$this->extUserModel->getByUsertype("customer");
-            $this->view('quotations/index', ['quotations' => $quotations,"customers"=>$customers]);
+            $quotations = $this->saleModel->getPaginatedQuotations($limit, $offset);
+            $totalQuotations = $this->saleModel->getTotalQuotationCount();
+            $totalPages = ceil($totalQuotations / $limit);
+
+            $customers = $this->extUserModel->getByUsertype("customer");
+            $this->view('quotations/index', [
+                'quotations' => $quotations,
+                'customers' => $customers,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
 

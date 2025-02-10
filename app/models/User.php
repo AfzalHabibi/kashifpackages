@@ -90,4 +90,34 @@ class User extends BaseModel
         $this->executeQuery("DELETE FROM $this->table WHERE user_id = ?", [$id]);
         return true;
     }
+
+    /**
+     * Get paginated users.
+     *
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginated($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM users ORDER BY user_id DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    /**
+     * Get total user count.
+     *
+     * @return int
+     */
+    public function getTotalCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM users");
+        return $result['count'];
+    }
 }

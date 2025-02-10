@@ -29,12 +29,8 @@ $Role = new Role();
                 <hr class="m-3">
                 <div class="card-body">
                         <div class="table-responsive rounded mb-3">
+                        <?php if (!empty($users)): ?>
                             <table class="data-table table mb-0 tbl-server-info">
-                            <? 
-                            
-                            if(empty($users)): 
-                                
-                            ?>
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>
@@ -46,48 +42,75 @@ $Role = new Role();
                                     </tr>
                                 </thead>
                                 <tbody class="ligth-body">
-                                    <?php 
-                                    $sr=0;
-                                    foreach($users as $user){
-                                        $role=$Role->getById($user["role_id"]);
-                                        $sr+=1;
-                                        ?>
+                                    <?php
+                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
+                                    foreach ($users as $user):
+                                        $sr += 1;
+                                        $role = $Role->getById($user["role_id"]);
+                                    ?>
                                         <tr>
-                                            <td><?= $sr?></td>
-                                            <td><?= $user["userName"]?></td>
-                                            <td><?= $user["email"]?></td>
-                                            <td><?= $role["name"]?></td>
-                                            <td><?= $user["created_by"] ? $user["created_by"]:"-" ?></td>
-                                        <td>
-                                            <div class="d-flex align-items-center list-action">
-                                            <?php if(allows("users_edit")){?>
-                                            <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
-                                            href="<?= BASE_URL ?>/users/edit/<?= $user['user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
-                                            <?php } if(allows("user_delete")){?>
-                                            <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                            href="<?= BASE_URL ?>/users/delete/<?= $user['user_id'] ?>" 
-                                            onclick="return confirm('Are you sure you want to delete this Users?')"><i class="ri-delete-bin-line mr-0"></i></a>
-                                            <?php }?>
-                                            </div>
-                                        </td>
+                                            <td><?= $sr ?></td>
+                                            <td><?= $user["userName"] ?></td>
+                                            <td><?= $user["email"] ?></td>
+                                            <td><?= $role["name"] ?></td>
+                                            <td><?= $user["created_by"] ? $user["created_by"] : "-" ?></td>
+                                            <td>
+                                                <div class="d-flex align-items-center list-action">
+                                                    <?php if (allows("users_edit")) { ?>
+                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                            href="<?= BASE_URL ?>/users/edit/<?= $user['user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                    <?php }
+                                                    if (allows("user_delete")) { ?>
+                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                            href="<?= BASE_URL ?>/users/delete/<?= $user['user_id'] ?>"
+                                                            onclick="return confirm('Are you sure you want to delete this user?')"><i class="ri-delete-bin-line mr-0"></i></a>
+                                                    <?php } ?>
+                                                </div>
+                                            </td>
                                         </tr>
-                                    <?php }?>
-                                    
+                                    <?php endforeach; ?>
                                 </tbody>
-                                <? else: ?>
-                                    <!-- <tr>User not Found</tr> -->
-                                <? endif; ?>
                             </table>
-                        </div>
+                            <?php if ($totalPages > 1): ?>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination" style=" justify-self: end;">
+                                        <?php if ($currentPage > 1): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage - 1 ?>" aria-label="Previous">
+                                                    <span aria-hidden="true">&laquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                        <?php
+                                        if ($currentPage > 2) {
+                                            echo '<li class="page-item"><a class="page-link" href="?page=1">1</a></li>';
+                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                        }
+                                        echo '<li class="page-item active"><a class="page-link" href="?page=' . $currentPage . '">' . $currentPage . '</a></li>';
+                                        if ($currentPage < $totalPages - 1) {
+                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                            echo '<li class="page-item"><a class="page-link" href="?page=' . $totalPages . '">' . $totalPages . '</a></li>';
+                                        }
+                                        ?>
+                                        <?php if ($currentPage < $totalPages): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
+                                                    <span aria-hidden="true">&raquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                    </ul>
+                                </nav>
+                            <?php endif; ?>
+                        <?php else: ?>
+                            <h5 class="text-center">No users found.</h5>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Page end  -->
+    </div>
+    <!-- Page end  -->
 </div>
-
-
-
-
 <!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>
