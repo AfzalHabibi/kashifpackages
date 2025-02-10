@@ -4,14 +4,17 @@
 <?php title("Add Purchase"); ?>
 <div class="container-fluid add-form-list">
     <div class="row">
+<<<<<<< Updated upstream
         
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
                 <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i> Purchases List</a>
             </div>
         </div>
+=======
+>>>>>>> Stashed changes
         <div class="col-sm-12">
-            <div class="card">
+            <div class="card p-3">
             <div class="row">
                         <div class="col-2">
                             <h4 class="text-left">Add Purchase</h4>

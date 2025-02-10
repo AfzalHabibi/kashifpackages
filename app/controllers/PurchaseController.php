@@ -161,8 +161,15 @@ class PurchaseController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $purchase = $this->purchaseModel->getById($id["id"]);
+            
+            $purchaseItems = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
+
             $customer = $this->extUserModel->getById($purchase["customer_id"]);
-            $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer]);
+            // var_dump($purchase);
+            var_dump($purchaseItems);
+            // var_dump($customer);
+            die;
+            $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer,"purchaseItems"=>$purchaseItems]);
         });
     }
 
