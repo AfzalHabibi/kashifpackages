@@ -11,7 +11,7 @@ class Sale extends BaseModel
      */
     public function getAll()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table");
+        return $this->GenericFetchAll("SELECT * FROM $this->table order by orderId desc");
     }
 
     public function searchSales($params)
