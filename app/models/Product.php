@@ -7,11 +7,14 @@ class Product extends BaseModel
     /**
      * Get all products.
      *
+     * @param int $page
      * @return array
      */
-    public function getAll()
+    public function getAll($page = 1)
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY productId  DESC");
+        $limit = PAGINATION_LIMIT;
+        $offset = ($page - 1) * $limit;
+        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY productId DESC LIMIT $offset, $limit");
     }
 
     /**

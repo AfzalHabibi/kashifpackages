@@ -77,7 +77,7 @@ $expenseModel = new Expense();
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($expenses)): ?>
-                            <table class="data-tables  table mb-0 tbl-server-info">
+                            <table class="table mb-0 tbl-server-info">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>
