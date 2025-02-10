@@ -15,7 +15,7 @@ title("Sale detail");
                         <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Bill
                         </a>
-                        <a type="button" href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=tex" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
+                        <a type="button" href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Tax Bill
                         </a>
                         <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
@@ -27,21 +27,16 @@ title("Sale detail");
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="d-flex">
-                                <p><small >Order #</small> <strong class="text-dark"><?= $sale["orderId"] ?></strong></p>
-                                <p class="ml-3"><small>Invoice #</small> <strong class="text-dark"><?= $sale["invoiceNumber"] ?></strong></p>
+                                <p><small >Order# </small> <strong class="text-dark"><?= $sale["orderId"] ?></strong></p>
+                                <p class="ml-3"><small>Invoice# </small> <strong class="text-dark"><?= $sale["invoiceNumber"] ?></strong></p>
+                                <p class="ml-3"><small>Date</small> <strong class="text-dark"><?= $sale["order_date"] ?></strong></p>
                             </div>
                             <div class="d-flex">
-                                <p><small>Customer</small> <strong class="text-dark"><?= $sale["orderId"] ?></strong></p>
-                                <p class="ml-3"><small>Invoice #</small> <strong class="text-dark"><?= $sale["invoiceNumber"] ?></strong></p>
+                                <p><small>Customer</small> <strong class="text-dark"><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Customer Number </small> <strong class="text-dark"><?= $customer["phone"] ? $customer["phone"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Customer Email </small> <strong class="text-dark"><?= $customer["email"] ? $customer["email"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Address </small> <strong class="text-dark"><?= $customer["address"] ? $customer["address"] : "-" ?></strong></p>
                             </div>
-                            <th scope="col">Customer</th>
-                            <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
-                            <th scope="col">Customer Number </th>
-                            <td><?= $customer["phone"] ? $customer["phone"] : "-" ?></td>
-                            <th scope="col">Customer Email </th>
-                            <td><?= $customer["email"] ? $customer["email"] : "-" ?></td>
-                            <th scope="col">Customer Address </th>
-                            <td><?= $customer["address"] ? $customer["address"] : "-"  ?></td>
                         </div>
                     </div>
                     <hr>

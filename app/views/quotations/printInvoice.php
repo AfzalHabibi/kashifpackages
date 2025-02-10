@@ -144,11 +144,11 @@ $productModel = new Product;
 
                 <div class="card card-block card-stretch card-height print rounded">
                     <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn"  class="btn btn-primary btn-sm-dark mr-2">
-                            <i class="ri-printer-line"></i> Print <?=($type == "bill") ? "Bill" : (($type == "tex") ? "Tex Bill" : (($type == "challan") ? "Delivery Challan" : "None"))?>
+                            <i class="ri-printer-line"></i> Print <?=($type == "bill") ? "Bill" : (($type == "tax") ? "Tex Bill" : (($type == "challan") ? "Delivery Challan" : "None"))?>
                     </button></div>
                     <div class="pt-3">
                         <h4 class="text-center">
-                        <?=($type == "bill") ? "Quotaion Bill" : (($type == "tex") ? "Sales Tex Invoice" : (($type == "challan") ? "Quotaion Delivery Challan" : "None"))?>
+                        <?=($type == "bill") ? "Quotaion Bill" : (($type == "tax") ? "Sales Tex Invoice" : (($type == "challan") ? "Quotaion Delivery Challan" : "None"))?>
                         </h4>
                     </div>
                     <div class="card-header d-flex justify-content-center bg-white header-invoice">
@@ -200,7 +200,7 @@ $productModel = new Product;
                         <div class="row my-3">
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <h5 class="mb-3">Quotaion Summary</h5>
-                            <?php if($type=="tex"){?>
+                            <?php if($type=="tax"){?>
                                             <div class="table-responsive-sm">
                                                 <table class="table">
                                                     <thead>

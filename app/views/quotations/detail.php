@@ -14,7 +14,7 @@ $productModel = new Product;
                         <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Bill
                         </a>
-                        <a type="button" href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=tex" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
+                        <a type="button" href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Tex Bill
                         </a>
                         <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
