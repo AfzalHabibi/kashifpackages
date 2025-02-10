@@ -527,11 +527,25 @@ function allowAny(array $permissions)
 
                         </a>
                     </div>
-                    <div class="iq-search-bar device-search" style="visibility: hidden;">
-                      <form action="#" class="searchbox">
-                          <a class="search-link" href="#"><i class="ri-search-line"></i></a>
-                          <input type="text" class="text search-input" placeholder="Search here...">
-                      </form>
+                    <div class="iq-search-bar device-search">
+                    <div class="iq-search-bar device-search">
+                    <h5>
+        <?php
+        if (isset($pageTitle)) {
+            echo htmlspecialchars($pageTitle);
+        } else {
+            // Get current URL path
+            $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+            // Remove base path if exists
+            $path = str_replace(parse_url(BASE_URL, PHP_URL_PATH), '', $path);
+            // Clean and format the path
+            $path = trim($path, '/');
+            $path = ucwords(str_replace(['/', '-', '_'], ' ', $path));
+            echo htmlspecialchars($path);
+        }
+        ?>
+    </h5>
+                  </div>
                   </div>
                     <div class="d-flex align-items-center">
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
