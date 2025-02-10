@@ -215,7 +215,7 @@ $user = new User();
                                         <thead>
                                             <tr>
                                                 <th class="text-center" scope="col">#</th>
-                                                <th scope="col">Payment Date</th>
+                                                <th class="text-center" scope="col">Payment Date</th>
                                                 <th class="text-center" scope="col">Payment Method</th>
                                                 <th class="text-center" scope="col">Description</th>
                                                 <th class="text-center" scope="col">Payment Amount</th>
