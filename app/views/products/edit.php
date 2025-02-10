@@ -18,7 +18,7 @@
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Products List</a>
-
+                           
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -126,6 +126,14 @@
                                 </div>
                             </div>
                         <button type="button" onclick="submitForm(event)" id="submitBtn"   class="btn btn-primary btn-sm mr-0">Update Product</button>
+                        <button type="button" class="btn btn-primary btn-sm mr-1 addProductQty"
+                                data-availqty="<?= $product['quantity'] ?>"
+                                data-productid="<?= $product['productId'] ?>"
+                                data-productName="<?= $product['productName'] ?>"
+                                data-toggle="modal"
+                                data-target="#addQty">
+                                Add Quantity
+                            </button>
                     </form>
                 </div>
             </div>
@@ -207,6 +215,55 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
         </div>
     </div>
 </div>
+
+<!-- Modal -->
+<div class="modal fade" id="addQty" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalScrollableTitle">Add Quantity</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addQtyForm" action="" method="post" data-toggle="validator">
+                    <input type="hidden" name="productId" id="productId" value="">
+                    <div class="row">
+                        <div class="form-group col-6">
+                            <label>Product Name</label>
+                            <input readonly id="productName" class="form-control-sm form-control">
+                        </div>
+                        <div class="form-group col-6">
+                            <label>Available Quantity</label>
+                            <input readonly id="availQty" class="form-control-sm form-control">
+                        </div>
+                        <div class="form-group col-12">
+                            <label>Quantity Add/Reduce *</label>
+                            <select name="addReduceQty" class="form-control-sm form-control" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="addition">Add Quantity</option>
+                                <option value="reduction">Reduce Quantity</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-12">
+                            <label>Quantity *</label>
+                            <input type="number" name="quantity" min="1" class="form-control-sm form-control" required>
+                        </div>
+                        <div class="form-group col-12">
+                            <label>Reason *</label>
+                            <input type="text" name="inventoryDesc" class="form-control-sm form-control" placeholder="Product Lost/Produced/Steal" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 <script>
     var productType = document.getElementById('product-type');
     if (productType) { 
@@ -277,6 +334,29 @@ function submitForm(evt){
         document.getElementById('addProductForm').submit();
     }
 }
+
+document.addEventListener("DOMContentLoaded", function() {
+    const addProductQtyButtons = document.querySelectorAll(".addProductQty");
+    const modal = document.getElementById("addQty");
+    const availQtyfeild = document.getElementById("availQty");
+    const productNameField = document.getElementById("productName");
+    const productIdInput = document.getElementById("productId");
+    const form = document.getElementById("addQtyForm");
+
+    addProductQtyButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            const availQty = this.getAttribute("data-availqty");
+            const productName = this.getAttribute("data-productName");
+            const productId = this.getAttribute("data-productid");
+
+            availQtyfeild.value = availQty;
+            productNameField.value = productName;
+            productIdInput.value = productId;
+
+            form.action = `<?= BASE_URL ?>/products/update/${productId}?type=addQty`;
+        });
+    });
+});
 </script>
 
 

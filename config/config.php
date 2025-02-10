@@ -31,7 +31,7 @@ function loadSettingsFromDatabase() {
         defineConstant('COMPANY_GST', 'NA');
         defineConstant('COMPANY_NTN', 'NA');
         defineConstant('BASE_URL', 'https://kashifpackages.corelogix.dev');
-        defineConstant('PAGINATION_LIMIT', 2);
+        defineConstant('PAGINATION_LIMIT', 10);
         return;
     }
 
@@ -58,7 +58,7 @@ function loadSettingsFromDatabase() {
     defineConstant('COMPANY_GST', $settings['company_gst'] ?? "NA");
     defineConstant('COMPANY_NTN', $settings['company_ntn'] ?? "NA");
     defineConstant('BASE_URL', $settings['site_url'] ?? 'https://kashifpackages.corelogix.dev');
-    defineConstant('PAGINATION_LIMIT', 2);
+    defineConstant('PAGINATION_LIMIT', 10);
  
     // Close the database connection
     $db->close();
