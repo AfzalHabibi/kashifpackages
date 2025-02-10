@@ -4,19 +4,23 @@
 <?php title("Add Sale"); ?>
 
 <div class="container-fluid add-form-list">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i> New Sales</a>
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between">
-                    <div class="header-title">
-                        <h4 class="card-title">Add Sale</h4>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card  p-3">
+                    <div class="row">
+                        <div class="col-2">
+                            <h4 class="text-left">New Sale</h4>
+                        </div>
+                        <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
+                            <div>
+                                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary mr-2">
+                                    <i class="las la-plus mr-2"></i>All Sales
+                                </a>
+                            </div>
+                        </div>
+                    <!-- Page end  -->
                     </div>
-                </div>
+                <hr class="m-3">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/sales/store" method="POST" data-toggle="validator" id="orderForm">
                         <div class="row">
@@ -31,14 +35,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label>Gate Pass</label>
-                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No">
-                                    <input maxlength="50" type="hidden" name="orderId" value="<?=$nextOrderId?>">
-                                    <div class="help-block with-errors"></div>
-                                </div>
-                            </div>
+                            
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Purchase Order</label>
@@ -63,22 +60,31 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Invoice Number</label>
-                                    <div>
-                                        <input maxlength="50" type="checkbox" name="invoiceNumber" id="invoiceCheckbox" style="margin: 0 10px;"><span>Yes</span>
-                                    </div>
+                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?=$invoiceNumber?>"  readonly class="form-control">
+                                    <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Invoice Number</label>
-                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?=$invoiceNumber?>"  readonly class="form-control">
+                                    <div>
+                                        <input maxlength="50" type="checkbox" name="invoiceNumber" id="invoiceCheckbox" style="margin: 0 10px;"><span>Yes</span>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Gate Pass</label>
+                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No">
+                                    <input maxlength="50" type="hidden" name="orderId" value="<?=$nextOrderId?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-10">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" name="description" rows="2"></textarea>
+                                    <textarea class="form-control" name="description" rows="1"></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -172,7 +178,7 @@
             // Calculate total price across all rows
             const total = Array.from(tableBody.querySelectorAll('.sub-total'))
                 .reduce((sum, cell) => sum + (parseFloat(cell.textContent) || 0), 0);
-            totalPriceSpan.textContent = total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            totalPriceSpan.textContent = total;
 
             // Enable/disable submit button based on all rows being valid
             const allRowsValid = Array.from(tableBody.querySelectorAll('tr'))
@@ -218,7 +224,10 @@
             newRow.id = `product-${productId}`;
             newRow.innerHTML = `
                 <td></td>
-                <td>${productData.name}</td>
+                <td> 
+                    <input type="hidden" class="productIdinput" value="${productId}">
+                    ${productData.name} 
+                </td>
                 <td>${productData.quantity}</td>
                 <td><input type="number" step="any" class="form-control entrquantity" required min="1" value="1"></td>
                 <td><input type="number" step="any" class="form-control entrsale_price" value="${productData.price}" required min="1"></td>
@@ -260,7 +269,44 @@
             this.value = '';
             $(this).selectpicker('refresh'); // If using bootstrap-select
         });
+        form.addEventListener('submit', function (e) {
+            // Prevent the default form submission
+            e.preventDefault();
 
+            // Collect data from the table
+            const products = [];
+            document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
+                const productId = row.querySelector('.productIdinput').value;
+                const quantity = row.querySelector('.entrquantity').value;
+                const sale_price = row.querySelector('.entrsale_price').value;
+                
+                
+                const size = row.querySelector('td:nth-child(5)').textContent || 1;
+                const subTotal = row.querySelector('.sub-total').textContent;
+                const totalPrice = document.getElementById("totalPrice").innerText;
+
+                products.push({
+                    productId: productId,
+                    quantity: quantity,
+                    sale_price: sale_price,
+                    size: size,
+                    subTotal: subTotal,
+                    total_price:totalPrice
+                });
+            });
+
+            // Create a hidden input for the products array
+            const productsInput = document.createElement('input');
+            productsInput.type = 'hidden';
+            productsInput.name = 'products';
+            productsInput.value = JSON.stringify(products);
+
+            // Append the hidden input to the form
+            form.appendChild(productsInput);
+
+            // Submit the form
+            form.submit();
+        });
         // ... rest of your form submission code ...
     });
 </script>

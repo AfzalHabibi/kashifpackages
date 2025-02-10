@@ -172,7 +172,7 @@ class PaymentController extends BaseController
                     $_SESSION['success_message'] = 'Payment added successfully!';
                     unset($_SESSION['form_data']);
                     unset($_SESSION['errors']);
-                    $this->redirect('/sales/view');
+                    $this->redirect('/sales/detail/'.$_POST["orderId"]);
                 });
         }
             if ($params["type"]=="simplePayment") {

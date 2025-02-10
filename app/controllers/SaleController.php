@@ -176,6 +176,7 @@ class SaleController extends BaseController
                 ]);
                 return;
             }
+        // array(9) { ["customer_id"]=> string(1) "1" ["purchase_order"]=> string(2) "12" ["delivery_date"]=> string(10) "2025-02-09" ["order_date"]=> string(10) "2025-02-09" ["invoiceNumberDisplay"]=> string(3) "671" ["gate_pass"]=> string(2) "20" ["orderId"]=> string(1) "1" ["description"]=> string(24) "description of the order" ["products"]=> string(86) "[{"productId":"","quantity":"10","sale_price":"200.00","size":1,"subTotal":"2000.00"}]" }
 
             $products = json_decode($_POST['products'], true);
             $totalOrderPrice =$products[0]["total_price"];
@@ -198,7 +199,7 @@ class SaleController extends BaseController
             ];
             
             $orderId = $this->saleModel->create($data);
-
+            
             // Log the action
             $this->auditLogModel->log(
                 'orders',
@@ -215,6 +216,7 @@ class SaleController extends BaseController
                 $productId=$product["productId"];
                 $previousProduct=$this->productModel->getById($productId);
                 $prodcutQty=$previousProduct["quantity"];
+                
                 // Update product quantity
                 $remainingQty = $prodcutQty - $enteredQty;
                  // Create order item

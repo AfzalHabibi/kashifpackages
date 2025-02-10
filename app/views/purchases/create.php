@@ -4,6 +4,7 @@
 <?php title("Add Purchase"); ?>
 <div class="container-fluid add-form-list">
     <div class="row">
+        
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
                 <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i> Purchases List</a>
@@ -11,11 +12,19 @@
         </div>
         <div class="col-sm-12">
             <div class="card">
-                <div class="card-header d-flex justify-content-between">
-                    <div class="header-title">
-                        <h4 class="card-title">Add Purchase</h4>
+            <div class="row">
+                        <div class="col-2">
+                            <h4 class="text-left">Add Purchase</h4>
+                        </div>
+                        <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
+                            <div>
+                                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary mr-2">
+                                    <i class="las la-plus mr-2"></i>Purchases List
+                                </a>
+                            </div>
+                        </div>
+                    <!-- Page end  -->
                     </div>
-                </div>
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/purchases/store" id="orderForm" method="POST" data-toggle="validator">
                         <div class="row">

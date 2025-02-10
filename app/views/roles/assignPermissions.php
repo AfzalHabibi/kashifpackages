@@ -160,7 +160,7 @@
             updateAllCheck();
         });
     });
-
+        
     document.getElementById("permissionForm").addEventListener("submit", function(event) {
         if (!confirm("Are you sure you want to give these permissions?")) {
             event.preventDefault();
