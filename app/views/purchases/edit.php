@@ -9,6 +9,7 @@ title("Purchase detail");
     <div class="row">
         <div class="col-lg-12">
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
                 <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Purchases List</a>
             </div>
@@ -176,6 +177,111 @@ title("Purchase detail");
                                 </div>
                             </div>
                         </div>
+=======
+            <div class="card card-block card-stretch card-height print rounded">
+                <div class="card-header d-flex justify-content-between bg-primary header-invoice">
+                    <div class="iq-header-title">
+                        <h4 class="card-title mb-0">Purchase Id: <?= $purchase["purchase_id"] ?></h4>
+                    </div>
+                    <div class="invoice-btn">
+                        <a href="<?= BASE_URL ?>/sales/print/<?= $purchase['purchase_id'] ?>?type=bill" target="_blank" type="button" class="btn btn-primary-dark mr-2">
+                            <i class="ri-printer-line"></i> Print Bill
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h5>Vendor Details</h5>
+
+                            <div class="table-responsive-sm">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Vendor Name </th>
+                                            <th scope="col">Vendor Number </th>
+                                            <th scope="col">Vendor Email </th>
+                                            <th scope="col">Vendor Address </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
+                                            <td><?= $customer["phone"] ? $customer["phone"] : "-" ?></td>
+                                            <td><?= $customer["email"] ? $customer["email"] : "-" ?></td>
+                                            <td><?= $customer["address"] ? $customer["address"] : "-"  ?></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row my-3">
+                        <div class="col-sm-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between">
+                                    <div class="header-title">
+                                        <h4 class="card-title text-dark">Update Purchase</h4>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <form action="<?= BASE_URL ?>/purchases/update/<?= $purchase['purchase_id'] ?>" method="POST" data-toggle="validator">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Vendor Name</label>
+                                                    <input maxlength="50" readonly class="form-control" value="<?= $customer['fullName'] ?>">
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Gate Pass</label>
+                                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Purchase Title</label>
+                                                    <input maxlength="50" type="text" name="purchaseTitle" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Purchase Date</label>
+                                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Purchase Status </label>
+                                                    <select name="purchaseStatus" class="selectpicker form-control" data-style="py-0">
+                                                        <option value="pending" <?= $purchase['purchaseStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                                                        <option value="completed" <?= $purchase['purchaseStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
+                                                        <option value="canceled" <?= $purchase['purchaseStatus'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>Description</label>
+                                                    <textarea class="form-control" name="description" rows="2"><?= $purchase['description'] ?></textarea>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary mr-2">Update Purchase</button>
+                                        <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger">Cancel</a>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+>>>>>>> Stashed changes
                     </div>
                     <hr>
                     <div class="row my-3">
@@ -258,6 +364,9 @@ title("Purchase detail");
                     </div>
                     <hr>
 
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
                 </div>
             </div>

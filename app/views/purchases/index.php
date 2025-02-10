@@ -58,6 +58,7 @@ $extUser = new ExtUser();
 <div class="container-fluid">
     <div class="row">
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
                 <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Purchase</a>
@@ -70,6 +71,8 @@ $extUser = new ExtUser();
             </div>
         </div>
             <?php }?>
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         <div class="col-lg-12">
@@ -166,6 +169,7 @@ $extUser = new ExtUser();
 
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 <div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog"  aria-hidden="true">
 <div class="modal-dialog modal-lg">
     <div class="modal-content">
@@ -241,6 +245,17 @@ $extUser = new ExtUser();
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
+=======
+<div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Payment for Purchase <span id="purchase_idIdShow"></span></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+>>>>>>> Stashed changes
             <div class="modal-body">
                 <form id="addPaymentForm" action="" method="post" data-toggle="validator">
                     <input type="hidden" name="purchase_id" id="purchase_idId" value=""> <!-- Hidden field for Product ID -->
@@ -299,6 +314,9 @@ $extUser = new ExtUser();
                         <button type="submit" class="btn btn-primary">Save Changes</button>
                     </div>
                 </form>
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
             </div>
         </div>
