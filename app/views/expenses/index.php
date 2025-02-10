@@ -57,13 +57,13 @@ $expenseModel = new Expense();
         <div class="col-lg-6">
             <div class="d-flex  flex-wrap flex-wrap align-items-center justify-content-between mb-4">
 
-                <a href="<?= BASE_URL ?>/expenses/create" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add Expense</a>
+                <a href="<?= BASE_URL ?>/expenses/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Expense</a>
             </div>
         </div>
         <?php if (!empty($expenses)){ ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
-                <button id="print-ladger" class="btn btn-primary-dark add-list"><i class="ri-printer-line"></i>Print</button>
+                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             </div>
         </div>
         <?php }?>

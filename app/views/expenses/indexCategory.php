@@ -55,7 +55,7 @@ $user = new User();
     <?php if(allows("expensesCategory_create")){ ?> 
         <div class="col-lg-6">
             <div class="d-flex  flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a data-toggle="modal" data-target="#addExpense" class="btn btn-primary add-list" 
+                <a data-toggle="modal" data-target="#addExpense" class="btn btn-primary btn-sm add-list" 
                 ><i class="las la-plus mr-3"></i>Add Expense Category</a>
         </div>
         </div>
@@ -63,7 +63,7 @@ $user = new User();
         <?php if (!empty($exCategories)){ ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
-                <button id="print-ladger" class="btn btn-primary-dark add-list"><i class="ri-printer-line"></i>Print</button>
+                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             </div>
         </div>
         <?php }?>
@@ -142,12 +142,12 @@ $user = new User();
             <div class="row">
                 <div class="form-group col-12">
                     <label>Expense Category Name </label>
-                    <input type="text" name="exCategoryName" class="form-control">
+                    <input type="text" name="exCategoryName" class="form-control-sm form-control">
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary">Add Category</button>
+                <button type="submit" class="btn btn-primary btn-sm">Add Category</button>
             </div>
         </form>
         </div>

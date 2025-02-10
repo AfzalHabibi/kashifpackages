@@ -151,7 +151,7 @@ $productModel = new Product;
                     </div>
 
                 <div class="card card-block card-stretch card-height print rounded">
-                    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn"  class="btn btn-primary-dark mr-2">
+                    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn"  class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print <?=($type == "bill") ? "Sale Bill" : (($type == "tex") ? "Tex Bill" : (($type == "challan") ? "Delivery Challan" : "None"))?>
                     </button></div>
                     <div class="pt-3">
@@ -305,7 +305,7 @@ $productModel = new Product;
                                                                 <td class="text-center"> <?= $product["ply"]?$product["ply"]:"-" ?></td>
 
                                                                 <td class="text-center delQty">
-                                                                <input maxlength="50" type="number" step="any" name="QtyInput" class="QtyInput form-control" data-total-qty="<?= $orderItem['quantity'] ?>" value="<?= $orderItem['quantity'] ?>"></td>
+                                                                <input maxlength="50" type="number" step="any" name="QtyInput" class="QtyInput form-control-sm form-control" data-total-qty="<?= $orderItem['quantity'] ?>" value="<?= $orderItem['quantity'] ?>"></td>
                                                                 <td class="text-center"> <?= $product["size"]?$product["size"]:"-" ?></td>
                                                                 <td class="text-center" class="total-quantity"><?= $orderItem["quantity"]." ".$product["qtyUnit"] ?></td>
                                                                 <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $orderItem["sale_price"] ?></td>

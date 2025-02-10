@@ -12,7 +12,7 @@
             <div class="col-lg-6">
                 <div class="d-flex  flex-wrap flex-wrap align-items-center justify-content-between mb-4">
                    
-                    <a href="<?=BASE_URL?>/roles/create" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add Role</a>
+                    <a href="<?=BASE_URL?>/roles/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Role</a>
                 </div>
             </div>
             <div class="col-lg-12">

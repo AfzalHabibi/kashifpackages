@@ -58,13 +58,13 @@ $extUser = new ExtUser();
     <div class="row">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add Purchase</a>
+                <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Purchase</a>
             </div>
         </div>
         <?php if (!empty($purchases)){ ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
-                <button id="print-ladger" class="btn btn-primary-dark add-list"><i class="ri-printer-line"></i>Print</button>
+                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             </div>
         </div>
             <?php }?>
@@ -164,23 +164,23 @@ $extUser = new ExtUser();
             <div class="row">
                 <div class="form-group col-6">
                     <label>Grand Total</label>
-                    <input readonly id="gross_amountId" class="form-control">
+                    <input readonly id="gross_amountId" class="form-control-sm form-control">
                 </div>
                 <div class="form-group col-6">
                     <label>Due/Remaining</label>
-                    <input readonly id="balanceId" class="form-control">
+                    <input readonly id="balanceId" class="form-control-sm form-control">
                 </div>
                 <div class="form-group col-md-6">
                     <label>Payment Amount *</label>
-                    <input type="number" name="amount" class="form-control" required maxlength="20" min="0"  >
+                    <input type="number" name="amount" class="form-control-sm form-control" required maxlength="20" min="0"  >
                 </div>
                 <div class="form-group col-md-6">
                     <label>Payment Date </label>
-                    <input type="date" name="payment_date"  class="form-control currentDate">
+                    <input type="date" name="payment_date"  class="form-control-sm form-control currentDate">
                 </div>
                 <div class="form-group col-md-6">
                     <label>Payment Method *</label>
-                    <select name="payment_method" class="form-control" required>
+                    <select name="payment_method" class="form-control-sm form-control" required>
                         <option value="" disabled selected>Select</option>
                         <option value="cash">Cash</option>
                         <option value="bank_transfer">Bank Transfer</option>
@@ -190,7 +190,7 @@ $extUser = new ExtUser();
                 </div>
                 <div class="form-group col-md-6">
                     <label>Payment Status </label>
-                    <select name="payment_status" class="form-control" >
+                    <select name="payment_status" class="form-control-sm form-control" >
                         <option value="" disabled selected>Select</option>
                         <option value="pending">pending</option>
                         <option value="due">Due</option>
@@ -201,18 +201,18 @@ $extUser = new ExtUser();
                 
                 <div class="form-group col-md-6">
                     <label>Reference Number </label>
-                    <input type="text" name="reference_number" class="form-control" maxlength="20" >
+                    <input type="text" name="reference_number" class="form-control-sm form-control" maxlength="20" >
                 </div>
                 <div class="form-group col-12">
                     <label>Description </label>
-                    <textarea class="form-control" maxlength="100" name="description" rows="2"></textarea>
+                    <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
                 </div>
             </div>
             
             
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
             </div>
         </form>
         </div>

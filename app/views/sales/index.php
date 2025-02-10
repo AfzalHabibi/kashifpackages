@@ -80,13 +80,13 @@ $extUser = new ExtUser();
         </div>
         <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
             <div>
-                <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary mr-2">
+                <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary btn-sm mr-0">
                     <i class="las la-plus mr-2"></i>Add Sale
                 </a>
-                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary mr-2">All Sales</a>
+                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
             </div>
             <div>
-                <button id="print-ladger" class="btn btn-primary">
+                <button id="print-ladger" class="btn btn-primary btn-sm">
                     <i class="ri-printer-line mr-2"></i>Print
                 </button>
             </div>
@@ -104,13 +104,13 @@ $extUser = new ExtUser();
                     <div class="col-md-3">
                         <div class="form-group d-flex align-items-center mb-0"> <!-- Added d-flex and mb-0 -->
                             <label class="mr-2 mb-0">Date:</label>
-                            <input type="date" id="order_date" name="order_date" class="form-control">
+                            <input type="date" id="order_date" name="order_date" class="form-control-sm form-control">
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group d-flex align-items-center mb-0">
                             <label class="mr-2 mb-0">Customer:</label>
-                            <select name="customer_id" id="customer_id" class="selectpicker form-control" data-style="py-0">
+                            <select name="customer_id" id="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0">
                                 <option value="" selected disabled>Select Customer</option>
                                 <?php foreach ($customers as $customer) { ?>
                                     <option value="<?= $customer['ext_userId'] ?>"><?= $customer['fullName'] ?></option>
@@ -121,7 +121,7 @@ $extUser = new ExtUser();
                     <div class="col-md-3">
                         <div class="form-group d-flex align-items-center mb-0">
                             <label class="mr-2 mb-0">Status:</label>
-                            <select name="orderStatus" id="orderStatus" class="selectpicker form-control" data-style="py-0">
+                            <select name="orderStatus" id="orderStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
                                 <option value="">Select</option>
                                 <option value="delivered">Delivered</option>
                                 <option value="completed">Completed</option>
@@ -131,7 +131,7 @@ $extUser = new ExtUser();
                         </div>
                     </div>
                     <div class="col-md-2">
-                        <button type="submit" style="width: 100%; " id="searchBtn" class="btn btn-primary">Search</button>
+                        <button type="submit" style="width: 100%; " id="searchBtn" class="btn btn-primary btn-sm">Search</button>
                     </div>
                 </div>
             </form>

@@ -7,7 +7,7 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/quotations/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Quotations List</a>
+                <a href="<?= BASE_URL ?>/quotations/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Quotations List</a>
             </div>
         </div>
         <div class="col-sm-12">
@@ -23,7 +23,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Customers *</label>
-                                    <select name="customer_id" class="selectpicker form-control" data-style="py-0" required>
+                                    <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
                                             <option value="<?= $customer['ext_userId'] ?>"><?= $customer['fullName'] ?></option>
@@ -34,7 +34,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Quotation Number</label>
-                                    <input maxlength="50" type="number" step="any" name="quotation_number" class="form-control" placeholder="Enter Quotation No">
+                                    <input maxlength="50" type="number" step="any" name="quotation_number" class="form-control-sm form-control" placeholder="Enter Quotation No">
                                     <input maxlength="50" type="hidden" name="nextquotationId" value="<?=$nextquotationId?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -42,21 +42,21 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Quotation Date *</label>
-                                    <input maxlength="50" type="date" name="quotation_date" class="form-control currentDate" placeholder="Quotation Date" required>
+                                    <input maxlength="50" type="date" name="quotation_date" class="form-control-sm form-control currentDate" placeholder="Quotation Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Valid Until *</label>
-                                    <input maxlength="50" type="date" name="valid_until" class="form-control currentDate" placeholder="Valid Until" required>
+                                    <input maxlength="50" type="date" name="valid_until" class="form-control-sm form-control currentDate" placeholder="Valid Until" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" name="description" rows="2"></textarea>
+                                    <textarea class="form-control-sm form-control" name="description" rows="2"></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect" class="selectpicker form-control" data-style="py-0" required>
+                                <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['productId'] ?>" data-name="<?= $product['productName'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
@@ -104,8 +104,8 @@
                                 Total Price: <span id="totalPrice">0</span>
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary mr-2">Add Sale</button>
-                        <button type="reset" class="btn btn-danger">Reset</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0">Add Sale</button>
+                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                     </form>
                 </div>
             </div>
@@ -186,10 +186,10 @@
                     <td>${productName}</td>
                     <td>${totalQuantity}</td>
                     <td>
-                        <input maxlength="50" type="number" step="any" class="form-control quantity entrquantity"  required  min="1" max="${totalQuantity}">
+                        <input maxlength="50" type="number" step="any" class="form-control-sm form-control quantity entrquantity"  required  min="1" max="${totalQuantity}">
                     </td>
                     <td>
-                        <input maxlength="50" type="number" step="any" class="form-control sale_price entrsale_price"  value='${sale_price}' required min="1"">
+                        <input maxlength="50" type="number" step="any" class="form-control-sm form-control sale_price entrsale_price"  value='${sale_price}' required min="1"">
                     </td>
                     <td>${initialsize==0?"-":initialsize}</td>
                     <td>${ply || "-"}</td>

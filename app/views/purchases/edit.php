@@ -9,7 +9,7 @@ require_once __DIR__ . '/../layouts/header.php';
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Purchases List</a>
+                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Purchases List</a>
             </div>
         </div>
         <div class="col-sm-12">
@@ -25,35 +25,35 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Vendor Name</label>
-                                    <input maxlength="50" readonly class="form-control" value="<?= $customer['fullName'] ?>">
+                                    <input maxlength="50" readonly class="form-control-sm form-control" value="<?= $customer['fullName'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
-                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
+                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Title</label>
-                                    <input maxlength="50" type="text" name="purchaseTitle" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
+                                    <input maxlength="50" type="text" name="purchaseTitle" class="form-control-sm form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Date</label>
-                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
+                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control-sm form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Status </label>
-                                    <select name="purchaseStatus" class="selectpicker form-control" data-style="py-0">
+                                    <select name="purchaseStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value="pending" <?= $purchase['purchaseStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                         <option value="completed" <?= $purchase['purchaseStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
                                         <option value="canceled" <?= $purchase['purchaseStatus'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
@@ -63,13 +63,13 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" name="description" rows="2"><?= $purchase['description'] ?></textarea>
+                                    <textarea class="form-control-sm form-control" name="description" rows="2"><?= $purchase['description'] ?></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary mr-2">Update Purchase</button>
-                        <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-sm mr-0">Update Purchase</button>
+                        <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger btn-sm">Cancel</a>
                     </form>
                 </div>
             </div>

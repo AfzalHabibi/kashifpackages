@@ -43,18 +43,18 @@
                                                 <div class="row">
                                                     <div class="col-lg-12 mb-2">
                                                         <div class="floating-label form-group">
-                                                            <input class="floating-input form-control" name="userName" type="text" placeholder=" " required>
+                                                            <input class="floating-input form-control-sm form-control" name="userName" type="text" placeholder=" " required>
                                                             <label>User Name</label>
                                                         </div>
                                                     </div>
                                                     <div class="col-lg-12">
                                                         <div class="floating-label form-group">
-                                                            <input class="floating-input form-control" name="password" type="password" placeholder=" " required>
+                                                            <input class="floating-input form-control-sm form-control" name="password" type="password" placeholder=" " required>
                                                             <label>Password</label>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <button type="submit" class="btn btn-primary">Sign In</button>
+                                                <button type="submit" class="btn btn-primary btn-sm">Sign In</button>
                                             </form>
                                         </div>
                                     </div>

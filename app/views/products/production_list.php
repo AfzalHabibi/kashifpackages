@@ -19,7 +19,7 @@
 <div class="container-fluid add-form-list">
     <div class="row">
     <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-        <a href="<?= BASE_URL ?>/products/production?type=addProduction" class="btn btn-primary add-list">
+        <a href="<?= BASE_URL ?>/products/production?type=addProduction" class="btn btn-primary btn-sm add-list">
             <i class="las la-plus mr-3"></i>Add Production
         </a>
     </div>
@@ -76,7 +76,7 @@
                                             </td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                            <a href="<?= BASE_URL?>/products/raw_products?id=<?=$newProductId?>"  type="button" class="btn btn-primary mt-2" >
+                                            <a href="<?= BASE_URL?>/products/raw_products?id=<?=$newProductId?>"  type="button" class="btn btn-primary btn-sm mt-2" >
                                                 Execute
                                             </a>
                                         </td>

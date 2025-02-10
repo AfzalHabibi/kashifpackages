@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/products/production?type=prList" class="btn btn-primary add-list">
+                <a href="<?= BASE_URL ?>/products/production?type=prList" class="btn btn-primary btn-sm add-list">
                     <i class="las la-plus mr-3"></i>Productions List
                 </a>
             </div>
@@ -24,7 +24,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Select Saleable Product *</label>
-                                    <select name="s_aProductId" class="selectpicker form-control" data-style="py-0" required>
+                                    <select name="s_aProductId" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Product</option>
                                         <?php
                                         $excludedProducts = array_column($product_recipes, 'newProductId'); // Get all newProductId values in an array
@@ -46,13 +46,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Other Expenditure *</label>
-                                    <input maxlength="50" type="number" class="form-control" name="other_expenses" required />
+                                    <input maxlength="50" type="number" class="form-control-sm form-control" name="other_expenses" required />
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" name="description" rows="1"></textarea>
+                                    <textarea class="form-control-sm form-control" name="description" rows="1"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -60,7 +60,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Raw Material *</label>
-                                <select id="productSelect" class="selectpicker form-control" data-style="py-0" required>
+                                <select id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                     <option value="" selected disabled>Select Raw Material</option>
                                     <?php foreach ($PurchaseAbleproducts as $product) { ?>
                                         <option value="<?= $product['productId'] ?>"
@@ -105,8 +105,8 @@
                             </div>
                         </div>
 
-                        <button type="submit" id="submitBtn" class="btn btn-primary">Create Recipe</button>
-                        <button type="reset" class="btn btn-danger">Reset</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm">Create Recipe</button>
+                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                     </form>
                 </div>
             </div>
@@ -168,11 +168,11 @@
                 newRow.dataset.productId = productId;
                 newRow.innerHTML = `
                 <td>${productName}</td>
-                <td><input maxlength="50" type="number" step="any"  class="form-control quantity" min="0" required></td>
-                <td><input maxlength="50" readonly class="form-control qtyUnit"  value="${qtyUnit}"></td>
-                <td><input maxlength="50" readonly class="form-control purchase_price"  value="${purchase_price}"></td>
-                <td><input maxlength="50" readonly class="form-control size"  value="${size}"></td>
-                <td class="subTotal"><input maxlength="50" class="form-control" readonly  value="0"></td>
+                <td><input maxlength="50" type="number" step="any"  class="form-control-sm form-control quantity" min="0" required></td>
+                <td><input maxlength="50" readonly class="form-control-sm form-control qtyUnit"  value="${qtyUnit}"></td>
+                <td><input maxlength="50" readonly class="form-control-sm form-control purchase_price"  value="${purchase_price}"></td>
+                <td><input maxlength="50" readonly class="form-control-sm form-control size"  value="${size}"></td>
+                <td class="subTotal"><input maxlength="50" class="form-control-sm form-control" readonly  value="0"></td>
                 <td>
                     <a href="#" class="badge badge-danger delete-btn"><i class="ri-delete-bin-line"></i></a>
                 </td>

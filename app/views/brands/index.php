@@ -12,7 +12,7 @@ $BaseModel = new BaseModel();
             <div class="col-lg-6">
                 <div class="d-flex  flex-wrap flex-wrap align-items-center justify-content-between mb-4">
                    
-                    <a href="<?=BASE_URL?>/brands/create" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add Brand</a>
+                    <a href="<?=BASE_URL?>/brands/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Brand</a>
                 </div>
             </div>
         <?php }?>

@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary add-list">
+                <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary btn-sm add-list">
                     <i class="las la-plus mr-3"></i>Products List
                 </a>
             </div>
@@ -24,15 +24,15 @@
                        <div class="col-md-6">                      
                             <div class="form-group">
                                 <label>Product Name</label>
-                                <input maxlength="50" readonly value="<?=$newProduct["productName"]?>"  class="form-control" >
-                                <input maxlength="50"  type="hidden" name="id" value="<?=$newProduct["productId"]?>"  class="form-control" >
+                                <input maxlength="50" readonly value="<?=$newProduct["productName"]?>"  class="form-control-sm form-control" >
+                                <input maxlength="50"  type="hidden" name="id" value="<?=$newProduct["productId"]?>"  class="form-control-sm form-control" >
                                 <div class="help-block with-errors"></div>
                             </div>
                         </div> 
                         <div class="col-md-6">                      
                             <div class="form-group">
                                 <label>Quantity Unit</label>
-                                <input maxlength="50" readonly value="<?=$newProduct["qtyUnit"]?>"  class="form-control" >
+                                <input maxlength="50" readonly value="<?=$newProduct["qtyUnit"]?>"  class="form-control-sm form-control" >
                                 <div class="help-block with-errors"></div>
                             </div>
                         </div> 
@@ -41,7 +41,7 @@
                                 <label for="createdQty">Enter the quantity *</label>
                                 <input maxlength="50" type="number" step="any" id="createdQty" 
                                 data-rawProduct='<?= htmlspecialchars($jsonData, ENT_QUOTES, "UTF-8") ?>' 
-                                name="createdQty" class="form-control" 
+                                name="createdQty" class="form-control-sm form-control" 
                                 placeholder="Enter Quantity" 
                                 data-errors="Please Enter Quantity." required>
 
@@ -49,8 +49,8 @@
                             </div>
                         </div>     
                        </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary">Create Product</button>
-                        <button type="reset" class="btn btn-danger">Reset</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm">Create Product</button>
+                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                     </form>
                 </div>
             </div>

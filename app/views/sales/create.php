@@ -13,7 +13,7 @@
                         </div>
                         <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
                             <div>
-                                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary mr-2">
+                                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">
                                     <i class="las la-plus mr-2"></i>All Sales
                                 </a>
                             </div>
@@ -27,7 +27,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Customer</label>
-                                    <select name="customer_id" class="selectpicker form-control" data-style="py-0" required>
+                                    <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
                                             <option value="<?= $customer['ext_userId'] ?>"><?= $customer['fullName'] ?></option>
@@ -39,28 +39,28 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Purchase Order</label>
-                                    <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control" placeholder="Enter Purchase Order No">
+                                    <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control-sm form-control" placeholder="Enter Purchase Order No">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Delivery Date *</label>
-                                    <input maxlength="50" type="date" name="delivery_date" class="form-control currentDate" placeholder="Delivery Date" required>
+                                    <input maxlength="50" type="date" name="delivery_date" class="form-control-sm form-control currentDate" placeholder="Delivery Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Order Date *</label>
-                                    <input maxlength="50" type="date" name="order_date" class="form-control currentDate" placeholder="Order Date" required>
+                                    <input maxlength="50" type="date" name="order_date" class="form-control-sm form-control currentDate" placeholder="Order Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Invoice Number</label>
-                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?=$invoiceNumber?>"  readonly class="form-control">
+                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?=$invoiceNumber?>"  readonly class="form-control-sm form-control">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -76,7 +76,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
-                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No">
+                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
                                     <input maxlength="50" type="hidden" name="orderId" value="<?=$nextOrderId?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -84,7 +84,7 @@
                             <div class="col-md-10">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" name="description" rows="1"></textarea>
+                                    <textarea class="form-control-sm form-control" name="description" rows="1"></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -93,7 +93,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect" class="selectpicker form-control" data-style="py-0">
+                                <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0">
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['productId'] ?>" data-name="<?= $product['productName'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
@@ -133,8 +133,8 @@
                                 <h5>Total</h5>
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary mr-2">Add Sale</button>
-                        <button type="reset" class="btn btn-danger">Reset</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0">Add Sale</button>
+                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                     </form>
                 </div>
             </div>
@@ -229,8 +229,8 @@
                     ${productData.name} 
                 </td>
                 <td>${productData.quantity}</td>
-                <td><input type="number" step="any" class="form-control entrquantity" required min="1" value="1"></td>
-                <td><input type="number" step="any" class="form-control entrsale_price" value="${productData.price}" required min="1"></td>
+                <td><input type="number" step="any" class="form-control-sm form-control entrquantity" required min="1" value="1"></td>
+                <td><input type="number" step="any" class="form-control-sm form-control entrsale_price" value="${productData.price}" required min="1"></td>
                 <td>${productData.size == 0 ? "-" : productData.size}</td>
                 <td>${productData.ply || "-"}</td>
                 <td class="sub-total">0</td>

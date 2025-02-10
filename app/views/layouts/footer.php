@@ -1,20 +1,12 @@
 </div>
 </main>
 <footer class="iq-footer" style="padding: 0;">
-    <div class="">
-        <div class="card" style="margin-bottom: 0;">
-            <div class="card-body" style=" padding: 40px 20px;">
-                <div class="row">
-                    <div class="col-lg-12 text-center">
-                        <span class="mr-1">
-                            <script>
-                                document.write(new Date().getFullYear())
-                            </script>©
-                        </span> <a href="#" class="">Kashifpackages</a>.
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="text-center py-3">
+        <span class="mr-1">
+            <script>
+                document.write(new Date().getFullYear())
+            </script>©
+        </span> <a href="#" class="">Kashifpackages</a>.
     </div>
 </footer>
 <!-- Backend Bundle JavaScript -->

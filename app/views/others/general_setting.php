@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/dashboard" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Dashboard</a>
+                    <a href="<?= BASE_URL?>/dashboard" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Dashboard</a>
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
                                         <div class="form-group">
                                             <label style="text-transform: capitalize;"><?= str_replace('_', ' ', $setting["var_name"]) ?></label>
                                             <input type="hidden" name="var_name[]" value="<?= $setting["var_name"] ?>">
-                                            <input type="text" name="var_value[]" value="<?= $setting["var_value"] ?>" class="form-control" placeholder="<?= $setting["var_name"] ?>" data-errors="Please Enter Name." required>
+                                            <input type="text" name="var_value[]" value="<?= $setting["var_value"] ?>" class="form-control-sm form-control" placeholder="<?= $setting["var_name"] ?>" data-errors="Please Enter Name." required>
                                             <div class="help-block with-errors"></div>
                                         </div>
                                     </div>
@@ -41,7 +41,7 @@
                                 </div>
                             <?php } ?>
                         </div>
-                        <button type="submit" class="btn btn-primary mr-2">Update Settings</button>
+                        <button type="submit" class="btn btn-primary btn-sm mr-0">Update Settings</button>
                     </form>
                     </div>
                 </div>

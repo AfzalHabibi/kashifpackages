@@ -65,7 +65,7 @@
                         </li>
                     </ul>
 
-                    <button type="submit" class="btn btn-primary mt-3">Save Permissions</button>
+                    <button type="submit" class="btn btn-primary btn-sm mt-3">Save Permissions</button>
                 </form>
             <?php else: ?>
                 <p>No role selected or role data missing.</p>

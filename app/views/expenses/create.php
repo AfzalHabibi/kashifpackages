@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/expenses/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Expenses List</a>
+                    <a href="<?= BASE_URL?>/expenses/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Expenses List</a>
                 </div>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                             <div class="row">
                                 <div class="form-group col-md-6">
                                     <label>Expense Category *</label>
-                                    <select name="exCategoryId" class="form-control" required>
+                                    <select name="exCategoryId" class="form-control-sm form-control" required>
                                         <option value="" disabled selected>Select</option>
                                         <?php foreach($exCategories as $exCategory){  
                                             ?>
@@ -37,18 +37,18 @@
                                 </div>
                                  <div class="form-group col-md-6">
                                     <label>Expense Amount *</label>
-                                    <input type="number" name="expense_amount" class="form-control" required maxlength="20"  >
+                                    <input type="number" name="expense_amount" class="form-control-sm form-control" required maxlength="20"  >
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label>Expense Date *</label>
-                                    <input type="date" step="any" name="expense_date"  class="form-control currentDate" required>
+                                    <input type="date" step="any" name="expense_date"  class="form-control-sm form-control currentDate" required>
                                 </div>
                                 <div class="form-group col-12">
                                     <label>Description </label>
-                                    <textarea class="form-control" maxlength="100" name="description" rows="2"></textarea>
+                                    <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
                                 </div>
                             </div>                         
-                            <button type="submit" id="submitBtn" class="btn btn-primary mr-2">Add Expense</button>
+                            <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0">Add Expense</button>
                         </form>
                     </div>
                 </div>

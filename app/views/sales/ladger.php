@@ -60,13 +60,13 @@ $extUser = new ExtUser();
     <div class="row">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i> Sales List</a>
+                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i> Sales List</a>
             </div>
         </div>
         <?php if (!empty($sales)){ ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
-                <button id="print-ladger" class="btn btn-primary-dark add-list"><i class="ri-printer-line"></i>Print</button>
+                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             </div>
         </div>
         <?php } ?>

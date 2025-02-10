@@ -12,13 +12,13 @@ title("Sale detail");
                         <h4 class="card-title mb-0">Invoice# <?= $sale["invoiceNumber"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/sales/print/<?=$sale['orderId']?>?type=bill" target="_blank" type="button" class="btn btn-primary-dark mr-2">
+                        <a href="<?= BASE_URL ?>/sales/print/<?=$sale['orderId']?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Bill
                         </a>
-                        <a type="button" href="<?= BASE_URL ?>/sales/print/<?=$sale['orderId']?>?type=tex" target="_blank" class="btn btn-primary-dark mr-2">
+                        <a type="button" href="<?= BASE_URL ?>/sales/print/<?=$sale['orderId']?>?type=tex" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Tex Bill
                         </a>
-                        <a href="<?= BASE_URL ?>/sales/print/<?=$sale['orderId']?>?type=challan" target="_blank" type="button" class="btn btn-primary-dark">
+                        <a href="<?= BASE_URL ?>/sales/print/<?=$sale['orderId']?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
                             <i class="ri-file-download-line"></i> Print delivery Challan
                         </a>
                     </div>
@@ -66,42 +66,42 @@ title("Sale detail");
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Customer Name</label>
-                                                <input maxlength="50"  readonly class="form-control" value="<?= $customer['fullName'] ?>">
+                                                <input maxlength="50"  readonly class="form-control-sm form-control" value="<?= $customer['fullName'] ?>">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Gate Pass</label>
-                                                <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control" placeholder="Enter Gate Pass No" value="<?= $sale['gate_pass'] ?>">
+                                                <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No" value="<?= $sale['gate_pass'] ?>">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Purchase Order</label>
-                                                <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control" placeholder="Enter Purchase Order No" value="<?= $sale['purchase_order'] ?>">
+                                                <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control-sm form-control" placeholder="Enter Purchase Order No" value="<?= $sale['purchase_order'] ?>">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Delivery Date</label>
-                                                <input maxlength="50" type="date" name="delivery_date" class="form-control" value="<?= date('Y-m-d', strtotime($sale['delivery_date'])) ?>">
+                                                <input maxlength="50" type="date" name="delivery_date" class="form-control-sm form-control" value="<?= date('Y-m-d', strtotime($sale['delivery_date'])) ?>">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Order Date </label>
-                                                <input maxlength="50" type="date" name="order_date" class="form-control" value="<?= date('Y-m-d', strtotime($sale['order_date']))  ?>">
+                                                <input maxlength="50" type="date" name="order_date" class="form-control-sm form-control" value="<?= date('Y-m-d', strtotime($sale['order_date']))  ?>">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Order Status </label>
-                                                <select name="orderStatus" class="selectpicker form-control" data-style="py-0">
+                                                <select name="orderStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
                                                     <option value="completed" <?= $sale['orderStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
                                                     <option value="pending" <?= $sale['orderStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                                     <option value="cancel" <?= $sale['orderStatus'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
@@ -112,7 +112,7 @@ title("Sale detail");
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Payment Status</label>
-                                                <select name="paymentStatus" class="selectpicker form-control" data-style="py-0" id="paymentStatus">
+                                                <select name="paymentStatus" class="selectpicker form-control-sm form-control" data-style="py-0" id="paymentStatus">
                                                     <option value="pending" <?= $sale['paymentStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                                     <option value="due" <?= $sale['paymentStatus'] == 'due' ? 'selected' : '' ?>>Due</option>
                                                     <option value="paid" <?= ($sale['balance'] == 0) ? 'selected' : ($sale['paymentStatus'] == 'paid' ? 'selected' : '') ?>>Paid</option>
@@ -123,7 +123,7 @@ title("Sale detail");
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Grand Total</label>
-                                                <input maxlength="50" type="number" step="any" value="<?= $sale['gross_amount'] ?>" disabled class="form-control ">
+                                                <input maxlength="50" type="number" step="any" value="<?= $sale['gross_amount'] ?>" disabled class="form-control-sm form-control ">
                                                 <input maxlength="50" type="hidden" name="gross_amount" value="<?= $sale['gross_amount'] ?>" >
                                                 <div class="help-block with-errors"></div>
                                             </div>
@@ -131,20 +131,20 @@ title("Sale detail");
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Due</label>
-                                                <input maxlength="50" type="number" step="any" name="balance" disabled class="form-control " id="remainingAmmount" value="<?= $sale['balance'] ?>">
+                                                <input maxlength="50" type="number" step="any" name="balance" disabled class="form-control-sm form-control " id="remainingAmmount" value="<?= $sale['balance'] ?>">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label>Description</label>
-                                                <textarea class="form-control" name="description" rows="2"><?= $sale['description'] ?></textarea>
+                                                <textarea class="form-control-sm form-control" name="description" rows="2"><?= $sale['description'] ?></textarea>
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
                                     </div>
-                                    <button type="submit" class="btn btn-primary mr-2">Update Sale</button>
-                                    <button type="button" class="btn btn-primary mr-2">
+                                    <button type="submit" class="btn btn-primary btn-sm mr-0">Update Sale</button>
+                                    <button type="button" class="btn btn-primary btn-sm mr-0">
                                         <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
                                             data-orderId="<?= $sale["orderId"] ?>"
                                             data-gross_amount="<?= $sale["gross_amount"] ?>"
@@ -266,23 +266,23 @@ title("Sale detail");
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Grand Total</label>
-                            <input readonly id="gross_amountId" class="form-control">
+                            <input readonly id="gross_amountId" class="form-control-sm form-control">
                         </div>
                         <div class="form-group col-6">
                             <label>Due/Remaining</label>
-                            <input readonly id="balanceId" class="form-control">
+                            <input readonly id="balanceId" class="form-control-sm form-control">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Amount *</label>
-                            <input type="number" name="amount" class="form-control" required maxlength="20">
+                            <input type="number" name="amount" class="form-control-sm form-control" required maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Date </label>
-                            <input type="date" name="payment_date" class="form-control currentDate">
+                            <input type="date" name="payment_date" class="form-control-sm form-control currentDate">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Method *</label>
-                            <select name="payment_method" class="form-control" required>
+                            <select name="payment_method" class="form-control-sm form-control" required>
                                 <option value="" disabled selected>Select</option>
                                 <option value="cash">Cash</option>
                                 <option value="bank_transfer">Bank Transfer</option>
@@ -292,7 +292,7 @@ title("Sale detail");
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Status </label>
-                            <select name="payment_status" class="form-control">
+                            <select name="payment_status" class="form-control-sm form-control">
                                 <option value="" disabled selected>Select</option>
                                 <option value="pending">pending</option>
                                 <option value="due">Due</option>
@@ -303,18 +303,18 @@ title("Sale detail");
 
                         <div class="form-group col-md-6">
                             <label>Reference Number </label>
-                            <input type="text" name="reference_number" class="form-control" maxlength="20">
+                            <input type="text" name="reference_number" class="form-control-sm form-control" maxlength="20">
                         </div>
                         <div class="form-group col-12">
                             <label>Description </label>
-                            <textarea class="form-control" maxlength="100" name="description" rows="2"></textarea>
+                            <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
                         </div>
                     </div>
 
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
                     </div>
                 </form>
             </div>

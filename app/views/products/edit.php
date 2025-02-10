@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Products List</a>
+                <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Products List</a>
             </div>
         </div>
     </div>
@@ -30,7 +30,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Product Name *</label>
-                                    <input maxlength="50" type="text"  name="productName" value="<?= $product["productName"] ?>" class="form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                    <input maxlength="50" type="text"  name="productName" value="<?= $product["productName"] ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -39,7 +39,7 @@
                                 <div class="col-md-6">                                    
                                     <div class="form-group">
                                         <label>Unit of Quantity</label>
-                                        <select name="qtyUnit" class="selectpicker form-control" data-style="py-0">
+                                        <select name="qtyUnit" class="selectpicker form-control-sm form-control" data-style="py-0">
                                             <option value="" disabled selected > Select Quantity unit </option>
                                             <option value="Piece" <?= $product["qtyUnit"]=="Piece"?'selected':"" ?>>Piece</option>
                                             <option value="Carton" <?= $product["qtyUnit"]=="Carton"?'selected':"" ?>>Carton </option>
@@ -53,21 +53,21 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Purchase Price</label>
-                                        <input maxlength="50" type="number" step="any" id="purchase_price" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price.">
+                                        <input maxlength="50" type="number" step="any" id="purchase_price" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control-sm form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price.">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div> 
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Sale Price</label>
-                                        <input maxlength="50" type="number" id="sale_price" step="any" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price.">
+                                        <input maxlength="50" type="number" id="sale_price" step="any" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control-sm form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price.">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div> 
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="product-type">Product Type  </label>
-                                        <select name="productType" id="product-type" class="selectpicker form-control" data-style="py-0" >
+                                        <select name="productType" id="product-type" class="selectpicker form-control-sm form-control" data-style="py-0" >
                                             <option value="" disabled selected> Select Product type</option>
                                             <option value="sizeable" <?=$product["productType"]=="sizeable"?"selected":"" ?>>Size able</option>
                                         </select>
@@ -76,13 +76,13 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="input-size">Size </label>
-                                        <input maxlength="50" type="number" step="any" id="input-size" value="<?= $product["size"]?$product["size"]:"NA" ?>" disabled name="size" class="form-control" placeholder="Enter Size of the Product">
+                                        <input maxlength="50" type="number" step="any" id="input-size" value="<?= $product["size"]?$product["size"]:"NA" ?>" disabled name="size" class="form-control-sm form-control" placeholder="Enter Size of the Product">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Brands </label>
-                                        <select name="brandId" class="selectpicker form-control" data-style="py-0">
+                                        <select name="brandId" class="selectpicker form-control-sm form-control" data-style="py-0">
                                             <option value=""> Select Brand</option>
                                             <?php if (!empty($brands)) {
                                                 foreach ($brands as $brand) {
@@ -96,7 +96,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Ply</label>
-                                        <input maxlength="50" type="text" name="ply" value="<?= $product["ply"] ?>" class="form-control" placeholder="Enter Ply of the Product">
+                                        <input maxlength="50" type="text" name="ply" value="<?= $product["ply"] ?>" class="form-control-sm form-control" placeholder="Enter Ply of the Product">
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div>
@@ -120,11 +120,11 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label>Description / Product Details</label>
-                                        <textarea class="form-control" name="description" rows="4" value="<?= $product["description"] ?>"><?= $product["description"] ?></textarea>
+                                        <textarea class="form-control-sm form-control" name="description" rows="4" value="<?= $product["description"] ?>"><?= $product["description"] ?></textarea>
                                     </div>
                                 </div>
                             </div>
-                        <button type="button" onclick="submitForm(event)" id="submitBtn"   class="btn btn-primary mr-2">Update Product</button>
+                        <button type="button" onclick="submitForm(event)" id="submitBtn"   class="btn btn-primary btn-sm mr-0">Update Product</button>
                     </form>
                 </div>
             </div>

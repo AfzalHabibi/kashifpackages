@@ -11,13 +11,13 @@ $productModel = new Product;
                         <h4 class="card-title mb-0">Quotation Number: <?= $quotation["quotation_number"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=bill" target="_blank" type="button" class="btn btn-primary-dark mr-2">
+                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Bill
                         </a>
-                        <a type="button" href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=tex" target="_blank" class="btn btn-primary-dark mr-2">
+                        <a type="button" href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=tex" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Tex Bill
                         </a>
-                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=challan" target="_blank" type="button" class="btn btn-primary-dark">
+                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
                             <i class="ri-file-download-line"></i> Print Challan
                         </a>
                     </div>
@@ -170,28 +170,28 @@ $productModel = new Product;
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Customer Name</label>
-                                    <input maxlength="50"  readonly class="form-control" value="<?= $customer['fullName'] ?>">
+                                    <input maxlength="50"  readonly class="form-control-sm form-control" value="<?= $customer['fullName'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Quotation Number</label>
-                                    <input maxlength="50" type="number" step="any" name="quotation_number" class="form-control" placeholder="Enter Quotation Number " value="<?= $quotation['quotation_number'] ?>">
+                                    <input maxlength="50" type="number" step="any" name="quotation_number" class="form-control-sm form-control" placeholder="Enter Quotation Number " value="<?= $quotation['quotation_number'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Quotation Date</label>
-                                    <input maxlength="50" type="date" name="quotation_date" class="form-control currentDate" value="<?= $quotation['quotation_date'] ?>">
+                                    <input maxlength="50" type="date" name="quotation_date" class="form-control-sm form-control currentDate" value="<?= $quotation['quotation_date'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Valid Until</label>
-                                    <input maxlength="50" type="date" name="valid_until" class="form-control currentDate" value="<?= $quotation['valid_until'] ?>">
+                                    <input maxlength="50" type="date" name="valid_until" class="form-control-sm form-control currentDate" value="<?= $quotation['valid_until'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -199,7 +199,7 @@ $productModel = new Product;
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Quotation Status </label>
-                                    <select name="quotationStatus" class="selectpicker form-control" data-style="py-0">
+                                    <select name="quotationStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value="aproved" <?= $quotation['quotationStatus'] == 'aproved' ? 'selected' : '' ?>>Aproved</option>
                                         <option value="pending" <?= $quotation['quotationStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                         <option value="cancel" <?= $quotation['quotationStatus'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
@@ -209,13 +209,13 @@ $productModel = new Product;
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control" name="description" rows="2"><?= $quotation['description'] ?></textarea>
+                                    <textarea class="form-control-sm form-control" name="description" rows="2"><?= $quotation['description'] ?></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary mr-2">Update Quotation</button>
-                        <a href="<?= BASE_URL ?>/quotations/view" class="btn btn-danger">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-sm mr-0">Update Quotation</button>
+                        <a href="<?= BASE_URL ?>/quotations/view" class="btn btn-danger btn-sm">Cancel</a>
                     </form>
                 </div>
             </div>

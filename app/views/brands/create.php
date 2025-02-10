@@ -10,7 +10,7 @@
             <?php if(allows("brands_view")){ ?>
                 <div class="col-lg-12">
                     <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                        <a href="<?= BASE_URL?>/brands/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Brands List</a>
+                        <a href="<?= BASE_URL?>/brands/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Brands List</a>
                     </div>
                 </div>
             <?php }?>
@@ -29,12 +29,12 @@
                                 <div class="col-md-12">                      
                                     <div class="form-group">
                                         <label>Brand Name *</label>
-                                        <input type="text" name="brandName" value="<?php echo $_SESSION['form_data']['brandName'] ?? ''; ?>" class="form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                        <input type="text" name="brandName" value="<?php echo $_SESSION['form_data']['brandName'] ?? ''; ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
                                         <div class="help-block with-errors"></div>
                                     </div>
                                 </div>   
                             </div>                            
-                            <button type="submit" class="btn btn-primary mr-2">Add Brand</button>
+                            <button type="submit" class="btn btn-primary btn-sm mr-0">Add Brand</button>
                         </form>
                     </div>
                 </div>

@@ -10,7 +10,7 @@
         <div class="row">
             <div class="col-lg-6">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/roles/store?>" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Roles List</a>
+                    <a href="<?= BASE_URL?>/roles/store?>" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Roles List</a>
                 </div>
             </div>
             <?php 
@@ -41,7 +41,7 @@
                                 <div class="col-md-12">                      
                                     <div class="form-group">
                                         <label>Role Name *</label>
-                                        <input maxlength="50" type="text" name="name" class="form-control" placeholder="Enter Role Name" data-errors="Please Enter Name." value="<?= isset($role['name']) ? $role['name'] : '' ?>" required>
+                                        <input maxlength="50" type="text" name="name" class="form-control-sm form-control" placeholder="Enter Role Name" data-errors="Please Enter Name." value="<?= isset($role['name']) ? $role['name'] : '' ?>" required>
                                         <div class="help-block with-errors"></div>
                                         <?php if (isset($errors['name'])) { ?>
                                             <div class="text-danger"><?= $errors['name'] ?></div>
@@ -51,11 +51,11 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label>Description / Role Details</label>
-                                        <textarea class="form-control" value="<?= $role["description"]?>" name="description" rows="4" required><?= $role["description"]?></textarea>
+                                        <textarea class="form-control-sm form-control" value="<?= $role["description"]?>" name="description" rows="4" required><?= $role["description"]?></textarea>
                                     </div>
                                 </div>
                             </div>                            
-                            <button type="submit" class="btn btn-primary mr-2">Update Role</button>
+                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Role</button>
                         </form>
                     </div>
                 </div>

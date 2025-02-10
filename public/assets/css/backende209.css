@@ -218,7 +218,9 @@ th {
 
 label {
   display: inline-block;
-  margin-bottom: 0.5rem; }
+  /* margin-bottom: 0.5rem;  */
+  margin-bottom: 0rem; 
+}
 
 button {
   border-radius: 0; }
@@ -1627,7 +1629,9 @@ textarea.form-control {
   height: auto; }
 
 .form-group {
-  margin-bottom: 1rem; }
+  /* margin-bottom: 1rem;  */
+  margin-bottom: 0.4rem; 
+}
 
 .form-text {
   display: block;
@@ -7128,7 +7132,8 @@ a.text-light-gray:hover, a.text-light-gray:focus {
         display: block;
         color: #676E8A;
         position: relative;
-        padding: 15px 20px 15px 20px;
+        /* padding: 15px 20px 15px 20px; */
+        padding: 10px 20px 10px 20px;
         margin-bottom: 5px;
         margin-right: 10px;
         line-height: 18px;
@@ -7472,7 +7477,7 @@ a.text-light-gray:hover, a.text-light-gray:focus {
     body.sidebar-main .iq-sidebar .iq-sidebar-menu .iq-menu .iq-submenu {
       display: none; }
   body.sidebar-main .iq-sidebar-logo {
-    transform: translateX(-100px); }
+    transform: translateX(-150px); }
     body.sidebar-main .iq-sidebar-logo a {
       -webkit-opacity: 0;
       -moz-opacity: 0;
@@ -7598,7 +7603,7 @@ a.text-light-gray:hover, a.text-light-gray:focus {
 .iq-top-navbar {
   background: #fff;
   padding: 0 30px 0 30px;
-  min-height: 73px;
+  min-height: 30px;
   position: fixed;
   top: 0;
   left: auto;
@@ -7765,9 +7770,9 @@ body.sidebar-main .iq-top-navbar {
       display: block;
       line-height: 73px; }
       .navbar-list li > a > img {
-        width: 50px;
-        height: 50px;
-        min-width: 50px; }
+        width: 30px;
+        height: 30px;
+        min-width: 30px; }
     .navbar-list li a:hover {
       text-decoration: none; }
     .navbar-list li .caption {
@@ -7910,6 +7915,7 @@ body.sidebar-main .iq-top-navbar {
 
 .iq-search-bar .searchbox {
   width: 400px;
+  margin-bottom: 0;
   position: relative; }
 
 .iq-search-bar .search-input {
@@ -10639,7 +10645,8 @@ body.tab-horizontal .iq-footer {
     color: #110A57; }
 
 .btn.add-list {
-  padding: 0.5rem 1rem; }
+  /* padding: 0.5rem 1rem;  */
+}
 
 .dropdown-bg.btn {
   background: #f4f5fa;
@@ -14760,7 +14767,7 @@ g[aria-describedby="id-22-description"] {
 .content-page {
   overflow: hidden;
   margin-left: 260px;
-  padding: 105px 15px 0px;
+  padding: 60px 15px 0px;
   min-height: 100vh;
   -webkit-transition: all 0.3s ease-in-out;
   -moz-transition: all 0.3s ease-in-out;
@@ -19110,8 +19117,10 @@ ul.iq-contact-rest li a p {
 .bootstrap-select .dropdown-toggle {
   padding: .375rem .75rem;
   font-size: 14px;
-  height: 45px;
-  line-height: 45px;
+  /* height: 45px; */
+  height: 30px;
+  /* line-height: 45px; */
+  line-height: 30px;
   border: 1px solid #DCDFE8;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;

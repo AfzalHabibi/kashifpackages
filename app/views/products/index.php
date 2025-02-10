@@ -57,13 +57,13 @@ $Brand = new Brand();
         <div class="col-lg-6">
             <div class="d-flex  flex-wrap flex-wrap align-items-center justify-content-between mb-4">
 
-                <a href="<?= BASE_URL ?>/products/create" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add Product</a>
+                <a href="<?= BASE_URL ?>/products/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Product</a>
             </div>
         </div>
         <?php if (!empty($products)){ ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
-                <button id="print-ladger" class="btn btn-primary-dark add-list"><i class="ri-printer-line"></i>Print</button>
+                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             </div>
         </div>
         <?php }?>
@@ -122,7 +122,7 @@ $Brand = new Brand();
                                                 <div class="d-flex align-items-center list-action">
                                                     
                                                     <?php if(allows("products_edit")){ ?>  
-                                                        <button type="button" class="btn btn-primary mr-2 addProductQty" 
+                                                        <button type="button" class="btn btn-primary btn-sm mr-1 addProductQty" 
                                                             data-availqty="<?= $product['quantity'] ?>" 
                                                             data-productid="<?= $product['productId'] ?>" 
                                                             data-productName="<?= $product['productName'] ?>" 
@@ -174,16 +174,16 @@ $Brand = new Brand();
             <div class="row">
                 <div class="form-group col-6">
                     <label>Product Name</label>
-                    <input readonly id="productName" class="form-control">
+                    <input readonly id="productName" class="form-control-sm form-control">
                 </div>
                 <div class="form-group col-6">
                     <label>Available Quantity</label>
-                    <input readonly id="availQty" class="form-control">
+                    <input readonly id="availQty" class="form-control-sm form-control">
                 </div>
                 
                 <div class="form-group col-12">
                     <label>Quantity Add/Reduce *</label>
-                    <select name="addReduceQty" class="form-control" required>
+                    <select name="addReduceQty" class="form-control-sm form-control" required>
                         <option value="" disabled selected>Select</option>
                         <option value="addition">Add Quantity</option>
                         <option value="reduction">Reduce Quantity</option>
@@ -192,19 +192,19 @@ $Brand = new Brand();
                 
                 <div class="form-group col-12">
                     <label>Quantity *</label>
-                    <input type="number" name="quantity" min="1" class="form-control" required>
+                    <input type="number" name="quantity" min="1" class="form-control-sm form-control" required>
                 </div>
                 
                 <div class="form-group col-12">
                     <label>Reason *</label>
-                    <input type="text" name="inventoryDesc" class="form-control" placeholder="Product Lost/Produced/Steal" required>
+                    <input type="text" name="inventoryDesc" class="form-control-sm form-control" placeholder="Product Lost/Produced/Steal" required>
                 </div>
             </div>
             
             
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
             </div>
         </form>
 

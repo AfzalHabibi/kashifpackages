@@ -10,7 +10,7 @@
         <div class="row">
             <div class="col-lg-6">
                 <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/roles/view" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Roles List</a>
+                    <a href="<?= BASE_URL?>/roles/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Roles List</a>
                 </div>
             </div>
             <?php 
@@ -41,7 +41,7 @@
                                 <div class="col-md-12">                      
                                     <div class="form-group">
                                         <label>Role Name *</label>
-                                        <input maxlength="50" type="text" name="roleName" class="form-control" placeholder="Enter Name" data-errors="Please Enter Name." value="<?= isset($_POST['roleName']) ? $_POST['roleName'] : '' ?>" required>
+                                        <input maxlength="50" type="text" name="roleName" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." value="<?= isset($_POST['roleName']) ? $_POST['roleName'] : '' ?>" required>
                                         <div class="help-block with-errors"></div>
                                         <?php if (isset($errors['roleName'])) { ?>
                                             <div class="text-danger"><?= $errors['roleName'] ?></div>
@@ -51,11 +51,11 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label>Description / Role Details</label>
-                                        <textarea class="form-control" name="description" rows="4" required></textarea>
+                                        <textarea class="form-control-sm form-control" name="description" rows="4" required></textarea>
                                     </div>
                                 </div>
                             </div>                            
-                            <button type="submit" class="btn btn-primary mr-2">Add Role</button>
+                            <button type="submit" class="btn btn-primary btn-sm mr-0">Add Role</button>
                         </form>
                     </div>
                 </div>

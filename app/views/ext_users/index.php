@@ -10,7 +10,7 @@ require_once __DIR__ . '/../../models/User.php';
     <div class="row">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary add-list"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
+                <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
             </div>
         </div>
         <div class="col-lg-12">
