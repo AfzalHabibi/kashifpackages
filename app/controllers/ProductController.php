@@ -16,8 +16,20 @@ class ProductController extends BaseController
     public function index()
     {
         $this->tryCatch(function () {
-            $products = $this->productModel->getAll();
-            $this->view('products/index', ['products' => $products]);
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Number of products per page
+            
+            $offset = ($page - 1) * $limit;
+
+            $products = $this->productModel->getPaginated($limit, $offset);
+            $totalProducts = $this->productModel->getTotalCount();
+            $totalPages = ceil($totalProducts / $limit);
+
+            $this->view('products/index', [
+                'products' => $products,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
 
