@@ -2,6 +2,8 @@
 require_once __DIR__ . '/../layouts/header.php';
 $productModel = new Product;
 title("Sale detail");
+require_once __DIR__ . '/../../models/User.php';
+$user = new User();
 ?>
 <div class="container-fluid">
     <div class="row">
@@ -12,13 +14,16 @@ title("Sale detail");
                         <h4 class="card-title mb-0">Order # <?= $sale["orderId"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
+                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=bill" style="border: 1px solid;
+                            " target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Bill
                         </a>
-                        <a type="button" href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
+                        <a type="button" style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Tax Bill
                         </a>
-                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
+                        <a style="
+                            border: 1px solid;
+                        " href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
                             <i class="ri-file-download-line"></i>Delivery Challan
                         </a>
                     </div>
@@ -27,9 +32,9 @@ title("Sale detail");
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="d-flex">
-                                <p><small >Order# </small> <strong class="text-dark"><?= $sale["orderId"] ?></strong></p>
+                                <p><small>Order# </small> <strong class="text-dark"><?= $sale["orderId"] ?></strong></p>
                                 <p class="ml-3"><small>Invoice# </small> <strong class="text-dark"><?= $sale["invoiceNumber"] ?></strong></p>
-                                <p class="ml-3"><small>Date</small> <strong class="text-dark"><?= $sale["order_date"] ?></strong></p>
+                                <p class="ml-3"><small>Date</small> <strong class="text-dark"><?= date('j F, Y', strtotime($sale["order_date"])) ?></strong></p>
                             </div>
                             <div class="d-flex">
                                 <p><small>Customer</small> <strong class="text-dark"><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></strong></p>
@@ -132,14 +137,7 @@ title("Sale detail");
                                             </div>
                                         </div>
                                         <button type="submit" class="btn btn-primary btn-sm mr-0">Update Sale</button>
-                                        <button type="button" class="btn btn-primary btn-sm mr-0">
-                                            <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                                data-orderId="<?= $sale["orderId"] ?>"
-                                                data-gross_amount="<?= $sale["gross_amount"] ?>"
-                                                data-balance="<?= $sale["balance"] ?>"
-                                                data-invoiceNumber="<?= $sale["invoiceNumber"] ?>"
-                                                data-customer_id="<?= $sale["customer_id"] ?>">Add Payment</a>
-                                        </button>
+                                        
                                     </form>
                                 </div>
                             </div>
@@ -179,6 +177,64 @@ title("Sale detail");
                                                     <td class="text-center"><?= $orderItem["quantity"] . " " . $product["qtyUnit"] ?></td>
                                                     <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $orderItem["sale_price"] ?></td>
                                                     <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["subTotal"] ?></b></td>
+                                                </tr>
+                                            <?php } ?>
+                                        </tbody>
+                                    <?php
+                                    } else { ?>
+                                        <tr>
+                                            <h5 class="text-center">Orders are not Found</h5>
+                                        </tr>
+                                    <?php } ?>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row my-3">
+                        <div class="col-sm-12">
+                            <div class="d-flex" style="
+                                justify-content: space-between;
+                                align-items: center;
+                            ">
+                            <h5 class="mb-3">Payment History</h5>
+                            <button type="button" class="btn btn-primary btn-sm mr-0">
+                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                    data-orderId="<?= $sale["orderId"] ?>"
+                                    data-gross_amount="<?= $sale["gross_amount"] ?>"
+                                    data-balance="<?= $sale["balance"] ?>"
+                                    data-invoiceNumber="<?= $sale["invoiceNumber"] ?>"
+                                    data-customer_id="<?= $sale["customer_id"] ?>">Add Payment</a>
+                            </button>
+                            </div>
+                            
+                            <div class="table-responsive-sm">
+                                <table class="table">
+                                    <?php if (!empty($payments)) { ?>
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" scope="col">#</th>
+                                                <th scope="col">Payment Date</th>
+                                                <th class="text-center" scope="col">Payment Method</th>
+                                                <th class="text-center" scope="col">Description</th>
+                                                <th class="text-center" scope="col">Payment Amount</th>
+                                                <th class="text-center" scope="col">Created By</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <?php foreach ($payments as $payment) {
+
+                                                $createdBy = $user->getById($payment["created_by"])["userName"];
+                                            ?>
+                                                <tr>
+                                                    <td class="text-center"><?= $payment["payment_id"]?></td>
+                                                    <td class="text-center"><?=date('j F, Y', strtotime($payment["payment_date"]))?></td>
+                                                    <td class="text-center"><?= $payment["payment_method"] ? $payment["payment_method"] : "-" ?></td>
+                                                    <td class="text-center"><?= $payment["description"] ? $payment["description"] : "-" ?></td>
+                                                    <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $payment["amount"] ?></td>
+                                                    <td class="text-center"><?= $createdBy ?></td>
                                                 </tr>
                                             <?php } ?>
                                         </tbody>
@@ -247,15 +303,6 @@ title("Sale detail");
                                 <option value="other">Other</option>
                             </select>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label>Payment Status </label>
-                            <select name="payment_status" class="form-control-sm form-control">
-                                <option value="" disabled selected>Select</option>
-                                <option value="pending">pending</option>
-                                <option value="due">Due</option>
-                                <option value="paid">Paid</option>
-                            </select>
-                        </div>
 
 
                         <div class="form-group col-md-6">
@@ -271,7 +318,7 @@ title("Sale detail");
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Add Payment</button>
                     </div>
                 </form>
             </div>

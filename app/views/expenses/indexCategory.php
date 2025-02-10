@@ -55,10 +55,10 @@ $user = new User();
         <div class="col-lg-12">
             <div class="card p-3">
                 <div class="row">
-                    <div class="col-2">
+                    <div class="col-4">
                         <h5 class="text-left">Expense Categories List</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             
                 <button data-toggle="modal" data-target="#addExpenseCategoryModal" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Expense Category</button>

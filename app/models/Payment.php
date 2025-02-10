@@ -25,6 +25,11 @@ class Payment extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE payment_id = ?", [$id]);
     }
+    public function getByOrderId($id)
+    {
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_id = :sale_id ", [':sale_id' => $id]);
+        
+    }
     
     /**
      * Create a new Payment.
