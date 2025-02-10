@@ -20,12 +20,13 @@ class ExpenseController extends BaseController
 
             $expenses = $this->expenseModel->getPaginated($limit, $offset);
             $totalExpenses = $this->expenseModel->getTotalCount();
+            $exCategories = $this->expenseModel->getAllExCategory();
             $totalPages = ceil($totalExpenses / $limit);
-
             $this->view('expenses/index', [
                 'expenses' => $expenses,
                 'totalPages' => $totalPages,
-                'currentPage' => $page
+                'currentPage' => $page,
+                'exCategories' => $exCategories
             ]);
         });
     }
@@ -176,8 +177,18 @@ class ExpenseController extends BaseController
     public function indexCategory()
     {
         $this->tryCatch(function () {
-            $exCategories = $this->expenseModel->getAllExCategory();
-            $this->view('expenses/indexCategory', ["exCategories" => $exCategories]);
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+            $offset = ($page - 1) * $limit;
+
+            $exCategories = $this->expenseModel->getPaginatedExCategory($limit, $offset);
+            $totalExCategories = $this->expenseModel->getTotalExCategoryCount();
+            $totalPages = ceil($totalExCategories / $limit);
+            $this->view('expenses/indexCategory', [
+                'exCategories' => $exCategories,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
 

@@ -187,10 +187,15 @@ $productModel = new Product;
                             <div class="col-lg-6 col-sm-6">
                                 <div class="card mb-3">
                                     <div class="card-body">
+                                    <!-- array(1) { [0]=> array(9) { ["delivery_challan_item_id"]=> int(1) ["challan_id"]=> int(3) ["order_item_id"]=> int(1) ["product_id"]=> NULL ["quantity_delivered"]=> string(4) "9.00" ["created_by"]=> int(1) ["updated_by"]=> NULL ["created_at"]=> string(19) "2025-02-10 22:35:25" ["updated_at"]=> string(19) "2025-02-10 22:35:25" } } -->
                                         <h4 class="card-title text-dark"><?= ($type == "bill") ? "Order Bill" : (($type == "tax") ? "Invoice" : (($type == "challan") ? "Delivery Challan" : "None")) ?></h4>
                                         <p class="card-text"><strong>From:</strong> <?= PACKAGE_NAME ?></p>
                                         <p class="card-text"><strong>Date:</strong> <?= date('j F, Y', strtotime($sale["order_date"])) ?></p>
                                         <p class="card-text"><strong>Order#</strong> <?= $sale["orderId"] ?></p>
+                                        <?php if ($type == "challan") { ?>
+                                            <p class="card-text"><strong>Challan#</strong> <?= $delivery_challan[0]["challan_id"] ?></p>
+
+                                        <?php } ?>
                                         <?php if ($type == "tax") { ?>
                                             <p class="card-text"><strong>Invoice#</strong> <?= $sale["invoiceNumber"] ?></p>
                                             <p class="card-text"><strong>GST:</strong> <?= COMPANY_GST ?></p>
@@ -308,6 +313,8 @@ $productModel = new Product;
                                                 <th class="text-center delQtyHeading" scope="col" style="width: 15%;">Qty</th>
                                                 <th class="text-center" scope="col" style="width: 10%;">Rate</th>
                                                 <th class="text-center" scope="col" style="width: 15%;">Amount</th>
+                                                <th class="text-center" scope="col" style="width: 15%;">Delivered Qty</th>
+                                                <th class="text-center" scope="col" style="width: 15%;">Remaining Qty</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -325,9 +332,17 @@ $productModel = new Product;
                                                         <td class="text-center"> <?= $product["productName"] ? $product["productName"] : "-" ?></td>
                                                         <td class="text-center"> <?= $product["ply"] ? $product["ply"] : "-" ?></td>
                                                         <td class="text-center"> <?= $product["size"] ? $product["size"] : "-" ?></td>
-                                                        <td class="text-center"> <?= $orderItem["quantity"] ? $orderItem["quantity"] : "-" ?></td>
+                                                        <?php if ($type == "bill") { ?>
+                                                            <td class="text-center"> <?= $orderItem["quantity"] ? $orderItem["quantity"] : "-" ?></td>
+                                                            <?php }?>
+                                                            <?php if ($type == "challan") { ?>
+                                                                <td class="text-center"> <?= $delivery_challan[0]["quantity_delivered"] ? $delivery_challan[0]["quantity_delivered"] : "-" ?></td>
+
+                                                                <?php }?>
                                                         <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $orderItem["sale_price"] ?></td>
                                                         <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["subTotal"] ?></b></td>
+                                                        <td class="text-center"><?= $orderItem["quantity_delivered"] ?></td>
+                                                        <td class="text-center"><?= $orderItem["quantity"] - $orderItem["quantity_delivered"] ?></td>
                                                     </tr>
                                                 <?php }
                                             } else { ?>

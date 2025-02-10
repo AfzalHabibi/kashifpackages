@@ -21,7 +21,7 @@ title("Inventory Logs");
         <div class="col-lg-12">
             <div class="table-responsive rounded mb-3">
                 <?php if (!empty($allInventoryLogs)): ?>
-                    <table class="data-tables table mb-0 tbl-server-info">
+                    <table class="data-ttables table mb-0 tbl-server-info">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
                                 <th>Product Name</th>
@@ -62,17 +62,23 @@ title("Inventory Logs");
                                         </a>
                                     </li>
                                 <?php endif; ?>
-                                <?php
-                                if ($currentPage > 2) {
-                                    echo '<li class="page-item"><a class="page-link" href="?page=1">1</a></li>';
-                                    echo '<li class="page-item"><span class="page-link">...</span></li>';
-                                }
-                                echo '<li class="page-item active"><a class="page-link" href="?page=' . $currentPage . '">' . $currentPage . '</a></li>';
-                                if ($currentPage < $totalPages - 1) {
-                                    echo '<li class="page-item"><span class="page-link">...</span></li>';
-                                    echo '<li class="page-item"><a class="page-link" href="?page=' . $totalPages . '">' . $totalPages . '</a></li>';
-                                }
-                                ?>
+
+                                <li class="page-item <?= $currentPage == 1 ? 'active' : '' ?>"><a class="page-link" href="?page=1">1</a></li>
+                                <?php if ($currentPage > 3): ?>
+                                    <li class="page-item"><span class="page-link">...</span></li>
+                                <?php endif; ?>
+
+                                <?php for ($i = max(2, $currentPage - 1); $i <= min($totalPages - 1, $currentPage + 1); $i++): ?>
+                                    <li class="page-item <?= $i == $currentPage ? 'active' : '' ?>">
+                                        <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
+                                    </li>
+                                <?php endfor; ?>
+
+                                <?php if ($currentPage < $totalPages - 2): ?>
+                                    <li class="page-item"><span class="page-link">...</span></li>
+                                <?php endif; ?>
+                                <li class="page-item <?= $currentPage == $totalPages ? 'active' : '' ?>"><a class="page-link" href="?page=<?= $totalPages ?>"><?= $totalPages ?></a></li>
+
                                 <?php if ($currentPage < $totalPages): ?>
                                     <li class="page-item">
                                         <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">

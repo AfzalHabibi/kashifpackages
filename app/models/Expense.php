@@ -2,7 +2,7 @@
 
 class Expense extends BaseModel
 {
-    protected $table = 'expenses'; // Name of the orders table
+    protected $table = 'expenses'; // Name of the expenses table
 
     public function getAll()
     {
@@ -72,6 +72,23 @@ class Expense extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM expense_categories");
     }
 
+    public function getPaginatedExCategory($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM expense_categories ORDER BY exCategoryId DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    public function getTotalExCategoryCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM expense_categories");
+        return $result['count'];
+    }
 
     public function getExCategoryById($id)
     {

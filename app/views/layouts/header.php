@@ -303,13 +303,6 @@ function allowAny(array $permissions)
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("expenses_create")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/expenses/create">
-                                                <i class="ri-minus-line"></i><span>Add Expense</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
 
                                 </ul>
                             </li>
@@ -345,39 +338,6 @@ function allowAny(array $permissions)
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/quotations/create">
                                                 <i class="ri-minus-line"></i><span>Add Quotation</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                </ul>
-                            </li>
-                        <?php } ?>
-                        <?php if (allowAny(["payments_view", "payments_create", "payments_edit", "payments_delete"])) { ?>
-                            <li class=" ">
-                                <a href="#payments" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                    <svg class="svg-icon" id="payments-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                        <path d="M7 9h10"></path>
-                                        <path d="M7 13h10"></path>
-                                        <path d="M8 16l-3-3 3-3"></path>
-                                    </svg>
-                                    <span class="ml-4">Payments</span>
-                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="10 15 15 20 20 15"></polyline>
-                                        <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
-                                    </svg>
-                                </a>
-                                <ul id="payments" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("payments_view")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/payments/view">
-                                                <i class="ri-minus-line"></i><span> Payments List</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("payments_create")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/payments/create">
-                                                <i class="ri-minus-line"></i><span>Add Payment</span>
                                             </a>
                                         </li>
                                     <?php } ?>

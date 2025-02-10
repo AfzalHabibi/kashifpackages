@@ -85,9 +85,9 @@ $user = new User();
                                 <tbody class="ligth-body">
 
                                     <?php
-                                    $sr=0;
+                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($exCategories as $exCategory):
-                                        $sr+=1;
+                                        $sr += 1;
                                         $created_by = $user->getById($exCategory["created_by"])["userName"];
                                     ?>
                                         <tr>
@@ -110,6 +110,43 @@ $user = new User();
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
+                            <?php if ($totalPages > 1): ?>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination" style=" justify-self: end;">
+                                        <?php if ($currentPage > 1): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage - 1 ?>" aria-label="Previous">
+                                                    <span aria-hidden="true">&laquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+
+                                        <li class="page-item <?= $currentPage == 1 ? 'active' : '' ?>"><a class="page-link" href="?page=1">1</a></li>
+                                        <?php if ($currentPage > 3): ?>
+                                            <li class="page-item"><span class="page-link">...</span></li>
+                                        <?php endif; ?>
+
+                                        <?php for ($i = max(2, $currentPage - 1); $i <= min($totalPages - 1, $currentPage + 1); $i++): ?>
+                                            <li class="page-item <?= $i == $currentPage ? 'active' : '' ?>">
+                                                <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
+                                            </li>
+                                        <?php endfor; ?>
+
+                                        <?php if ($currentPage < $totalPages - 2): ?>
+                                            <li class="page-item"><span class="page-link">...</span></li>
+                                        <?php endif; ?>
+                                        <li class="page-item <?= $currentPage == $totalPages ? 'active' : '' ?>"><a class="page-link" href="?page=<?= $totalPages ?>"><?= $totalPages ?></a></li>
+
+                                        <?php if ($currentPage < $totalPages): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
+                                                    <span aria-hidden="true">&raquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                    </ul>
+                                </nav>
+                            <?php endif; ?>
                         <?php else: ?>
                             <h5 class="text-center">No Expense Category found.</h5>
                         <?php endif; ?>
@@ -162,7 +199,7 @@ $user = new User();
                 </button>
             </div>
             <div class="modal-body">
-                <form action="<?= BASE_URL ?>/expensesCategory/update" method="post" data-toggle="validator">
+                <form id="editExpenseCategoryForm" method="post" data-toggle="validator">
                     <input type="hidden" name="exCategoryId" id="editExCategoryId">
                     <div class="row">
                         <div class="form-group col-12">
@@ -200,6 +237,8 @@ $user = new User();
             var modal = $(this);
             modal.find('#editExCategoryId').val(id);
             modal.find('#editExCategoryName').val(name);
+            // Update the form action dynamically
+            modal.find('#editExpenseCategoryForm').attr('action', '<?= BASE_URL ?>/expensesCategory/update/' + id);
         });
     });
 </script>

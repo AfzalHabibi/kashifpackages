@@ -3,7 +3,7 @@
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'kashifpackages');
 define('DB_USER', 'root');
-define('DB_PASS', 'brk@1234');
+define('DB_PASS', '');
 
 // Function to load settings from the database
 function loadSettingsFromDatabase() {

@@ -60,9 +60,9 @@ return [
     '/products/raw_products' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'raw_products'],
     // sales/order routes
     '/sales/view' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'index'],
-    '/sales/createChallan' => [
+    '/sales/create_challan/{id}' => [
         'controller' => 'SaleController', 
-        'middleware' => ['auth', 'permission:create_delivery_challan'], 
+        'middleware' => ['auth'], 
         'method' => 'createChallan'
     ],
     '/sales/create' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'create'],

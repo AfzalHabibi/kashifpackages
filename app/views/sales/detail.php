@@ -162,7 +162,6 @@ $user = new User();
                                             </tr>
                                         </thead>
                                         <tbody>
-
                                             <?php foreach ($orderItems as $orderItem) {
                                                 $product = $productModel->getById($orderItem["productId"]);
                                             ?>
@@ -182,9 +181,7 @@ $user = new User();
                                         </tbody>
                                     <?php
                                     } else { ?>
-                                        <tr>
-                                            <h5 class="text-center">Orders are not Found</h5>
-                                        </tr>
+                                    <tr><td colspan="5" class="text-center">Orders are not Found</td></tr>
                                     <?php } ?>
                                 </table>
 
@@ -240,9 +237,7 @@ $user = new User();
                                         </tbody>
                                     <?php
                                     } else { ?>
-                                        <tr>
-                                            <h5 class="text-center">Orders are not Found</h5>
-                                        </tr>
+                                     <tr><td colspan="5" class="text-center">Payment are not Found</td></tr>
                                     <?php } ?>
                                 </table>
 
@@ -278,7 +273,7 @@ $user = new User();
                                                 <td class="text-center"><?= $challan['delivery_status'] ?></td>
                                                 <td class="text-center"><?= count($challan['items'] ?? []) ?></td>
                                                 <td class="text-center">
-                                                    <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan&challan_id=<?= $challan['delivery_challan_id'] ?>" 
+                                                    <a data-toggle="tooltip" data-placement="top" title="" data-original-title="Print Challan" href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan&challan_id=<?= $challan['delivery_challan_id'] ?>" 
                                                     class="btn btn-sm btn-primary" target="_blank">
                                                         <i class="ri-printer-line"></i>
                                                     </a>
@@ -305,7 +300,7 @@ $user = new User();
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="deliveryChallanForm" action="<?= BASE_URL ?>/sales/createChallan" method="post">
+                                    <form id="deliveryChallanForm" action="<?= BASE_URL ?>/sales/create_challan/<?= $sale['orderId'] ?>" method="post" data-toggle="validator" >
                                         <input type="hidden" name="orderId" value="<?= $sale['orderId'] ?>">
                                         <div class="row">
                                             <div class="col-md-6">
@@ -354,7 +349,7 @@ $user = new User();
                                                             <td>
                                                                 <input type="number" name="items[<?= $item['orderItemId'] ?>]" 
                                                                     class="form-control" min="0" max="<?= $remainingQty ?>" 
-                                                                    step="0.01">
+                                                                    step="0.01" required>
                                                             </td>
                                                         </tr>
                                                         <?php } ?>
@@ -474,6 +469,34 @@ $user = new User();
                 form.action = `<?= BASE_URL ?>/payments/store?type=OrderPayment`;
             });
         });
+
+        // Disable submit button if required fields are empty
+        const challanForm = document.getElementById("deliveryChallanForm");
+        const submitButton = challanForm.querySelector('button[type="submit"]');
+        const requiredFields = challanForm.querySelectorAll('[required]');
+
+        function checkRequiredFields() {
+            let allFilled = true;
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    allFilled = false;
+                }
+            });
+            submitButton.disabled = !allFilled;
+        }
+
+        requiredFields.forEach(field => {
+            field.addEventListener('input', checkRequiredFields);
+        });
+
+        challanForm.addEventListener('submit', function(event) {
+            checkRequiredFields();
+            if (submitButton.disabled) {
+                event.preventDefault();
+            }
+        });
+
+        checkRequiredFields(); // Initial check
     });
 </script>
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

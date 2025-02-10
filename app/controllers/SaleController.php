@@ -22,8 +22,12 @@ class SaleController extends BaseController
     }
 
     public function index()
-    { 
+    {
         $this->tryCatch(function () {
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+            $offset = ($page - 1) * $limit;
+
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Retrieve input values from the form
                 $params = [
@@ -31,15 +35,25 @@ class SaleController extends BaseController
                     'customer_id'  => $_POST['customer_id'] ?? '',
                     'orderStatus'  => $_POST['orderStatus'] ?? ''
                 ];
-                $sales = $this->saleModel->searchSales($params);
-                $search="Searched Sale";
-                $customers=$this->extUserModel->getByUsertype("customer");
-                $this->view('sales/index', ['sales' => $sales,"customers"=>$customers,"search"=>$search]);
+                $sales = $this->saleModel->searchSales($params, $limit, $offset);
+                $totalSales = $this->saleModel->getTotalSearchCount($params);
+                $search = "Searched Sale";
+            } else {
+                $sales = $this->saleModel->getPaginatedSales($limit, $offset);
+                $totalSales = $this->saleModel->getTotalSalesCount();
+                $search = "";
             }
 
-            $sales = $this->saleModel->getAll();
-            $customers=$this->extUserModel->getByUsertype("customer");
-            $this->view('sales/index', ['sales' => $sales,"customers"=>$customers]);
+            $totalPages = ceil($totalSales / $limit);
+            $customers = $this->extUserModel->getByUsertype("customer");
+
+            $this->view('sales/index', [
+                'sales' => $sales,
+                'totalPages' => $totalPages,
+                'currentPage' => $page,
+                'customers' => $customers,
+                'search' => $search
+            ]);
         });
     }
 
@@ -308,10 +322,11 @@ class SaleController extends BaseController
         $this->tryCatch(function () use ($id) {
             $sale = $this->saleModel->getById($id["id"]);
             $customer = $this->extUserModel->getById($sale["customer_id"]);
-            $orderItems=$this->saleModel->getOrderItemsByOrder($id["id"]);
+            $orderItems = $this->saleModel->getOrderItemsByOrder($id["id"]);
             $products = $this->productModel->getBySaleAble();
             $payments = $this->paymentModel->getByOrderId($id["id"]);
             $deliveryChallans = $this->saleModel->getDeliveryChallansByOrderId($id["id"]);
+           
             $this->view('sales/detail', [
                 'sale' => $sale,
                 'customer' => $customer,
@@ -325,10 +340,11 @@ class SaleController extends BaseController
     public function print($id)
     {
         
-        
         $this->tryCatch(function () use ($id) {
             $type=$id["type"];
+            $challan_id=$id["challan_id"];
             $sale = $this->saleModel->getById($id["id"]);
+            $delivery_challan = $this->saleModel->getDeliveryChallanItems($challan_id);
             $customer = $this->extUserModel->getById($sale["customer_id"]);
             $orderItems=$this->saleModel->getOrderItemsByOrder($id["id"]);
             // $products = $this->productModel->getBySaleAble();
@@ -337,6 +353,7 @@ class SaleController extends BaseController
                 'customer' => $customer,
                 'orderItems' => $orderItems,
                 'type'=>$type,
+                'delivery_challan'=>$delivery_challan,
             ]);
         });
     }
@@ -463,9 +480,9 @@ class SaleController extends BaseController
         });
     }
 
-    public function createChallan()
+    public function createChallan($id)
     {
-        $this->tryCatch(function () {
+        $this->tryCatch(function () use ($id) {
             $data = [
                 'orderId' => $_POST['orderId'],
                 'challan_date' => $_POST['challan_date'],
@@ -474,7 +491,6 @@ class SaleController extends BaseController
             ];
             
             $challanId = $this->saleModel->createDeliveryChallan($data);
-            
             foreach ($_POST['items'] as $orderItemId => $quantity) {
                 if ($quantity > 0) {
                     $itemData = [

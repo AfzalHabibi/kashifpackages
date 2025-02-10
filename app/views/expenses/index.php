@@ -107,7 +107,7 @@ $expenseModel = new Expense();
                                                 <div class="d-flex align-items-center list-action">
 
                                                     <?php if (allows("expenses_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense['expenseId'] ?>" data-category="<?= $expense['exCategoryId'] ?>" data-amount="<?= $expense['expense_amount'] ?>" data-date="<?= $expense['expense_date'] ?>" data-description="<?= $expense['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense['expenseId'] ?>" data-category="<?= $expense['exCategoryId'] ?>" data-amount="<?= $expense['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense['expense_date'])) ?>" data-description="<?= $expense['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("expenses_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
@@ -130,17 +130,22 @@ $expenseModel = new Expense();
                                                 </a>
                                             </li>
                                         <?php endif; ?>
-                                        <?php
-                                        if ($currentPage > 2) {
-                                            echo '<li class="page-item"><a class="page-link" href="?page=1">1</a></li>';
-                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
-                                        }
-                                        echo '<li class="page-item active"><a class="page-link" href="?page=' . $currentPage . '">' . $currentPage . '</a></li>';
-                                        if ($currentPage < $totalPages - 1) {
-                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
-                                            echo '<li class="page-item"><a class="page-link" href="?page=' . $totalPages . '">' . $totalPages . '</a></li>';
-                                        }
-                                        ?>
+
+                                        <li class="page-item <?= $currentPage == 1 ? 'active' : '' ?>"><a class="page-link" href="?page=1">1</a></li>
+                                        <?php if ($currentPage > 3): ?>
+                                            <li class="page-item"><span class="page-link">...</span></li>
+                                        <?php endif; ?>
+
+                                        <?php for ($i = max(2, $currentPage - 1); $i <= min($totalPages - 1, $currentPage + 1); $i++): ?>
+                                            <li class="page-item <?= $i == $currentPage ? 'active' : '' ?>">
+                                                <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
+                                            </li>
+                                        <?php endfor; ?>
+                                        <?php if ($currentPage < $totalPages - 2): ?>
+                                            <li class="page-item"><span class="page-link">...</span></li>
+                                        <?php endif; ?>
+                                        <li class="page-item <?= $currentPage == $totalPages ? 'active' : '' ?>"><a class="page-link" href="?page=<?= $totalPages ?>"><?= $totalPages ?></a></li>
+
                                         <?php if ($currentPage < $totalPages): ?>
                                             <li class="page-item">
                                                 <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
@@ -174,11 +179,11 @@ $expenseModel = new Expense();
                 </button>
             </div>
             <div class="modal-body">
-                <form action="<?= BASE_URL ?>/expenses/store" method="post" data-toggle="validator">
+                <form id="addExpenseForm" action="<?= BASE_URL ?>/expenses/store" method="post" data-toggle="validator">
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Expense Category *</label>
-                            <select name="exCategoryId" class="form-control-sm form-control" required>
+                            <select name="exCategoryId" id="addExCategoryId" class="form-control-sm form-control" required>
                                 <option value="" disabled selected>Select</option>
                                 <?php foreach($exCategories as $exCategory): ?>
                                     <option value="<?= $exCategory["exCategoryId"] ?>"><?= $exCategory["exCategoryName"] ?></option>
@@ -279,6 +284,15 @@ $expenseModel = new Expense();
             modal.find('#editExpenseAmount').val(amount);
             modal.find('#editExpenseDate').val(date);
             modal.find('#editDescription').val(description);
+        });
+
+        $('#addExpenseModal').on('show.bs.modal', function () {
+            const select = $('#addExCategoryId');
+            select.empty();
+            select.append('<option value="" disabled selected>Select</option>');
+            <?php foreach($exCategories as $exCategory): ?>
+                select.append('<option value="<?= $exCategory["exCategoryId"] ?>"><?= $exCategory["exCategoryName"] ?></option>');
+            <?php endforeach; ?>
         });
     });
 </script>

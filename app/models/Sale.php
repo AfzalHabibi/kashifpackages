@@ -14,7 +14,15 @@ class Sale extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM $this->table order by orderId desc");
     }
 
-    public function searchSales($params)
+    /**
+     * Search sales with pagination.
+     *
+     * @param array $params
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function searchSales($params, $limit, $offset)
     {
         // Ensure at least one parameter is provided
         if (empty($params['order_date']) && empty($params['customer_id']) && empty($params['orderStatus'])) {
@@ -41,8 +49,49 @@ class Sale extends BaseModel
             $queryParams[':orderStatus'] = "%" . $params['orderStatus'] . "%";
         }
 
+        // Add pagination
+        $query .= " LIMIT $limit OFFSET $offset";
+
         // Execute the query
         return $this->GenericFetchAll($query, $queryParams);
+    }
+
+    /**
+     * Get total count of search results.
+     *
+     * @param array $params
+     * @return int
+     */
+    public function getTotalSearchCount($params)
+    {
+        // Ensure at least one parameter is provided
+        if (empty($params['order_date']) && empty($params['customer_id']) && empty($params['orderStatus'])) {
+            return 0; // Return 0 if all fields are missing
+        }
+
+        // Base query
+        $query = "SELECT COUNT(*) as count FROM $this->table WHERE 1=1";
+        $queryParams = [];
+
+        // Append conditions dynamically using LIKE
+        if (!empty($params['order_date'])) {
+            $query .= " AND order_date LIKE :order_date";
+            $queryParams[':order_date'] = "%" . $params['order_date'] . "%";
+        }
+
+        if (!empty($params['customer_id'])) {
+            $query .= " AND customer_id LIKE :customer_id";
+            $queryParams[':customer_id'] = "%" . $params['customer_id'] . "%";
+        }
+
+        if (!empty($params['orderStatus'])) {
+            $query .= " AND orderStatus LIKE :orderStatus";
+            $queryParams[':orderStatus'] = "%" . $params['orderStatus'] . "%";
+        }
+
+        // Execute the query
+        $result = $this->GenericFetchOne($query, $queryParams);
+        return $result['count'];
     }
 
     /**
@@ -412,5 +461,44 @@ class Sale extends BaseModel
             "SELECT * FROM delivery_challan_items WHERE challan_id = :challan_id",
             [':challan_id' => $challanId]
         );
+    }
+
+    /**
+     * Get paginated sales.
+     *
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginatedSales($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM orders ORDER BY orderId DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    /**
+     * Get total sales count.
+     *
+     * @return int
+     */
+    public function getTotalSalesCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM orders");
+        return $result['count'];
+    }
+
+    public function getDeliveredQtyByOrderItemId($orderItemId)
+    {
+        $result = $this->GenericFetchOne(
+            "SELECT SUM(quantity_delivered) as deliveredQty FROM delivery_challan_items WHERE order_item_id = :orderItemId",
+            [':orderItemId' => $orderItemId]
+        );
+        return $result['deliveredQty'] ?? 0;
     }
 }
