@@ -1,15 +1,11 @@
 <?php
-// require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/header.php';
 $productModel = new Product;
-var_dump($purchaseItems["customer_id"]);
-die;
 title("Purchase detail");
 ?>
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
                 <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Purchases List</a>
             </div>
@@ -73,7 +69,6 @@ title("Purchase detail");
                         <button type="submit" class="btn btn-primary btn-sm mr-0">Update Purchase</button>
                         <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger btn-sm">Cancel</a>
                     </form>
-=======
             <div class="card card-block card-stretch card-height print rounded">
                 <div class="card-header d-flex justify-content-between bg-primary header-invoice">
                     <div class="iq-header-title">

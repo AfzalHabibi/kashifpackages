@@ -29,6 +29,7 @@ return [
     '/customers/edit/{id}' => 'customers_edit',
     '/customers/update/{id}' => 'customers_edit',
     '/customers/delete/{id}' => 'customers_delete',
+    '/customers/ledger/{id}' => 'customers_ledger',
     // Payments routes
     '/payments/view' => 'payments_view',
     '/payments/create' => 'payments_create',

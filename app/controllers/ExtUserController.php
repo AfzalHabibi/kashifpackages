@@ -4,11 +4,19 @@ class ExtUserController extends BaseController
 {
     private $extUserModel;
     private $auditLog;
+    private $saleModel;
+    private $purchaseModel;
+    private $paymentModel;
+
     public function __construct()
     {
         $this->extUserModel = $this->model('ExtUser');
         $this->auditLog = $this->model('AuditLog');
+        $this->saleModel = $this->model('Sale');
+        $this->purchaseModel = $this->model('Purchase');
+        $this->paymentModel = $this->model('Payment');
     }
+
     public function index($params = [])
     {
         $this->tryCatch(function () use ($params) {

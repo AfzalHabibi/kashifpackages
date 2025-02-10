@@ -326,7 +326,6 @@ class SaleController extends BaseController
             $products = $this->productModel->getBySaleAble();
             $payments = $this->paymentModel->getByOrderId($id["id"]);
             $deliveryChallans = $this->saleModel->getDeliveryChallansByOrderId($id["id"]);
-           
             $this->view('sales/detail', [
                 'sale' => $sale,
                 'customer' => $customer,
@@ -339,21 +338,20 @@ class SaleController extends BaseController
     }
     public function print($id)
     {
-        
         $this->tryCatch(function () use ($id) {
-            $type=$id["type"];
-            $challan_id=$id["challan_id"];
+            $type = $id["type"];
+            $challan_id = $id["challan_id"] ?? null;
             $sale = $this->saleModel->getById($id["id"]);
-            $delivery_challan = $this->saleModel->getDeliveryChallanItems($challan_id);
+            $delivery_challan = $challan_id ? $this->saleModel->getDeliveryChallanItems($challan_id) : [];
             $customer = $this->extUserModel->getById($sale["customer_id"]);
-            $orderItems=$this->saleModel->getOrderItemsByOrder($id["id"]);
+            $orderItems = $this->saleModel->getOrderItemsByOrder($id["id"]);
             // $products = $this->productModel->getBySaleAble();
             $this->view('sales/printInvoice', [
                 'sale' => $sale,
                 'customer' => $customer,
                 'orderItems' => $orderItems,
-                'type'=>$type,
-                'delivery_challan'=>$delivery_challan,
+                'type' => $type,
+                'delivery_challan' => $delivery_challan,
             ]);
         });
     }

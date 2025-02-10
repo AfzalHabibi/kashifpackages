@@ -26,6 +26,7 @@ return [
     '/customers/edit/{id}' => ['controller' => 'ExtUserController', 'middleware' => ['auth'], 'method' => 'edit'],
     '/customers/update/{id}' => ['controller' => 'ExtUserController', 'middleware' => ['auth'], 'method' => 'update'],
     '/customers/delete/{id}' => ['controller' => 'ExtUserController', 'middleware' => ['auth'], 'method' => 'delete'],
+    '/customers/ledger/{id}' => ['controller' => 'ExtUserController', 'middleware' => ['auth'], 'method' => 'ledger'],
     //Payments routes
     '/payments/view' => ['controller' => 'PaymentController', 'middleware' => ['auth'], 'method' => 'index'],
     '/payments/create' => ['controller' => 'PaymentController', 'middleware' => ['auth'], 'method' => 'create'],

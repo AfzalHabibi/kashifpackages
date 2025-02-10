@@ -176,10 +176,7 @@ class PurchaseController extends BaseController
             $purchaseItems = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
 
             $customer = $this->extUserModel->getById($purchase["customer_id"]);
-            // var_dump($purchase);
-            var_dump($purchaseItems);
-            // var_dump($customer);
-            die;
+          
             $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer,"purchaseItems"=>$purchaseItems]);
         });
     }

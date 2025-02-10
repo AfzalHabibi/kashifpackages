@@ -1,9 +1,14 @@
 <?php
 require_once __DIR__ . '/../layouts/header.php';
-$productModel = new Product;
-title("Sale detail");
 require_once __DIR__ . '/../../models/User.php';
+require_once __DIR__ . '/../../models/Sale.php';
+require_once __DIR__ . '/../../models/Product.php';
+
 $user = new User();
+$saleModel = new Sale();
+$productModel = new Product();
+
+title("Sale detail");
 ?>
 <div class="container-fluid">
     <div class="row">
@@ -14,16 +19,13 @@ $user = new User();
                         <h4 class="card-title mb-0">Order # <?= $sale["orderId"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=bill" style="border: 1px solid;
-                            " target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
+                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Bill
                         </a>
                         <a type="button" style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Tax Bill
                         </a>
-                        <a style="
-                            border: 1px solid;
-                        " href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
+                        <a style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
                             <i class="ri-file-download-line"></i>Delivery Challan
                         </a>
                     </div>
@@ -191,19 +193,16 @@ $user = new User();
                     <hr>
                     <div class="row my-3">
                         <div class="col-sm-12">
-                            <div class="d-flex" style="
-                                justify-content: space-between;
-                                align-items: center;
-                            ">
-                            <h5 class="mb-3">Payment History</h5>
-                            <button type="button" class="btn btn-primary btn-sm mr-0">
-                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                    data-orderId="<?= $sale["orderId"] ?>"
-                                    data-gross_amount="<?= $sale["gross_amount"] ?>"
-                                    data-balance="<?= $sale["balance"] ?>"
-                                    data-invoiceNumber="<?= $sale["invoiceNumber"] ?>"
-                                    data-customer_id="<?= $sale["customer_id"] ?>">Add Payment</a>
-                            </button>
+                            <div class="d-flex" style="justify-content: space-between; align-items: center;">
+                                <h5 class="mb-3">Payment History</h5>
+                                <button type="button" class="btn btn-primary btn-sm mr-0">
+                                    <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                        data-orderId="<?= $sale["orderId"] ?>"
+                                        data-gross_amount="<?= $sale["gross_amount"] ?>"
+                                        data-balance="<?= $sale["balance"] ?>"
+                                        data-invoiceNumber="<?= $sale["invoiceNumber"] ?>"
+                                        data-customer_id="<?= $sale["customer_id"] ?>">Add Payment</a>
+                                </button>
                             </div>
                             
                             <div class="table-responsive-sm">
@@ -222,7 +221,6 @@ $user = new User();
                                         <tbody>
 
                                             <?php foreach ($payments as $payment) {
-
                                                 $createdBy = $user->getById($payment["created_by"])["userName"];
                                             ?>
                                                 <tr>
@@ -300,7 +298,7 @@ $user = new User();
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="deliveryChallanForm" action="<?= BASE_URL ?>/sales/create_challan/<?= $sale['orderId'] ?>" method="post" data-toggle="validator" >
+                                    <form id="deliveryChallanForm" action="<?= BASE_URL ?>/sales/create_challan/<?= $sale['orderId'] ?>" method="post" data-toggle="validator">
                                         <input type="hidden" name="orderId" value="<?= $sale['orderId'] ?>">
                                         <div class="row">
                                             <div class="col-md-6">
@@ -338,8 +336,9 @@ $user = new User();
                                                     <tbody>
                                                         <?php foreach ($orderItems as $item) {
                                                             $product = $productModel->getById($item['productId']);
-                                                            $deliveredQty = 0; // Calculate from existing challans
+                                                            $deliveredQty = $saleModel->getDeliveredQtyByOrderItemId($item['orderItemId']);
                                                             $remainingQty = $item['quantity'] - $deliveredQty;
+                                                            if ($remainingQty > 0) { // Only show items with remaining quantity
                                                         ?>
                                                         <tr>
                                                             <td><?= $product['productName'] ?></td>
@@ -352,7 +351,7 @@ $user = new User();
                                                                     step="0.01" required>
                                                             </td>
                                                         </tr>
-                                                        <?php } ?>
+                                                        <?php } } ?>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -372,12 +371,6 @@ $user = new User();
         </div>
     </div>
 </div>
-
-
-
-
-
-
 
 <div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg">
