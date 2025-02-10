@@ -4,33 +4,23 @@
 <?php title("Add Purchase"); ?>
 <div class="container-fluid add-form-list">
     <div class="row">
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-        
-        <div class="col-lg-12">
-            <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i> Purchases List</a>
-            </div>
-        </div>
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         <div class="col-sm-12">
-            <div class="card p-3">
-            <div class="row">
-                        <div class="col-2">
-                            <h4 class="text-left">Add Purchase</h4>
-                        </div>
-                        <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
-                            <div>
-                                <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm mr-0">
+                <div class="card p-3">
+                <div class="row">
+                    <div class="col-2">
+                        <h5 class="text-left">Add Purchase</h5>
+                    </div>
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                        <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm mr-0">
                                     <i class="las la-plus mr-2"></i>Purchases List
                                 </a>
-                            </div>
+
                         </div>
-                    <!-- Page end  -->
                     </div>
+                    <!-- Page end  -->
+                </div>
+                <hr class="m-3">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/purchases/store" id="orderForm" method="POST" data-toggle="validator">
                         <div class="row">

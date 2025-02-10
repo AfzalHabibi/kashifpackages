@@ -7,21 +7,23 @@
 <!-- main -->
 <div class="container-fluid add-form-list">
         <div class="row">
-            <div class="col-lg-12">
-                <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/payments/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Payments List</a>
-                </div>
-            </div>
-        </div>
-        <div class="row">
             <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between">
-                        <div class="header-title">
-                            <h4 class="card-title">Update Payment</h4>
+                        
+            <div class="card p-3">
+                <div class="row">
+                    <div class="col-2">
+                        <h5 class="text-left">Update Payment</h5>
+                    </div>
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                            
+                    <a href="<?= BASE_URL?>/payments/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Payments List</a>
+
                         </div>
                     </div>
-                    <div class="card-body">
+                </div>
+                <hr class="m-3">
+                <div class="card-body">
                         <form action="<?= BASE_URL?>/payments/update/<?=$payment["payment_id"]?>" method="post" data-toggle="validator">
                             <div class="row">
                                 <div class="form-group col-md-6">

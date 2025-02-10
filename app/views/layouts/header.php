@@ -446,26 +446,6 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-
-                        <?php if (allowAny(["roles_view", "activity_logs", "inventory_logs", "general_setting"])) { ?>
-                            <li class=" ">
-                                <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                    <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="3"></circle>
-                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                                    </svg>
-                                    <span class="ml-4">Setting</span>
-                                    <?php if (allows("customers_create")) { ?>
-                            <li class="">
-                                <a href="<?= BASE_URL ?>/customers/create?type=vendor">
-                                    <i class="ri-minus-line"></i><span>Add Vendor</span>
-                                </a>
-                            </li>
-                        <?php } ?>
-                    </ul>
-                    </li>
-                <?php } ?>
-
                 <?php if (allowAny(["roles_view", "activity_logs", "inventory_logs", "general_setting"])) { ?>
                     <li class=" ">
                         <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">

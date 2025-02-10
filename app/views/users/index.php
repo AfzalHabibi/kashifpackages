@@ -11,19 +11,23 @@ $Role = new Role();
 ?>
 <div class="container-fluid">
         <div class="row">
-            <div class="col-lg-6">
-                <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                    <a href="<?= BASE_URL?>/users/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add User</a>
-                </div>
-            </div>
             <div class="col-lg-12">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between">
-                        <div class="header-title text-center">  
-                            <h4 class="card-title text-center">Users List</h4> 
+                        
+            <div class="card p-3">
+                <div class="row">
+                    <div class="col-2">
+                        <h5 class="text-left">Users List</h5>
+                    </div>
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                            
+                    <a href="<?= BASE_URL?>/users/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add User</a>
+
                         </div>
                     </div>
-                    <div class="card-body">
+                </div>
+                <hr class="m-3">
+                <div class="card-body">
                         <div class="table-responsive rounded mb-3">
                             <table class="data-table table mb-0 tbl-server-info">
                             <? 

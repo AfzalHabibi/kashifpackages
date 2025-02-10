@@ -57,44 +57,27 @@ $extUser = new ExtUser();
 <!-- main -->
 <div class="container-fluid">
     <div class="row">
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-        <div class="col-lg-6">
-            <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Purchase</a>
-            </div>
-        </div>
-        <?php if (!empty($purchases)){ ?>
-        <div class="col-lg-6">
-            <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
-                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
-            </div>
-        </div>
-            <?php }?>
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         <div class="col-lg-12">
             <div class="card p-3">
                 <div class="row">
                     <div class="col-2">
-                        <h4 class="text-left"> Purchases List</h4>
+                        <h5 class="text-left">Purchases List</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap" style="justify-content: flex-end;">
-                        <div>
-                            <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary mr-2">
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                        <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary mr-2">
                                 <i class="las la-plus mr-2"></i>Add Purchase
                             </a>
-                        </div>
-                        <div>
+                            <?php if (!empty($purchases)){ ?>
                             <button id="print-ladger" class="btn btn-primary">
                                 <i class="ri-printer-line mr-2"></i>Print
                             </button>
+                            <?php }?>
+
                         </div>
                     </div>
-                    <!-- Page end  -->
                 </div>
+                <hr class="m-3">
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($purchases)): ?>
@@ -164,12 +147,6 @@ $extUser = new ExtUser();
     <!-- Page end  -->
 </div>
 
-
-
-
-
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 <div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog"  aria-hidden="true">
 <div class="modal-dialog modal-lg">
     <div class="modal-content">
@@ -232,10 +209,6 @@ $extUser = new ExtUser();
             </div>
             
             
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
-=======
 <div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -245,17 +218,6 @@ $extUser = new ExtUser();
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-=======
-<div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Add Payment for Purchase <span id="purchase_idIdShow"></span></h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
->>>>>>> Stashed changes
             <div class="modal-body">
                 <form id="addPaymentForm" action="" method="post" data-toggle="validator">
                     <input type="hidden" name="purchase_id" id="purchase_idId" value=""> <!-- Hidden field for Product ID -->
@@ -314,10 +276,6 @@ $extUser = new ExtUser();
                         <button type="submit" class="btn btn-primary">Save Changes</button>
                     </div>
                 </form>
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
             </div>
         </div>
     </div>

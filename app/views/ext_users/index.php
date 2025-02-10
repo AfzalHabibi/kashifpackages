@@ -8,18 +8,21 @@ require_once __DIR__ . '/../../models/User.php';
 <!-- main -->
 <div class="container-fluid">
     <div class="row">
-        <div class="col-lg-6">
-            <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
-            </div>
-        </div>
         <div class="col-lg-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between">
-                    <div class="header-title text-center">  
-                        <h4 class="card-title text-center"><?= $usertype=="customer"?"Customers":"Vendors" ?> List</h4> 
+
+            <div class="card p-3">
+                <div class="row">
+                    <div class="col-2">
+                        <h5 class="text-left"><?= $usertype == "customer" ? "Customers" : "Vendors" ?> List</h5>
+                    </div>
+                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <div class="d-flex" style="gap: 5px;">
+                            <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
+
+                        </div>
                     </div>
                 </div>
+                <hr class="m-3">
                 <div class="card-body">
                     <?php
                     if (!empty($ext_users)) { ?>
@@ -41,10 +44,10 @@ require_once __DIR__ . '/../../models/User.php';
                                 <tbody class="ligth-body">
                                     <?php
                                     $User = new User();
-                                    $sr=0;
+                                    $sr = 0;
                                     foreach ($ext_users as $user) {
                                         $userName = $User->getById($user["created_by"]);
-                                        $sr+=1;
+                                        $sr += 1;
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
@@ -55,15 +58,15 @@ require_once __DIR__ . '/../../models/User.php';
                                             <td><?= $userName["userName"] ? $userName["userName"] : "-" ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
-                                                <?php if(allows("customers_edit")){ ?>
-                                                    <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
-                                                        href="<?= BASE_URL ?>/customers/edit/<?= $user['ext_userId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
-                                                <?php } ?>
-                                                <?php if(allows("customers_delete")){ ?>
-                                                    <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                        href="<?= BASE_URL ?>/customers/delete/<?= $user['ext_userId'] ?>?type=<?= $user['usertype'] ?>"
-                                                        onclick="return confirm('Are you sure you want to delete this <?= $user['usertype'] ?>?')"><i class="ri-delete-bin-line mr-0"></i></a>
-                                                <?php }?>
+                                                    <?php if (allows("customers_edit")) { ?>
+                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                            href="<?= BASE_URL ?>/customers/edit/<?= $user['ext_userId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                    <?php } ?>
+                                                    <?php if (allows("customers_delete")) { ?>
+                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                            href="<?= BASE_URL ?>/customers/delete/<?= $user['ext_userId'] ?>?type=<?= $user['usertype'] ?>"
+                                                            onclick="return confirm('Are you sure you want to delete this <?= $user['usertype'] ?>?')"><i class="ri-delete-bin-line mr-0"></i></a>
+                                                    <?php } ?>
                                                 </div>
                                             </td>
                                         </tr>

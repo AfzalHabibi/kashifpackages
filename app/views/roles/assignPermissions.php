@@ -2,16 +2,17 @@
 <?php title("Permissions"); ?>
 
 <div class="col-sm-12 col-lg-12">
-    <div class="card">
-        <div class="card-header d-flex justify-content-between">
-            <div class="header-title">
-                <h4 class="card-title"><?= htmlspecialchars($role["name"]) ?> Group Permission</h4>
+    <div class="card p-3">
+        <div class="row">
+            <div class="col-2">
+                <h5 class="text-left"><?= htmlspecialchars($role["name"]) ?> Group Permission</h5>
             </div>
         </div>
+        <hr class="m-3">
         <div class="card-body">
             <?php if (isset($role) && isset($role["id"])): ?>
                 <form action="<?= BASE_URL ?>/roles/assignPermissions/<?= htmlspecialchars($role["id"]) ?>" method="POST" id="permissionForm">
-                    
+
                     <label>
                         <span id="toggleAll" style="cursor: pointer; font-size: 18px;">➕</span>
                         <input type="checkbox" id="allcheck">
@@ -25,7 +26,7 @@
                                 <input type="checkbox" class="module-checkbox">
                                 <b><?= htmlspecialchars(ucfirst($module)) ?></b>
                                 <ul>
-                                    <?php 
+                                    <?php
                                     $validActions = ['view', 'create', 'edit', 'delete'];
                                     if (in_array('detail', $actions)) $validActions[] = 'detail';
                                     if (in_array('print', $actions)) $validActions[] = 'print';
@@ -33,11 +34,11 @@
                                     foreach ($validActions as $action): ?>
                                         <li>
                                             <label>
-                                                <input type="checkbox" 
-                                                       name="permissions[]" 
-                                                       value="<?= htmlspecialchars($module . "_" . $action) ?>"
-                                                       class="permission-checkbox"
-                                                       <?= in_array(htmlspecialchars($module . "_" . $action), array_column($assignedPermissions, 'name')) ? 'checked' : '' ?>>
+                                                <input type="checkbox"
+                                                    name="permissions[]"
+                                                    value="<?= htmlspecialchars($module . "_" . $action) ?>"
+                                                    class="permission-checkbox"
+                                                    <?= in_array(htmlspecialchars($module . "_" . $action), array_column($assignedPermissions, 'name')) ? 'checked' : '' ?>>
                                                 <?= ucfirst($action) ?>
                                             </label>
                                         </li>
@@ -55,7 +56,7 @@
                                 <?php foreach ($allPermissions['nonCrud'] as $permission => $value): ?>
                                     <li>
                                         <label>
-                                            <input type="checkbox" class="permission-checkbox" name="permissions[]" value="<?= htmlspecialchars($permission) ?>" 
+                                            <input type="checkbox" class="permission-checkbox" name="permissions[]" value="<?= htmlspecialchars($permission) ?>"
                                                 <?= in_array(htmlspecialchars($permission), array_column($assignedPermissions, 'name')) ? 'checked' : '' ?>>
                                             <?= htmlspecialchars(str_replace('_', ' ', $permission)) ?>
                                         </label>
@@ -81,14 +82,17 @@
         list-style-type: none;
         padding-left: 20px;
     }
+
     .permission-tree li {
         margin: 5px 0;
         position: relative;
     }
+
     .permission-tree ul {
         margin-left: 20px;
         display: none;
     }
+
     .toggle-icon {
         margin-right: 5px;
     }
@@ -127,7 +131,7 @@
     document.getElementById("allcheck").addEventListener("change", function() {
         let checkboxes = document.querySelectorAll(".permission-checkbox, .module-checkbox");
         checkboxes.forEach(checkbox => checkbox.checked = this.checked);
-        
+
         let permissionLists = document.querySelectorAll(".permission-tree ul");
         permissionLists.forEach(ul => ul.style.display = this.checked ? "block" : "none");
 
@@ -160,7 +164,7 @@
             updateAllCheck();
         });
     });
-        
+
     document.getElementById("permissionForm").addEventListener("submit", function(event) {
         if (!confirm("Are you sure you want to give these permissions?")) {
             event.preventDefault();
