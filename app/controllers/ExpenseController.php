@@ -3,114 +3,152 @@
 class ExpenseController extends BaseController
 {
     private $expenseModel;
+    private $auditLogModel;
 
     public function __construct()
     {
         $this->expenseModel = $this->model('Expense');
+        $this->auditLogModel = $this->model('AuditLog');
     }
 
     public function index()
     {
         $this->tryCatch(function () {
-            $expenses = $this->expenseModel->getAll();
-            $this->view('expenses/index', ['expenses' => $expenses]);
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+            $offset = ($page - 1) * $limit;
+
+            $expenses = $this->expenseModel->getPaginated($limit, $offset);
+            $totalExpenses = $this->expenseModel->getTotalCount();
+            $totalPages = ceil($totalExpenses / $limit);
+
+            $this->view('expenses/index', [
+                'expenses' => $expenses,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
+
     public function create()
     {
         $this->tryCatch(function () {
             $exCategories = $this->expenseModel->getAllExCategory();
-            $this->view('expenses/create',["exCategories"=>$exCategories]);
+            $this->view('expenses/create', ["exCategories" => $exCategories]);
         });
     }
-    public function store($params)
+
+    public function store()
     {
+        $this->tryCatch(function () {
             $rules = [
-                'amount' => [
+                'exCategoryId' => [
                     'required' => true,
-                    'message' => 'expense Amount is required.',
+                    'message' => 'Expense Category is required.',
+                ],
+                'expense_amount' => [
+                    'required' => true,
+                    'message' => 'Expense Amount is required.',
+                ],
+                'expense_date' => [
+                    'required' => true,
+                    'message' => 'Expense Date is required.',
                 ],
             ];
 
             $errors = $this->validate($rules, $_POST);
 
             if (!empty($errors)) {
-                // Store form data and errors in the session
-                $_SESSION['form_data'] = $_POST; // Save the submitted form data
-                $_SESSION['errors'] = $errors;   // Save the validation errors
-                // Redirect back to the form page
+                $_SESSION['form_data'] = $_POST;
+                $_SESSION['errors'] = $errors;
                 $this->redirectBack();
                 return;
             }
+
+            $data = [
+                'exCategoryId' => $_POST['exCategoryId'],
+                'expense_amount' => $_POST['expense_amount'],
+                'expense_date' => $_POST['expense_date'],
+                'description' => $_POST['description'],
+                'created_by' => $_SESSION['user_id'],
+            ];
+
+            $rowId = $this->expenseModel->create($data);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'expenses',
+                $rowId,
+                'create',
+                $_SESSION['user_id'],
+                null,
+                $data
+            );
+
+            $_SESSION['success_message'] = 'Expense created successfully!';
+            $this->redirect('/expenses/view');
+        });
     }
 
     public function edit($id)
     {
         $this->tryCatch(function () use ($id) {
-            $customers = $this->expenseModel->getAll();
             $expense = $this->expenseModel->getById($id["id"]);
-            $this->view('expenses/edit', ['expense' => $expense,"customers"=>$customers]);
+            $exCategories = $this->expenseModel->getAllExCategory();
+            $this->view('expenses/edit', ['expense' => $expense, 'exCategories' => $exCategories]);
         });
     }
 
     public function update($id)
     {
-        $rules = [
-            'customer_id' => [
-                'required' => true,
-                'message' => 'Customer Name is required.',
-            ],
-            'amount' => [
-                'required' => true,
-                'message' => 'expense Name  is required.',
-            ],
-            'expense_method' => [
-                'required' => true,
-                'message' => 'expense Method  is required.',
-            ],
-        ];
-
-        $errors = $this->validate($rules, $_POST);
-
-        if (!empty($errors)) {
-            // Pass errors back to the form
-            $_SESSION['form_data'] = $_POST;
-            $_SESSION['errors'] = $errors;
-            $this->redirectBack();
-            return;
-        }
-
         $this->tryCatch(function () use ($id) {
-            $prevData = $this->expenseModel->getById($id["id"]);// array(8) { ["customer_id"]=> string(1) "1" ["amount"]=> string(8) "12000.00" ["expense_date"]=> string(10) "2025-02-02" ["expense_method"]=> string(13) "bank_transfer" ["expense_direction"]=> string(6) "credit" ["expense_status"]=> string(4) "paid" ["reference_number"]=> string(4) "1222" ["description"]=> string(11) "description" }
-            $customer=$this->expenseModel->getById($_POST["customer_id"]);
-            $expense_type=$customer["usertype"]=="customer"?"sale":"purchase";
-            $data=[
-                "expense_type"=>$expense_type,
-                "expense_direction"=>"credit",
-                "customer_id"=>$_POST["customer_id"],
-                "amount"=>$_POST["amount"],
-                "expense_date"=>$_POST["expense_date"],
-                "expense_method"=>$_POST["expense_method"],
-                "status"=>$_POST["expense_status"],
-                "reference_number"=>$_POST["reference_number"],
-                "description"=>$_POST["description"],
-                "updated_by"=>$_SESSION['user_id'],
+            $rules = [
+                'exCategoryId' => [
+                    'required' => true,
+                    'message' => 'Expense Category is required.',
+                ],
+                'expense_amount' => [
+                    'required' => true,
+                    'message' => 'Expense Amount is required.',
+                ],
+                'expense_date' => [
+                    'required' => true,
+                    'message' => 'Expense Date is required.',
+                ],
             ];
-        
-            $rowId= $this->expenseModel->update($id["id"], $data);
-                // Log the action
-                $this->auditLog->log(
-                    'expenses',
-                    $rowId,
-                    'update',
-                    $_SESSION['user_id'],
-                    $prevData,
-                    $data
-                );
-                $_SESSION['success_message'] = 'Expense Updated successfully!';
-                unset($_SESSION['form_data']);
-                unset($_SESSION['errors']);
-                $this->redirect('/expenses/view');
+
+            $errors = $this->validate($rules, $_POST);
+
+            if (!empty($errors)) {
+                $_SESSION['form_data'] = $_POST;
+                $_SESSION['errors'] = $errors;
+                $this->redirectBack();
+                return;
+            }
+
+            $data = [
+                'exCategoryId' => $_POST['exCategoryId'],
+                'expense_amount' => $_POST['expense_amount'],
+                'expense_date' => $_POST['expense_date'],
+                'description' => $_POST['description'],
+                'updated_by' => $_SESSION['user_id'],
+            ];
+
+            $prevData = $this->expenseModel->getById($id["id"]);
+            $this->expenseModel->update($id["id"], $data);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'expenses',
+                $id["id"],
+                'update',
+                $_SESSION['user_id'],
+                $prevData,
+                $data
+            );
+
+            $_SESSION['success_message'] = 'Expense updated successfully!';
+            $this->redirect('/expenses/view');
         });
     }
 
@@ -121,147 +159,145 @@ class ExpenseController extends BaseController
             $this->expenseModel->delete($id["id"]);
 
             // Log the action
-            $this->auditLog->log(
+            $this->auditLogModel->log(
                 'expenses',
                 $id["id"],
                 'delete',
                 $_SESSION['user_id'],
                 $prevData,
-                null);
+                null
+            );
 
             $_SESSION['success_message'] = 'Expense deleted successfully!';
             $this->redirect('/expenses/view');
         });
     }
+
     public function indexCategory()
     {
         $this->tryCatch(function () {
             $exCategories = $this->expenseModel->getAllExCategory();
-            $this->view('expenses/indexCategory',["exCategories"=>$exCategories]);
+            $this->view('expenses/indexCategory', ["exCategories" => $exCategories]);
         });
     }
+
     public function createCategory()
     {
         $this->tryCatch(function () {
             $exCategories = $this->expenseModel->getAllExCategory();
-            $this->view('expenses/createCategory',["exCategories"=>$exCategories]);
+            $this->view('expenses/createCategory', ["exCategories" => $exCategories]);
         });
     }
-    public function storeCategory($params)
+
+    public function storeCategory()
     {
-        var_dump($_POST);
-        die;
+        $this->tryCatch(function () {
             $rules = [
-                'amount' => [
+                'exCategoryName' => [
                     'required' => true,
-                    'message' => 'expense Amount is required.',
+                    'message' => 'Expense Category Name is required.',
                 ],
             ];
 
             $errors = $this->validate($rules, $_POST);
 
             if (!empty($errors)) {
-                // Store form data and errors in the session
-                $_SESSION['form_data'] = $_POST; // Save the submitted form data
-                $_SESSION['errors'] = $errors;   // Save the validation errors
-                // Redirect back to the form page
+                $_SESSION['form_data'] = $_POST;
+                $_SESSION['errors'] = $errors;
                 $this->redirectBack();
                 return;
             }
-            $this->tryCatch(function () use ($id) {
-                $customers = $this->expenseModel->getAll();
-                $expense = $this->expenseModel->getById($id["id"]);
-                $this->view('expenses/createCategory', ['expense' => $expense,"customers"=>$customers]);
-            });
+
+            $data = [
+                'exCategoryName' => $_POST['exCategoryName'],
+                'created_by' => $_SESSION['user_id'],
+            ];
+
+            $rowId = $this->expenseModel->createExCategory($data);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'expense_categories',
+                $rowId,
+                'create',
+                $_SESSION['user_id'],
+                null,
+                $data
+            );
+
+            $_SESSION['success_message'] = 'Expense Category created successfully!';
+            $this->redirect('/expensesCategory/view');
+        });
     }
 
     public function editCategory($id)
     {
         $this->tryCatch(function () use ($id) {
-            $customers = $this->expenseModel->getAll();
-            $expense = $this->expenseModel->getById($id["id"]);
-            $this->view('expenses/edit', ['expense' => $expense,"customers"=>$customers]);
+            $exCategory = $this->expenseModel->getExCategoryById($id["id"]);
+            $this->view('expenses/editCategory', ['exCategory' => $exCategory]);
         });
     }
 
     public function updateCategory($id)
     {
-        $rules = [
-            'customer_id' => [
-                'required' => true,
-                'message' => 'Customer Name is required.',
-            ],
-            'amount' => [
-                'required' => true,
-                'message' => 'expense Name  is required.',
-            ],
-            'expense_method' => [
-                'required' => true,
-                'message' => 'expense Method  is required.',
-            ],
-        ];
-
-        $errors = $this->validate($rules, $_POST);
-
-        if (!empty($errors)) {
-            // Pass errors back to the form
-            $_SESSION['form_data'] = $_POST;
-            $_SESSION['errors'] = $errors;
-            $this->redirectBack();
-            return;
-        }
-
         $this->tryCatch(function () use ($id) {
-            $prevData = $this->expenseModel->getById($id["id"]);// array(8) { ["customer_id"]=> string(1) "1" ["amount"]=> string(8) "12000.00" ["expense_date"]=> string(10) "2025-02-02" ["expense_method"]=> string(13) "bank_transfer" ["expense_direction"]=> string(6) "credit" ["expense_status"]=> string(4) "paid" ["reference_number"]=> string(4) "1222" ["description"]=> string(11) "description" }
-            $customer=$this->expenseModel->getById($_POST["customer_id"]);
-            $expense_type=$customer["usertype"]=="customer"?"sale":"purchase";
-            $data=[
-                "expense_type"=>$expense_type,
-                "expense_direction"=>"credit",
-                "customer_id"=>$_POST["customer_id"],
-                "amount"=>$_POST["amount"],
-                "expense_date"=>$_POST["expense_date"],
-                "expense_method"=>$_POST["expense_method"],
-                "status"=>$_POST["expense_status"],
-                "reference_number"=>$_POST["reference_number"],
-                "description"=>$_POST["description"],
-                "updated_by"=>$_SESSION['user_id'],
+            $rules = [
+                'exCategoryName' => [
+                    'required' => true,
+                    'message' => 'Expense Category Name is required.',
+                ],
             ];
-        
-            $rowId= $this->expenseModel->update($id["id"], $data);
-                // Log the action
-                $this->auditLog->log(
-                    'expenses',
-                    $rowId,
-                    'update',
-                    $_SESSION['user_id'],
-                    $prevData,
-                    $data
-                );
-                $_SESSION['success_message'] = 'Expense Updated successfully!';
-                unset($_SESSION['form_data']);
-                unset($_SESSION['errors']);
-                $this->redirect('/expenses/view');
+
+            $errors = $this->validate($rules, $_POST);
+
+            if (!empty($errors)) {
+                $_SESSION['form_data'] = $_POST;
+                $_SESSION['errors'] = $errors;
+                $this->redirectBack();
+                return;
+            }
+
+            $data = [
+                'exCategoryName' => $_POST['exCategoryName'],
+                'updated_by' => $_SESSION['user_id'],
+            ];
+
+            $prevData = $this->expenseModel->getExCategoryById($id["id"]);
+            $this->expenseModel->updateExCategory($id["id"], $data);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'expense_categories',
+                $id["id"],
+                'update',
+                $_SESSION['user_id'],
+                $prevData,
+                $data
+            );
+
+            $_SESSION['success_message'] = 'Expense Category updated successfully!';
+            $this->redirect('/expensesCategory/view');
         });
     }
 
     public function deleteCategory($id)
     {
         $this->tryCatch(function () use ($id) {
-            $prevData = $this->expenseModel->getById($id["id"]);
-            $this->expenseModel->delete($id["id"]);
+            $prevData = $this->expenseModel->getExCategoryById($id["id"]);
+            $this->expenseModel->deleteExCategory($id["id"]);
 
             // Log the action
-            $this->auditLog->log(
-                'expenses',
+            $this->auditLogModel->log(
+                'expense_categories',
                 $id["id"],
                 'delete',
                 $_SESSION['user_id'],
                 $prevData,
-                null);
+                null
+            );
 
-            $_SESSION['success_message'] = 'Expense deleted successfully!';
-            $this->redirect('/expenses/view');
+            $_SESSION['success_message'] = 'Expense Category deleted successfully!';
+            $this->redirect('/expensesCategory/view');
         });
     }
 }

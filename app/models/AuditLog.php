@@ -101,6 +101,36 @@ class AuditLog extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE row_id = :row_id ORDER BY id DESC", [':row_id' => $rowId]);
     }
 
+    /**
+     * Get paginated logs.
+     *
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginatedLogs($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM $this->table ORDER BY id DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    /**
+     * Get total log count.
+     *
+     * @return int
+     */
+    public function getTotalLogCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->table");
+        return $result['count'];
+    }
+
     // Inventory Logs
     public function createInventorylog( $rowId, $action,$message,$description,$createdBy, $qty)
     {
@@ -132,6 +162,36 @@ class AuditLog extends BaseModel
     public function getInventoryLogsByProductId($productId)
     {
         return $this->GenericFetchAll("SELECT * FROM `inventory_logs` WHERE row_id = :row_id ORDER BY created_at DESC", [':row_id' => $productId]);
+    }
+
+    /**
+     * Get paginated inventory logs.
+     *
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginatedInventoryLogs($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM inventory_logs ORDER BY id DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    /**
+     * Get total inventory log count.
+     *
+     * @return int
+     */
+    public function getTotalInventoryLogCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM inventory_logs");
+        return $result['count'];
     }
 
 }

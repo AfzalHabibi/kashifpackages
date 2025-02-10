@@ -16,8 +16,19 @@ class UserController extends BaseController
     public function index()
     {
         $this->tryCatch(function () {
-            $users = $this->userModel->getAll();
-            $this->view('users/index', ['users' => $users]);
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+            $offset = ($page - 1) * $limit;
+
+            $users = $this->userModel->getPaginated($limit, $offset);
+            $totalUsers = $this->userModel->getTotalCount();
+            $totalPages = ceil($totalUsers / $limit);
+
+            $this->view('users/index', [
+                'users' => $users,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
 

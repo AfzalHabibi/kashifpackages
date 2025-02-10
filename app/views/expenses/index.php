@@ -64,13 +64,10 @@ $expenseModel = new Expense();
                     </div>
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/expenses/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Expense</a>
-
+                            <button data-toggle="modal" data-target="#addExpenseModal" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Expense</button>
                             <?php if (!empty($expenses)) { ?>
                                 <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
-
                             <?php } ?>
-
                         </div>
                     </div>
                 </div>
@@ -93,7 +90,7 @@ $expenseModel = new Expense();
                                 <tbody class="ligth-body">
 
                                     <?php
-                                    $sr = 0;
+                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($expenses as $expense):
                                         $sr += 1;
                                         $created_by = $user->getById($expense["created_by"])["userName"];
@@ -110,8 +107,7 @@ $expenseModel = new Expense();
                                                 <div class="d-flex align-items-center list-action">
 
                                                     <?php if (allows("expenses_edit")) { ?>
-                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
-                                                            href="<?= BASE_URL ?>/expenses/edit/<?= $expense['expenseId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense['expenseId'] ?>" data-category="<?= $expense['exCategoryId'] ?>" data-amount="<?= $expense['expense_amount'] ?>" data-date="<?= $expense['expense_date'] ?>" data-description="<?= $expense['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("expenses_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
@@ -124,6 +120,37 @@ $expenseModel = new Expense();
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
+                            <?php if ($totalPages > 1): ?>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination" style=" justify-self: end;">
+                                        <?php if ($currentPage > 1): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage - 1 ?>" aria-label="Previous">
+                                                    <span aria-hidden="true">&laquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                        <?php
+                                        if ($currentPage > 2) {
+                                            echo '<li class="page-item"><a class="page-link" href="?page=1">1</a></li>';
+                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                        }
+                                        echo '<li class="page-item active"><a class="page-link" href="?page=' . $currentPage . '">' . $currentPage . '</a></li>';
+                                        if ($currentPage < $totalPages - 1) {
+                                            echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                            echo '<li class="page-item"><a class="page-link" href="?page=' . $totalPages . '">' . $totalPages . '</a></li>';
+                                        }
+                                        ?>
+                                        <?php if ($currentPage < $totalPages): ?>
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
+                                                    <span aria-hidden="true">&raquo;</span>
+                                                </a>
+                                            </li>
+                                        <?php endif; ?>
+                                    </ul>
+                                </nav>
+                            <?php endif; ?>
                         <?php else: ?>
                             <h5 class="text-center">No Expenses found.</h5>
                         <?php endif; ?>
@@ -135,21 +162,124 @@ $expenseModel = new Expense();
     </div>
     <!-- Page end  -->
 </div>
+
+<!-- Add Expense Modal -->
+<div class="modal fade" id="addExpenseModal" tabindex="-1" role="dialog" aria-labelledby="addExpenseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addExpenseModalLabel">Add Expense</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="<?= BASE_URL ?>/expenses/store" method="post" data-toggle="validator">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label>Expense Category *</label>
+                            <select name="exCategoryId" class="form-control-sm form-control" required>
+                                <option value="" disabled selected>Select</option>
+                                <?php foreach($exCategories as $exCategory): ?>
+                                    <option value="<?= $exCategory["exCategoryId"] ?>"><?= $exCategory["exCategoryName"] ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Expense Amount *</label>
+                            <input type="number" name="expense_amount" class="form-control-sm form-control" required maxlength="20">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Expense Date *</label>
+                            <input type="date" name="expense_date" class="form-control-sm form-control currentDate" required>
+                        </div>
+                        <div class="form-group col-12">
+                            <label>Description </label>
+                            <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Add Expense</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Expense Modal -->
+<div class="modal fade" id="editExpenseModal" tabindex="-1" role="dialog" aria-labelledby="editExpenseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editExpenseModalLabel">Edit Expense</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="<?= BASE_URL ?>/expenses/update" method="post" data-toggle="validator">
+                    <input type="hidden" name="expenseId" id="editExpenseId">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label>Expense Category *</label>
+                            <select name="exCategoryId" id="editExCategoryId" class="form-control-sm form-control" required>
+                                <option value="" disabled selected>Select</option>
+                                <?php foreach($exCategories as $exCategory): ?>
+                                    <option value="<?= $exCategory["exCategoryId"] ?>"><?= $exCategory["exCategoryName"] ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Expense Amount *</label>
+                            <input type="number" name="expense_amount" id="editExpenseAmount" class="form-control-sm form-control" required maxlength="20">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Expense Date *</label>
+                            <input type="date" name="expense_date" id="editExpenseDate" class="form-control-sm form-control currentDate" required>
+                        </div>
+                        <div class="form-group col-12">
+                            <label>Description </label>
+                            <textarea class="form-control-sm form-control" id="editDescription" maxlength="100" name="description" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Update Expense</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         const printBtn = document.getElementById("print-ladger");
-        printBtn.addEventListener("click", function() {
+        if (printBtn != null) {
+            printBtn.addEventListener("click", function() {
+                const now = new Date();
+                const formattedDateTime = now.toLocaleString();
+                window.print();
+            });
+        }
 
-            // Set the current date and time in the invoice
-            const now = new Date();
-            const formattedDateTime = now.toLocaleString(); // Format: "MM/DD/YYYY, HH:MM:SS AM/PM"
-            // document.getElementById("invoiceDateTime").textContent = formattedDateTime;
+        $('#editExpenseModal').on('show.bs.modal', function (event) {
+            const button = $(event.relatedTarget);
+            const id = button.data('id');
+            const category = button.data('category');
+            const amount = button.data('amount');
+            const date = button.data('date');
+            const description = button.data('description');
 
-            // Print the invoice
-            window.print();
-
+            const modal = $(this);
+            modal.find('#editExpenseId').val(id);
+            modal.find('#editExCategoryId').val(category);
+            modal.find('#editExpenseAmount').val(amount);
+            modal.find('#editExpenseDate').val(date);
+            modal.find('#editDescription').val(description);
         });
-
     });
 </script>
 

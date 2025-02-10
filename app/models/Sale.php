@@ -351,4 +351,34 @@ class Sale extends BaseModel
     {
         return $this->GenericFetchAll("SELECT * FROM  quotationitems WHERE quotationItemId = :quotationItemId ORDER BY quotationItemId  DESC", [':quotationItemId' => $quotationItemId]);
     }
+
+    /**
+     * Get paginated quotations.
+     *
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginatedQuotations($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM quotations ORDER BY quotationId DESC LIMIT $limit OFFSET $offset"
+        );
+    }
+
+    /**
+     * Get total quotation count.
+     *
+     * @return int
+     */
+    public function getTotalQuotationCount()
+    {
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM quotations");
+        return $result['count'];
+    }
 }

@@ -4,19 +4,29 @@ class ExtUserController extends BaseController
 {
     private $extUserModel;
     private $auditLog;
-
     public function __construct()
     {
         $this->extUserModel = $this->model('ExtUser');
         $this->auditLog = $this->model('AuditLog');
     }
-
     public function index($params = [])
     {
         $this->tryCatch(function () use ($params) {
             $usertype = $params['type'];
-            $ext_users = $this->extUserModel->getByUsertype($usertype);
-            $this->view('ext_users/index', ['ext_users' => $ext_users, 'usertype' => $usertype]);
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+            $offset = ($page - 1) * $limit;
+
+            $ext_users = $this->extUserModel->getPaginatedByUsertype($usertype, $limit, $offset);
+            $totalUsers = $this->extUserModel->getTotalCountByUsertype($usertype);
+            $totalPages = ceil($totalUsers / $limit);
+
+            $this->view('ext_users/index', [
+                'ext_users' => $ext_users,
+                'usertype' => $usertype,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
 
@@ -149,7 +159,6 @@ class ExtUserController extends BaseController
         $this->tryCatch(function () use ($id) {
             $ext_user = $this->extUserModel->getById($id["id"]);
             $this->extUserModel->delete($id["id"]);
-
             // Log the action
             $this->auditLog->log(
                 'external_users',
@@ -158,7 +167,6 @@ class ExtUserController extends BaseController
                 $_SESSION['user_id'],
                 $ext_user,
                 null);
-
             $_SESSION['success_message'] = $id["type"] . ' deleted successfully!';
             $this->redirect('/customers/view?type=' . $id["type"]);
         });

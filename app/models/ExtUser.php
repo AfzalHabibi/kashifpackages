@@ -38,6 +38,42 @@ class ExtUser extends BaseModel
     }
 
     /**
+     * Get paginated users by user type.
+     *
+     * @param string $usertype
+     * @param int $limit
+     * @param int $offset
+     * @return array
+     */
+    public function getPaginatedByUsertype($usertype, $limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
+
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM $this->table WHERE usertype = :usertype ORDER BY ext_userId DESC LIMIT $limit OFFSET $offset",
+            [':usertype' => $usertype]
+        );
+    }
+
+    /**
+     * Get total user count by user type.
+     *
+     * @param string $usertype
+     * @return int
+     */
+    public function getTotalCountByUsertype($usertype)
+    {
+        $result = $this->GenericFetchOne(
+            "SELECT COUNT(*) as count FROM $this->table WHERE usertype = :usertype",
+            [':usertype' => $usertype]
+        );
+        return $result['count'];
+    }
+
+    /**
      * Create a new user.
      *
      * @param array $data

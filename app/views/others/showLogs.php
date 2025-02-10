@@ -45,7 +45,7 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
         <div class="col-lg-12">
             <div class="table-responsive rounded mb-3">
                 <?php if (!empty($allLogs)): ?>
-                    <table class="data-tables table mb-0 tbl-server-info">
+                    <table class="data-ttables table mb-0 tbl-server-info">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
                                 <th>ID</th>
@@ -59,11 +59,14 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
                             </tr>
                         </thead>
                         <tbody class="ligth-body">
-                            <?php foreach ($allLogs as $log):
+                            <?php
+                            $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
+                            foreach ($allLogs as $log):
+                                $sr += 1;
                                 $created_by = $BaseModel->getUserNameById($log["created_by"]);
                             ?>
                                 <tr>
-                                    <td><?= $log['id'] ?></td>
+                                    <td><?= $sr ?></td>
                                     <td><?= $log['table_name'] ?></td>
                                     <td><?= $log['row_id'] ?></td>
                                     <td><?= ucfirst($log['action']) ?></td>
@@ -121,6 +124,37 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
                             <?php endforeach; ?>
                         </tbody>
                     </table>
+                    <?php if ($totalPages > 1): ?>
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination" style=" justify-self: end;">
+                                <?php if ($currentPage > 1): ?>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=<?= $currentPage - 1 ?>" aria-label="Previous">
+                                            <span aria-hidden="true">&laquo;</span>
+                                        </a>
+                                    </li>
+                                <?php endif; ?>
+                                <?php
+                                if ($currentPage > 2) {
+                                    echo '<li class="page-item"><a class="page-link" href="?page=1">1</a></li>';
+                                    echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                }
+                                echo '<li class="page-item active"><a class="page-link" href="?page=' . $currentPage . '">' . $currentPage . '</a></li>';
+                                if ($currentPage < $totalPages - 1) {
+                                    echo '<li class="page-item"><span class="page-link">...</span></li>';
+                                    echo '<li class="page-item"><a class="page-link" href="?page=' . $totalPages . '">' . $totalPages . '</a></li>';
+                                }
+                                ?>
+                                <?php if ($currentPage < $totalPages): ?>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
+                                            <span aria-hidden="true">&raquo;</span>
+                                        </a>
+                                    </li>
+                                <?php endif; ?>
+                            </ul>
+                        </nav>
+                    <?php endif; ?>
                 <?php else: ?>
                     <h2>No logs found.</h2>
                 <?php endif; ?>

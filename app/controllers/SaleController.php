@@ -8,6 +8,7 @@ class SaleController extends BaseController
     private $auditLogModel;
     private $BaseModel;
     private $homeModel;
+    private $paymentModel;
 
     public function __construct()
     {
@@ -16,6 +17,7 @@ class SaleController extends BaseController
         $this->productModel = $this->model('Product');
         $this->auditLogModel = $this->model('AuditLog');
         $this->homeModel = $this->model('Home');
+        $this->paymentModel = $this->model('Payment');
         $this->BaseModel=new BaseModel;
     }
 
@@ -308,11 +310,13 @@ class SaleController extends BaseController
             $customer = $this->extUserModel->getById($sale["customer_id"]);
             $orderItems=$this->saleModel->getOrderItemsByOrder($id["id"]);
             $products = $this->productModel->getBySaleAble();
+            $payments = $this->paymentModel->getByOrderId($id["id"]);
             $this->view('sales/detail', [
                 'sale' => $sale,
                 'customer' => $customer,
                 'orderItems' => $orderItems,
                 'products' => $products,
+                'payments' => $payments,
             ]);
         });
     }

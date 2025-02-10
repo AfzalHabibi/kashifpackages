@@ -18,8 +18,19 @@ class PurchaseController extends BaseController
     public function index()
     {
         $this->tryCatch(function () {
-            $purchases = $this->purchaseModel->getAll();
-            $this->view('purchases/index', ['purchases' => $purchases]);
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+            $offset = ($page - 1) * $limit;
+
+            $purchases = $this->purchaseModel->getPaginated($limit, $offset);
+            $totalPurchases = $this->purchaseModel->getTotalCount();
+            $totalPages = ceil($totalPurchases / $limit);
+
+            $this->view('purchases/index', [
+                'purchases' => $purchases,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
 
