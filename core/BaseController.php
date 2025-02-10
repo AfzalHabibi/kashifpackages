@@ -143,6 +143,8 @@ class BaseController
             return call_user_func_array($callback, $params);
         } catch (Exception $e) {
             // Log the exception
+            print_r($e->getMessage());
+            die();
             error_log($e->getMessage());
 
             // Set an error message in the session for the view

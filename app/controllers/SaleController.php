@@ -311,12 +311,14 @@ class SaleController extends BaseController
             $orderItems=$this->saleModel->getOrderItemsByOrder($id["id"]);
             $products = $this->productModel->getBySaleAble();
             $payments = $this->paymentModel->getByOrderId($id["id"]);
+            $deliveryChallans = $this->saleModel->getDeliveryChallansByOrderId($id["id"]);
             $this->view('sales/detail', [
                 'sale' => $sale,
                 'customer' => $customer,
                 'orderItems' => $orderItems,
                 'products' => $products,
                 'payments' => $payments,
+                'deliveryChallans' => $deliveryChallans
             ]);
         });
     }
@@ -458,6 +460,35 @@ class SaleController extends BaseController
             });
             // Pass logs to the view
             $this->view('sales/logs', ['logs' => $Logs]);
+        });
+    }
+
+    public function createChallan()
+    {
+        $this->tryCatch(function () {
+            $data = [
+                'orderId' => $_POST['orderId'],
+                'challan_date' => $_POST['challan_date'],
+                'delivery_status' => $_POST['delivery_status'],
+                'created_by' => $_SESSION['user_id']
+            ];
+            
+            $challanId = $this->saleModel->createDeliveryChallan($data);
+            
+            foreach ($_POST['items'] as $orderItemId => $quantity) {
+                if ($quantity > 0) {
+                    $itemData = [
+                        'challan_id' => $challanId,
+                        'order_item_id' => $orderItemId,
+                        'quantity_delivered' => $quantity,
+                        'created_by' => $_SESSION['user_id']
+                    ];
+                    $this->saleModel->createDeliveryChallanItem($itemData);
+                }
+            }
+
+            $_SESSION['success_message'] = 'Delivery challan created successfully!';
+            $this->redirect('/sales/detail/' . $_POST['orderId']);
         });
     }
 }

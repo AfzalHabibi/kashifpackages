@@ -15,35 +15,35 @@ class Sale extends BaseModel
     }
 
     public function searchSales($params)
-{
-    // Ensure at least one parameter is provided
-    if (empty($params['order_date']) && empty($params['customer_id']) && empty($params['orderStatus'])) {
-        return []; // Return empty result if all fields are missing
+    {
+        // Ensure at least one parameter is provided
+        if (empty($params['order_date']) && empty($params['customer_id']) && empty($params['orderStatus'])) {
+            return []; // Return empty result if all fields are missing
+        }
+
+        // Base query
+        $query = "SELECT * FROM $this->table WHERE 1=1";
+        $queryParams = [];
+
+        // Append conditions dynamically using LIKE
+        if (!empty($params['order_date'])) {
+            $query .= " AND order_date LIKE :order_date";
+            $queryParams[':order_date'] = "%" . $params['order_date'] . "%";
+        }
+
+        if (!empty($params['customer_id'])) {
+            $query .= " AND customer_id LIKE :customer_id";
+            $queryParams[':customer_id'] = "%" . $params['customer_id'] . "%";
+        }
+
+        if (!empty($params['orderStatus'])) {
+            $query .= " AND orderStatus LIKE :orderStatus";
+            $queryParams[':orderStatus'] = "%" . $params['orderStatus'] . "%";
+        }
+
+        // Execute the query
+        return $this->GenericFetchAll($query, $queryParams);
     }
-
-    // Base query
-    $query = "SELECT * FROM $this->table WHERE 1=1";
-    $queryParams = [];
-
-    // Append conditions dynamically using LIKE
-    if (!empty($params['order_date'])) {
-        $query .= " AND order_date LIKE :order_date";
-        $queryParams[':order_date'] = "%" . $params['order_date'] . "%";
-    }
-
-    if (!empty($params['customer_id'])) {
-        $query .= " AND customer_id LIKE :customer_id";
-        $queryParams[':customer_id'] = "%" . $params['customer_id'] . "%";
-    }
-
-    if (!empty($params['orderStatus'])) {
-        $query .= " AND orderStatus LIKE :orderStatus";
-        $queryParams[':orderStatus'] = "%" . $params['orderStatus'] . "%";
-    }
-
-    // Execute the query
-    return $this->GenericFetchAll($query, $queryParams);
-}
 
     /**
      * Get the next order ID.
@@ -62,19 +62,19 @@ class Sale extends BaseModel
      * @return int
      */
     public function getLatestInvoiceNumber()
-{
-    // Fetch the default invoice number from the settings table
-    $defaultInvoiceNumber = INVOICE_NUMBER; // Fallback default value
-    $setting = $this->GenericFetchOne("SELECT var_value FROM settings WHERE var_name = 'invoice_number'");
-    if ($setting && isset($setting['var_value'])) {
-        $defaultInvoiceNumber = intval($setting['var_value']);
-    }
-    // Fetch the maximum invoice number from the sales table
-    $result = $this->GenericFetchOne("SELECT MAX(invoiceNumber) as maxInvoice FROM $this->table");
+    {
+        // Fetch the default invoice number from the settings table
+        $defaultInvoiceNumber = INVOICE_NUMBER; // Fallback default value
+        $setting = $this->GenericFetchOne("SELECT var_value FROM settings WHERE var_name = 'invoice_number'");
+        if ($setting && isset($setting['var_value'])) {
+            $defaultInvoiceNumber = intval($setting['var_value']);
+        }
+        // Fetch the maximum invoice number from the sales table
+        $result = $this->GenericFetchOne("SELECT MAX(invoiceNumber) as maxInvoice FROM $this->table");
 
-    // Return the next invoice number
-    return $result['maxInvoice'] ? $result['maxInvoice'] + 1 : $defaultInvoiceNumber;
-}
+        // Return the next invoice number
+        return $result['maxInvoice'] ? $result['maxInvoice'] + 1 : $defaultInvoiceNumber;
+    }
     /**
      * Update the invoice number in the orders table.
      *
@@ -380,5 +380,37 @@ class Sale extends BaseModel
     {
         $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM quotations");
         return $result['count'];
+    }
+
+    public function getDeliveryChallansByOrderId($orderId)
+    {
+        $challans = $this->GenericFetchAll(
+            "SELECT * FROM delivery_challans WHERE orderId = :orderId ORDER BY challan_date DESC",
+            [':orderId' => $orderId]
+        );
+
+        foreach ($challans as &$challan) {
+            $challan['items'] = $this->getDeliveryChallanItems($challan['delivery_challan_id']);
+        }
+
+        return $challans;
+    }
+
+    public function createDeliveryChallan($data)
+    {
+        return $this->GenericInsertMethod('delivery_challans', $data);
+    }
+
+    public function createDeliveryChallanItem($data)
+    {
+        return $this->GenericInsertMethod('delivery_challan_items', $data);
+    }
+
+    public function getDeliveryChallanItems($challanId)
+    {
+        return $this->GenericFetchAll(
+            "SELECT * FROM delivery_challan_items WHERE challan_id = :challan_id",
+            [':challan_id' => $challanId]
+        );
     }
 }

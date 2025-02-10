@@ -60,6 +60,11 @@ return [
     '/products/raw_products' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'raw_products'],
     // sales/order routes
     '/sales/view' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/sales/createChallan' => [
+        'controller' => 'SaleController', 
+        'middleware' => ['auth', 'permission:create_delivery_challan'], 
+        'method' => 'createChallan'
+    ],
     '/sales/create' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'create'],
     '/sales/store' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'store'],
     '/sales/edit/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'edit'],

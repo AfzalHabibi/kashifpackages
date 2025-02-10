@@ -250,7 +250,128 @@ $user = new User();
                         </div>
                     </div>
                     <hr>
+                    <div class="row my-3">
+                        <div class="col-sm-12">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-3">Delivery Challans</h5>
+                                <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#addDeliveryChallanModal">
+                                    Create Delivery Challan
+                                </button>
+                            </div>
+                            <div class="table-responsive-sm">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">#</th>
+                                            <th class="text-center">Date</th>
+                                            <th class="text-center">Status</th>
+                                            <th class="text-center">Items</th>
+                                            <th class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (!empty($deliveryChallans)) { 
+                                            foreach ($deliveryChallans as $challan) { ?>
+                                            <tr>
+                                                <td class="text-center"><?= $challan['delivery_challan_id'] ?></td>
+                                                <td class="text-center"><?= date('j F, Y', strtotime($challan['challan_date'])) ?></td>
+                                                <td class="text-center"><?= $challan['delivery_status'] ?></td>
+                                                <td class="text-center"><?= count($challan['items'] ?? []) ?></td>
+                                                <td class="text-center">
+                                                    <a href="<?= BASE_URL ?>/sales/print/<?= $sale['orderId'] ?>?type=challan&challan_id=<?= $challan['delivery_challan_id'] ?>" 
+                                                    class="btn btn-sm btn-primary" target="_blank">
+                                                        <i class="ri-printer-line"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <?php }
+                                        } else { ?>
+                                            <tr><td colspan="5" class="text-center">No delivery challans found</td></tr>
+                                        <?php } ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
 
+                    <!-- Add Delivery Challan Modal -->
+                    <div class="modal fade" id="addDeliveryChallanModal" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Create Delivery Challan</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="deliveryChallanForm" action="<?= BASE_URL ?>/sales/createChallan" method="post">
+                                        <input type="hidden" name="orderId" value="<?= $sale['orderId'] ?>">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Challan Date</label>
+                                                    <input type="date" name="challan_date" class="form-control" required 
+                                                        value="<?= date('Y-m-d') ?>">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Delivery Status</label>
+                                                    <select name="delivery_status" class="form-control" required>
+                                                        <option value="pending">Pending</option>
+                                                        <option value="delivered">Delivered</option>
+                                                        <option value="cancelled">Cancelled</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <h6>Order Items</h6>
+                                                <table class="table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Product</th>
+                                                            <th>Order Qty</th>
+                                                            <th>Delivered Qty</th>
+                                                            <th>Remaining</th>
+                                                            <th>Deliver Now</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <?php foreach ($orderItems as $item) {
+                                                            $product = $productModel->getById($item['productId']);
+                                                            $deliveredQty = 0; // Calculate from existing challans
+                                                            $remainingQty = $item['quantity'] - $deliveredQty;
+                                                        ?>
+                                                        <tr>
+                                                            <td><?= $product['productName'] ?></td>
+                                                            <td><?= $item['quantity'] ?></td>
+                                                            <td><?= $deliveredQty ?></td>
+                                                            <td><?= $remainingQty ?></td>
+                                                            <td>
+                                                                <input type="number" name="items[<?= $item['orderItemId'] ?>]" 
+                                                                    class="form-control" min="0" max="<?= $remainingQty ?>" 
+                                                                    step="0.01">
+                                                            </td>
+                                                        </tr>
+                                                        <?php } ?>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-primary">Create Challan</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

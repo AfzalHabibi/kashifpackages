@@ -59,6 +59,7 @@ return [
      '/sales/delete/{id}' => 'sales_delete',
      '/sales/detail/{id}' => 'sales_detail',
      '/sales/print/{id}' => 'sales_print',
+     '/sales/create_challan/{id}' => 'create_challan',
     
     // Products routes
    
