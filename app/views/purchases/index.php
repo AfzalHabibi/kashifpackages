@@ -66,7 +66,7 @@ $extUser = new ExtUser();
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                         <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary mr-2">
-                                <i class="las la-plus mr-2"></i>Add Purchase
+                                <i class="ri-file-list-line mr-2"></i>Add Purchase
                             </a>
                             <?php if (!empty($purchases)){ ?>
                             <button id="print-ladger" class="btn btn-primary">

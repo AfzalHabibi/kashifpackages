@@ -13,7 +13,7 @@
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm mr-0">
-                                <i class="las la-plus mr-2"></i>Purchases List
+                                <i class="ri-file-list-line mr-2"></i>Purchases List
                             </a>
                         </div>
                     </div>

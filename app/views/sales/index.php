@@ -81,7 +81,7 @@ $extUser = new ExtUser();
         <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
             <div class="d-flex" style="gap: 5px;">
                 <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary btn-sm mr-0">
-                    <i class="las la-plus mr-2"></i>Add Sale
+                    <i class="ri-file-list-line mr-2"></i>Add Sale
                 </a>
                 <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
                 <button id="print-ladger" class="btn btn-primary btn-sm">

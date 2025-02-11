@@ -21,7 +21,7 @@ $Role = new Role();
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             
-                    <a href="<?= BASE_URL?>/users/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add User</a>
+                    <a href="<?= BASE_URL?>/users/create" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add User</a>
 
                         </div>
                     </div>

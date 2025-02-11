@@ -15,7 +15,7 @@
                         <div class="d-flex" style="gap: 5px;">
                             <?php if (allows("brands_view")) { ?>
 
-                                <a href="<?= BASE_URL ?>/brands/view" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Brands List</a>
+                                <a href="<?= BASE_URL ?>/brands/view" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Brands List</a>
                             <?php } ?>
 
                         </div>

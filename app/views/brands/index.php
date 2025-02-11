@@ -16,7 +16,7 @@ $BaseModel = new BaseModel();
                         <div class="d-flex" style="gap: 5px;">
                             <?php if (allows("brands_create")) { ?>
 
-                                <a href="<?= BASE_URL ?>/brands/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Brand</a>
+                                <a href="<?= BASE_URL ?>/brands/create" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Brand</a>
                             <?php } ?>
 
                         </div>

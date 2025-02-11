@@ -79,7 +79,7 @@ $extUser = new ExtUser();
                     </div>
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/quotations/create" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Quotation</a>
+                            <a href="<?= BASE_URL ?>/quotations/create" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Quotation</a>
 
                             <?php if (!empty($quotations)) { ?>
                                 <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>

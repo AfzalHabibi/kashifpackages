@@ -19,7 +19,7 @@
                         <div class="d-flex" style="gap: 5px;">
                         <?php if(allows("customers_view")){ ?>
 
-                            <a href="<?= BASE_URL?>/customers/view?type=<?= $usertype?>" class="btn btn-primary btn-sm add-list " ><i class="las la-plus mr-3"></i><span style="text-transform: capitalize;"><?= $usertype?> List</span></a>
+                            <a href="<?= BASE_URL?>/customers/view?type=<?= $usertype?>" class="btn btn-primary btn-sm add-list " ><i class="ri-file-list-line mr-3"></i><span style="text-transform: capitalize;"><?= $usertype?> List</span></a>
                             <?php }?>
 
                         </div>

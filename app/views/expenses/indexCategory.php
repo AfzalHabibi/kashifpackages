@@ -61,7 +61,7 @@ $user = new User();
                     <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             
-                <button data-toggle="modal" data-target="#addExpenseCategoryModal" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add Expense Category</button>
+                <button data-toggle="modal" data-target="#addExpenseCategoryModal" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Expense Category</button>
                 <?php if (!empty($exCategories)){ ?>
                 <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             
