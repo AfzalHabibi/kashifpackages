@@ -8,7 +8,6 @@ return [
     '/unauthorized' => ['controller' => 'HomeController', 'method' => 'unauthorized'],
     '/error_404' => ['controller' => 'HomeController', 'method' => 'error_404'],
     '/activity_logs' => ['controller' => 'HomeController','middleware' => ['auth'], 'method' => 'activity_logs'],
-    '/inventory/logs' => ['controller' => 'HomeController','middleware' => ['auth'], 'method' => 'inventoryLogs'],
     // other routes
     '/dashboard' => ['controller' => 'HomeController', 'middleware' => ['auth'],'method' => 'index'],
     '/' => ['controller' => 'HomeController', 'middleware' => ['auth'],'method' => 'index'],

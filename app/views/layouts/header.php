@@ -249,20 +249,6 @@ function allowAny(array $permissions)
                                     </svg>
                                 </a>
                                 <ul id="people" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("users_view")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/users/view">
-                                                <i class="ri-minus-line"></i><span>Users List</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("users_create")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/users/create">
-                                                <i class="ri-minus-line"></i><span>Add User</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
                                     <?php if (allows("customers_view")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/customers/view?type=customer">
@@ -288,6 +274,20 @@ function allowAny(array $permissions)
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/customers/create?type=vendor">
                                                 <i class="ri-minus-line"></i><span>Add Vendor</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("users_view")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/users/view">
+                                                <i class="ri-minus-line"></i><span>Users List</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("users_create")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/users/create">
+                                                <i class="ri-minus-line"></i><span>Add User</span>
                                             </a>
                                         </li>
                                     <?php } ?>
@@ -405,7 +405,7 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["roles_view", "activity_logs", "inventory_logs", "general_setting"])) { ?>
+                        <?php if (allowAny(["roles_view", "activity_logs", "general_setting"])) { ?>
                             <li class=" ">
                                 <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
                                     <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -434,13 +434,7 @@ function allowAny(array $permissions)
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("inventory_logs")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/inventory/logs">
-                                                <i class="ri-minus-line"></i><span>Inventory Logs</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
+                                    
                                     <?php if (allows("general_setting")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/settings/general_setting">
