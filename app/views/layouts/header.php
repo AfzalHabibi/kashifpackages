@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../../config/config.php';
     <title id="title"></title>
 
     <!-- Favicon -->
-    
+
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backend-plugin.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backende209.css?v=1.0.0">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/fontawesome/fontawesome-free/css/all.min.css">
@@ -76,7 +76,7 @@ function allowAny(array $permissions)
 ?>
 
 
-<body class="  ">
+<body>
     <!-- loader Start -->
     <div id="loading">
         <div id="loading-center">
@@ -406,53 +406,53 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                <?php if (allowAny(["roles_view", "activity_logs", "inventory_logs", "general_setting"])) { ?>
-                    <li class=" ">
-                        <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                            <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                            </svg>
+                        <?php if (allowAny(["roles_view", "activity_logs", "inventory_logs", "general_setting"])) { ?>
+                            <li class=" ">
+                                <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                                    <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                    </svg>
 
-                            <span class="ml-4">Setting</span>
-                            <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="10 15 15 20 20 15"></polyline>
-                                <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
-                            </svg>
-                        </a>
-                        <ul id="setting" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                            <?php if (allows("roles_view")) { ?>
-                                <li class="">
-                                    <a href="<?= BASE_URL ?>/roles/view">
-                                        <i class="ri-minus-line"></i><span>Roles and Permission</span>
-                                    </a>
-                                </li>
-                            <?php } ?>
-                            <?php if (allows("activity_logs")) { ?>
-                                <li class="">
-                                    <a href="<?= BASE_URL ?>/activity_logs">
-                                        <i class="ri-minus-line"></i><span>Activity Logs</span>
-                                    </a>
-                                </li>
-                            <?php } ?>
-                            <?php if (allows("inventory_logs")) { ?>
-                                <li class="">
-                                    <a href="<?= BASE_URL ?>/inventory/logs">
-                                        <i class="ri-minus-line"></i><span>Inventory Logs</span>
-                                    </a>
-                                </li>
-                            <?php } ?>
-                            <?php if (allows("general_setting")) { ?>
-                                <li class="">
-                                    <a href="<?= BASE_URL ?>/settings/general_setting">
-                                        <i class="ri-minus-line"></i><span>General Setting</span>
-                                    </a>
-                                </li>
-                            <?php } ?>
-                        </ul>
-                    </li>
-                <?php } ?>
-                </ul>
+                                    <span class="ml-4">Setting</span>
+                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="10 15 15 20 20 15"></polyline>
+                                        <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
+                                    </svg>
+                                </a>
+                                <ul id="setting" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                    <?php if (allows("roles_view")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/roles/view">
+                                                <i class="ri-minus-line"></i><span>Roles and Permission</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("activity_logs")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/activity_logs">
+                                                <i class="ri-minus-line"></i><span>Activity Logs</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("inventory_logs")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/inventory/logs">
+                                                <i class="ri-minus-line"></i><span>Inventory Logs</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("general_setting")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/settings/general_setting">
+                                                <i class="ri-minus-line"></i><span>General Setting</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </li>
+                        <?php } ?>
+                    </ul>
                 </nav>
                 <div class="p-3"></div>
             </div>
