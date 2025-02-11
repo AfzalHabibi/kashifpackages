@@ -60,7 +60,7 @@ $userModel = new User();
                         </table>
                         <?php }else{?>
                             <tr>
-                                <p class="text-center">No Payment Found</p>
+                                <p class="text-center">No orders Found</p>
                             </tr>
                         <?php }?>
                     </div>
@@ -106,9 +106,9 @@ $userModel = new User();
                                 <?php } ?>
                             </tbody>
                         </table>
-                        <?php }else{?>
+                        <?php }else{?>  
                             <tr>
-                                <p class="text-center">No Payment Found</p>
+                                <p class="text-center">No Payments Found</p>
                             </tr>
                         <?php }?>
                     </div>

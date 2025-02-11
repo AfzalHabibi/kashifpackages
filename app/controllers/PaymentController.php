@@ -176,15 +176,17 @@ class PaymentController extends BaseController
         }
             if ($params["type"]=="simplePayment") {
                 $customer=$this->ExtUserModel->getById($_POST["customer_id"]);
+                // var_dump($customer);
+                // die;
                 $payment_type=$customer["usertype"]=="customer"?"sale":"purchase";
+                $payment_direction=$customer["usertype"]=="customer"?"credit":"debit";
                 $data=[
                     "payment_type"=>$payment_type,
-                    "payment_direction"=>$_POST["payment_direction"],
+                    "payment_direction"=>$payment_direction,
                     "customer_id"=>$_POST["customer_id"],
                     "amount"=>$_POST["amount"],
                     "payment_date"=>$_POST["payment_date"],
                     "payment_method"=>$_POST["payment_method"],
-                    "status"=>$_POST["payment_status"],
                     "reference_number"=>$_POST["reference_number"],
                     "description"=>$_POST["description"],
                     "created_by"=>$_SESSION['user_id']];
@@ -204,6 +206,22 @@ class PaymentController extends BaseController
                     $_SESSION['success_message'] = 'Payment added successfully!';
                     unset($_SESSION['form_data']);
                     unset($_SESSION['errors']);
+                    $customer=$this->ExtUserModel->getById($_POST["customer_id"]);
+                    $usertype = $customer['usertype'];
+                    $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+                    $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
+                    $offset = ($page - 1) * $limit;
+
+                    $ext_users = $this->ExtUserModel->getPaginatedByUsertype($usertype, $limit, $offset);
+                    $totalUsers = $this->ExtUserModel->getTotalCountByUsertype($usertype);
+                    $totalPages = ceil($totalUsers / $limit);
+
+                    $this->view('ext_users/index', [
+                        'ext_users' => $ext_users,
+                        'usertype' => $usertype,
+                        'totalPages' => $totalPages,
+                        'currentPage' => $page
+                    ]);
                     $this->redirect('/payments/view');
                 });
         }
