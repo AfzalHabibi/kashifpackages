@@ -223,7 +223,7 @@ public function getGroupedPermissions($permissions)
         }
 
         // Check if permission follows the CRUD pattern (module_action)
-        if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print)$/', $permission['name'], $matches)) {
+        if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print|inventoryLogs)$/', $permission['name'], $matches)) {
             $module = $matches[1];
             $action = $matches[2];
 

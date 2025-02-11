@@ -126,8 +126,8 @@ class UserController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $roles = $this->roleModel->getAll();
-            $user = $this->userModel->getById($id["id"]);
-            $this->view('users/edit', ['user' => $user, 'roles' => $roles]);
+            $currentuser  = $this->userModel->getById($id["id"]);
+            $this->view('users/edit', ['currentuser' => $currentuser , 'roles' => $roles]);
         });
     }
 

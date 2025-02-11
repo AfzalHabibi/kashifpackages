@@ -25,7 +25,6 @@ class User extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE user_id = ?", [$id]);
     }
-
     /**
      * Get all users.
      *

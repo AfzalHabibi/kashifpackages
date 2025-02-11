@@ -173,7 +173,8 @@ $_SESSION["product"] = $product["productName"];
             color: #6c757d;
         }
     </style>
-    <div class="row">
+    <?php if(allows("products_inventoryLogs")){ ?>
+        <div class="row">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
                 <h4><?= $product["productName"] ?> Inventory Logs</h4>
@@ -252,6 +253,8 @@ $_SESSION["product"] = $product["productName"];
             </div>
         </div>
     </div>
+    <?php }?>
+   
 </div>
 
 <!-- Modal -->

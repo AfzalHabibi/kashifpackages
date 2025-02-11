@@ -30,6 +30,7 @@
                                     $validActions = ['view', 'create', 'edit', 'delete'];
                                     if (in_array('detail', $actions)) $validActions[] = 'detail';
                                     if (in_array('print', $actions)) $validActions[] = 'print';
+                                    if (in_array('inventoryLogs', $actions)) $validActions[] = 'inventoryLogs';
 
                                     foreach ($validActions as $action): ?>
                                         <li>

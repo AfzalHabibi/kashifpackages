@@ -67,7 +67,7 @@ return [
     ],
     '/sales/create' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'create'],
     '/sales/store' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'store'],
-    '/sales/edit/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'edit'],
+    // '/sales/edit/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'edit'],
     '/sales/update/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'update'],
     '/sales/delete/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'delete'],
     '/sales/detail/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'detail'],
