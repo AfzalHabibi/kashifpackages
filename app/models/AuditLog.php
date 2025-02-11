@@ -4,6 +4,8 @@ class AuditLog extends BaseModel
 {
     protected $table = 'audit_logs'; // Name of the audit logs table
 
+    protected $inventory_log_table = 'inventory_logs'; // Name of the inventory logs table
+
     /**
      * Log an action to the audit_logs table.
      *
@@ -132,7 +134,7 @@ class AuditLog extends BaseModel
     }
 
     // Inventory Logs
-    public function createInventorylog( $rowId, $action,$message,$description,$createdBy, $qty)
+    public function createInventorylog($rowId, $action, $message, $description, $createdBy, $qty)
     {
         $data = [
             'row_id' => $rowId,
@@ -159,9 +161,9 @@ class AuditLog extends BaseModel
      * @param string $tableName Name of the table.
      * @return array Array of audit logs for the specified table.
      */
-    public function getInventoryLogsByProductId($productId)
+    public function getInventoryLogsByProductId($productId, $limit, $offset)
     {
-        return $this->GenericFetchAll("SELECT * FROM `inventory_logs` WHERE row_id = :row_id ORDER BY created_at DESC", [':row_id' => $productId]);
+        return $this->GenericFetchAll("SELECT * FROM `inventory_logs` WHERE row_id = :row_id ORDER BY created_at DESC LIMIT $limit OFFSET $offset", [':row_id' => $productId]);
     }
 
     /**
@@ -171,7 +173,7 @@ class AuditLog extends BaseModel
      * @param int $offset
      * @return array
      */
-    public function getPaginatedInventoryLogs($limit, $offset)
+    public function getPaginatedInventoryLogs($productId, $limit, $offset)
     {
         // Ensure values are integers to prevent SQL injection
         $limit = (int)$limit;
@@ -188,10 +190,9 @@ class AuditLog extends BaseModel
      *
      * @return int
      */
-    public function getTotalInventoryLogCount()
+    public function getTotalInventoryLogCount($productId)
     {
-        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM inventory_logs");
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->inventory_log_table WHERE row_id = :row_id", [':row_id' => $productId]);
         return $result['count'];
     }
-
 }

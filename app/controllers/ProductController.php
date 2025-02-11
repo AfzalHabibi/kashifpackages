@@ -141,11 +141,26 @@ class ProductController extends BaseController
     public function edit($id)
     {
         $this->tryCatch(function () use ($id) {
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT;
+            $offset = ($page - 1) * $limit;
+
             $product = $this->productModel->getById($id["id"]);
-            $getAllInventoryLogs = $this->auditLogModel->getInventoryLogsByProductId($id["id"]);
+            $getAllInventoryLogs = $this->auditLogModel->getInventoryLogsByProductId($id["id"], $limit, $offset);
+            $totalLogs = $this->auditLogModel->getTotalInventoryLogCount($id["id"]);
+            $totalPages = ceil($totalLogs / $limit);
+
             $selectedBrand = $this->brandModel->getById($product["brandId"]);
             $brands = $this->brandModel->getAll();
-            $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'allInventoryLogs' => $getAllInventoryLogs]);
+
+            $this->view('products/edit', [
+                'product' => $product,
+                'selectedBrand' => $selectedBrand,
+                'brands' => $brands,
+                'allInventoryLogs' => $getAllInventoryLogs,
+                'totalPages' => $totalPages,
+                'currentPage' => $page
+            ]);
         });
     }
 
