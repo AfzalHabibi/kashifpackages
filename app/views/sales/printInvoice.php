@@ -6,7 +6,7 @@
     <title>Sales Bill</title>
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="https://templates.iqonic.design/product/lite/posdash/htmlassets/images/favicon.ico" />
+    
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backend-plugin.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backende209.css?v=1.0.0">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/%40fortawesome/fontawesome-free/css/all.min.css">
