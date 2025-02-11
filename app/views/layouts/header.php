@@ -166,40 +166,33 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny([
-                            "production",
-                            "add_production",
-                            "raw_products"
-                        ])) { ?>
+                        <?php if (allowAny(["sales_view", "sales_create", "sales_edit", "sales_delete"])) { ?>
                             <li class=" ">
-                                <a href="#manufacture" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                    <svg class="svg-icon" id="manufacturing-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="3" y="10" width="18" height="11" rx="2" ry="2"></rect>
-                                        <rect x="5" y="4" width="3" height="6"></rect>
-                                        <circle cx="16" cy="15.5" r="3"></circle>
-                                        <line x1="16" y1="12" x2="16" y2="19"></line>
-                                        <line x1="13" y1="15.5" x2="19" y2="15.5"></line>
+                                <a href="#sale" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                                    <svg class="svg-icon" id="sales-order-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 2l1.5 4h9L18 2"></path>
+                                        <path d="M3 6h18l-1.5 14h-15z"></path>
+                                        <circle cx="9" cy="20" r="1"></circle>
+                                        <circle cx="15" cy="20" r="1"></circle>
                                     </svg>
-                                    <span class="ml-4">Manufacturing</span>
+                                    <span class="ml-4">Sales</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="manufacture" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php
-                                    if (allows("production")) { ?>
+                                <ul id="sale" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                    <?php if (allows("sales_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/products/production?type=prList">
-                                                <i class="ri-minus-line"></i><span>Productions List</span>
+                                            <a href="<?= BASE_URL ?>/sales/view">
+                                                <i class="ri-minus-line"></i><span>Sales List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php
-                                    if (allows("add_production")) { ?>
+                                    <?php if (allows("sales_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/products/production?type=addProduction">
-                                                <i class="ri-minus-line"></i><span>Add Production</span>
+                                            <a href="<?= BASE_URL ?>/sales/create">
+                                                <i class="ri-minus-line"></i><span>Add Sale</span>
                                             </a>
                                         </li>
                                     <?php } ?>
@@ -240,33 +233,101 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["sales_view", "sales_create", "sales_edit", "sales_delete"])) { ?>
+                        <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", "customers_view", "customers_create", "customers_edit", "customers_delete"])) { ?>
                             <li class=" ">
-                                <a href="#sale" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                    <svg class="svg-icon" id="sales-order-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M6 2l1.5 4h9L18 2"></path>
-                                        <path d="M3 6h18l-1.5 14h-15z"></path>
-                                        <circle cx="9" cy="20" r="1"></circle>
-                                        <circle cx="15" cy="20" r="1"></circle>
+                                <a href="#people" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                                    <svg class="svg-icon" id="p-dash8" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                                     </svg>
-                                    <span class="ml-4">Sales</span>
+                                    <span class="ml-4">People</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="sale" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("sales_view")) { ?>
+                                <ul id="people" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                    <?php if (allows("users_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/sales/view">
-                                                <i class="ri-minus-line"></i><span>Sales List</span>
+                                            <a href="<?= BASE_URL ?>/users/view">
+                                                <i class="ri-minus-line"></i><span>Users List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("sales_create")) { ?>
+                                    <?php if (allows("users_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/sales/create">
-                                                <i class="ri-minus-line"></i><span>Add Sale</span>
+                                            <a href="<?= BASE_URL ?>/users/create">
+                                                <i class="ri-minus-line"></i><span>Add User</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("customers_view")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/customers/view?type=customer">
+                                                <i class="ri-minus-line"></i><span>Customers List</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("customers_create")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/customers/create?type=customer">
+                                                <i class="ri-minus-line"></i><span>Add Customer</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("customers_view")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/customers/view?type=vendor">
+                                                <i class="ri-minus-line"></i><span>Vendors List</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("customers_create")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/customers/create?type=vendor">
+                                                <i class="ri-minus-line"></i><span>Add Vendor</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </li>
+                        <?php } ?>
+                        <?php if (allowAny([
+                            "production",
+                            "add_production",
+                            "raw_products"
+                        ])) { ?>
+                            <li class=" ">
+                                <a href="#manufacture" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                                    <svg class="svg-icon" id="manufacturing-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="10" width="18" height="11" rx="2" ry="2"></rect>
+                                        <rect x="5" y="4" width="3" height="6"></rect>
+                                        <circle cx="16" cy="15.5" r="3"></circle>
+                                        <line x1="16" y1="12" x2="16" y2="19"></line>
+                                        <line x1="13" y1="15.5" x2="19" y2="15.5"></line>
+                                    </svg>
+                                    <span class="ml-4">Manufacturing</span>
+                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="10 15 15 20 20 15"></polyline>
+                                        <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
+                                    </svg>
+                                </a>
+                                <ul id="manufacture" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                    <?php
+                                    if (allows("production")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/products/production?type=prList">
+                                                <i class="ri-minus-line"></i><span>Productions List</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php
+                                    if (allows("add_production")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/products/production?type=addProduction">
+                                                <i class="ri-minus-line"></i><span>Add Production</span>
                                             </a>
                                         </li>
                                     <?php } ?>
@@ -279,7 +340,7 @@ function allowAny(array $permissions)
                                     <svg class="svg-icon" id="expenses-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                                         <path d="M7 9h10"></path>
-                                        <path d="M7 13h10"></path>
+                                        <path d="M7 13h7"></path>
                                         <path d="M16 16l3-3-3-3"></path>
                                     </svg>
                                     <span class="ml-4">Expenses</span>
@@ -338,68 +399,6 @@ function allowAny(array $permissions)
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/quotations/create">
                                                 <i class="ri-minus-line"></i><span>Add Quotation</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                </ul>
-                            </li>
-                        <?php } ?>
-
-                        <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", "customers_view", "customers_create", "customers_edit", "customers_delete"])) { ?>
-                            <li class=" ">
-                                <a href="#people" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                                    <svg class="svg-icon" id="p-dash8" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                        <circle cx="9" cy="7" r="4"></circle>
-                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                    </svg>
-                                    <span class="ml-4">People</span>
-                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="10 15 15 20 20 15"></polyline>
-                                        <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
-                                    </svg>
-                                </a>
-                                <ul id="people" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("users_view")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/users/view">
-                                                <i class="ri-minus-line"></i><span>Users List</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("users_create")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/users/create">
-                                                <i class="ri-minus-line"></i><span>Add User</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("customers_view")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/view?type=customer">
-                                                <i class="ri-minus-line"></i><span>Customers List</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("customers_create")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/create?type=customer">
-                                                <i class="ri-minus-line"></i><span>Add Customer</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("customers_view")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/view?type=vendor">
-                                                <i class="ri-minus-line"></i><span>Vendors List</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if (allows("customers_create")) { ?>
-                                        <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/create?type=vendor">
-                                                <i class="ri-minus-line"></i><span>Add Vendor</span>
                                             </a>
                                         </li>
                                     <?php } ?>
