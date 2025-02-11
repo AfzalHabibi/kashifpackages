@@ -1,5 +1,8 @@
 <!-- header -->
-<?php require_once __DIR__ . '/../layouts/header.php' ?>
+<?php 
+require_once __DIR__ . '/../layouts/header.php';
+$userModel = new User();
+ ?>
 <!-- main -->
 <?php title("Ledger"); ?>
 
@@ -8,19 +11,24 @@
         <div class="col-lg-12">
             <div class="card p-3">
                 <div class="row">
-                    <div class="col-2">
-                        <h5 class="text-left">Ledger for <?= $user["fullName"] ?></h5>
+                    <div class="col-4">
+                        <h5 class="text-left">Ledger for <?= $customer["fullName"] ?></h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $user["usertype"] ?>" class="btn btn-primary btn-sm mr-0">Back to List</a>
+                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $customer["usertype"] ?>" class="btn btn-primary btn-sm mr-0">Customers List</a>
                         </div>
                     </div>
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <h5>Orders</h5>
+                    <div class="row py-3">
+                    <div class="col-6"> 
+                            <h5>Orders</h5>
+                        </div>
+                    </div>
                     <div class="table-responsive rounded mb-3">
+                    <?php if($orders){?>
                         <table class="data-table table mb-0 tbl-server-info">
                             <thead class="bg-white text-uppercase">
                                 <tr class="ligth ligth-data">
@@ -30,6 +38,7 @@
                                     <th>Gross Amount</th>
                                     <th>Balance</th>
                                     <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody class="ligth-body">
@@ -41,14 +50,36 @@
                                         <td><?= CURRENCY_SYMBOL1 . " " . $order["gross_amount"] ?></td>
                                         <td><?= CURRENCY_SYMBOL1 . " " . $order["balance"] ?></td>
                                         <td><?= $order["orderStatus"] ?></td>
+                                        <td>
+                                        <a class="btn btn-primary btn-sm mr-0" href="<?= BASE_URL ?>/sales/detail/<?= $order['orderId'] ?>"
+                                        >Order Detail </a>
+                                        </td>
                                     </tr>
                                 <?php } ?>
                             </tbody>
                         </table>
+                        <?php }else{?>
+                            <tr>
+                                <p class="text-center">No Payment Found</p>
+                            </tr>
+                        <?php }?>
                     </div>
                     <hr>
-                    <h5>Payments</h5>
+                    <div class="row py-3">
+                        <div class="col-6"> 
+                            <h5>Payments</h5>
+                        </div>
+                        <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                                <button type="button" class="btn btn-primary btn-sm mr-0">
+                                    <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                        data-customer_id="<?= $customer["ext_userId"] ?>">Add Payment</a>
+                                </button>
+                            </div>
+                    
+                    </div>
+               
                     <div class="table-responsive rounded mb-3">
+                        <?php if($payments){?>
                         <table class="data-table table mb-0 tbl-server-info">
                             <thead class="bg-white text-uppercase">
                                 <tr class="ligth ligth-data">
@@ -75,11 +106,13 @@
                                 <?php } ?>
                             </tbody>
                         </table>
+                        <?php }else{?>
+                            <tr>
+                                <p class="text-center">No Payment Found</p>
+                            </tr>
+                        <?php }?>
                     </div>
-                    <button type="button" class="btn btn-primary btn-sm mr-0">
-                        <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                            data-customer_id="<?= $user["ext_userId"] ?>">Add Payment</a>
-                    </button>
+                    
                 </div>
             </div>
         </div>
@@ -91,14 +124,14 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Add Payment for <?= $user["fullName"] ?></h5>
+                <h5 class="modal-title">Add Payment for <?= $customer["fullName"] ?></h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
                 <form id="addPaymentForm" action="<?= BASE_URL ?>/payments/store?type=simplePayment" method="post" data-toggle="validator">
-                    <input type="hidden" name="customer_id" id="customer_idId" value="<?= $user["ext_userId"] ?>"> <!-- Hidden field for Customer ID -->
+                    <input type="hidden" name="customer_id" id="customer_idId" value="<?= $customer["ext_userId"] ?>"> <!-- Hidden field for Customer ID -->
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Payment Amount *</label>

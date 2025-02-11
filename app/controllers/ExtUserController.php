@@ -179,4 +179,17 @@ class ExtUserController extends BaseController
             $this->redirect('/customers/view?type=' . $id["type"]);
         });
     }
+
+    public function ledger($id){
+        $this->tryCatch(function () use ($id) {
+            $orders=$this->saleModel->getOrdersByCustomerId($id["id"]);
+            $customer=$this->extUserModel->getById($id["id"]);
+            $payments=$this->paymentModel->getByCustomerId($id["id"]);
+            $this->view('ext_users/ledger', [
+                'orders' => $orders,
+                'customer' => $customer,
+                'payments' => $payments
+            ]);
+        });
+    }
 }

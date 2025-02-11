@@ -17,7 +17,7 @@ require_once __DIR__ . '/../../models/User.php';
                     </div>
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
+                            <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
 
                         </div>
                     </div>
@@ -58,6 +58,10 @@ require_once __DIR__ . '/../../models/User.php';
                                             <td><?= $userName["userName"] ? $userName["userName"] : "-" ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
+                                                    <?php if (allows("customers_ledger")) { ?>
+                                                    <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Ledger"
+                                                        href="<?= BASE_URL ?>/customers/ledger/<?= $user['ext_userId'] ?>"><i class="ri-file-list-line mr-0"></i></a>
+                                                    <?php } ?>
                                                     <?php if (allows("customers_edit")) { ?>
                                                         <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/customers/edit/<?= $user['ext_userId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
@@ -67,8 +71,6 @@ require_once __DIR__ . '/../../models/User.php';
                                                             href="<?= BASE_URL ?>/customers/delete/<?= $user['ext_userId'] ?>?type=<?= $user['usertype'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this <?= $user['usertype'] ?>?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
-                                                    <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Ledger"
-                                                        href="<?= BASE_URL ?>/customers/ledger/<?= $user['ext_userId'] ?>"><i class="ri-file-list-line mr-0"></i></a>
                                                 </div>
                                             </td>
                                         </tr>

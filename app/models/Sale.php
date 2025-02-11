@@ -189,6 +189,10 @@ class Sale extends BaseModel
         return true;
     }
 
+    public function getOrdersByCustomerId($customer_id)
+    {
+        return $this->GenericFetchAll("SELECT * FROM orders WHERE customer_id = :customer_id ORDER BY customer_id  DESC", [':customer_id' => $customer_id]);
+    }
     /**
      * Create a new order item.
      *
