@@ -505,4 +505,27 @@ class Sale extends BaseModel
         );
         return $result['deliveredQty'] ?? 0;
     }
+
+    public function getTodaySalesStats() {
+        $today = date('Y-m-d');
+        return $this->GenericFetchOne(
+            "SELECT COUNT(*) as count, 
+                    SUM(gross_amount) as total_amount 
+             FROM $this->table 
+             WHERE DATE(order_date) = ?", 
+            [$today]
+        );
+    }
+
+    public function getMonthSalesStats() {
+        $firstDay = date('Y-m-01');
+        $lastDay = date('Y-m-t');
+        return $this->GenericFetchOne(
+            "SELECT COUNT(*) as count, 
+                    SUM(gross_amount) as total_amount 
+             FROM $this->table 
+             WHERE order_date BETWEEN ? AND ?",
+            [$firstDay, $lastDay]
+        );
+    }
 }

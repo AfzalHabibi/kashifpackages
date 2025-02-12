@@ -168,4 +168,39 @@ class Purchase extends BaseModel
         $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->table");
         return $result['count'];
     }
+
+    /**
+     * Get today's purchase statistics.
+     *
+     * @return array
+     */
+    public function getTodayPurchaseStats()
+    {
+        $today = date('Y-m-d');
+        return $this->GenericFetchOne(
+            "SELECT COUNT(*) as count, 
+                    SUM(gross_amount) as total_amount 
+             FROM $this->table 
+             WHERE DATE(purchaseDate) = ?", 
+            [$today]
+        );
+    }
+
+    /**
+     * Get this month's purchase statistics.
+     *
+     * @return array
+     */
+    public function getMonthPurchaseStats()
+    {
+        $firstDay = date('Y-m-01');
+        $lastDay = date('Y-m-t');
+        return $this->GenericFetchOne(
+            "SELECT COUNT(*) as count, 
+                    SUM(gross_amount) as total_amount 
+             FROM $this->table 
+             WHERE purchaseDate BETWEEN ? AND ?",
+            [$firstDay, $lastDay]
+        );
+    }
 }

@@ -1,25 +1,23 @@
-
-
-<!-- header  -->
+<!-- header -->
 
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
     
-<?php title("Dashboard"); 
-$sale= new Sale;
-$totalSales=count($sale->getAll());
-$thisMonthSales=count($sale->getOrdersByDateMonthWise());
-$allOrderItems=$sale->getAllOrderItems();
-$soldProducts=0;
-foreach($allOrderItems as $item){
-    $soldProducts+=$item["quantity"];
+<?php 
+title("Dashboard"); 
+$sale = new Sale;
+
+// Get sales statistics
+$todaySales = $sale->getTodaySalesStats();
+$monthSales = $sale->getMonthSalesStats();
+
+// Get purchase statistics
+$todayPurchases = 1;
+$monthPurchases = 10;
+
+// Helper function to format currency
+function formatCurrency($amount) {
+    return 'Rs. ' . number_format($amount ?? 0, 2);
 }
-$allSoldProd=round($soldProducts);
-// Avoid division by zero
-$salesPercentage = $totalSales > 0 ? ($thisMonthSales / $totalSales) * 100 : 0;
-
-// Round the percentage to avoid long decimals
-$salesPercentage = round($salesPercentage);
-
 ?>
 <script>
 const currentDate = new Date();
@@ -50,13 +48,20 @@ const currentMonth = currentDate.getMonth() + 1;
                                             <img src="<?= BASE_URL ?>/public/assets/images/product/1.png" class="img-fluid" alt="image">
                                         </div>
                                         <div>
-                                            <p class="mb-2">Total Sales</p>
-                                            <h4><?= $totalSales ?></h4>
+                                            <p class="mb-2">Sales Overview</p>
+                                            <div class="d-flex align-items-center">
+                                                <div>
+                                                    <h5>Today</h5>
+                                                    <p class="mb-0">Orders: <?= $todaySales['count'] ?? 0 ?></p>
+                                                    <p class="mb-0"><?= formatCurrency($todaySales['total_amount']) ?></p>
+                                                </div>
+                                                <div class="ml-4">
+                                                    <h5>This Month</h5>
+                                                    <p class="mb-0">Orders: <?= $monthSales['count'] ?? 0 ?></p>
+                                                    <p class="mb-0"><?= formatCurrency($monthSales['total_amount']) ?></p>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>                                
-                                    <div class="iq-progress-bar mt-2">
-                                        <span class="bg-info iq-progress progress-1" data-percent="100">
-                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -69,32 +74,20 @@ const currentMonth = currentDate.getMonth() + 1;
                                             <img src="<?= BASE_URL ?>/public/assets/images/product/2.png" class="img-fluid" alt="image">
                                         </div>
                                         <div>
-                                            <p class="mb-2">This Month Sales</p>
-                                            <h4><?= $thisMonthSales ?></h4>
+                                            <p class="mb-2">Purchase Overview</p>
+                                            <div class="d-flex align-items-center">
+                                                <div>
+                                                    <h5>Today</h5>
+                                                    <p class="mb-0">Orders: <?= $todayPurchases['count'] ?? 0 ?></p>
+                                                    <p class="mb-0"><?= formatCurrency($todayPurchases['total_amount']) ?></p>
+                                                </div>
+                                                <div class="ml-4">
+                                                    <h5>This Month</h5>
+                                                    <p class="mb-0">Orders: <?= $monthPurchases['count'] ?? 0 ?></p>
+                                                    <p class="mb-0"><?= formatCurrency($monthPurchases['total_amount']) ?></p>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="iq-progress-bar mt-2">
-                                        <span class="bg-danger iq-progress progress-1" data-percent="<?= $salesPercentage?>">
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="card card-block card-stretch card-height">
-                                <div class="card-body">
-                                    <div class="d-flex align-items-center mb-4 card-total-sale">
-                                        <div class="icon iq-icon-box-2 bg-success-light">
-                                            <img src="<?= BASE_URL ?>/public/assets/images/product/3.png" class="img-fluid" alt="image">
-                                        </div>
-                                        <div>
-                                            <p class="mb-2">Product Sold</p>
-                                            <h4><?= $allSoldProd ?></h4>
-                                        </div>
-                                    </div>
-                                    <div class="iq-progress-bar mt-2">
-                                        <span class="bg-success iq-progress progress-1" data-percent="75">
-                                        </span>
                                     </div>
                                 </div>
                             </div>
