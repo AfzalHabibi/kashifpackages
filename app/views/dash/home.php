@@ -1,10 +1,13 @@
 <!-- header -->
 
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
+<!-- import purchase class -->
+<?php require_once __DIR__ . '/../../models/Purchase.php'; ?>
     
 <?php 
 title("Dashboard"); 
 $sale = new Sale;
+$purchase = new Purchase();
 
 // Get sales statistics
 $todaySales = $sale->getTodaySalesStats();
