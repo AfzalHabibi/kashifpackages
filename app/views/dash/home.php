@@ -14,8 +14,8 @@ $todaySales = $sale->getTodaySalesStats();
 $monthSales = $sale->getMonthSalesStats();
 
 // Get purchase statistics
-$todayPurchases = 1;
-$monthPurchases = 10;
+$todayPurchases = $purchase->getTodayPurchaseStats();
+$monthPurchases = $purchase->getMonthPurchaseStats();
 
 // Helper function to format currency
 function formatCurrency($amount) {

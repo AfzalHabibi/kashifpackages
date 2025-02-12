@@ -65,11 +65,11 @@ $extUser = new ExtUser();
                     </div>
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                        <a href="<?= BASE_URL ?>/purchases/create" class="btn btn-primary mr-2">
+                        <a href="<?= BASE_URL ?>/purchases/create" class="btn-sm btn-primary mr-2">
                                 <i class="ri-file-list-line mr-2"></i>Add Purchase
                             </a>
                             <?php if (!empty($purchases)){ ?>
-                            <button id="print-ladger" class="btn btn-primary">
+                            <button id="print-ladger" class="btn-sm btn-primary">
                                 <i class="ri-printer-line mr-2"></i>Print
                             </button>
                             <?php }?>
@@ -304,7 +304,7 @@ $extUser = new ExtUser();
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="submit" class="btn-sm btn-primary">Save Changes</button>
                     </div>
                 </form>
             </div>

@@ -166,7 +166,7 @@ title("Purchase detail");
                                                 </div>
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn btn-primary mr-2">Update Purchase</button>
+                                        <button type="submit" class="btn-sm btn-primary mr-2">Update Purchase</button>
                                         <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger">Cancel</a>
                                     </form>
                                 </div>
@@ -270,7 +270,7 @@ title("Purchase detail");
                                                 </div>
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn btn-primary mr-2">Update Purchase</button>
+                                        <button type="submit" class="btn-sm btn-primary mr-2">Update Purchase</button>
                                         <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger">Cancel</a>
                                     </form>
                                 </div>
@@ -439,7 +439,7 @@ title("Purchase detail");
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="submit" class="btn-sm btn-primary">Save Changes</button>
                     </div>
                 </form>
             </div>
