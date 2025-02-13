@@ -80,8 +80,8 @@
                         </div>
 
                         <div class="col-lg-12">
-                            <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
-                                <table class="data-table table mb-0 tbl-server-info">
+                            <div class="table-responsive rounded mb-3">
+                                <table class="table table-sm table-stripped table-hover">
                                     <thead class="bg-white text-uppercase">
                                         <tr class="ligth ligth-data">
                                             <th>Sr#</th>

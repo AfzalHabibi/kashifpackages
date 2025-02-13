@@ -237,7 +237,7 @@ $productModel = new Product;
                             </div>
                         </div>
                         <?php if ($type == "tax") { ?>
-                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
+                            <div class="table-responsive-sm">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -302,7 +302,7 @@ $productModel = new Product;
                         <?php } ?>
                         <?php if ($type == "bill" || $type == "challan") { ?>
                             <div class="col-sm-12">
-                                <div class="table table-responsive table-sm table-stripped table-hover-sm w-100">
+                                <div class="table-responsive-sm w-100">
                                     <table class="table" style="width: 100% !important; table-layout: fixed;">
                                         <thead>
                                             <tr>

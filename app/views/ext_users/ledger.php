@@ -34,9 +34,9 @@ $userModel = new User();
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
+                    <div class="table-responsive rounded mb-3">
                         <?php if($ledgerEntries){ ?>
-                        <table class="data-table table mb-0 tbl-server-info">
+                        <table class="table table-sm table-stripped table-hover">
                             <thead class="bg-white text-uppercase">
                                 <tr class="ligth ligth-data">
                                     <th>Date</th>

@@ -27,7 +27,7 @@ $productModel = new Product;
                         <div class="col-lg-12">
                             <h5>Customer Details</h5>
 
-                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
+                            <div class="table-responsive-sm">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -55,7 +55,7 @@ $productModel = new Product;
                         <div class="col-lg-12">
                             <h5>Quotation Details</h5>
 
-                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
+                            <div class="table-responsive-sm">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -87,7 +87,7 @@ $productModel = new Product;
                     <div class="row my-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Quotation Summary</h5>
-                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
+                            <div class="table-responsive-sm">
                                 <table class="table">
                                     <thead>
                                         <tr>
