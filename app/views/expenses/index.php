@@ -204,7 +204,7 @@ $expenseModel = new Expense();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
                         <button type="submit" class="btn btn-primary btn-sm">Add Expense</button>
                     </div>
                 </form>
@@ -250,7 +250,7 @@ $expenseModel = new Expense();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
                         <button type="submit" class="btn btn-primary btn-sm">Update Expense</button>
                     </div>
                 </form>

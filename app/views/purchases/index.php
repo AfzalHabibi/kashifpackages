@@ -303,7 +303,7 @@ $extUser = new ExtUser();
 
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
                         <button type="submit" class="btn-sm btn-primary">Save Changes</button>
                     </div>
                 </form>

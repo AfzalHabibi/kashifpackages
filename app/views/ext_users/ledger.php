@@ -15,6 +15,26 @@ $userModel = new User();
         padding: 15px 8px;
         color: #2c3e50;
     }
+
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            border: 1px solid #ddd;
+        }
+        .table tfoot {
+            border-top: 2px solid #000;
+        }
+    }
 </style>
 
 <div class="container-fluid">
@@ -26,7 +46,10 @@ $userModel = new User();
                         <h5 class="text-left">Ledger for <?= $customer["fullName"] ?></h5>
                     </div>
                     <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
-                    <button type="button" class="btn btn-primary btn-sm mr-0">
+                        <button type="button" class="btn btn-sm btn-secondary btn-sm mr-2 no-print" onclick="window.print()">
+                            </i> Print
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm mr-0">
                                 <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
                                     data-customer_id="<?= $customer["ext_userId"] ?>">Add Payment</a>
                             </button>
@@ -133,7 +156,7 @@ $userModel = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
                         <button type="submit" class="btn btn-primary btn-sm">Add Payment</button>
                     </div>
                 </form>
