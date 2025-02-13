@@ -9,43 +9,47 @@ title("Dashboard");
 $sale = new Sale;
 $purchase = new Purchase();
 
-// Get sales statistics
+// Get sales and purchase statistics
 $todaySales = $sale->getTodaySalesStats();
 $monthSales = $sale->getMonthSalesStats();
-
-// Get purchase statistics
 $todayPurchases = $purchase->getTodayPurchaseStats();
 $monthPurchases = $purchase->getMonthPurchaseStats();
-
-// Get average statistics
 $avgSales = $sale->getMonthlyAverageSales();
 $avgPurchases = $purchase->getMonthlyAveragePurchases();
 
-// Get chart data
+// Get last 7 days data
 $lastSevenDaysSales = $sale->getLastSevenDaysSales();
 $lastSevenDaysPurchases = $purchase->getLastSevenDaysPurchases();
 
-// Format data for chart
-$dates = [];
-$salesData = [];
-$purchaseData = [];
-
-// Get last 7 days
+// Initialize arrays for last 7 days
+$chartData = [];
 for ($i = 6; $i >= 0; $i--) {
     $date = date('Y-m-d', strtotime("-$i days"));
-    $dates[] = date('M d', strtotime($date));
-    $salesData[$date] = 0;
-    $purchaseData[$date] = 0;
+    $chartData[$date] = [
+        'date' => date('M d', strtotime($date)),
+        'sales' => 0,
+        'purchases' => 0
+    ];
 }
 
-// Fill in actual data
+// Fill in actual sales data
 foreach ($lastSevenDaysSales as $sale) {
-    $salesData[$sale['date']] = (float)$sale['total_amount'];
+    if (isset($chartData[$sale['date']])) {
+        $chartData[$sale['date']]['sales'] = (float)$sale['total_amount'];
+    }
 }
 
+// Fill in actual purchase data
 foreach ($lastSevenDaysPurchases as $purchase) {
-    $purchaseData[$purchase['date']] = (float)$purchase['total_amount'];
+    if (isset($chartData[$purchase['date']])) {
+        $chartData[$purchase['date']]['purchases'] = (float)$purchase['total_amount'];
+    }
 }
+
+// Format data for chart
+$dates = array_column($chartData, 'date');
+$salesData = array_column($chartData, 'sales');
+$purchaseData = array_column($chartData, 'purchases');
 
 // Helper function to format currency
 function formatCurrency($amount) {
@@ -200,42 +204,87 @@ const currentMonth = currentDate.getMonth() + 1;
 
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
-    var options = {
+    // Convert PHP data to JavaScript variables and ensure they are numbers
+    const dates = <?= json_encode($dates) ?>;
+    const salesData = <?= json_encode($salesData) ?>.map(value => Number(value || 0));
+    const purchaseData = <?= json_encode($purchaseData) ?>.map(value => Number(value || 0));
+
+    const options = {
         series: [{
             name: 'Sales',
-            data: <?= json_encode(array_values($salesData)) ?>
+            data: salesData
         }, {
             name: 'Purchases',
-            data: <?= json_encode(array_values($purchaseData)) ?>
+            data: purchaseData
         }],
         chart: {
-            height: 350,
             type: 'area',
-            toolbar: { show: false }
+            height: 350,
+            zoom: {
+                enabled: false
+            },
+            toolbar: {
+                show: false
+            }
         },
-        dataLabels: { enabled: false },
+        dataLabels: {
+            enabled: false
+        },
         stroke: {
-            curve: 'smooth'
+            curve: 'smooth',
+            width: 2
+        },
+        colors: ['#008FFB', '#FF4560'],
+        fill: {
+            type: 'gradient',
+            gradient: {
+                shadeIntensity: 1,
+                opacityFrom: 0.7,
+                opacityTo: 0.3,
+                stops: [0, 90, 100]
+            }
         },
         xaxis: {
-            categories: <?= json_encode($dates) ?>,
+            categories: dates,
+            type: 'category',
+            tickPlacement: 'on',
+            labels: {
+                rotate: -45,
+                rotateAlways: true,
+                style: {
+                    fontSize: '12px'
+                }
+            }
         },
         yaxis: {
             labels: {
-                formatter: function(value) {
-                    return '<?= CURRENCY_SYMBOL1 ?> ' + value.toFixed(2);
+                formatter: function(val) {
+                    return '<?= CURRENCY_SYMBOL1 ?> ' + val.toFixed(0);
                 }
             }
         },
         tooltip: {
+            shared: true,
             y: {
-                formatter: function(value) {
-                    return '<?= CURRENCY_SYMBOL1 ?> ' + value.toFixed(2);
+                formatter: function(val) {
+                    return '<?= CURRENCY_SYMBOL1 ?> ' + val.toFixed(2);
                 }
             }
+        },
+        legend: {
+            position: 'top',
+            horizontalAlign: 'right',
+            offsetY: -25,
+            offsetX: -5
         }
     };
 
-    var chart = new ApexCharts(document.querySelector("#layout1-chart-5"), options);
-    chart.render();
+    document.addEventListener("DOMContentLoaded", function() {
+        try {
+            const chart = new ApexCharts(document.querySelector("#layout1-chart-5"), options);
+            chart.render();
+        } catch (error) {
+            console.error("Chart rendering error:", error);
+        }
+    });
 </script>
