@@ -190,6 +190,7 @@ class PaymentController extends BaseController
                 "payment_date" => $_POST["payment_date"],
                 "payment_method" => $_POST["payment_method"],
                 "reference_number" => $_POST["reference_number"],
+                "status" => $_POST["status"],
                 "description" => $_POST["description"],
                 "created_by" => $_SESSION['user_id']
             ];
@@ -219,7 +220,7 @@ class PaymentController extends BaseController
                 $totalUsers = $this->ExtUserModel->getTotalCountByUsertype($usertype);
                 $totalPages = ceil($totalUsers / $limit);
 
-                $this->redirect('customers/ledger/' . $_POST["customer_id"]);
+                $this->redirect('/customers/ledger/' . $_POST["customer_id"]);
                 $this->view('ext_users/index', [
                     'ext_users' => $ext_users,
                     'usertype' => $usertype,

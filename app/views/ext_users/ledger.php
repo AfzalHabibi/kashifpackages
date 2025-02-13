@@ -150,6 +150,16 @@ $userModel = new User();
                             <label>Reference Number </label>
                             <input type="text" name="reference_number" class="form-control-sm form-control" maxlength="20">
                         </div>
+                        <div class="form-group col-md-6">
+                            <label>Status *</label>
+                            <select name="status" class="form-control-sm form-control" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="received">Received</option>
+                                <option value="pending">Pending</option>
+                                <option value="bounced">Bounced</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
                         <div class="form-group col-12">
                             <label>Description </label>
                             <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
