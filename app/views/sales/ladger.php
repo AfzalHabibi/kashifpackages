@@ -66,14 +66,14 @@ $extUser = new ExtUser();
         <?php if (!empty($sales)){ ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
-                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
+                <button id="print-ladger" class="btn btn-secondary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             </div>
         </div>
         <?php } ?>
         <div class="col-lg-12">
             <div class="table-responsive rounded mb-3">
                 <?php if (!empty($sales)): ?>
-                    <table class="data-tables table mb-0 tbl-server-info">
+                    <table class="data-tables table table-striped table-sm table-hover">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
                                 <th>Order Number</th>

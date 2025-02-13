@@ -63,7 +63,7 @@ $user = new User();
                             
                 <button data-toggle="modal" data-target="#addExpenseCategoryModal" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Expense Category</button>
                 <?php if (!empty($exCategories)){ ?>
-                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
+                <button id="print-ladger" class="btn btn-secondary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
             
         <?php }?>
                         </div>
@@ -73,7 +73,7 @@ $user = new User();
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($exCategories)): ?>
-                            <table class="table mb-0 tbl-server-info">
+                            <table class="table table-striped table-sm table-hover">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>

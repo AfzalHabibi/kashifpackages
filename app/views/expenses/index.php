@@ -66,7 +66,7 @@ $expenseModel = new Expense();
                         <div class="d-flex" style="gap: 5px;">
                             <button data-toggle="modal" data-target="#addExpenseModal" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Expense</button>
                             <?php if (!empty($expenses)) { ?>
-                                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="btn btn-secondary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -75,7 +75,7 @@ $expenseModel = new Expense();
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($expenses)): ?>
-                            <table class="table mb-0 tbl-server-info">
+                            <table class="table table-striped table-sm table-hover">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>

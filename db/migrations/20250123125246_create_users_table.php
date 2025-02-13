@@ -40,6 +40,7 @@ class CreateUsersTable extends AbstractMigration
         ->addColumn('role_id', 'integer', [
             'null' => true, // DEFAULT NULL
         ])
+        ->addColumn('last_login_date', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
         ->addColumn('created_by', 'integer', ['signed' => false, 'null' => true])
         ->addColumn('updated_by', 'integer', ['signed' => false, 'null' => true])
         ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])

@@ -82,7 +82,7 @@ $extUser = new ExtUser();
                             <a href="<?= BASE_URL ?>/quotations/create" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Quotation</a>
 
                             <?php if (!empty($quotations)) { ?>
-                                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="btn btn-secondary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
 
                             <?php } ?>
 
@@ -94,7 +94,7 @@ $extUser = new ExtUser();
                     <div class="table-responsive rounded mb-3">
                         <?php
                         if (!empty($quotations)): ?>
-                            <table class="data-tables table mb-0 tbl-server-info">
+                            <table class="data-tables table table-striped table-sm table-hover">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>

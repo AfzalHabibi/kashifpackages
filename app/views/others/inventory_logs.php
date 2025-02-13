@@ -21,7 +21,7 @@ title("Inventory Logs");
         <div class="col-lg-12">
             <div class="table-responsive rounded mb-3">
                 <?php if (!empty($allInventoryLogs)): ?>
-                    <table class="data-ttables table mb-0 tbl-server-info">
+                    <table class="data-ttables table table-striped table-sm table-hover">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
                                 <th>Product Name</th>
@@ -89,8 +89,6 @@ title("Inventory Logs");
                             </ul>
                         </nav>
                     <?php endif; ?>
-                <?php else: ?>
-                    <h2>No logs found.</h2>
                 <?php endif; ?>
             </div>
         </div>

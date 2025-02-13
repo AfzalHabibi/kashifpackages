@@ -184,7 +184,7 @@ $_SESSION["product"] = $product["product_name"];
         <div class="col-lg-12">
             <div class="table-responsive rounded mb-3">
                 <?php if (!empty($allInventoryLogs)): ?>
-                    <table class="data-tables table mb-0 tbl-server-info">
+                    <table class="data-tables table table-striped table-sm table-hover">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
                                 <th>Message</th>
@@ -247,8 +247,6 @@ $_SESSION["product"] = $product["product_name"];
                                     </ul>
                                 </nav>
                             <?php endif; ?>
-                        <?php else: ?>
-                            <h5>No logs found for <?= $product["product_name"] ?> .</h5>
                         <?php endif; ?>
             </div>
         </div>

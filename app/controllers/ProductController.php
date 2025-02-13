@@ -217,9 +217,6 @@ class ProductController extends BaseController
                 $this->redirect('/products/edit/' . $id["id"]);
                 return;
             }
-
-
-
             // Validate input data
             $rules = [];
             if (isset($_POST['product_name'])) {

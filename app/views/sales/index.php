@@ -145,7 +145,7 @@ $extUser = new ExtUser();
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($sales)): ?>
-                            <table class="data-ttables table mb-0 tbl-server-info">
+                            <table class="data-ttables table table-striped table-sm table-hover">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Order Number</th>

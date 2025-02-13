@@ -81,7 +81,7 @@ $extUser = new ExtUser();
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($purchases)): ?>
-                            <table class="data-tables table mb-0 tbl-server-info">
+                            <table class="data-tables table table-striped table-sm table-hover">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>

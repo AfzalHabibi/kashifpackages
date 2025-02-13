@@ -14,7 +14,7 @@ class Product extends BaseModel
     {
         $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
         $offset = ($page - 1) * $limit;
-        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY product_id DESC LIMIT $offset, $limit");
+        return $this->GenericFetchAll("SELECT * FROM $this->table LIMIT $offset, $limit");
     }
 
     /**
@@ -158,7 +158,7 @@ public function getPaginated($limit, $offset)
 
     // Concatenate directly into the query
     return $this->GenericFetchAll(
-        "SELECT * FROM products ORDER BY product_id DESC LIMIT $limit OFFSET $offset"
+        "SELECT * FROM products LIMIT $limit OFFSET $offset"
     );
 }
 

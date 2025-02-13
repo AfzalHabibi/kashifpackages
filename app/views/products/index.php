@@ -66,7 +66,7 @@ $Brand = new Brand();
                         <div class="d-flex" style="gap: 5px;">
                             <a href="<?= BASE_URL ?>/products/create" class="btn btn-primary btn-sm mr-0">Add Product</a>
                             <?php if (!empty($products)) { ?>
-                                <button id="print-ladger" class="btn btn-primary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="btn btn-secondary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
                             
                         <?php } ?>
                         </div>
@@ -77,7 +77,7 @@ $Brand = new Brand();
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
                         <?php if (!empty($products)): ?>
-                            <table class="table mb-0 tbl-server-info">
+                            <table class="table table-striped table-sm table-hover">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
                                         <th>Sr#</th>
