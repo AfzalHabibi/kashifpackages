@@ -66,7 +66,7 @@
                                 <div class="form-group">
                                     <label>Invoice Number</label>
                                     <div>
-                                        <input maxlength="50" type="checkbox" name="invoice_number" id="invoiceCheckbox" style="margin: 0 10px;"><span>Yes</span>
+                                        <input maxlength="50" type="checkbox" name="invoice_number_check" id="invoiceCheckbox" style="margin: 0 10px;"><span>Yes</span>
                                     </div>
                                 </div>
                             </div>
