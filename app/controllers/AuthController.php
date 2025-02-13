@@ -42,7 +42,7 @@ class AuthController extends Controller
                 $_SESSION['role_id'] = $user['role_id']; // Store user role in session
                 
                 //save last login date
-                $userModel->update($user['user_id'], ['last_login_date' => date('Y-m-d H:i:s')]);
+                $userModel->updateLastLogin($user['user_id'], ['last_login_date' => date('Y-m-d H:i:s')]);
 
                 // Redirect to dashboard based on role
                 header("Location: $this->base_url/dashboard");

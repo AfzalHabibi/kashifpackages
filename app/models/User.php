@@ -77,6 +77,20 @@ class User extends BaseModel
         $this->executeQuery($query, $params);
         return true;
     }
+    public function updateLastLogin($id, $data)
+    {
+        $query = "
+            UPDATE $this->table SET 
+                last_login_date = ?
+            WHERE user_id = ?
+        ";
+        $params = [
+            $data['last_login_date'],
+            $id,
+        ];
+        $this->executeQuery($query, $params);
+        return true;
+    }
 
     /**
      * Delete a user.

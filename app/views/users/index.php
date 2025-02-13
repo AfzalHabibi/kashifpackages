@@ -37,7 +37,8 @@ $Role = new Role();
                                         <th>User Name</th>
                                         <th>Email</th>
                                         <th>Role</th>
-                                        <th>Created By</th>
+                                        <th>Last Login</th>
+                                        <th>Status</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -53,10 +54,11 @@ $Role = new Role();
                                             <td><?= $user["user_name"] ?></td>
                                             <td><?= $user["email"] ?></td>
                                             <td><?= $role["name"] ?></td>
-                                            <td><?= $user["created_by"] ? $user["created_by"] : "-" ?></td>
+                                            <td><?= $user["last_login_date"] ? date('Y-m-d H:i', strtotime($user["last_login_date"])) : '-' ?></td>
+                                            <td><span class="badge <?= $user["active"] ? 'bg-success' : 'bg-danger' ?>"><?= $user["active"] ? 'Active' : 'Inactive' ?></span></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
-                                                    <?php if (allows("users_edit")) { ?>
+                                                    <?php if (allows("users_edit") && $user["user_name"] !== 'admin') { ?>
                                                         <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/users/edit/<?= $user['user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
