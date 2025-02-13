@@ -202,55 +202,40 @@ const currentMonth = currentDate.getMonth() + 1;
  
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>
 
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-<script>
-    // Convert PHP data to JavaScript variables and ensure they are numbers
-    const dates = <?= json_encode($dates) ?>;
-    const salesData = <?= json_encode($salesData) ?>.map(value => Number(value || 0));
-    const purchaseData = <?= json_encode($purchaseData) ?>.map(value => Number(value || 0));
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.41.0/dist/apexcharts.min.js"></script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Ensure data is properly formatted
+    const dates = <?= json_encode(array_values($dates)) ?>;
+    const salesData = <?= json_encode(array_values($salesData)) ?>.map(v => Number(v || 0));
+    const purchaseData = <?= json_encode(array_values($purchaseData)) ?>.map(v => Number(v || 0));
+
+    // Create chart configuration
     const options = {
-        series: [{
-            name: 'Sales',
-            data: salesData
-        }, {
-            name: 'Purchases',
-            data: purchaseData
-        }],
         chart: {
-            type: 'area',
+            id: 'sales-purchases',
             height: 350,
-            zoom: {
-                enabled: false
+            type: 'area',
+            animations: {
+                enabled: true
+            }
+        },
+        series: [
+            {
+                name: 'Sales',
+                data: salesData
             },
-            toolbar: {
-                show: false
+            {
+                name: 'Purchases',
+                data: purchaseData
             }
-        },
-        dataLabels: {
-            enabled: false
-        },
-        stroke: {
-            curve: 'smooth',
-            width: 2
-        },
-        colors: ['#008FFB', '#FF4560'],
-        fill: {
-            type: 'gradient',
-            gradient: {
-                shadeIntensity: 1,
-                opacityFrom: 0.7,
-                opacityTo: 0.3,
-                stops: [0, 90, 100]
-            }
-        },
+        ],
         xaxis: {
-            categories: dates,
             type: 'category',
-            tickPlacement: 'on',
+            categories: dates,
             labels: {
                 rotate: -45,
-                rotateAlways: true,
                 style: {
                     fontSize: '12px'
                 }
@@ -258,33 +243,56 @@ const currentMonth = currentDate.getMonth() + 1;
         },
         yaxis: {
             labels: {
-                formatter: function(val) {
-                    return '<?= CURRENCY_SYMBOL1 ?> ' + val.toFixed(0);
+                formatter: function(value) {
+                    if (value === null || value === undefined) return '<?= CURRENCY_SYMBOL1 ?> 0';
+                    return '<?= CURRENCY_SYMBOL1 ?> ' + parseFloat(value).toLocaleString('en-US', {
+                        maximumFractionDigits: 2,
+                        minimumFractionDigits: 2
+                    });
                 }
             }
+        },
+        colors: ['#008FFB', '#FF4560'],
+        stroke: {
+            curve: 'smooth',
+            width: 2
+        },
+        fill: {
+            type: 'gradient',
+            gradient: {
+                shadeIntensity: 1,
+                opacityFrom: 0.7,
+                opacityTo: 0.3
+            }
+        },
+        dataLabels: {
+            enabled: false
         },
         tooltip: {
             shared: true,
             y: {
-                formatter: function(val) {
-                    return '<?= CURRENCY_SYMBOL1 ?> ' + val.toFixed(2);
+                formatter: function(value) {
+                    if (value === null || value === undefined) return '<?= CURRENCY_SYMBOL1 ?> 0.00';
+                    return '<?= CURRENCY_SYMBOL1 ?> ' + parseFloat(value).toLocaleString('en-US', {
+                        maximumFractionDigits: 2,
+                        minimumFractionDigits: 2
+                    });
                 }
             }
-        },
-        legend: {
-            position: 'top',
-            horizontalAlign: 'right',
-            offsetY: -25,
-            offsetX: -5
         }
     };
 
-    document.addEventListener("DOMContentLoaded", function() {
-        try {
-            const chart = new ApexCharts(document.querySelector("#layout1-chart-5"), options);
+    try {
+        // Initialize chart
+        const chartElement = document.querySelector("#layout1-chart-5");
+        if (chartElement) {
+            const chart = new ApexCharts(chartElement, options);
             chart.render();
-        } catch (error) {
-            console.error("Chart rendering error:", error);
+        } else {
+            console.error("Chart container not found");
         }
-    });
+    } catch (error) {
+        console.error("Chart initialization error:", error);
+    }
+});
 </script>
