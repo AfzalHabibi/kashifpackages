@@ -149,7 +149,7 @@ title("Sale detail");
                     <div class="row my-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Order Summary</h5>
-                            <div class="table-responsive-sm">
+                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
                                 <table class="table">
                                     <?php if (!empty($orderItems)) { ?>
                                         <thead>
@@ -205,7 +205,7 @@ title("Sale detail");
                                 </button>
                             </div>
                             
-                            <div class="table-responsive-sm">
+                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
                                 <table class="table">
                                     <?php if (!empty($payments)) { ?>
                                         <thead>
@@ -251,7 +251,7 @@ title("Sale detail");
                                     Create Delivery Challan
                                 </button>
                             </div>
-                            <div class="table-responsive-sm">
+                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
                                 <table class="table">
                                     <thead>
                                         <tr>

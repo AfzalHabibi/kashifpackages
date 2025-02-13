@@ -28,7 +28,7 @@ $Role = new Role();
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                        <div class="table-responsive rounded mb-3">
+                        <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
                         <?php if (!empty($users)): ?>
                             <table class="data-table table mb-0 tbl-server-info">
                                 <thead class="bg-white text-uppercase">

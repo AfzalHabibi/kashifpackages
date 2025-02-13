@@ -201,7 +201,7 @@ $productModel = new Product;
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <h5 class="mb-3">Quotaion Summary</h5>
                             <?php if($type=="tax"){?>
-                                            <div class="table-responsive-sm">
+                                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
                                                 <table class="table">
                                                     <thead>
                                                         <tr>
@@ -266,7 +266,7 @@ $productModel = new Product;
                                     </div>
                              <?php }?>
                             <?php if($type=="bill"|| $type=="challan"){?>
-                                        <div class="table-responsive-sm ">
+                                        <div class="table table-responsive table-sm table-stripped table-hover-sm ">
                                             <table class="table">
                                                 <thead>
                                                     <tr>

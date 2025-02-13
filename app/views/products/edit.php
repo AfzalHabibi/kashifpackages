@@ -182,7 +182,7 @@ $_SESSION["product"] = $product["productName"];
         </div>
 
         <div class="col-lg-12">
-            <div class="table-responsive rounded mb-3">
+            <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
                 <?php if (!empty($allInventoryLogs)): ?>
                     <table class="data-tables table mb-0 tbl-server-info">
                         <thead class="bg-white text-uppercase">

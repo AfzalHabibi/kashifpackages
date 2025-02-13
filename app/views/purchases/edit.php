@@ -85,7 +85,7 @@ title("Purchase detail");
                         <div class="col-lg-12">
                             <h5>Vendor Details</h5>
 
-                            <div class="table-responsive-sm">
+                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -189,7 +189,7 @@ title("Purchase detail");
                         <div class="col-lg-12">
                             <h5>Vendor Details</h5>
 
-                            <div class="table-responsive-sm">
+                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -282,7 +282,7 @@ title("Purchase detail");
                     <div class="row my-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Purchase Summary</h5>
-                            <div class="table-responsive-sm">
+                            <div class="table table-responsive table-sm table-stripped table-hover-sm">
                                 <table class="table">
                                     <?php if (!empty($purchaseItems)) { ?>
                                         <thead>

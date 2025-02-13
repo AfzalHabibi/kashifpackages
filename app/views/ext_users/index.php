@@ -26,7 +26,7 @@ require_once __DIR__ . '/../../models/User.php';
                 <div class="card-body">
                     <?php
                     if (!empty($ext_users)) { ?>
-                        <div class="table-responsive rounded mb-3">
+                        <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
 
                             <table class="data-table table mb-0 tbl-server-info">
 

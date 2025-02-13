@@ -43,7 +43,7 @@ $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated
         </div>
 
         <div class="col-lg-12">
-            <div class="table-responsive rounded mb-3">
+            <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
                 <?php if (!empty($allLogs)): ?>
                     <table class="data-ttables table mb-0 tbl-server-info">
                         <thead class="bg-white text-uppercase">

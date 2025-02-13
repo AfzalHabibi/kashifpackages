@@ -91,7 +91,7 @@ $extUser = new ExtUser();
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
                         <?php
                         if (!empty($quotations)): ?>
                             <table class="data-tables table mb-0 tbl-server-info">

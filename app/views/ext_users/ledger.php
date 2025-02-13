@@ -26,29 +26,22 @@ $userModel = new User();
                         <h5 class="text-left">Ledger for <?= $customer["fullName"] ?></h5>
                     </div>
                     <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
-                        <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $customer["usertype"] ?>" class="btn btn-primary btn-sm mr-0">Customers List</a>
-                        </div>
+                    <button type="button" class="btn btn-primary btn-sm mr-0">
+                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                    data-customer_id="<?= $customer["ext_userId"] ?>">Add Payment</a>
+                            </button>
                     </div>
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <div class="row py-3">
-                        <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
-                            <button type="button" class="btn btn-primary btn-sm mr-0">
-                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                    data-customer_id="<?= $customer["ext_userId"] ?>">Add Payment</a>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table table-responsive table-sm table-stripped table-hover rounded mb-3">
                         <?php if($ledgerEntries){ ?>
                         <table class="data-table table mb-0 tbl-server-info">
                             <thead class="bg-white text-uppercase">
                                 <tr class="ligth ligth-data">
                                     <th>Date</th>
                                     <th>Type</th>
-                                    <th>Reference</th>
+                                    <th>Inv#/Ref</th>
                                     <th>Status</th>
                                     <th>Description</th>
                                     <th>Debit</th>
