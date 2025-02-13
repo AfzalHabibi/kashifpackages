@@ -34,7 +34,7 @@ class AuthController extends Controller
             // Find user by username
             $user = $userModel->findByUsername($username);
             // Check if user exists and passwords match
-            if ($user && password_verify($password, $user['password'])) {
+            if ($user && password_verify($password, $user['password']) && $user['active'] == 1) {
                 
                 // Set session variables
                 $_SESSION['user_id'] = $user['user_id'];

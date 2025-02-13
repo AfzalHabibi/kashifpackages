@@ -21,9 +21,9 @@
     <!-- Loader END -->
     
     <div class="wrapper">
-        <section class="login-content">
-            <div class="container">
-                <div class="row align-items-center justify-content-center height-self-center">
+        <section class="login-content mt-5">
+            <div class="container mt-5">
+                <div class="row align-items-center justify-content-center mt-5">
                     <div class="col-lg-8">
                         <div class="card auth-card">
                             <div class="card-body p-0">
