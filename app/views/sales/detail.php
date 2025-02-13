@@ -22,11 +22,8 @@ title("Sale detail");
                         <a href="<?= BASE_URL ?>/sales/print/<?= $sale['order_id'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Bill
                         </a>
-                        <a type="button" style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['order_id'] ?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
+                        <a type="button" style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['order_id'] ?>?type=tax" target="_blank" class="btn btn-secondary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Tax Bill
-                        </a>
-                        <a style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['order_id'] ?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
-                            <i class="ri-file-download-line"></i>Delivery Challan
                         </a>
                     </div>
                 </div>

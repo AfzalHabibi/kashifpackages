@@ -177,15 +177,8 @@ $extUser = new ExtUser();
                                                     <?php if (allows("sales_detail")) { ?>
                                                         <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
                                                             href="<?= BASE_URL ?>/sales/detail/<?= $sale['order_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
-                                                    <?php }
-                                                    if (allows("sales_edit")) { ?>
-
-                                                    <?php }
-                                                    if (allows("sales_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/sales/delete/<?= $sale['order_id'] ?>"
-                                                            onclick="return confirm('Are you sure you want to delete this sale?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
+                         
                                                 </div>
                                             </td>
                                         </tr>
