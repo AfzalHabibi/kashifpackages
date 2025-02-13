@@ -256,6 +256,7 @@ title("Sale detail");
                                             <th class="text-center">Date</th>
                                             <th class="text-center">Status</th>
                                             <th class="text-center">Items</th>
+                                            <th class="text-center">Delivered Items</th>
                                             <th class="text-center">Actions</th>
                                         </tr>
                                     </thead>
@@ -268,8 +269,17 @@ title("Sale detail");
                                                 <td class="text-center"><?= $challan['delivery_status'] ?></td>
                                                 <td class="text-center"><?= count($challan['items'] ?? []) ?></td>
                                                 <td class="text-center">
-                                                    <a data-toggle="tooltip" data-placement="top" title="" data-original-title="Print Challan" href="<?= BASE_URL ?>/sales/print/<?= $sale['order_id'] ?>?type=challan&challan_id=<?= $challan['delivery_challan_id'] ?>" 
-                                                    class="btn btn-sm btn-primary" target="_blank">
+                                                    <?php if (!empty($challan['items'])) {
+                                                        foreach ($challan['items'] as $item) {
+                                                            $product = $productModel->getById($item['product_id']);
+                                                            echo $product['product_name'] . ': ' . $item['quantity_delivered'] . '<br>';
+                                                        }
+                                                    } ?>
+                                                </td>
+                                                <td class="text-center">
+                                                    <a data-toggle="tooltip" data-placement="top" title="" data-original-title="Print Challan" 
+                                                       href="<?= BASE_URL ?>/sales/print/<?= $sale['order_id'] ?>?type=challan&challan_id=<?= $challan['delivery_challan_id'] ?>" 
+                                                       class="btn btn-sm btn-primary" target="_blank">
                                                         <i class="ri-printer-line"></i>
                                                     </a>
                                                 </td>
