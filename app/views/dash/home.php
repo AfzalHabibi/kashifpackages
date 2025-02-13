@@ -17,6 +17,36 @@ $monthSales = $sale->getMonthSalesStats();
 $todayPurchases = $purchase->getTodayPurchaseStats();
 $monthPurchases = $purchase->getMonthPurchaseStats();
 
+// Get average statistics
+$avgSales = $sale->getMonthlyAverageSales();
+$avgPurchases = $purchase->getMonthlyAveragePurchases();
+
+// Get chart data
+$lastSevenDaysSales = $sale->getLastSevenDaysSales();
+$lastSevenDaysPurchases = $purchase->getLastSevenDaysPurchases();
+
+// Format data for chart
+$dates = [];
+$salesData = [];
+$purchaseData = [];
+
+// Get last 7 days
+for ($i = 6; $i >= 0; $i--) {
+    $date = date('Y-m-d', strtotime("-$i days"));
+    $dates[] = date('M d', strtotime($date));
+    $salesData[$date] = 0;
+    $purchaseData[$date] = 0;
+}
+
+// Fill in actual data
+foreach ($lastSevenDaysSales as $sale) {
+    $salesData[$sale['date']] = (float)$sale['total_amount'];
+}
+
+foreach ($lastSevenDaysPurchases as $purchase) {
+    $purchaseData[$purchase['date']] = (float)$purchase['total_amount'];
+}
+
 // Helper function to format currency
 function formatCurrency($amount) {
     return 'Rs. ' . number_format($amount ?? 0, 2);
@@ -131,8 +161,8 @@ const currentMonth = currentDate.getMonth() + 1;
                                         <div class="progress-value text-secondary">46%</div>
                                     </div>
                                     <div class="progress-value ml-3 pr-5 border-right">
-                                        <h5>$12,6598</h5>
-                                        <p class="mb-0">Average Orders</p>
+                                        <h5><?= formatCurrency($avgSales['average_amount']) ?></h5>
+                                        <p class="mb-0">Average Sales</p>
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center ml-5 progress-order-right">
@@ -146,8 +176,8 @@ const currentMonth = currentDate.getMonth() + 1;
                                         <div class="progress-value text-primary">46%</div>
                                     </div>
                                     <div class="progress-value ml-3">
-                                        <h5>$59,8478</h5>
-                                        <p class="mb-0">Top Orders</p>
+                                        <h5><?= formatCurrency($avgPurchases['average_amount']) ?></h5>
+                                        <p class="mb-0">Average Purchases</p>
                                     </div>
                                 </div>
                             </div>
@@ -167,3 +197,45 @@ const currentMonth = currentDate.getMonth() + 1;
 <!-- footer -->
  
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+    var options = {
+        series: [{
+            name: 'Sales',
+            data: <?= json_encode(array_values($salesData)) ?>
+        }, {
+            name: 'Purchases',
+            data: <?= json_encode(array_values($purchaseData)) ?>
+        }],
+        chart: {
+            height: 350,
+            type: 'area',
+            toolbar: { show: false }
+        },
+        dataLabels: { enabled: false },
+        stroke: {
+            curve: 'smooth'
+        },
+        xaxis: {
+            categories: <?= json_encode($dates) ?>,
+        },
+        yaxis: {
+            labels: {
+                formatter: function(value) {
+                    return '<?= CURRENCY_SYMBOL1 ?> ' + value.toFixed(2);
+                }
+            }
+        },
+        tooltip: {
+            y: {
+                formatter: function(value) {
+                    return '<?= CURRENCY_SYMBOL1 ?> ' + value.toFixed(2);
+                }
+            }
+        }
+    };
+
+    var chart = new ApexCharts(document.querySelector("#layout1-chart-5"), options);
+    chart.render();
+</script>

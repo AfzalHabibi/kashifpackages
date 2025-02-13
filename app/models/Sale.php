@@ -528,4 +528,30 @@ class Sale extends BaseModel
             [$firstDay, $lastDay]
         );
     }
+
+    public function getMonthlyAverageSales()
+    {
+        $firstDay = date('Y-m-01');
+        $lastDay = date('Y-m-t');
+        return $this->GenericFetchOne(
+            "SELECT AVG(gross_amount) as average_amount 
+             FROM $this->table 
+             WHERE order_date BETWEEN ? AND ?",
+            [$firstDay, $lastDay]
+        );
+    }
+
+    public function getLastSevenDaysSales()
+    {
+        $query = "SELECT 
+            DATE(order_date) as date,
+            COUNT(*) as count,
+            SUM(gross_amount) as total_amount
+            FROM orders 
+            WHERE order_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+            GROUP BY DATE(order_date)
+            ORDER BY date ASC";
+        
+        return $this->GenericFetchAll($query);
+    }
 }

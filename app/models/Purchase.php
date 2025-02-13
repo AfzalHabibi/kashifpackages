@@ -203,4 +203,40 @@ class Purchase extends BaseModel
             [$firstDay, $lastDay]
         );
     }
+
+    /**
+     * Get monthly average purchases.
+     *
+     * @return array
+     */
+    public function getMonthlyAveragePurchases()
+    {
+        $firstDay = date('Y-m-01');
+        $lastDay = date('Y-m-t');
+        return $this->GenericFetchOne(
+            "SELECT AVG(gross_amount) as average_amount 
+             FROM $this->table 
+             WHERE purchaseDate BETWEEN ? AND ?",
+            [$firstDay, $lastDay]
+        );
+    }
+
+    /**
+     * Get last 7 days purchases.
+     *
+     * @return array
+     */
+    public function getLastSevenDaysPurchases()
+    {
+        $query = "SELECT 
+            DATE(purchaseDate) as date,
+            COUNT(*) as count,
+            SUM(gross_amount) as total_amount
+            FROM purchase 
+            WHERE purchaseDate >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+            GROUP BY DATE(purchaseDate)
+            ORDER BY date ASC";
+        
+        return $this->GenericFetchAll($query);
+    }
 }
