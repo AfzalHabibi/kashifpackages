@@ -498,10 +498,13 @@ class SaleController extends BaseController
             $challanId = $this->saleModel->createDeliveryChallan($data);
             foreach ($_POST['items'] as $order_item_id => $quantity) {
                 if ($quantity > 0) {
+                    //get order item and also save the product_id
+                    $orderItem = $this->saleModel->getOrderItemById($order_item_id);
                     $itemData = [
                         'challan_id' => $challanId,
                         'order_item_id' => $order_item_id,
                         'quantity_delivered' => $quantity,
+                        'product_id' => $orderItem['product_id'],
                         'created_by' => $_SESSION['user_id']
                     ];
                     $this->saleModel->createDeliveryChallanItem($itemData);
