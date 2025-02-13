@@ -316,8 +316,7 @@ $productModel = new Product;
                                                 <th class="text-center" scope="col" style="width: 10%;">Rate</th>
                                                 <th class="text-center" scope="col" style="width: 15%;">Amount</th>
                                                 <?php if ($type == "challan") { ?>
-                                                    <th class="text-center" scope="col" style="width: 15%;">Delivered Qty</th>
-                                                    <th class="text-center" scope="col" style="width: 15%;">Remaining Qty</th>
+                                                    <th class="text-center" scope="col" style="width: 15%;">Qty</th>
                                                 <?php }?>
                                             </tr>
                                         </thead>
@@ -346,7 +345,6 @@ $productModel = new Product;
                                                         <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["sub_total"] ?></b></td>
                                                         <?php if ($type == "challan") { ?>
                                                             <td class="text-center"><?= $deliveredQty ?></td>
-                                                            <td class="text-center"><?= $remainingQty ?></td>
                                                         <?php } ?>
                                                     </tr>
                                                 <?php }
