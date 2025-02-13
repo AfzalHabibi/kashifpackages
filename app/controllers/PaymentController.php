@@ -219,13 +219,13 @@ class PaymentController extends BaseController
                 $totalUsers = $this->ExtUserModel->getTotalCountByUsertype($usertype);
                 $totalPages = ceil($totalUsers / $limit);
 
+                $this->redirect('customers/ledger/' . $_POST["customer_id"]);
                 $this->view('ext_users/index', [
                     'ext_users' => $ext_users,
                     'usertype' => $usertype,
                     'totalPages' => $totalPages,
                     'currentPage' => $page
                 ]);
-                $this->redirect('/payments/view');
             });
         }
     }
