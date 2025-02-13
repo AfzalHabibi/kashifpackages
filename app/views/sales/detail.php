@@ -282,6 +282,14 @@ title("Sale detail");
                                                        class="btn btn-sm btn-primary" target="_blank">
                                                         <i class="ri-printer-line"></i>
                                                     </a>
+                                                    <button type="button" class="btn btn-sm btn-success edit-challan" 
+                                                            data-challan-id="<?= $challan['delivery_challan_id'] ?>"
+                                                            data-challan-date="<?= $challan['challan_date'] ?>"
+                                                            data-delivery-status="<?= $challan['delivery_status'] ?>"
+                                                            data-toggle="modal" 
+                                                            data-target="#editDeliveryChallanModal">
+                                                        <i class="ri-pencil-line"></i>
+                                                    </button>
                                                 </td>
                                             </tr>
                                         <?php }
@@ -497,6 +505,62 @@ title("Sale detail");
         });
 
         checkRequiredFields(); // Initial check
+
+        const editButtons = document.querySelectorAll('.edit-challan');
+        editButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const challanId = this.getAttribute('data-challan-id');
+                const challanDate = this.getAttribute('data-challan-date');
+                const deliveryStatus = this.getAttribute('data-delivery-status');
+                
+                document.getElementById('edit_challan_id').value = challanId;
+                document.getElementById('edit_challan_date').value = challanDate;
+                document.getElementById('edit_delivery_status').value = deliveryStatus;
+            });
+        });
     });
 </script>
+
+<!-- Edit Delivery Challan Modal -->
+<div class="modal fade" id="editDeliveryChallanModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Delivery Challan</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editDeliveryChallanForm" action="<?= BASE_URL ?>/sales/update_challan" method="post" data-toggle="validator">
+                    <input type="hidden" name="delivery_challan_id" id="edit_challan_id">
+                    <input type="hidden" name="order_id" value="<?= $sale['order_id'] ?>">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Challan Date</label>
+                                <input type="date" name="challan_date" id="edit_challan_date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Delivery Status</label>
+                                <select name="delivery_status" id="edit_delivery_status" class="form-control" required>
+                                    <option value="pending">Pending</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-sm btn-primary">Update Challan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

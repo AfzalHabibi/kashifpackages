@@ -453,6 +453,18 @@ class Sale extends BaseModel
     {
         return $this->GenericInsertMethod('delivery_challans', $data);
     }
+    public function updateDeliveryChallan($challan_id,$data)
+    {
+        $where = "delivery_challan_id = :delivery_challan_id";
+        $params = [
+            'delivery_status' => $data['challan_date'],
+            'delivery_status' =>  $data['delivery_status']
+        ];
+        
+        $this->GenericUpdateMthod("delivery_challans", $data, $where, $params);
+
+        return true;
+    }
 
     public function createDeliveryChallanItem($data)
     {

@@ -515,4 +515,36 @@ class SaleController extends BaseController
             $this->redirect('/sales/detail/' . $_POST['order_id']);
         });
     }
+
+    public function update_challan()
+    {
+        $this->tryCatch(function () {
+            $data = [
+                'challan_date' => $_POST['challan_date'],
+                'delivery_status' => $_POST['delivery_status'],
+                'updated_by' => $_SESSION['user_id']
+            ];
+
+            $challan_id = $_POST['delivery_challan_id'];
+            
+            // Get previous data for audit log
+            $previousData = $this->saleModel->getDeliveryChallanById($challan_id);
+            
+            // Update the challan
+            $this->saleModel->updateDeliveryChallan($challan_id, $data);
+            
+            // Log the action
+            $this->auditLogModel->log(
+                'delivery_challans',
+                $challan_id,
+                'update',
+                $_SESSION['user_id'],
+                $previousData,
+                array_merge(['delivery_challan_id' => $challan_id], $data)
+            );
+
+            $_SESSION['success_message'] = 'Delivery challan updated successfully!';
+            $this->redirect('/sales/detail/' . $_POST['order_id']);
+        });
+    }
 }
