@@ -122,13 +122,14 @@ class ExtUser extends BaseModel
     {
         $query = "
             SELECT 
-                'sale' as type,
+                'Sale Invoice' as type,
                 o.orderId as transaction_id,
                 o.order_date as transaction_date,
                 o.invoiceNumber as reference_no,
                 o.gross_amount as debit,
                 0 as credit,
                 o.orderStatus as status,
+                CONCAT('Order#', o.orderId,' ',o.description) as description,
                 o.order_date as created_at
             FROM orders o
             WHERE o.customer_id = :customer_id
@@ -136,13 +137,14 @@ class ExtUser extends BaseModel
             UNION ALL
 
             SELECT 
-                'purchase' as type,
+                'Purchase Invoice' as type,
                 p.purchase_id as transaction_id,
                 p.purchaseDate as transaction_date,
-                1 as reference_no,
+                p.purchase_id as reference_no,
                 0 as debit,
                 p.gross_amount as credit,
                 p.purchaseStatus as status,
+                p.description as description,
                 p.purchaseDate as created_at
             FROM purchase p
             WHERE p.customer_id = :customer_id
@@ -150,13 +152,14 @@ class ExtUser extends BaseModel
             UNION ALL
 
             SELECT 
-                'payment' as type,
+                CONCAT('Payment (', UPPER(pay.payment_method), ')') as type,
                 pay.payment_id as transaction_id,
                 pay.payment_date as transaction_date,
-                1 as reference_no,
+                pay.reference_number as reference_no,
                 0 as debit,
                 pay.amount as credit,
-                pay.payment_method as status,
+                pay.status as status,
+                pay.description as description,
                 pay.created_at as created_at
             FROM payments pay
             WHERE pay.customer_id = :customer_id

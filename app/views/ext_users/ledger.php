@@ -6,6 +6,17 @@ $userModel = new User();
 <!-- main -->
 <?php title("Ledger"); ?>
 
+<style>
+    .table tfoot tr {
+        border-top: 2px solid #dee2e6;
+        background-color: #f8f9fa !important;
+    }
+    .table tfoot td {
+        padding: 15px 8px;
+        color: #2c3e50;
+    }
+</style>
+
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
@@ -38,6 +49,7 @@ $userModel = new User();
                                     <th>Date</th>
                                     <th>Type</th>
                                     <th>Reference</th>
+                                    <th>Status</th>
                                     <th>Description</th>
                                     <th>Debit</th>
                                     <th>Credit</th>
@@ -49,22 +61,32 @@ $userModel = new User();
                                 <?php foreach ($ledgerEntries as $entry) { ?>
                                     <tr>
                                         <td><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
-                                        <td><?= ucfirst($entry["type"]) ?></td>
-                                        <td><?= $entry["reference_no"] ?></td>
-                                        <td><?= $entry["status"] ?></td>
+                                        <td><?= $entry["type"] ?: '-' ?></td>
+                                        <td><?= $entry["reference_no"] ?: '-' ?></td>
+                                        <td><?= ucfirst($entry["status"]) ?: '-' ?></td>
+                                        <td><?= $entry["description"] ?: '-' ?></td>
                                         <td><?= $entry["debit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["debit"], 2) : '-' ?></td>
                                         <td><?= $entry["credit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["credit"], 2) : '-' ?></td>
                                         <td><?= CURRENCY_SYMBOL1 . " " . number_format($entry["balance"], 2) ?></td>
                                         <td>
-                                            <?php if($entry["type"] == 'sale'): ?>
+                                            <?php if(strpos($entry["type"], 'Sale') !== false): ?>
                                                 <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/sales/detail/<?= $entry['transaction_id'] ?>">View</a>
-                                            <?php elseif($entry["type"] == 'purchase'): ?>
+                                            <?php elseif(strpos($entry["type"], 'Purchase') !== false): ?>
                                                 <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/purchases/detail/<?= $entry['transaction_id'] ?>">View</a>
                                             <?php endif; ?>
                                         </td>
                                     </tr>
                                 <?php } ?>
                             </tbody>
+                            <tfoot>
+                                <tr class="bg-light" style="font-size: 1.2em; font-weight: bold;">
+                                    <td colspan="5" class="text-right">Total:</td>
+                                    <td><?= CURRENCY_SYMBOL1 . " " . number_format(array_sum(array_column($ledgerEntries, 'debit')), 2) ?></td>
+                                    <td><?= CURRENCY_SYMBOL1 . " " . number_format(array_sum(array_column($ledgerEntries, 'credit')), 2) ?></td>
+                                    <td><?= CURRENCY_SYMBOL1 . " " . number_format(end($ledgerEntries)['balance'], 2) ?></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
                         </table>
                         <?php } else { ?>
                             <p class="text-center">No transactions found</p>
