@@ -111,4 +111,58 @@ class ExtUser extends BaseModel
         $this->executeQuery($query, [':ext_userId' => $id]);
         return true;
     }
+
+    /**
+     * Get customer ledger.
+     *
+     * @param int $customerId
+     * @return array
+     */
+    public function getCustomerLedger($customerId)
+    {
+        $query = "
+            SELECT 
+                'sale' as type,
+                o.orderId as transaction_id,
+                o.order_date as transaction_date,
+                o.invoiceNumber as reference_no,
+                o.gross_amount as debit,
+                0 as credit,
+                o.orderStatus as status,
+                o.order_date as created_at
+            FROM orders o
+            WHERE o.customer_id = :customer_id
+
+            UNION ALL
+
+            SELECT 
+                'purchase' as type,
+                p.purchase_id as transaction_id,
+                p.purchaseDate as transaction_date,
+                1 as reference_no,
+                0 as debit,
+                p.gross_amount as credit,
+                p.purchaseStatus as status,
+                p.purchaseDate as created_at
+            FROM purchase p
+            WHERE p.customer_id = :customer_id
+
+            UNION ALL
+
+            SELECT 
+                'payment' as type,
+                pay.payment_id as transaction_id,
+                pay.payment_date as transaction_date,
+                1 as reference_no,
+                0 as debit,
+                pay.amount as credit,
+                pay.payment_method as status,
+                pay.created_at as created_at
+            FROM payments pay
+            WHERE pay.customer_id = :customer_id
+
+            ORDER BY created_at DESC";
+
+        return $this->GenericFetchAll($query, [':customer_id' => $customerId]);
+    }
 }
