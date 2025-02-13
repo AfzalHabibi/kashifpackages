@@ -1,5 +1,3 @@
-
-
 <!-- header  -->
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
 <?php 
@@ -28,7 +26,7 @@
                 <div class="card-body">
                         <div class="table-responsive rounded mb-3">
                             <?php if (!empty($roles)): ?>
-                                <table class="data-tables table table-striped table-sm table-hover">
+                                <table class="data-ttables table table-striped table-sm table-hover">
                                     <thead class="bg-white text-uppercase">
                                         <tr class="ligth ligth-data">
                                             <th>
@@ -44,8 +42,7 @@
                                         </tr>
                                     </thead>
                                     <tbody class="ligth-body">
-                                        <?php   foreach($roles as $role):
-                                        ?>
+                                        <?php foreach ($roles as $role): ?>
                                         <tr>
 
                                             <td>
@@ -63,14 +60,16 @@
                                                     <a class="badge badge-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Change Permissions"
                                                         href="<?= BASE_URL ?>/roles/assignPermissions/<?= $role['id'] ?>"><i class="ri-eye-line mr-0"></i>
                                                     </a>
-                                                    <?php } if(allows("roles_edit")){?>
+                                                <?php } 
+                                                if(allows("roles_edit") && strtolower($role['name']) !== 'admin'){?>
                                                     <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                     href="<?= BASE_URL ?>/roles/edit/<?= $role['id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
-                                                    <?php } if(allows("roles_delete")){?>
+                                                <?php } 
+                                                if(allows("roles_delete") && strtolower($role['name']) !== 'admin'){?>
                                                     <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                     href="<?= BASE_URL ?>/roles/delete/<?= $role['id'] ?>" 
                                                     onclick="return confirm('Are you sure you want to delete this role?')"><i class="ri-delete-bin-line mr-0"></i></a>
-                                                    <?php }?>
+                                                <?php }?>
                                                 </div>
 
                                             </td>

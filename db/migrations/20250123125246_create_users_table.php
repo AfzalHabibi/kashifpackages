@@ -31,13 +31,17 @@ class CreateUsersTable extends AbstractMigration
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('active', 'boolean', [
-            'default' => 0, // DEFAULT 0
+            'default' => 1, // DEFAULT 0,
+            'null' => true, // DEFAULT NULL
         ])
         ->addColumn('reset_code', 'char', [
             'limit' => 255,
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('role_id', 'integer', [
+            'null' => true, // DEFAULT NULL
+        ])
+        ->addColumn('salary', 'integer', [
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('last_login_date', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])

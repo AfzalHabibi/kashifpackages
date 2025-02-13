@@ -90,6 +90,14 @@ class RoleController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $role = $this->roleModel->getById($id["id"]);
+            
+            // Prevent editing admin role
+            if (strtolower($role['name']) === 'admin') {
+                $_SESSION['error_message'] = 'Admin role cannot be modified!';
+                $this->redirect('/roles/view');
+                return;
+            }
+
             $this->view('roles/edit', ['role' => $role]);
         });
     }
@@ -97,6 +105,15 @@ class RoleController extends BaseController
     public function update($id)
     {
         $this->tryCatch(function () use ($id) {
+            $role = $this->roleModel->getById($id["id"]);
+            
+            // Prevent updating admin role
+            if (strtolower($role['name']) === 'admin') {
+                $_SESSION['error_message'] = 'Admin role cannot be modified!';
+                $this->redirect('/roles/view');
+                return;
+            }
+
             // Validate input data
             $rules = [
                 'name' => [
@@ -128,7 +145,8 @@ class RoleController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $this->roleModel->getById($id["id"]),
-                $newData);
+                $newData
+            );
 
             $_SESSION['success_message'] = 'Role updated successfully!';
             $this->redirect('/roles/view');
@@ -139,6 +157,21 @@ class RoleController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $role = $this->roleModel->getById($id["id"]);
+            
+            // Check if trying to delete admin role
+            if (strtolower($role['name']) === 'admin') {
+                $_SESSION['error_message'] = 'Admin role cannot be deleted!';
+                $this->redirect('/roles/view');
+                return;
+            }
+
+            // Check if role is assigned to any user
+            if ($this->roleModel->isRoleInUse($id["id"])) {
+                $_SESSION['error_message'] = 'Cannot delete role because it is assigned to one or more users!';
+                $this->redirect('/roles/view');
+                return;
+            }
+
             $this->roleModel->delete($id["id"]);
 
             // Log the action
@@ -148,101 +181,75 @@ class RoleController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $role,
-                null);
+                null
+            );
 
             $_SESSION['success_message'] = 'Role deleted successfully!';
             $this->redirect('/roles/view');
         });
     }
 
-    // public function assignPermissions($roleid)
-    // {
-    //     $this->tryCatch(function () use ($roleid) {
-    //         $roleId = $roleid["id"];
-
-    //         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    //             $permissions = $_POST['permissions'] ?? [];
-    //             $this->roleModel->assignPermissionsToRole($roleId, $permissions);
-
-    //             $_SESSION['success_message'] = 'Permissions assigned successfully!';
-    //             $this->redirect('/roles/view');
-    //             return;
-    //         }
-
-    //         $role = $this->roleModel->getById($roleId);
-    //         $allPermissions = $this->getGroupedPermissions($this->permissionModel->getAllPermissions());
-    //         $assignedPermissions = $this->roleModel->getPermissionsByRoleId($roleId);
-
-    //         $this->view('roles/assignPermissions', [
-    //             'role' => $role,
-    //             'allPermissions' => $allPermissions,
-    //             'assignedPermissions' => $assignedPermissions,
-    //         ]);
-    //     });
-    // }
     public function assignPermissions($roleid)
-{
-    $this->tryCatch(function () use ($roleid) {
-        $roleId = $roleid["id"];
+    {
+        $this->tryCatch(function () use ($roleid) {
+            $roleId = $roleid["id"];
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $permissions = $_POST['permissions'] ?? [];
-            $this->roleModel->assignPermissionsToRole($roleId, $permissions);
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $permissions = $_POST['permissions'] ?? [];
+                $this->roleModel->assignPermissionsToRole($roleId, $permissions);
 
-            $_SESSION['success_message'] = 'Permissions assigned successfully!';
-            $this->redirect('/roles/view');
-            return;
-        }
-
-        // Load the static permissions array
-        $staticPermissions = require_once __DIR__ . '/../../config/permissions.php';
-
-        $role = $this->roleModel->getById($roleId);
-        $allPermissions = $this->getGroupedPermissions($this->permissionModel->getAllPermissions());
-        $assignedPermissions = $this->roleModel->getPermissionsByRoleId($roleId);
-
-        $this->view('roles/assignPermissions', [
-            'role' => $role,
-            'allPermissions' => $allPermissions,
-            'assignedPermissions' => $assignedPermissions,
-            'staticPermissions' => $staticPermissions, // Pass static permissions to the view
-        ]);
-    });
-}
-
-public function getGroupedPermissions($permissions)
-{
-    $groupedPermissions = [
-        'crud' => [],
-        'nonCrud' => [],
-    ];
-
-    foreach ($permissions as $permission) {
-        if (!isset($permission['name']) || !is_string($permission['name'])) {
-            continue; // Skip invalid entries
-        }
-
-        // Check if permission follows the CRUD pattern (module_action)
-        if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print|inventoryLogs)$/', $permission['name'], $matches)) {
-            $module = $matches[1];
-            $action = $matches[2];
-
-            if (!isset($groupedPermissions['crud'][$module])) {
-                $groupedPermissions['crud'][$module] = [];
+                $_SESSION['success_message'] = 'Permissions assigned successfully!';
+                $this->redirect('/roles/view');
+                return;
             }
 
-            // Prevent duplicate actions
-            if (!in_array($action, $groupedPermissions['crud'][$module])) {
-                $groupedPermissions['crud'][$module][] = $action;
-            }
-        } else {
-            // If permission doesn't match CRUD pattern, add it to nonCrud
-            $groupedPermissions['nonCrud'][$permission['name']] = true;
-        }
+            // Load the static permissions array
+            $staticPermissions = require_once __DIR__ . '/../../config/permissions.php';
+
+            $role = $this->roleModel->getById($roleId);
+            $allPermissions = $this->getGroupedPermissions($this->permissionModel->getAllPermissions());
+            $assignedPermissions = $this->roleModel->getPermissionsByRoleId($roleId);
+
+            $this->view('roles/assignPermissions', [
+                'role' => $role,
+                'allPermissions' => $allPermissions,
+                'assignedPermissions' => $assignedPermissions,
+                'staticPermissions' => $staticPermissions, // Pass static permissions to the view
+            ]);
+        });
     }
 
-    return $groupedPermissions;
-}
+    public function getGroupedPermissions($permissions)
+    {
+        $groupedPermissions = [
+            'crud' => [],
+            'nonCrud' => [],
+        ];
 
+        foreach ($permissions as $permission) {
+            if (!isset($permission['name']) || !is_string($permission['name'])) {
+                continue; // Skip invalid entries
+            }
 
+            // Check if permission follows the CRUD pattern (module_action)
+            if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print|inventoryLogs)$/', $permission['name'], $matches)) {
+                $module = $matches[1];
+                $action = $matches[2];
+
+                if (!isset($groupedPermissions['crud'][$module])) {
+                    $groupedPermissions['crud'][$module] = [];
+                }
+
+                // Prevent duplicate actions
+                if (!in_array($action, $groupedPermissions['crud'][$module])) {
+                    $groupedPermissions['crud'][$module][] = $action;
+                }
+            } else {
+                // If permission doesn't match CRUD pattern, add it to nonCrud
+                $groupedPermissions['nonCrud'][$permission['name']] = true;
+            }
+        }
+
+        return $groupedPermissions;
+    }
 }

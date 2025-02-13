@@ -137,4 +137,19 @@ class Role extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM permissions WHERE name = ?", [$name]);
     }
+
+    /**
+     * Check if role is in use by any users
+     *
+     * @param int $roleId
+     * @return bool
+     */
+    public function isRoleInUse($roleId)
+    {
+        $result = $this->GenericFetchOne(
+            "SELECT COUNT(*) as count FROM users WHERE role_id = :role_id",
+            [':role_id' => $roleId]
+        );
+        return $result['count'] > 0;
+    }
 }
