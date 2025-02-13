@@ -3,7 +3,7 @@ require_once __DIR__ . '/../layouts/header.php';
 $BaseModel = new BaseModel();
 // Define excluded fields
 title("All logs");
-$excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated_by', 'password'];
+$excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'updated_by', 'password'];
 ?>
 <style>
     .json-data {

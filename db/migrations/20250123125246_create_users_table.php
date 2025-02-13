@@ -10,21 +10,19 @@ class CreateUsersTable extends AbstractMigration
         $table = $this->table('users', [
             'id' => false, // Disable auto-incrementing primary key
             'primary_key' => ['user_id'], // Define 'user_id' as the primary key
-            'engine' => 'InnoDB',
-            'collation' => 'utf8mb4_unicode_ci',
         ]);
 
         // Add columns to the table
         $table->addColumn('user_id', 'integer', [
             'identity' => true, // Auto-incrementing
             'signed' => false, // UNSIGNED
-            'null' => false,
+            'null' => true,
         ])
         ->addColumn('email', 'string', [
             'limit' => 100,
             'null' => true, // DEFAULT NULL
         ])
-        ->addColumn('userName', 'string', [
+        ->addColumn('user_name', 'string', [
             'limit' => 30,
             'null' => true, // DEFAULT NULL
         ])
@@ -35,28 +33,17 @@ class CreateUsersTable extends AbstractMigration
         ->addColumn('active', 'boolean', [
             'default' => 0, // DEFAULT 0
         ])
-        ->addColumn('resetCode', 'char', [
+        ->addColumn('reset_code', 'char', [
             'limit' => 255,
             'null' => true, // DEFAULT NULL
         ])
         ->addColumn('role_id', 'integer', [
             'null' => true, // DEFAULT NULL
         ])
-        ->addColumn('created_at', 'timestamp', [
-            'default' => 'CURRENT_TIMESTAMP', // DEFAULT current_timestamp()
-        ])
-        ->addColumn('updated_at', 'timestamp', [
-            'default' => 'CURRENT_TIMESTAMP', // DEFAULT current_timestamp()
-            'update' => 'CURRENT_TIMESTAMP', // ON UPDATE current_timestamp()
-        ])
-        ->addColumn('created_by', 'integer', [
-            'signed' => false, // UNSIGNED
-            'null' => true, // DEFAULT NULL
-        ])
-        ->addColumn('updated_by', 'integer', [
-            'signed' => false, // UNSIGNED
-            'null' => true, // DEFAULT NULL
-        ])
+        ->addColumn('created_by', 'integer', ['signed' => false, 'null' => true])
+        ->addColumn('updated_by', 'integer', ['signed' => false, 'null' => true])
+        ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
+        ->addColumn('updated_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'update' => 'CURRENT_TIMESTAMP', 'null' => true])
         ->create();
     }
 

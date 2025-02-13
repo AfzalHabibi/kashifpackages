@@ -29,7 +29,7 @@
                                     <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
-                                            <option value="<?= $customer['ext_userId'] ?>"><?= $customer['fullName'] ?></option>
+                                            <option value="<?= $customer['external_user_id'] ?>"><?= $customer['fullName'] ?></option>
                                         <?php } ?>
                                     </select>
                                 </div>
@@ -71,9 +71,9 @@
                                 <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
-                                        <option value="<?= $product['productId'] ?>" data-name="<?= $product['productName'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
+                                        <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
                                             data-size="<?= $product['size'] ?>" data-ply="<?= $product['ply'] ?>">
-                                            <?= $product['productName'] ?>
+                                            <?= $product['product_name'] ?>
                                         </option>
                                     <?php } ?>
                                 </select>
@@ -168,8 +168,8 @@
         productSelect.addEventListener('change', function() {
             if (this.value) {
                 // Get selected product details
-                const productId = this.value;
-                const productName = this.options[this.selectedIndex].getAttribute('data-name');
+                const product_id = this.value;
+                const product_name = this.options[this.selectedIndex].getAttribute('data-name');
                 const sale_price = this.options[this.selectedIndex].getAttribute('data-price');
                 const initialsize = this.options[this.selectedIndex].getAttribute('data-size');
                 const size = (initialsize == 0 || initialsize == "") ? 1 : initialsize;
@@ -177,7 +177,7 @@
                 let totalQuantity = parseInt(this.options[this.selectedIndex].getAttribute('data-quantity'));
 
                 // Check if the product is already in the table
-                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.querySelector('td:nth-child(1)').textContent === productId);
+                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.querySelector('td:nth-child(1)').textContent === product_id);
                 if (existingRow) {
                     alert('This product is already added.');
                     return;
@@ -186,7 +186,7 @@
                 const newRow = document.createElement('tr');
                 newRow.innerHTML = `
                     <td></td>
-                    <td>${productName}</td>
+                    <td>${product_name}</td>
                     <td>${totalQuantity}</td>
                     <td>
                         <input maxlength="50" type="number" step="any" class="form-control-sm form-control quantity entrquantity"  required  min="1" max="${totalQuantity}">
@@ -283,20 +283,20 @@
             // Collect data from the table
             const products = [];
             document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
-                const productId = row.querySelector('td:nth-child(1)').textContent;
+                const product_id = row.querySelector('td:nth-child(1)').textContent;
                 const quantity = row.querySelector('.quantity').value;
                 const sale_price = row.querySelector('.entrsale_price').value;
                 const total_price = document.getElementById("totalPrice").innerText;
 
                 const size = row.querySelector('td:nth-child(5)').textContent || 1;
-                const subTotal = row.querySelector('.sub-total').textContent;
+                const sub_total = row.querySelector('.sub-total').textContent;
 
                 products.push({
-                    productId: productId,
+                    product_id: product_id,
                     quantity: quantity,
                     sale_price: sale_price,
                     size: size,
-                    subTotal: subTotal,
+                    sub_total: sub_total,
                     total_price: total_price
                 });
             });

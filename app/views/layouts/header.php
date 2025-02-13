@@ -492,7 +492,7 @@ function allowAny(array $permissions)
                         </button>
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav ml-auto navbar-list align-items-center">
-                                <li><?= $user["userName"] ?></li>
+                                <li><?= $user["user_name"] ?></li>
                                 <li class="nav-item nav-icon dropdown caption-content">
 
                                     <a href="#" class="search-toggle dropdown-toggle" id="dropdownMenuButton4"
@@ -507,7 +507,7 @@ function allowAny(array $permissions)
                                                         class="rounded-top img-fluid mb-4">
                                                 </div>
                                                 <div class="p-3">
-                                                    <h5 class="mb-1"><?= $user["userName"] ?></h5>
+                                                    <h5 class="mb-1"><?= $user["user_name"] ?></h5>
                                                     <p class="mb-0">Since <?= $formattedDate ?></p>
                                                     <div class="d-flex align-items-center justify-content-center mt-3">
                                                         <a href="<?= BASE_URL ?>/logout" class="btn border">Sign Out</a>

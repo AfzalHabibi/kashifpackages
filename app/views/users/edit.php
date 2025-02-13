@@ -29,7 +29,7 @@
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Name *</label>
-                                    <input  type="text" name="userName" class="form-control-sm form-control" value="<?= $currentuser["userName"] ?>" placeholder="Enter User Name" required maxlength="50">
+                                    <input  type="text" name="user_name" class="form-control-sm form-control" value="<?= $currentuser["user_name"] ?>" placeholder="Enter User Name" required maxlength="50">
                                     
                                 </div>
                             </div>    

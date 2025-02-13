@@ -50,7 +50,7 @@ $Role = new Role();
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
-                                            <td><?= $user["userName"] ?></td>
+                                            <td><?= $user["user_name"] ?></td>
                                             <td><?= $user["email"] ?></td>
                                             <td><?= $role["name"] ?></td>
                                             <td><?= $user["created_by"] ? $user["created_by"] : "-" ?></td>

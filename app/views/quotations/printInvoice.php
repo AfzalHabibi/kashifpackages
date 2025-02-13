@@ -221,17 +221,17 @@ $productModel = new Product;
                                                             ?>
                                                             <?php foreach ($quotaionItems as $quotaionItem) { 
                                                                 $sr+=1;
-                                                                $total+=$quotaionItem["subTotal"];
-                                                                $product=$productModel->getById($quotaionItem["productId"]);
+                                                                $total+=$quotaionItem["sub_total"];
+                                                                $product=$productModel->getById($quotaionItem["product_id"]);
                                                                 ?>
                                                                 <tr>
                                                                     <th class="text-center" scope="row"><?= $sr ?></th>
-                                                                    <th class="text-center" scope="row"><?= $product["productName"] ?></th>
-                                                                    <td class="text-center"><?= $quotaionItem["quantity"]." ".$product["qtyUnit"] ?></td>
+                                                                    <th class="text-center" scope="row"><?= $product["product_name"] ?></th>
+                                                                    <td class="text-center"><?= $quotaionItem["quantity"]." ".$product["qty_unit"] ?></td>
                                                                     <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sale_price"] ?></td>
-                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"] ?></b></td>
-                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"]*0.18 ?></b></td>
-                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"]*0.18+$quotaionItem["subTotal"] ?></b></td>
+                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sub_total"] ?></b></td>
+                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sub_total"]*0.18 ?></b></td>
+                                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sub_total"]*0.18+$quotaionItem["sub_total"] ?></b></td>
                                                                 </tr>
                                                             <?php }
                                                         } else { ?>
@@ -286,21 +286,21 @@ $productModel = new Product;
                                                         $sr=0;
                                                         ?>
                                                         <?php foreach ($quotaionItems as $quotaionItem) { 
-                                                            $total+=$quotaionItem["subTotal"];
+                                                            $total+=$quotaionItem["sub_total"];
                                                             $sr+=1;
-                                                            $product=$productModel->getById($quotaionItem["productId"]);
+                                                            $product=$productModel->getById($quotaionItem["product_id"]);
                                                             ?>
                                                             <tr class="orders-tr">
                                                                 <th class="text-center" scope="row"><?= $sr ?></th>
-                                                                <td class="text-center"> <?= $quotaionItem["p_desc"]?$quotaionItem["p_desc"]:"-" ?></td>
+                                                                <td class="text-center"> <?= $quotaionItem["description"]?$quotaionItem["description"]:"-" ?></td>
                                                                 <td class="text-center"> <?= $product["ply"]?$product["ply"]:"-" ?></td>
 
                                                                 <td class="text-center delQty">
                                                                 <input maxlength="50" type="number" step="any" name="QtyInput" class="QtyInput form-control-sm form-control" data-total-qty="<?= $quotaionItem['quantity'] ?>" value="<?= $quotaionItem['quantity'] ?>"></td>
                                                                 <td class="text-center"> <?= $product["size"]?$product["size"]:"-" ?></td>
-                                                                <td class="text-center" class="total-quantity"><?= $quotaionItem["quantity"]." ".$product["qtyUnit"] ?></td>
+                                                                <td class="text-center" class="total-quantity"><?= $quotaionItem["quantity"]." ".$product["qty_unit"] ?></td>
                                                                 <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sale_price"] ?></td>
-                                                                <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["subTotal"] ?></b></td>
+                                                                <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sub_total"] ?></b></td>
                                                             </tr>
                                                         <?php }
                                                     } else { ?>

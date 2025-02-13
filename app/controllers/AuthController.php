@@ -21,7 +21,7 @@ class AuthController extends Controller
         
        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $username = trim($_POST['userName']);
+            $username = trim($_POST['user_name']);
             $password = trim($_POST['password']);
             // Validate input
             
@@ -38,7 +38,7 @@ class AuthController extends Controller
                 
                 // Set session variables
                 $_SESSION['user_id'] = $user['user_id'];
-                $_SESSION['userName'] = $user['userName'];
+                $_SESSION['user_name'] = $user['user_name'];
                 $_SESSION['role_id'] = $user['role_id']; // Store user role in session
                 // Redirect to dashboard based on role
                     header("Location: $this->base_url/dashboard");

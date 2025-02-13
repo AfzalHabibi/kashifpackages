@@ -11,13 +11,13 @@ $productModel = new Product;
                         <h4 class="card-title mb-0">Quotation Number: <?= $quotation["quotation_number"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
+                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotation_id']?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Bill
                         </a>
-                        <a type="button" href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
+                        <a type="button" href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotation_id']?>?type=tax" target="_blank" class="btn btn-primary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Tex Bill
                         </a>
-                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotationId']?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
+                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotation_id']?>?type=challan" target="_blank" type="button" class="btn btn-primary btn-sm-dark">
                             <i class="ri-file-download-line"></i> Print Challan
                         </a>
                     </div>
@@ -67,14 +67,14 @@ $productModel = new Product;
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td><?= $quotation['quotationId'] ?></td>
+                                            <td><?= $quotation['quotation_id'] ?></td>
                                             <td><?=date('d-m-Y', strtotime($quotation['quotation_date'])) ?></td>
                                             <td><?=date('d-m-Y', strtotime($quotation['valid_until'])) ?></td>
                                             <td>
                                                 <span class="badge <?=
-                                                        ($quotation['quotationStatus'] == 'pending') ? 'badge-danger' : (($quotation['quotationStatus'] == 'aproved') ? 'badge-success' : (($quotation['quotationStatus'] == 'cancel') ? 'badge-danger' : 'badge-secondary'))
+                                                        ($quotation['quotation_status'] == 'pending') ? 'badge-danger' : (($quotation['quotation_status'] == 'aproved') ? 'badge-success' : (($quotation['quotation_status'] == 'cancel') ? 'badge-danger' : 'badge-secondary'))
                                                                     ?>">
-                                                    <?= htmlspecialchars($quotation["quotationStatus"]) ?>
+                                                    <?= htmlspecialchars($quotation["quotation_status"]) ?>
                                                 </span>
                                             </td>
                                         </tr>
@@ -103,19 +103,19 @@ $productModel = new Product;
                                     <tbody>
                                         <?php if (!empty($quotationItems)) { ?>
                                             <?php foreach ($quotationItems as $quotationitem) { 
-                                                $product=$productModel->getById($quotationitem["productId"])
+                                                $product=$productModel->getById($quotationitem["product_id"])
                                                 ?>
                                                 <tr>
-                                                    <th class="text-center" scope="row"><?= $quotationitem["quotationItemId"] ?></th>
+                                                    <th class="text-center" scope="row"><?= $quotationitem["quotation_item_id"] ?></th>
                                                     <td>
-                                                        <h6 class="mb-0"><?= $product["productName"] ?></h6>
+                                                        <h6 class="mb-0"><?= $product["product_name"] ?></h6>
                                                         <p class="mb-0"><?= $product["description"] ?></p>
                                                     </td>
                                                     <td class="text-center"><?= $product["ply"]?$product["ply"]:"-" ?></td>
                                                     <td class="text-center"><?= $product["size"]?$product["size"]:"-" ?></td>
-                                                    <td class="text-center"><?= $quotationitem["quantity"]." ".$product["qtyUnit"] ?></td>
+                                                    <td class="text-center"><?= $quotationitem["quantity"]." ".$product["qty_unit"] ?></td>
                                                     <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $quotationitem["sale_price"] ?></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotationitem["subTotal"] ?></b></td>
+                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotationitem["sub_total"] ?></b></td>
                                                 </tr>
                                             <?php }
                                         } else { ?>
@@ -165,7 +165,7 @@ $productModel = new Product;
                     </div>
                 </div>
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/quotations/update/<?= $quotation['quotationId'] ?>" method="POST" data-toggle="validator">
+                    <form action="<?= BASE_URL ?>/quotations/update/<?= $quotation['quotation_id'] ?>" method="POST" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
@@ -199,10 +199,10 @@ $productModel = new Product;
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Quotation Status </label>
-                                    <select name="quotationStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
-                                        <option value="aproved" <?= $quotation['quotationStatus'] == 'aproved' ? 'selected' : '' ?>>Aproved</option>
-                                        <option value="pending" <?= $quotation['quotationStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
-                                        <option value="cancel" <?= $quotation['quotationStatus'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
+                                    <select name="quotation_status" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                        <option value="aproved" <?= $quotation['quotation_status'] == 'aproved' ? 'selected' : '' ?>>Aproved</option>
+                                        <option value="pending" <?= $quotation['quotation_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                                        <option value="cancel" <?= $quotation['quotation_status'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
                                     </select>
                                 </div>
                             </div>

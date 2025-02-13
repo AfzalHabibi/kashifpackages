@@ -12,7 +12,7 @@ class User extends BaseModel
      */
     public function findByUsername($username)
     {
-        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE userName = ?", [$username]);
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE user_name = ?", [$username]);
     }
 
     /**
@@ -59,7 +59,7 @@ class User extends BaseModel
             UPDATE $this->table SET 
                 email = ?, 
                 password = ?, 
-                userName = ?, 
+                user_name = ?, 
                 role_id = ?, 
                 active = ?, 
                 updated_by = ? 
@@ -68,7 +68,7 @@ class User extends BaseModel
         $params = [
             $data['email'],
             $data['password'],
-            $data['userName'],
+            $data['user_name'],
             $data['role_id'],
             $data['active'],
             $data['updated_by'],

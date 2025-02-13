@@ -39,10 +39,10 @@ title("Inventory Logs");
                             foreach ($allInventoryLogs as $log):
                                 $sr += 1;
                                 $created_by = $BaseModel->getUserNameById($log["created_by"]);
-                                $productName=$product->getById($log["row_id"])["productName"];
+                                $product_name=$product->getById($log["row_id"])["product_name"];
                             ?>
                                 <tr>
-                                    <td><?= $productName?></td>
+                                    <td><?= $product_name?></td>
                                     <td><?= $log['message'] ?></td>
                                     <td><?= $log['description'] ?></td>
                                     <td><?= $log['qty'] ?></td>

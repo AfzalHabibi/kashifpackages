@@ -13,7 +13,7 @@ class ExtUser extends BaseModel
      */
     public function getById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE ext_userId = :id", [':id' => $id]);
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE external_user_id = :id", [':id' => $id]);
     }
 
     /**
@@ -23,7 +23,7 @@ class ExtUser extends BaseModel
      */
     public function getAll()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY ext_userId  DESC");
+        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY external_user_id  DESC");
     }
 
     /**
@@ -34,7 +34,7 @@ class ExtUser extends BaseModel
      */
     public function getByUsertype($usertype)
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE usertype = :usertype ORDER BY ext_userId  DESC" , [':usertype' => $usertype]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE usertype = :usertype ORDER BY external_user_id  DESC" , [':usertype' => $usertype]);
     }
 
     /**
@@ -53,7 +53,7 @@ class ExtUser extends BaseModel
 
         // Concatenate directly into the query
         return $this->GenericFetchAll(
-            "SELECT * FROM $this->table WHERE usertype = :usertype ORDER BY ext_userId DESC LIMIT $limit OFFSET $offset",
+            "SELECT * FROM $this->table WHERE usertype = :usertype ORDER BY external_user_id DESC LIMIT $limit OFFSET $offset",
             [':usertype' => $usertype]
         );
     }
@@ -93,8 +93,8 @@ class ExtUser extends BaseModel
      */
     public function update($id, $data)
     {
-        $query = "UPDATE $this->table SET email = :email, fullName = :fullName, gst = :gst, ntn = :ntn, usertype = :usertype, phone = :phone, address = :address, updated_by = :updated_by WHERE ext_userId = :ext_userId";
-        $data[':ext_userId'] = $id;
+        $query = "UPDATE $this->table SET email = :email, fullName = :fullName, gst = :gst, ntn = :ntn, usertype = :usertype, phone = :phone, address = :address, updated_by = :updated_by WHERE external_user_id = :external_user_id";
+        $data[':external_user_id'] = $id;
         $this->executeQuery($query, $data);
         return true;
     }
@@ -107,8 +107,8 @@ class ExtUser extends BaseModel
      */
     public function delete($id)
     {
-        $query = "DELETE FROM $this->table WHERE ext_userId = :ext_userId";
-        $this->executeQuery($query, [':ext_userId' => $id]);
+        $query = "DELETE FROM $this->table WHERE external_user_id = :external_user_id";
+        $this->executeQuery($query, [':external_user_id' => $id]);
         return true;
     }
 
@@ -123,13 +123,13 @@ class ExtUser extends BaseModel
         $query = "
             SELECT 
                 'Sale Invoice' as type,
-                o.orderId as transaction_id,
+                o.order_id as transaction_id,
                 o.order_date as transaction_date,
-                o.invoiceNumber as reference_no,
+                o.invoice_number as reference_no,
                 o.gross_amount as debit,
                 0 as credit,
-                o.orderStatus as status,
-                CONCAT('Order#', o.orderId,' ',o.description) as description,
+                o.order_status as status,
+                CONCAT('Order#', o.order_id,' ',o.description) as description,
                 o.order_date as created_at
             FROM orders o
             WHERE o.customer_id = :customer_id
@@ -139,13 +139,13 @@ class ExtUser extends BaseModel
             SELECT 
                 'Purchase Invoice' as type,
                 p.purchase_id as transaction_id,
-                p.purchaseDate as transaction_date,
+                p.purchase_date as transaction_date,
                 p.purchase_id as reference_no,
                 0 as debit,
                 p.gross_amount as credit,
-                p.purchaseStatus as status,
+                p.purchase_status as status,
                 p.description as description,
-                p.purchaseDate as created_at
+                p.purchase_date as created_at
             FROM purchase p
             WHERE p.customer_id = :customer_id
 

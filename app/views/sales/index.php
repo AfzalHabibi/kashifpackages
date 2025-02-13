@@ -111,7 +111,7 @@ $extUser = new ExtUser();
                             <select name="customer_id" id="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0">
                                 <option value="" selected disabled>Select Customer</option>
                                 <?php foreach ($customers as $customer) { ?>
-                                    <option value="<?= $customer['ext_userId'] ?>"><?= $customer['fullName'] ?></option>
+                                    <option value="<?= $customer['external_user_id'] ?>"><?= $customer['fullName'] ?></option>
                                 <?php } ?>
                             </select>
                         </div>
@@ -119,7 +119,7 @@ $extUser = new ExtUser();
                     <div class="col-md-3">
                         <div class="form-group d-flex align-items-center mb-0">
                             <label class="mr-2 mb-0">Status:</label>
-                            <select name="orderStatus" id="orderStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
+                            <select name="order_status" id="order_status" class="selectpicker form-control-sm form-control" data-style="py-0">
                                 <option value="">Select</option>
                                 <option value="delivered">Delivered</option>
                                 <option value="completed">Completed</option>
@@ -164,26 +164,26 @@ $extUser = new ExtUser();
                                         $customer = $extUser->getById($sale["customer_id"]);
                                     ?>
                                         <tr>
-                                            <td><?= $sale["orderId"] ?></td>
-                                            <td><?= $sale["invoiceNumber"] ?></td>
+                                            <td><?= $sale["order_id"] ?></td>
+                                            <td><?= $sale["invoice_number"] ?></td>
                                             <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
                                             <td><?= $sale["gross_amount"] ? $sale["gross_amount"] : "-" ?></td>
                                             <td><?= $sale["credit"] ? $sale["credit"] : "-" ?></td>
                                             <td><?= $sale["balance"] ? $sale["balance"] : "-" ?></td>
-                                            <td><?= $sale["orderStatus"] ? $sale["orderStatus"] : "-" ?></td>
+                                            <td><?= $sale["order_status"] ? $sale["order_status"] : "-" ?></td>
                                             <td><?= date('d-m-Y', strtotime($sale["order_date"])) ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
                                                     <?php if (allows("sales_detail")) { ?>
                                                         <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
-                                                            href="<?= BASE_URL ?>/sales/detail/<?= $sale['orderId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/sales/detail/<?= $sale['order_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("sales_edit")) { ?>
 
                                                     <?php }
                                                     if (allows("sales_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/sales/delete/<?= $sale['orderId'] ?>"
+                                                            href="<?= BASE_URL ?>/sales/delete/<?= $sale['order_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this sale?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
                                                 </div>
@@ -258,14 +258,14 @@ $extUser = new ExtUser();
 
 
         // Search button functionality start
-        var orderStatus = document.getElementById("orderStatus");
+        var order_status = document.getElementById("order_status");
         var customer_id = document.getElementById("customer_id");
         var order_date = document.getElementById("order_date");
         var searchBtn = document.getElementById("searchBtn");
 
         // Function to enable/disable search button
         function toggleSearchButton() {
-            if (orderStatus.value.trim() !== "" || customer_id.value.trim() !== "" || order_date.value.trim() !== "") {
+            if (order_status.value.trim() !== "" || customer_id.value.trim() !== "" || order_date.value.trim() !== "") {
                 searchBtn.disabled = false;
             } else {
                 searchBtn.disabled = true;
@@ -273,7 +273,7 @@ $extUser = new ExtUser();
         }
 
         // Add event listeners to check input changes
-        orderStatus.addEventListener("change", toggleSearchButton);
+        order_status.addEventListener("change", toggleSearchButton);
         customer_id.addEventListener("change", toggleSearchButton);
         order_date.addEventListener("input", toggleSearchButton);
 

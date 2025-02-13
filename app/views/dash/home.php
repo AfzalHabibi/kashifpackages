@@ -69,7 +69,7 @@ const currentMonth = currentDate.getMonth() + 1;
             <div class="col-lg-12">
                 <div class="card card-transparent card-block card-stretch card-height border-none">
                     <div class="card-body p-0 mt-lg-2 mt-0">
-                        <h3 class="mb-3 text-center">Well come <?= $_SESSION["userName"]?> to the Kashifpackages</h3>
+                        <h3 class="mb-3 text-center">Well come <?= $_SESSION["user_name"]?> to the Kashifpackages</h3>
                         <p class="mb-0 mr-4 text-center">Lets Overview of your responsibilies in this Company.</p>
                     </div>
                 </div>

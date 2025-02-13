@@ -27,10 +27,10 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>User Name *</label>
-                                    <input maxlength="50" type="text" name="userName" value="<?= isset($_SESSION["oldData"]["userName"]) ? $_SESSION["oldData"]["userName"] : "" ?>" class="form-control-sm form-control" placeholder="Enter Name" required>
-                                    <!-- Display error message for userName if it exists -->
-                                    <?php if (isset($errors['userName'])): ?>
-                                        <div class="help-block with-errors text-danger"><?= $errors['userName'] ?></div>
+                                    <input maxlength="50" type="text" name="user_name" value="<?= isset($_SESSION["oldData"]["user_name"]) ? $_SESSION["oldData"]["user_name"] : "" ?>" class="form-control-sm form-control" placeholder="Enter Name" required>
+                                    <!-- Display error message for user_name if it exists -->
+                                    <?php if (isset($errors['user_name'])): ?>
+                                        <div class="help-block with-errors text-danger"><?= $errors['user_name'] ?></div>
                                     <?php endif; ?>
                                 </div>
                             </div>

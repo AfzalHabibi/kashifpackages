@@ -8,7 +8,7 @@
             <div class="card p-3">
                 <div class="row">
                     <div class="col-4">
-                        <h5 class="text-left">Create <?= $newProduct["productName"] ?> Quantity</h5>
+                        <h5 class="text-left">Create <?= $newProduct["product_name"] ?> Quantity</h5>
                     </div>
                     <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
@@ -26,15 +26,15 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Product Name</label>
-                                    <input maxlength="50" readonly value="<?= $newProduct["productName"] ?>" class="form-control-sm form-control">
-                                    <input maxlength="50" type="hidden" name="id" value="<?= $newProduct["productId"] ?>" class="form-control-sm form-control">
+                                    <input maxlength="50" readonly value="<?= $newProduct["product_name"] ?>" class="form-control-sm form-control">
+                                    <input maxlength="50" type="hidden" name="id" value="<?= $newProduct["product_id"] ?>" class="form-control-sm form-control">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Quantity Unit</label>
-                                    <input maxlength="50" readonly value="<?= $newProduct["qtyUnit"] ?>" class="form-control-sm form-control">
+                                    <input maxlength="50" readonly value="<?= $newProduct["qty_unit"] ?>" class="form-control-sm form-control">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>

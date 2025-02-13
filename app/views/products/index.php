@@ -97,12 +97,12 @@ $Brand = new Brand();
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($products as $product):
                                         $sr += 1;
-                                        $created_by = $user->getById($product["created_by"])["userName"];
-                                        $brand = $Brand->getById($product["brandId"]);
+                                        $created_by = $user->getById($product["created_by"])["user_name"];
+                                        $brand = $Brand->getById($product["brand_id"]);
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
-                                            <td><?= $product["productName"] ?></td>
+                                            <td><?= $product["product_name"] ?></td>
                                             <td><?= $product["purchase_price"] ?></td>
                                             <td><?= $product["sale_price"] ?></td>
                                             <td class="showOnPrint"> <span style="font-size: 14px;" class="showOnPrint <?= $product["quantity"] <= 0 ? 'badge badge-danger' : '' ?>"><?= $product["quantity"] ?></span></td>
@@ -121,11 +121,11 @@ $Brand = new Brand();
 
                                                     <?php if (allows("products_edit")) { ?>
                                                         <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
-                                                            href="<?= BASE_URL ?>/products/edit/<?= $product['productId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/products/edit/<?= $product['product_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("products_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/products/delete/<?= $product['productId'] ?>"
+                                                            href="<?= BASE_URL ?>/products/delete/<?= $product['product_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this product?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
                                                 </div>

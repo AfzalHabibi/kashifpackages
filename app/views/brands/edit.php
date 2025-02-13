@@ -24,15 +24,15 @@
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/brands/update/<?= $brand["brandId"] ?>" method="post" data-toggle="validator">
+                    <form action="<?= BASE_URL ?>/brands/update/<?= $brand["brand_id"] ?>" method="post" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Brand Name *</label>
-                                    <input type="text" name="brandName" value="<?= $brand["brandName"] ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                    <input type="text" name="brand_name" value="<?= $brand["brand_name"] ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
                                     <div class="help-block with-errors"></div>
-                                    <?php if (isset($errors['brandName'])) { ?>
-                                        <div class="text-danger"><?= $errors['brandName'] ?></div>
+                                    <?php if (isset($errors['brand_name'])) { ?>
+                                        <div class="text-danger"><?= $errors['brand_name'] ?></div>
                                     <?php } ?>
                                 </div>
                             </div>

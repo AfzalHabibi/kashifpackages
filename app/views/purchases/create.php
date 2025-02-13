@@ -29,7 +29,7 @@
                                     <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Vendor</option>
                                         <?php foreach ($customers as $customer) { ?>
-                                            <option value="<?= $customer['ext_userId'] ?>"><?= $customer['fullName'] ?></option>
+                                            <option value="<?= $customer['external_user_id'] ?>"><?= $customer['fullName'] ?></option>
                                         <?php } ?>
                                     </select>
                                 </div>
@@ -37,7 +37,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Date</label>
-                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control-sm form-control currentDate" placeholder="Purchase Date">
+                                    <input maxlength="50" type="date" name="purchase_date" class="form-control-sm form-control currentDate" placeholder="Purchase Date">
                                     <input maxlength="50" type="hidden" name="purchase_id" value="<?= $nextPurchaseId ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -71,8 +71,8 @@
                                 <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
-                                        <option value="<?= $product['productId'] ?>" data-name="<?= $product['productName'] ?>" data-price="<?= $product['sale_price'] ?>" data-purchase_price="<?= $product['purchase_price'] ?>" data-quantity="<?= $product['quantity'] ?>" data-productType="<?= $product['productType'] ?>" data-size="<?= $product['size'] ?>">
-                                            <?= $product['productName'] ?>
+                                        <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-purchase_price="<?= $product['purchase_price'] ?>" data-quantity="<?= $product['quantity'] ?>" data-product_type="<?= $product['product_type'] ?>" data-size="<?= $product['size'] ?>">
+                                            <?= $product['product_name'] ?>
                                         </option>
                                     <?php } ?>
                                 </select>
@@ -140,9 +140,9 @@
                 const initialSize = row.querySelector('.size').innerText;
                 const size = (isNaN(initialSize) || initialSize == 0) ? 1 : parseFloat(initialSize);
 
-                const subTotal = quantity * purchase_price * size;
-                row.querySelector('.subTotal').textContent = subTotal.toFixed(2);
-                total += subTotal;
+                const sub_total = quantity * purchase_price * size;
+                row.querySelector('.sub_total').textContent = sub_total.toFixed(2);
+                total += sub_total;
             });
             totalPriceSpan.textContent = total.toFixed(2);
         }
@@ -151,17 +151,17 @@
         productSelect.addEventListener('change', function () {
             if (this.value) {
                 // Get selected product details
-                const productId = this.value;
-                const productName = this.options[this.selectedIndex].getAttribute('data-name');
+                const product_id = this.value;
+                const product_name = this.options[this.selectedIndex].getAttribute('data-name');
                 const quantity = this.options[this.selectedIndex].getAttribute('data-quantity');
-                const productType = this.options[this.selectedIndex].getAttribute('data-productType');
+                const product_type = this.options[this.selectedIndex].getAttribute('data-product_type');
                 const sale_price = parseFloat(this.options[this.selectedIndex].getAttribute('data-price')) || 0;
                 const purchase_price = parseFloat(this.options[this.selectedIndex].getAttribute('data-purchase_price')) || 0;
                 const initialSize = this.options[this.selectedIndex].getAttribute('data-size');
                 const size = (initialSize == 0 || initialSize == "") ? 1 : initialSize;
 
                 // Check if the product is already in the table
-                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.querySelector('.productId').value === productId);
+                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.querySelector('.product_id').value === product_id);
                 if (existingRow) {
                     alert('This product is already added.');
                     return;
@@ -170,9 +170,9 @@
                 // Create a new row for the table
                 const newRow = document.createElement('tr');
                 newRow.innerHTML = `
-                    <input maxlength="50" type="hidden" class="productId" value="${productId}"/>
+                    <input maxlength="50" type="hidden" class="product_id" value="${product_id}"/>
                     <td class="sr"></td>
-                    <td>${productName}</td>
+                    <td>${product_name}</td>
                     <td>
                         <input maxlength="50" readonly class="form-control-sm form-control" min="0" value="${quantity}">
                     </td>
@@ -188,7 +188,7 @@
                     <td class="size">
                         ${(!size || size == 0) ? "-" : size}
                     </td>
-                    <td class="subTotal">0</td>
+                    <td class="sub_total">0</td>
                     <td>
                         <a href="#" class="badge badge-danger mr-2 delete-btn" data-toggle="tooltip" data-placement="top" title="Delete">
                             <i class="ri-delete-bin-line mr-0"></i>
@@ -224,7 +224,7 @@
                     // Update the subtotal and total price
                     const priceInput = newRow.querySelector('.purchase_price'); // Purchase price column
                     const price = priceInput.value ? parseFloat(priceInput.value) : 0;
-                    const subTotalCell = newRow.querySelector('.subTotal');
+                    const subTotalCell = newRow.querySelector('.sub_total');
                     subTotalCell.textContent = enteredQuantity * price * size;
                     calculateTotalPrice();
                 });
@@ -279,19 +279,19 @@
             // Collect data from the table
             const products = [];
             document.querySelectorAll('#productTableBody tr').forEach(row => {
-                const productId = row.querySelector('.productId').value;
+                const product_id = row.querySelector('.product_id').value;
                 const quantity = row.querySelector('.quantity').value;
                 const total_price = document.getElementById('totalPrice').innerText;
                 const purchase_price = row.querySelector('.purchase_price').value;
                 const size = row.querySelector('.size').innerText;
-                const subTotal = row.querySelector('.subTotal').textContent;
+                const sub_total = row.querySelector('.sub_total').textContent;
 
                 products.push({
-                    productId: productId,
+                    product_id: product_id,
                     quantity: quantity,
                     purchase_price: purchase_price,
                     size: size ? size : 0,
-                    subTotal: subTotal,
+                    sub_total: sub_total,
                     total_price: total_price
                 });
             });

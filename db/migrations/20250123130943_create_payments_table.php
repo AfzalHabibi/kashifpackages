@@ -13,9 +13,9 @@ class CreatePaymentsTable extends AbstractMigration
                 'signed' => false,
                 'null' => false
             ])
-            ->addColumn('payment_type', 'enum', [
-                'values' => ['sale', 'purchase'],
-                'null' => false
+            ->addColumn('payment_type', 'string', [
+                'limit' => 100,
+                'null' => true
             ])
             ->addColumn('payment_date', 'datetime', [
                 'null' => true
@@ -23,18 +23,18 @@ class CreatePaymentsTable extends AbstractMigration
             ->addColumn('amount', 'decimal', [
                 'precision' => 50,
                 'scale' => 2,
-                'null' => false
+                'null' => true
             ])
-            ->addColumn('payment_method', 'enum', [
-                'values' => ['cash', 'online_transfer', 'bank_transfer', 'other'],
-                'null' => false
+            ->addColumn('payment_method', 'string', [
+                'limit' => 100,
+                'null' => true
             ])
             ->addColumn('reference_number', 'string', [
                 'limit' => 255,
                 'null' => true
             ])
-            ->addColumn('status', 'enum', [
-                'values' => ['pending', 'paid', 'due'],
+            ->addColumn('status', 'string', [
+                'limit' => 100,
                 'null' => true
             ])
             ->addColumn('sale_id', 'integer', [
@@ -45,8 +45,8 @@ class CreatePaymentsTable extends AbstractMigration
                 'signed' => false,
                 'null' => true
             ])
-            ->addColumn('payment_direction', 'enum', [
-                'values' => ['debit', 'credit'],
+            ->addColumn('payment_direction', 'string', [
+                'limit' => 100,
                 'null' => true
             ])
             ->addColumn('description', 'string', [
@@ -57,23 +57,10 @@ class CreatePaymentsTable extends AbstractMigration
                 'signed' => false,
                 'null' => true
             ])
-            ->addColumn('created_at', 'timestamp', [
-                'default' => 'CURRENT_TIMESTAMP',
-                'null' => false
-            ])
-            ->addColumn('updated_at', 'timestamp', [
-                'default' => 'CURRENT_TIMESTAMP',
-                'null' => false,
-                'update' => 'CURRENT_TIMESTAMP'
-            ])
-            ->addColumn('created_by', 'integer', [
-                'signed' => false,
-                'null' => true
-            ])
-            ->addColumn('updated_by', 'integer', [
-                'signed' => false,
-                'null' => true
-            ])
+            ->addColumn('created_by', 'integer', ['signed' => false, 'null' => true])
+            ->addColumn('updated_by', 'integer', ['signed' => false, 'null' => true])
+            ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
+            ->addColumn('updated_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'update' => 'CURRENT_TIMESTAMP', 'null' => true])
             ->create();
     }
 }

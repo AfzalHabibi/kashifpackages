@@ -23,7 +23,7 @@
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/customers/update/<?= $ext_user["ext_userId"] ?>" method="post" data-toggle="validator">
+                    <form action="<?= BASE_URL ?>/customers/update/<?= $ext_user["external_user_id"] ?>" method="post" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">

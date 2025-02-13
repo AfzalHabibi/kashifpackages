@@ -37,24 +37,24 @@ title("Purchase detail");
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Title</label>
-                                    <input maxlength="50" type="text" name="purchaseTitle" class="form-control-sm form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
+                                    <input maxlength="50" type="text" name="purchase_title" class="form-control-sm form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchase_title'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Date</label>
-                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control-sm form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
+                                    <input maxlength="50" type="date" name="purchase_date" class="form-control-sm form-control" value="<?= explode(' ', $purchase['purchase_date'])[0] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase Status </label>
-                                    <select name="purchaseStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
-                                        <option value="pending" <?= $purchase['purchaseStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
-                                        <option value="completed" <?= $purchase['purchaseStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
-                                        <option value="canceled" <?= $purchase['purchaseStatus'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
+                                    <select name="purchase_status" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                        <option value="pending" <?= $purchase['purchase_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                                        <option value="completed" <?= $purchase['purchase_status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
+                                        <option value="canceled" <?= $purchase['purchase_status'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
                                     </select>
                                 </div>
                             </div>
@@ -137,24 +137,24 @@ title("Purchase detail");
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Title</label>
-                                                    <input maxlength="50" type="text" name="purchaseTitle" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
+                                                    <input maxlength="50" type="text" name="purchase_title" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchase_title'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Date</label>
-                                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
+                                                    <input maxlength="50" type="date" name="purchase_date" class="form-control" value="<?= explode(' ', $purchase['purchase_date'])[0] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Status </label>
-                                                    <select name="purchaseStatus" class="selectpicker form-control" data-style="py-0">
-                                                        <option value="pending" <?= $purchase['purchaseStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
-                                                        <option value="completed" <?= $purchase['purchaseStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
-                                                        <option value="canceled" <?= $purchase['purchaseStatus'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
+                                                    <select name="purchase_status" class="selectpicker form-control" data-style="py-0">
+                                                        <option value="pending" <?= $purchase['purchase_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                                                        <option value="completed" <?= $purchase['purchase_status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
+                                                        <option value="canceled" <?= $purchase['purchase_status'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -241,24 +241,24 @@ title("Purchase detail");
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Title</label>
-                                                    <input maxlength="50" type="text" name="purchaseTitle" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchaseTitle'] ?>">
+                                                    <input maxlength="50" type="text" name="purchase_title" class="form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchase_title'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Date</label>
-                                                    <input maxlength="50" type="date" name="purchaseDate" class="form-control" value="<?= explode(' ', $purchase['purchaseDate'])[0] ?>">
+                                                    <input maxlength="50" type="date" name="purchase_date" class="form-control" value="<?= explode(' ', $purchase['purchase_date'])[0] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Status </label>
-                                                    <select name="purchaseStatus" class="selectpicker form-control" data-style="py-0">
-                                                        <option value="pending" <?= $purchase['purchaseStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
-                                                        <option value="completed" <?= $purchase['purchaseStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
-                                                        <option value="canceled" <?= $purchase['purchaseStatus'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
+                                                    <select name="purchase_status" class="selectpicker form-control" data-style="py-0">
+                                                        <option value="pending" <?= $purchase['purchase_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                                                        <option value="completed" <?= $purchase['purchase_status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
+                                                        <option value="canceled" <?= $purchase['purchase_status'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -299,19 +299,19 @@ title("Purchase detail");
                                         <tbody>
 
                                             <?php foreach ($purchaseItems as $purchaseItem) {
-                                                $product = $productModel->getById($purchaseItem["productId"]);
+                                                $product = $productModel->getById($purchaseItem["product_id"]);
                                             ?>
                                                 <tr>
-                                                    <th class="text-center" scope="row"><?= $purchaseItem["orderItemId"] ?></th>
+                                                    <th class="text-center" scope="row"><?= $purchaseItem["order_item_id"] ?></th>
                                                     <td>
-                                                        <h6 class="mb-0"><?= $product["productName"] ?></h6>
+                                                        <h6 class="mb-0"><?= $product["product_name"] ?></h6>
                                                         <p class="mb-0"><?= $product["description"] ?></p>
                                                     </td>
                                                     <td class="text-center"><?= $product["ply"] ? $product["ply"] : "-" ?></td>
                                                     <td class="text-center"><?= $product["size"] ? $product["size"] : "-" ?></td>
-                                                    <td class="text-center"><?= $purchaseItem["quantity"] . " " . $product["qtyUnit"] ?></td>
+                                                    <td class="text-center"><?= $purchaseItem["quantity"] . " " . $product["qty_unit"] ?></td>
                                                     <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $purchaseItem["purchase_price"] ?></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $purchaseItem["subTotal"] ?></b></td>
+                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $purchaseItem["sub_total"] ?></b></td>
                                                 </tr>
                                             <?php } ?>
                                         </tbody>
@@ -339,7 +339,7 @@ title("Purchase detail");
                                     <h5 class="mb-3">Purchase Details</h5>
                                     <div class="mb-2">
                                         <h6>Purchase Date</h6>
-                                        <p><?= date('d-m-Y', strtotime($purchase["purchaseDate"])) ?></p>
+                                        <p><?= date('d-m-Y', strtotime($purchase["purchase_date"])) ?></p>
                                     </div>
                                     <div class="mb-2">
                                         <h6>Paid</h6>
@@ -386,7 +386,7 @@ title("Purchase detail");
             </div>
             <div class="modal-body">
                 <form id="addPaymentForm" action="" method="post" data-toggle="validator">
-                    <input type="hidden" name="orderId" id="orderIdId" value=""> <!-- Hidden field for Product ID -->
+                    <input type="hidden" name="order_id" id="orderIdId" value=""> <!-- Hidden field for Product ID -->
                     <input type="hidden" name="customer_id" id="customer_idId" value=""> <!-- Hidden field for Product ID -->
                     <div class="row">
                         <div class="form-group col-6">
@@ -460,16 +460,16 @@ title("Purchase detail");
         addPaymentButtons.forEach(button => {
             button.addEventListener("click", function() {
                 const customer_id = this.getAttribute("data-customer_id");
-                const orderId = this.getAttribute("data-orderId");
+                const order_id = this.getAttribute("data-order_id");
                 const balance = this.getAttribute("data-balance");
                 const gross_amount = this.getAttribute("data-gross_amount");
-                const invoiceNumber = this.getAttribute("data-invoiceNumber");
+                const invoice_number = this.getAttribute("data-invoice_number");
                 // Set values in the modal
                 customer_idIn.value = customer_id;
-                orderIdIn.value = orderId;
+                orderIdIn.value = order_id;
                 balanceIn.value = balance;
                 gross_amountIn.value = gross_amount;
-                invoiceNumberIn.innerText = invoiceNumber;
+                invoiceNumberIn.innerText = invoice_number;
                 // Dynamically set the form action
                 form.action = `<?= BASE_URL ?>/payments/store?type=OrderPayment`;
             });

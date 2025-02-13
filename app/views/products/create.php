@@ -24,9 +24,9 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Product Name *</label>
-                                    <input type="text" maxlength="30" name="productName" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
-                                    <?php if (isset($errors["productName"])) { ?>
-                                        <span class="text-danger"><?= $errors["productName"] ?></span>
+                                    <input type="text" maxlength="30" name="product_name" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                    <?php if (isset($errors["product_name"])) { ?>
+                                        <span class="text-danger"><?= $errors["product_name"] ?></span>
                                     <?php } ?>
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -34,7 +34,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Unit of Quantity</label>
-                                    <select name="qtyUnit" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="qty_unit" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value="" disabled selected> Select Quantity unit </option>
                                         <option value="Piece">Piece</option>
                                         <option value="Carton">Carton </option>
@@ -63,7 +63,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="product-type">Product Type </label>
-                                    <select name="productType" id="product-type" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="product_type" id="product-type" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value="" disabled selected> Select Product type</option>
                                         <option value="sizeable">Size able</option>
                                     </select>
@@ -78,12 +78,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Brands </label>
-                                    <select name="brandId" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="brand_id" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value="" selected> Select Brand</option>
                                         <?php if (!empty($brands)) {
                                             foreach ($brands as $brand) {
                                         ?>
-                                                <option value="<?= $brand["brandId"]  ?>"><?= $brand["brandName"]  ?></option>
+                                                <option value="<?= $brand["brand_id"]  ?>"><?= $brand["brand_name"]  ?></option>
                                         <?php }
                                         } ?>
                                     </select>

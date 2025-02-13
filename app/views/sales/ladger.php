@@ -93,23 +93,23 @@ $extUser = new ExtUser();
                             ?>
                                 <tr>
                                     </td>
-                                    <td><?= $sale["orderId"] ?></td>
+                                    <td><?= $sale["order_id"] ?></td>
                                     <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
                                     <td><?= $customer["phone"] ? $customer["phone"] : "-" ?></td>
                                     <td><?= $customer["address"] ? $customer["address"] : "-" ?></td>
                                     <td><?= $sale["gross_amount"] ?></td>
                                     <td><?= $sale["credit"] ?></td>
                                     <td><?= $sale["balance"] ?></td>
-                                    <td><?= $sale["orderStatus"] ?></td>
+                                    <td><?= $sale["order_status"] ?></td>
                                     <td>
                                         <div class="d-flex align-items-center list-action">
                                             
                                             <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
-                                                href="<?= BASE_URL ?>/sales/detail/<?= $sale['orderId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                href="<?= BASE_URL ?>/sales/detail/<?= $sale['order_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                             <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Add Sale"
-                                                href="<?= BASE_URL ?>/sales/edit/<?= $sale['orderId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                href="<?= BASE_URL ?>/sales/edit/<?= $sale['order_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                             <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Add Payment"
-                                                href="<?= BASE_URL ?>/sales/edit/<?= $sale['orderId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                href="<?= BASE_URL ?>/sales/edit/<?= $sale['order_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                         </div>
                                     </td>
                                 </tr>

@@ -69,9 +69,9 @@ class PurchaseController extends BaseController
             // Create purchase
             $data = [
                 'customer_id' => $_POST['customer_id'],
-                'purchaseDate' => $_POST['purchaseDate'],
+                'purchase_date' => $_POST['purchase_date'],
                 'description' => $_POST['description'],
-                'purchaseTitle' => $_POST['purchase_title'],
+                'purchase_title' => $_POST['purchase_title'],
                 'gate_pass' => $_POST['gate_pass']?$_POST['gate_pass']:null,
                 'gross_amount' => $totalPurchasePrice,
                 'credit' => 0,
@@ -92,7 +92,7 @@ class PurchaseController extends BaseController
             );
             // Create purchase item
             foreach ($products as $product) {
-                $previousProduct = $this->productModel->getById($product["productId"]);
+                $previousProduct = $this->productModel->getById($product["product_id"]);
                 $previousQty = $previousProduct["quantity"];
                 $addedQuantity = $product["quantity"];
                 $updatedQuantity = $previousQty + $addedQuantity;
@@ -100,11 +100,11 @@ class PurchaseController extends BaseController
                 $data = [
                     'customer_id' => $_POST['customer_id'],
                     'purchaseId' => $purchaseId,
-                    'productId' => $product["productId"],
+                    'product_id' => $product["product_id"],
                     'purchase_price' => $product["purchase_price"],
                     'quantity' => $addedQuantity,
-                    'subTotal' => $product["subTotal"],
-                    'p_desc' => $_POST['description'],
+                    'sub_total' => $product["sub_total"],
+                    'description' => $_POST['description'],
                     'created_by' => $_SESSION['user_id']];
 
                 $rowId =$this->purchaseModel->createPurchaseItem($data);
@@ -122,30 +122,30 @@ class PurchaseController extends BaseController
 
                 $data = [
                     'quantity' => $updatedQuantity];
-                $this->productModel->updateByPurchase($product["productId"], $data);
+                $this->productModel->updateByPurchase($product["product_id"], $data);
 
                 // Log the action
-                $newData = $this->productModel->getById($product["productId"]);
-                $massage="Added ".$addedQuantity." ".$newData["qtyUnit"]."for purchase# ".$purchaseId."  from vendor ".$this->extUserModel->getById($_POST["customer_id"])["fullName"]."." ;
+                $newData = $this->productModel->getById($product["product_id"]);
+                $massage="Added ".$addedQuantity." ".$newData["qty_unit"]."for purchase# ".$purchaseId."  from vendor ".$this->extUserModel->getById($_POST["customer_id"])["fullName"]."." ;
                 $this->auditLogModel->log(
                     'products',
-                    $product["productId"],
+                    $product["product_id"],
                     'update',
                     $_SESSION['user_id'],
                     [
-                        "productName"=>$previousProduct["productName"],
+                        "product_name"=>$previousProduct["product_name"],
                         "quantity"=>$previousProduct["quantity"],
-                        "qtyUnit"=>$previousProduct["qtyUnit"],
+                        "qty_unit"=>$previousProduct["qty_unit"],
                     ],
                     [
-                        "productName"=>$previousProduct["productName"],
+                        "product_name"=>$previousProduct["product_name"],
                         "quantity"=>$updatedQuantity,
-                        "qtyUnit"=>$previousProduct["qtyUnit"],
+                        "qty_unit"=>$previousProduct["qty_unit"],
                         "massage"=>$massage,
                         "Description"=>"Added in Purchase",
                     ]);  
                 $this->auditLogModel->createInventorylog(
-                    $product["productId"],
+                    $product["product_id"],
                     'update',
                     $massage,
                     "Added in Purchase",
@@ -193,11 +193,11 @@ class PurchaseController extends BaseController
             }
 
             $data = [
-                'purchaseTitle' => $_POST['purchaseTitle'],
-                'purchaseDate' => $_POST['purchaseDate'],
+                'purchase_title' => $_POST['purchase_title'],
+                'purchase_date' => $_POST['purchase_date'],
                 'description' => $_POST['description'],
                 'gate_pass' => $_POST['gate_pass'],
-                'purchaseStatus' => $_POST['purchaseStatus'],
+                'purchase_status' => $_POST['purchase_status'],
                 'updated_by' => $_SESSION['user_id'],
             ];
 

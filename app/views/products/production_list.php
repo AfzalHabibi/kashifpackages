@@ -55,32 +55,32 @@
                                     $processedRecipes = [];
 
                                     foreach ($product_recipes as $product_recipe) {
-                                        $newProductId = $product_recipe["newProductId"];
-                                        if (isset($processedRecipes[$newProductId])) {
+                                        $product_id = $product_recipe["product_id"];
+                                        if (isset($processedRecipes[$product_id])) {
                                             continue; // Skip duplicate entries
                                         }
 
-                                        $created_by = $user->getById($product_recipe["created_by"])["userName"];
-                                        $rawProducts = $product->getRawProduct_recipes($newProductId);
+                                        $created_by = $user->getById($product_recipe["created_by"])["user_name"];
+                                        $rawProducts = $product->getRawProduct_recipes($product_id);
                                         ++$sr;
-                                        $processedRecipes[$newProductId] = true; // Mark as processed
+                                        $processedRecipes[$product_id] = true; // Mark as processed
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
-                                            <td><?= $product->getById($newProductId)["productName"] ?></td>
+                                            <td><?= $product->getById($product_id)["product_name"] ?></td>
                                             <td>
                                                 <div class="json-data">
                                                     <?php foreach ($rawProducts as $item) { ?>
                                                         <div class="json-item">
-                                                            <span class="json-key"><?= $product->getById($item["rawProductId"])["productName"] ?>: </span>
-                                                            <span class="json-value"><?= $item["quantity_required"] . " " . $product->getById($item["rawProductId"])["qtyUnit"] ?></span>
+                                                            <span class="json-key"><?= $product->getById($item["child_product_id"])["product_name"] ?>: </span>
+                                                            <span class="json-value"><?= $item["quantity_required"] . " " . $product->getById($item["child_product_id"])["qty_unit"] ?></span>
                                                         </div>
                                                     <?php } ?>
                                                 </div>
                                             </td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <a href="<?= BASE_URL ?>/products/raw_products?id=<?= $newProductId ?>" type="button" class="btn btn-primary btn-sm mt-2">
+                                                <a href="<?= BASE_URL ?>/products/raw_products?id=<?= $product_id ?>" type="button" class="btn btn-primary btn-sm mt-2">
                                                     Execute
                                                 </a>
                                             </td>

@@ -43,7 +43,7 @@
                                                 <div class="row">
                                                     <div class="col-lg-12 mb-2">
                                                         <div class="floating-label form-group">
-                                                            <input class="floating-input form-control-sm form-control" name="userName" type="text" placeholder=" " required>
+                                                            <input class="floating-input form-control-sm form-control" name="user_name" type="text" placeholder=" " required>
                                                             <label>User Name</label>
                                                         </div>
                                                     </div>

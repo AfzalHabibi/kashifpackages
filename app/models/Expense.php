@@ -11,7 +11,7 @@ class Expense extends BaseModel
 
     public function getById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE expenseId = ?", [$id]);
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE expense_id = ?", [$id]);
     }
     
     public function create($data)
@@ -21,8 +21,8 @@ class Expense extends BaseModel
 
     public function update($id, $data)
     {
-        $where = "expenseId = :expenseId";
-        $params = ['expenseId' => $id];
+        $where = "expense_id = :expense_id";
+        $params = ['expense_id' => $id];
 
         $this->GenericUpdateMthod($this->table, $data, $where, $params);
 
@@ -31,7 +31,7 @@ class Expense extends BaseModel
 
     public function delete($id)
     {
-        $this->executeQuery("DELETE FROM $this->table WHERE expenseId = ?", [$id]);
+        $this->executeQuery("DELETE FROM $this->table WHERE expense_id = ?", [$id]);
         return true;
     }
 
@@ -50,12 +50,12 @@ class Expense extends BaseModel
 
         // Concatenate directly into the query
         return $this->GenericFetchAll(
-            "SELECT * FROM $this->table ORDER BY expenseId DESC LIMIT $limit OFFSET $offset"
+            "SELECT * FROM $this->table ORDER BY expense_id DESC LIMIT $limit OFFSET $offset"
         );
     }
 
     /**
-     * Get total expense count.
+     * Get total expense_category_name count.
      *
      * @return int
      */
@@ -80,7 +80,7 @@ class Expense extends BaseModel
 
         // Concatenate directly into the query
         return $this->GenericFetchAll(
-            "SELECT * FROM expense_categories ORDER BY exCategoryId DESC LIMIT $limit OFFSET $offset"
+            "SELECT * FROM expense_categories ORDER BY expense_category_id DESC LIMIT $limit OFFSET $offset"
         );
     }
 
@@ -92,7 +92,7 @@ class Expense extends BaseModel
 
     public function getExCategoryById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM expense_categories WHERE exCategoryId = ?", [$id]);
+        return $this->GenericFetchOne("SELECT * FROM expense_categories WHERE expense_category_id = ?", [$id]);
     }
     
     public function createExCategory($data)
@@ -102,8 +102,8 @@ class Expense extends BaseModel
 
     public function updateExCategory($id, $data)
     {
-        $where = "exCategoryId = :exCategoryId";
-        $params = ['exCategoryId' => $id];
+        $where = "expense_category_id = :expense_category_id";
+        $params = ['expense_category_id' => $id];
 
         $this->GenericUpdateMthod("expense_categories", $data, $where, $params);
 
@@ -112,7 +112,7 @@ class Expense extends BaseModel
 
     public function deleteExCategory($id)
     {
-        $this->executeQuery("DELETE FROM expense_categories WHERE exCategoryId = ?", [$id]);
+        $this->executeQuery("DELETE FROM expense_categories WHERE expense_category_id = ?", [$id]);
         return true;
     }
 }

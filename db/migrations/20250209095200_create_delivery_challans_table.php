@@ -9,10 +9,10 @@ class CreateDeliveryChallansTable extends AbstractMigration
     $table = $this->table('delivery_challans', ['id' => false, 'primary_key' => ['delivery_challan_id']]);
     $table
       ->addColumn('delivery_challan_id', 'integer', ['identity' => true, 'signed' => false, 'null' => false]) // Fixed: Added 'identity' => true
-      ->addColumn('orderId', 'integer', ['signed' => false, 'null' => true])
+      ->addColumn('order_id', 'integer', ['signed' => false, 'null' => true])
       ->addColumn('challan_date', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
       ->addColumn('delivery_status', 'string', ['limit' => 20, 'null' => true])
-      ->addColumn('notes', 'text', ['null' => true])
+      ->addColumn('description', 'text', ['null' => true])
       ->addColumn('created_by', 'integer', ['signed' => false, 'null' => true])
       ->addColumn('updated_by', 'integer', ['signed' => false, 'null' => true])
       ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])

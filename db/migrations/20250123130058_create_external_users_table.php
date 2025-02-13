@@ -9,13 +9,11 @@ class CreateExternalUsersTable extends AbstractMigration
         // Create the 'external_users' table
         $table = $this->table('external_users', [
             'id' => false, // Disable auto-incrementing primary key
-            'primary_key' => ['ext_userId'], // Define 'ext_userId' as the primary key
-            'engine' => 'InnoDB',
-            'collation' => 'utf8mb4_general_ci',
+            'primary_key' => ['external_user_id'], // Define 'external_user_id' as the primary key
         ]);
 
         // Add columns to the table
-        $table->addColumn('ext_userId', 'integer', [
+        $table->addColumn('external_user_id', 'integer', [
             'identity' => true, // Auto-incrementing
             'signed' => false, // UNSIGNED
             'null' => false,
@@ -24,7 +22,6 @@ class CreateExternalUsersTable extends AbstractMigration
             'limit' => 100,
             'null' => true, // DEFAULT NULL
         ])
-        ->addColumn('payments', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
         ->addColumn('fullName', 'string', [
             'limit' => 50,
             'null' => true, // NOT NULL
@@ -49,21 +46,10 @@ class CreateExternalUsersTable extends AbstractMigration
             'limit' => 15,
             'null' => true, // DEFAULT NULL
         ])
-        ->addColumn('created_at', 'timestamp', [
-            'default' => 'CURRENT_TIMESTAMP', // DEFAULT current_timestamp()
-        ])
-        ->addColumn('updated_at', 'timestamp', [
-            'default' => 'CURRENT_TIMESTAMP', // DEFAULT current_timestamp()
-            'update' => 'CURRENT_TIMESTAMP', // ON UPDATE current_timestamp()
-        ])
-        ->addColumn('created_by', 'integer', [
-            'signed' => false, // UNSIGNED
-            'null' => true, // NOT NULL
-        ])
-        ->addColumn('updated_by', 'integer', [
-            'signed' => false, // UNSIGNED
-            'null' => true, // DEFAULT NULL
-        ])
+        ->addColumn('created_by', 'integer', ['signed' => false, 'null' => true])
+        ->addColumn('updated_by', 'integer', ['signed' => false, 'null' => true])
+        ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
+        ->addColumn('updated_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'update' => 'CURRENT_TIMESTAMP', 'null' => true])
         ->create();
     }
 

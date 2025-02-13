@@ -43,7 +43,7 @@ class ExpenseController extends BaseController
     {
         $this->tryCatch(function () {
             $rules = [
-                'exCategoryId' => [
+                'expense_category_id' => [
                     'required' => true,
                     'message' => 'Expense Category is required.',
                 ],
@@ -67,7 +67,7 @@ class ExpenseController extends BaseController
             }
 
             $data = [
-                'exCategoryId' => $_POST['exCategoryId'],
+                'expense_category_id' => $_POST['expense_category_id'],
                 'expense_amount' => $_POST['expense_amount'],
                 'expense_date' => $_POST['expense_date'],
                 'description' => $_POST['description'],
@@ -94,9 +94,9 @@ class ExpenseController extends BaseController
     public function edit($id)
     {
         $this->tryCatch(function () use ($id) {
-            $expense = $this->expenseModel->getById($id["id"]);
+            $expense_category_name = $this->expenseModel->getById($id["id"]);
             $exCategories = $this->expenseModel->getAllExCategory();
-            $this->view('expenses/edit', ['expense' => $expense, 'exCategories' => $exCategories]);
+            $this->view('expenses/edit', ['expense_category_name' => $expense_category_name, 'exCategories' => $exCategories]);
         });
     }
 
@@ -104,7 +104,7 @@ class ExpenseController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $rules = [
-                'exCategoryId' => [
+                'expense_category_id' => [
                     'required' => true,
                     'message' => 'Expense Category is required.',
                 ],
@@ -128,7 +128,7 @@ class ExpenseController extends BaseController
             }
 
             $data = [
-                'exCategoryId' => $_POST['exCategoryId'],
+                'expense_category_id' => $_POST['expense_category_id'],
                 'expense_amount' => $_POST['expense_amount'],
                 'expense_date' => $_POST['expense_date'],
                 'description' => $_POST['description'],
@@ -204,7 +204,7 @@ class ExpenseController extends BaseController
     {
         $this->tryCatch(function () {
             $rules = [
-                'exCategoryName' => [
+                'expense_category_name' => [
                     'required' => true,
                     'message' => 'Expense Category Name is required.',
                 ],
@@ -220,7 +220,7 @@ class ExpenseController extends BaseController
             }
 
             $data = [
-                'exCategoryName' => $_POST['exCategoryName'],
+                'expense_category_name' => $_POST['expense_category_name'],
                 'created_by' => $_SESSION['user_id'],
             ];
 
@@ -253,7 +253,7 @@ class ExpenseController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $rules = [
-                'exCategoryName' => [
+                'expense_category_name' => [
                     'required' => true,
                     'message' => 'Expense Category Name is required.',
                 ],
@@ -269,7 +269,7 @@ class ExpenseController extends BaseController
             }
 
             $data = [
-                'exCategoryName' => $_POST['exCategoryName'],
+                'expense_category_name' => $_POST['expense_category_name'],
                 'updated_by' => $_SESSION['user_id'],
             ];
 

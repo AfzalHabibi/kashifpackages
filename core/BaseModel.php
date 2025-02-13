@@ -119,8 +119,8 @@ class BaseModel
     }
     public function getUserNameById($userId){
         $userData=$this->GenericFetchOne("SELECT * FROM users WHERE user_id = :id", [':id' => $userId]);
-        $userName=$userData["userName"];
-        return $userName;
+        $user_name=$userData["user_name"];
+        return $user_name;
     }
 
 }

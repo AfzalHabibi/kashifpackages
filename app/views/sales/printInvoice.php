@@ -191,13 +191,13 @@ $productModel = new Product;
                                         <h4 class="card-title text-dark"><?= ($type == "bill") ? "Order Bill" : (($type == "tax") ? "Invoice" : (($type == "challan") ? "Delivery Challan" : "None")) ?></h4>
                                         <p class="card-text"><strong>From:</strong> <?= PACKAGE_NAME ?></p>
                                         <p class="card-text"><strong>Date:</strong> <?= date('j F, Y', strtotime($sale["order_date"])) ?></p>
-                                        <p class="card-text"><strong>Order#</strong> <?= $sale["orderId"] ?></p>
+                                        <p class="card-text"><strong>Order#</strong> <?= $sale["order_id"] ?></p>
                                         <?php if ($type == "challan") { ?>
                                             <p class="card-text"><strong>Challan#</strong> <?= $delivery_challan[0]["challan_id"] ?? '-' ?></p>
 
                                         <?php } ?>
                                         <?php if ($type == "tax") { ?>
-                                            <p class="card-text"><strong>Invoice#</strong> <?= $sale["invoiceNumber"] ?></p>
+                                            <p class="card-text"><strong>Invoice#</strong> <?= $sale["invoice_number"] ?></p>
                                             <p class="card-text"><strong>GST:</strong> <?= COMPANY_GST ?></p>
                                             <p class="card-text"><strong>NTN:</strong> <?= COMPANY_NTN ?></p>
                                         <?php } ?>
@@ -257,17 +257,17 @@ $productModel = new Product;
                                         ?>
                                             <?php foreach ($orderItems as $orderItem) {
                                                 $sr += 1;
-                                                $total += $orderItem["subTotal"];
-                                                $product = $productModel->getById($orderItem["productId"]);
+                                                $total += $orderItem["sub_total"];
+                                                $product = $productModel->getById($orderItem["product_id"]);
                                             ?>
                                                 <tr>
                                                     <th class="text-center" scope="row"><?= $sr ?></th>
-                                                    <th class="text-center" scope="row"><?= $product["productName"] ?></th>
-                                                    <td class="text-center"><?= $orderItem["quantity"] . " " . $product["qtyUnit"] ?></td>
+                                                    <th class="text-center" scope="row"><?= $product["product_name"] ?></th>
+                                                    <td class="text-center"><?= $orderItem["quantity"] . " " . $product["qty_unit"] ?></td>
                                                     <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $orderItem["sale_price"] ?></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["subTotal"] ?></b></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["subTotal"] * 0.18 ?></b></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . ($orderItem["subTotal"] * 0.18 + $orderItem["subTotal"]) ?></b></td>
+                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["sub_total"] ?></b></td>
+                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["sub_total"] * 0.18 ?></b></td>
+                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . ($orderItem["sub_total"] * 0.18 + $orderItem["sub_total"]) ?></b></td>
                                                 </tr>
                                             <?php }
                                         } else { ?>
@@ -327,15 +327,15 @@ $productModel = new Product;
                                                 $sr = 0;
                                             ?>
                                                 <?php foreach ($orderItems as $index => $orderItem) {
-                                                    $total += $orderItem["subTotal"];
+                                                    $total += $orderItem["sub_total"];
                                                     $sr += 1;
-                                                    $product = $productModel->getById($orderItem["productId"]);
+                                                    $product = $productModel->getById($orderItem["product_id"]);
                                                     $deliveredQty = $delivery_challan[$index]["quantity_delivered"] ?? 0;
                                                     $remainingQty = $orderItem["quantity"] - $deliveredQty;
                                                 ?>
                                                     <tr class="orders-tr">
                                                         <th class="text-center" scope="row"><?= $sr ?></th>
-                                                        <td class="text-center"> <?= $product["productName"] ? $product["productName"] : "-" ?></td>
+                                                        <td class="text-center"> <?= $product["product_name"] ? $product["product_name"] : "-" ?></td>
                                                         <td class="text-center"> <?= $product["ply"] ? $product["ply"] : "-" ?></td>
                                                         <td class="text-center"> <?= $product["size"] ? $product["size"] : "-" ?></td>
                                                         <?php if ($type == "bill") { ?>
@@ -343,7 +343,7 @@ $productModel = new Product;
                                                         <?php } ?>
                                                        
                                                         <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $orderItem["sale_price"] ?></td>
-                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["subTotal"] ?></b></td>
+                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $orderItem["sub_total"] ?></b></td>
                                                         <?php if ($type == "challan") { ?>
                                                             <td class="text-center"><?= $deliveredQty ?></td>
                                                             <td class="text-center"><?= $remainingQty ?></td>

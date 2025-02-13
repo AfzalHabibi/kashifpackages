@@ -33,7 +33,7 @@ class SaleController extends BaseController
                 $params = [
                     'order_date'   => $_POST['order_date'] ?? '',
                     'customer_id'  => $_POST['customer_id'] ?? '',
-                    'orderStatus'  => $_POST['orderStatus'] ?? ''
+                    'order_status'  => $_POST['order_status'] ?? ''
                 ];
                 $sales = $this->saleModel->searchSales($params, $limit, $offset);
                 $totalSales = $this->saleModel->getTotalSearchCount($params);
@@ -61,13 +61,13 @@ class SaleController extends BaseController
     {  
         $this->tryCatch(function () {
             $nextOrderId = $this->BaseModel->GenericGetRowId("orders")??1;
-            $invoiceNumber = $this->saleModel->getLatestInvoiceNumber();
+            $invoice_number = $this->saleModel->getLatestInvoiceNumber();
             $customers = $this->extUserModel->getByUsertype('customer');
             $products = $this->productModel->getBySaleAble();
             $this->view('sales/create', [
                 'customers' => $customers,
                 'products' => $products,
-                'invoiceNumber' => $invoiceNumber,
+                'invoice_number' => $invoice_number,
                 'nextOrderId' => $nextOrderId,
             ]);
         });
@@ -76,26 +76,26 @@ class SaleController extends BaseController
     public function store($params)
     {
         // Qoutation to Sale Conversion
-        if (isset($params["quotationId"])) {
-            $quotation=$this->saleModel->getQuotationById($params["quotationId"]);
+        if (isset($params["quotation_id"])) {
+            $quotation=$this->saleModel->getQuotationById($params["quotation_id"]);
             
-            $quotationItems=$this->saleModel->getQuotationItemsByQuotationId($params["quotationId"]);
-            $invoiceNumber=$this->saleModel->getLatestInvoiceNumber();
+            $quotationItems=$this->saleModel->getQuotationItemsByQuotationId($params["quotation_id"]);
+            $invoice_number=$this->saleModel->getLatestInvoiceNumber();
             $data = [
                 'customer_id' => $quotation['customer_id'],
                 'order_date' => date('Y-m-d', strtotime($quotation['quotation_date'])),
                 'order_date' => date('Y-m-d', strtotime($quotation['quotation_date'])),
                 'description' => "Qotation to Sale Conversion",
-                'invoiceNumber' => $invoiceNumber,
+                'invoice_number' => $invoice_number,
                 'gross_amount' => $quotation["gross_amount"],
                 'created_by' => $_SESSION['user_id'],
             ];
             
-            $orderId = $this->saleModel->create($data);
+            $order_id = $this->saleModel->create($data);
             // Log the action
             $this->auditLogModel->log(
                 'orders',
-                $orderId,
+                $order_id,
                 'create',
                 $_SESSION['user_id'],
                 null,
@@ -103,23 +103,23 @@ class SaleController extends BaseController
             );
             foreach ($quotationItems as $quotationItem) {
                 $enteredQty=$quotationItem["quantity"];
-                $productId=$quotationItem["productId"];
-                $previousProduct=$this->productModel->getById($productId);
+                $product_id=$quotationItem["product_id"];
+                $previousProduct=$this->productModel->getById($product_id);
                 $prodcutQty=$previousProduct["quantity"];
                 // Update product quantity
                 $remainingQty = $prodcutQty - $enteredQty;
                  // Create order item
                  $data=[
                     'customer_id' => $quotation['customer_id'],
-                    'orderId' => intval($orderId),
-                    'productId' => intval($quotationItem["productId"]),
+                    'order_id' => intval($order_id),
+                    'product_id' => intval($quotationItem["product_id"]),
                     'quantity' => $enteredQty,
-                    'subTotal' => $quotationItem["subTotal"],
+                    'sub_total' => $quotationItem["sub_total"],
                     'sale_price' => $quotationItem["sale_price"],
                     'created_by' => $_SESSION['user_id']];
                 $rowId=$this->saleModel->createOrderItem($data);
                 $this->auditLogModel->log(
-                    'orderitems',
+                    'order_items',
                     $rowId,
                     'create',
                     $_SESSION['user_id'],
@@ -128,29 +128,29 @@ class SaleController extends BaseController
                 );
 
                 $data=['quantity' => $remainingQty];
-                $rowId=$this->productModel->updateByOrderPlaced($product["productId"],$data );
+                $rowId=$this->productModel->updateByOrderPlaced($product["product_id"],$data );
                 // Log the action
-                $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for invoice number".$invoiceNumber." and ".$this->extUserModel->getById($quotation['customer_id'])["fullName"]." order.";
+                $message="Deducted ".$enteredQty." ".$previousProduct["qty_unit"]."  for invoice number".$invoice_number." and ".$this->extUserModel->getById($quotation['customer_id'])["fullName"]." order.";
                 $this->auditLogModel->log(
                     'products',
-                    $quotationItem["productId"],
+                    $quotationItem["product_id"],
                     'update',
                     $_SESSION['user_id'],
                     [
-                        "productName"=>$previousProduct["productName"],
+                        "product_name"=>$previousProduct["product_name"],
                         "quantity"=>$prodcutQty,
-                        $previousProduct["qtyUnit"]
+                        $previousProduct["qty_unit"]
                     ],
                     [
-                        "productName"=>$previousProduct["productName"],
+                        "product_name"=>$previousProduct["product_name"],
                         'quantity' => $remainingQty,
-                        $previousProduct["qtyUnit"],
+                        $previousProduct["qty_unit"],
                         $message,
                         "Reduced on Sales.",
                     ]);
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
-                    $previousProduct["productId"],
+                    $previousProduct["product_id"],
                     'update',
                     $message,
                     "Reduced on Sales.",
@@ -180,19 +180,19 @@ class SaleController extends BaseController
 
             if (!empty($errors)) {
                 
-                $invoiceNumber = $this->saleModel->getLatestInvoiceNumber();
+                $invoice_number = $this->saleModel->getLatestInvoiceNumber();
                 $customers = $this->extUserModel->getByUsertype('customer');
                 $products = $this->productModel->getBySaleAble();
                 $_SESSION["errors"]=$errors;
                 $this->view('sales/create', [
-                    'invoiceNumber'=>$invoiceNumber,
+                    'invoice_number'=>$invoice_number,
                     'customers' => $customers,
                     'products' => $products,
                     'errors' => $errors,
                 ]);
                 return;
             }
-        // array(9) { ["customer_id"]=> string(1) "1" ["purchase_order"]=> string(2) "12" ["delivery_date"]=> string(10) "2025-02-09" ["order_date"]=> string(10) "2025-02-09" ["invoiceNumberDisplay"]=> string(3) "671" ["gate_pass"]=> string(2) "20" ["orderId"]=> string(1) "1" ["description"]=> string(24) "description of the order" ["products"]=> string(86) "[{"productId":"","quantity":"10","sale_price":"200.00","size":1,"subTotal":"2000.00"}]" }
+        // array(9) { ["customer_id"]=> string(1) "1" ["purchase_order"]=> string(2) "12" ["delivery_date"]=> string(10) "2025-02-09" ["order_date"]=> string(10) "2025-02-09" ["invoiceNumberDisplay"]=> string(3) "671" ["gate_pass"]=> string(2) "20" ["order_id"]=> string(1) "1" ["description"]=> string(24) "description of the order" ["products"]=> string(86) "[{"product_id":"","quantity":"10","sale_price":"200.00","size":1,"sub_total":"2000.00"}]" }
 
             $products = json_decode($_POST['products'], true);
             $totalOrderPrice =$products[0]["total_price"];
@@ -204,7 +204,7 @@ class SaleController extends BaseController
                 'customer_id' => $_POST['customer_id'],
                 'delivery_date' => date('Y-m-d', strtotime($_POST['delivery_date'])),
                 'description' => $_POST['description'],
-                'invoiceNumber' => $_POST['invoiceNumberDisplay'],
+                'invoice_number' => $_POST['invoiceNumberDisplay'],
                 'gate_pass'=> !empty($_POST['gate_pass']) ? $_POST['gate_pass'] : null,
                 'gross_amount' => $totalOrderPrice,
                 'credit' => $credit,
@@ -214,12 +214,12 @@ class SaleController extends BaseController
                 'created_by' => $_SESSION['user_id'],
             ];
             
-            $orderId = $this->saleModel->create($data);
+            $order_id = $this->saleModel->create($data);
             
             // Log the action
             $this->auditLogModel->log(
                 'orders',
-                $orderId,
+                $order_id,
                 'create',
                 $_SESSION['user_id'],
                 null,
@@ -229,8 +229,8 @@ class SaleController extends BaseController
             
             foreach ($products as $product) {
                 $enteredQty=$product["quantity"];
-                $productId=$product["productId"];
-                $previousProduct=$this->productModel->getById($productId);
+                $product_id=$product["product_id"];
+                $previousProduct=$this->productModel->getById($product_id);
                 $prodcutQty=$previousProduct["quantity"];
                 
                 // Update product quantity
@@ -238,16 +238,16 @@ class SaleController extends BaseController
                  // Create order item
                  $data=[
                     'customer_id' => $_POST['customer_id'],
-                    'orderId' => intval($orderId),
-                    'productId' => intval($product["productId"]),
+                    'order_id' => intval($order_id),
+                    'product_id' => intval($product["product_id"]),
                     'quantity' => $enteredQty,
-                    'subTotal' => $product["subTotal"],
+                    'sub_total' => $product["sub_total"],
                     'sale_price' => $product["sale_price"],
-                    'p_desc' => $_POST['description'],
+                    'description' => $_POST['description'],
                     'created_by' => $_SESSION['user_id']];
                 $rowId=$this->saleModel->createOrderItem($data);
                 $this->auditLogModel->log(
-                    'orderitems',
+                    'order_items',
                     $rowId,
                     'create',
                     $_SESSION['user_id'],
@@ -256,27 +256,27 @@ class SaleController extends BaseController
                 );
 
                 $data=['quantity' => $remainingQty];
-                $rowId=$this->productModel->updateByOrderPlaced($product["productId"],$data );
+                $rowId=$this->productModel->updateByOrderPlaced($product["product_id"],$data );
                 // Log the action
                 $this->auditLogModel->log(
                     'products',
-                    $product["productId"],
+                    $product["product_id"],
                     'update',
                     $_SESSION['user_id'],
                     [
-                        "productName"=>$previousProduct["productName"],
+                        "product_name"=>$previousProduct["product_name"],
                         "quantity"=>$prodcutQty,
-                        $previousProduct["qtyUnit"]
+                        $previousProduct["qty_unit"]
                     ],
                     [
-                        "productName"=>$previousProduct["productName"],
+                        "product_name"=>$previousProduct["product_name"],
                         'quantity' => $remainingQty,
-                        $previousProduct["qtyUnit"]
+                        $previousProduct["qty_unit"]
                     ]);
-                $message="Deducted ".$enteredQty." ".$previousProduct["qtyUnit"]."  for invoice number".$_POST['invoiceNumberDisplay']." and ".$this->extUserModel->getById($_POST['customer_id'])["fullName"]." order.";
+                $message="Deducted ".$enteredQty." ".$previousProduct["qty_unit"]."  for invoice number".$_POST['invoiceNumberDisplay']." and ".$this->extUserModel->getById($_POST['customer_id'])["fullName"]." order.";
                 // inventory Logs
                 $this->auditLogModel->createInventorylog(
-                    $product["productId"],
+                    $product["product_id"],
                     'update',
                     $message,
                     "Reduced on Sales.",
@@ -386,8 +386,8 @@ class SaleController extends BaseController
                  $data = [
                     'credit' => $credit,
                     'balance' => $remBalance,
-                    'orderStatus' => $_POST['orderStatus'],
-                    'paymentStatus' => $_POST['paymentStatus'],
+                    'order_status' => $_POST['order_status'],
+                    'payment_status' => $_POST['payment_status'],
                     'updated_by' => $_SESSION['user_id']];
                 $previousData=$this->saleModel->getById($id["id"]);
 
@@ -413,8 +413,8 @@ class SaleController extends BaseController
                 'gate_pass'=> !empty($_POST['gate_pass']) ? $_POST['gate_pass'] : null,
                 'credit' => $credit,
                 'balance' => $remBalance,
-                'orderStatus' => $_POST['orderStatus'],
-                'paymentStatus' => $_POST['paymentStatus'],
+                'order_status' => $_POST['order_status'],
+                'payment_status' => $_POST['payment_status'],
                 'purchase_order' => $_POST['purchase_order'],
                 'order_date' => date('Y-m-d', strtotime($_POST['order_date'])),
                 'updated_by' => $_SESSION['user_id'],
@@ -464,7 +464,7 @@ class SaleController extends BaseController
         $this->tryCatch(function () {
             // Fetch logs for orders, products, and purchases
             $salesLogs = $this->auditLogModel->getLogsByTable('orders');
-            $orderitemsLogs = $this->auditLogModel->getLogsByTable('orderitems');
+            $orderitemsLogs = $this->auditLogModel->getLogsByTable('order_items');
     
             // Combine all logs into a  single array
             $Logs = array_merge($salesLogs,$orderitemsLogs);
@@ -482,18 +482,18 @@ class SaleController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $data = [
-                'orderId' => $_POST['orderId'],
+                'order_id' => $_POST['order_id'],
                 'challan_date' => $_POST['challan_date'],
                 'delivery_status' => $_POST['delivery_status'],
                 'created_by' => $_SESSION['user_id']
             ];
             
             $challanId = $this->saleModel->createDeliveryChallan($data);
-            foreach ($_POST['items'] as $orderItemId => $quantity) {
+            foreach ($_POST['items'] as $order_item_id => $quantity) {
                 if ($quantity > 0) {
                     $itemData = [
                         'challan_id' => $challanId,
-                        'order_item_id' => $orderItemId,
+                        'order_item_id' => $order_item_id,
                         'quantity_delivered' => $quantity,
                         'created_by' => $_SESSION['user_id']
                     ];
@@ -502,7 +502,7 @@ class SaleController extends BaseController
             }
 
             $_SESSION['success_message'] = 'Delivery challan created successfully!';
-            $this->redirect('/sales/detail/' . $_POST['orderId']);
+            $this->redirect('/sales/detail/' . $_POST['order_id']);
         });
     }
 }

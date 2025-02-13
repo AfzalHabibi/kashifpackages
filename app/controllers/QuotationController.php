@@ -109,20 +109,20 @@ class QuotationController extends BaseController
             );
 
             foreach ($products as $product) {
-                $totalQoutationPrice += $product["subTotal"];
+                $totalQoutationPrice += $product["sub_total"];
                  // Create order item
                  $data=[
                     'customer_id' => $_POST['customer_id'],
-                    'quotationId'=> $quotId,
-                    'productId' => $product["productId"],
+                    'quotation_id'=> $quotId,
+                    'product_id' => $product["product_id"],
                     'quantity' => $product["quantity"],
-                    'subTotal' => $product["subTotal"],
+                    'sub_total' => $product["sub_total"],
                     'sale_price' => $product["sale_price"],
-                    'p_desc' => $_POST['description'],
+                    'description' => $_POST['description'],
                     'created_by' => $_SESSION['user_id']];
                 $rowId=$this->saleModel->createQuotationItem($data);
                 $this->auditLogModel->log(
-                    'quotationitems',
+                    'quotation_items',
                     $rowId,
                     'create',
                     $_SESSION['user_id'],
@@ -186,7 +186,7 @@ class QuotationController extends BaseController
                  $data = [
                     'credit' => $credit,
                     'balance' => $remBalance,
-                    'quotationStatus' => $_POST['quotationStatus'],
+                    'quotation_status' => $_POST['quotation_status'],
                     'updated_by' => $_SESSION['user_id']];
                 $previousData=$this->saleModel->getQuotationById($id["id"]);
 
@@ -211,7 +211,7 @@ class QuotationController extends BaseController
                 'description' => $_POST['description'],
                 'credit' => $credit,
                 'balance' => $remBalance,
-                'quotationStatus' => $_POST['quotationStatus'],
+                'quotation_status' => $_POST['quotation_status'],
                 'quotation_number'=> !empty($_POST['quotation_number']) ? intval($_POST['quotation_number']) : null, // ✅ Fix here
                 'quotation_date' => $_POST['quotation_date'],
                 'updated_by' => $_SESSION['user_id'],

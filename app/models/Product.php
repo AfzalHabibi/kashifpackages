@@ -14,7 +14,7 @@ class Product extends BaseModel
     {
         $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
         $offset = ($page - 1) * $limit;
-        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY productId DESC LIMIT $offset, $limit");
+        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY product_id DESC LIMIT $offset, $limit");
     }
 
     /**
@@ -25,11 +25,11 @@ class Product extends BaseModel
      */
     public function getById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE productId = :id", [':id' => $id]);
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE product_id = :id", [':id' => $id]);
     }
     public function getByName($name)
     {
-        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE productName = :name", [':name' => $name]);
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE product_name = :name", [':name' => $name]);
     }
 
     /**
@@ -39,11 +39,11 @@ class Product extends BaseModel
      */
     public function getBySaleAble()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able ORDER BY productId  DESC", [':sale_able' => 1]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able ORDER BY product_id  DESC", [':sale_able' => 1]);
     }
     public function getByOnlySaleAble()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able AND purchase_able = :purchase_able ORDER BY productId  DESC", [':sale_able' => 1,':purchase_able' => 0]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able AND purchase_able = :purchase_able ORDER BY product_id  DESC", [':sale_able' => 1,':purchase_able' => 0]);
     }
     public function getAllProduct_recipes()
     {
@@ -51,7 +51,7 @@ class Product extends BaseModel
     }
     public function getRawProduct_recipes($id)
     {
-        return $this->GenericFetchAll("SELECT * FROM product_recipes WHERE newProductId = :newProductId ORDER BY id  DESC",[':newProductId'=>$id]);
+        return $this->GenericFetchAll("SELECT * FROM product_recipes WHERE product_id = :product_id ORDER BY id  DESC",[':product_id'=>$id]);
     }
     /**
      * Get purchaseable products.
@@ -60,7 +60,7 @@ class Product extends BaseModel
      */
     public function getByPurchaseAble()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE purchase_able = :purchase_able ORDER BY productId  DESC", [':purchase_able' => 1]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE purchase_able = :purchase_able ORDER BY product_id  DESC", [':purchase_able' => 1]);
     }
 
     /**
@@ -88,8 +88,8 @@ class Product extends BaseModel
      */
     public function update($id, $data)
     {
-        $where = "productId = :productId";
-        $params = ['productId' => $id];
+        $where = "product_id = :product_id";
+        $params = ['product_id' => $id];
 
         $this->GenericUpdateMthod($this->table, $data, $where, $params);
 
@@ -105,7 +105,7 @@ class Product extends BaseModel
      */
     public function updateByOrderPlaced($id, $data)
     {
-        $query = "UPDATE $this->table SET quantity = :quantity WHERE productId = :id";
+        $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";
         $params = [
             ':quantity' => $data['quantity'],
             ':id' => $id,
@@ -124,7 +124,7 @@ class Product extends BaseModel
      */
     public function updateByPurchase($id, $data)
     {
-        $query = "UPDATE $this->table SET quantity = :quantity WHERE productId = :id";
+        $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";
         $data[':id'] = $id;
         $this->executeQuery($query, $data);
         return true;
@@ -138,7 +138,7 @@ class Product extends BaseModel
      */
     public function delete($id)
     {
-        $query = "DELETE FROM $this->table WHERE productId = :id";
+        $query = "DELETE FROM $this->table WHERE product_id = :id";
         $this->executeQuery($query, [':id' => $id]);
         return true;
     }
@@ -158,7 +158,7 @@ public function getPaginated($limit, $offset)
 
     // Concatenate directly into the query
     return $this->GenericFetchAll(
-        "SELECT * FROM products ORDER BY productId DESC LIMIT $limit OFFSET $offset"
+        "SELECT * FROM products ORDER BY product_id DESC LIMIT $limit OFFSET $offset"
     );
 }
 

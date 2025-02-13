@@ -115,19 +115,19 @@ $extUser = new ExtUser();
                                             <td><?= $sr ?></td>
                                             <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
                                             <td><?= $quotation["gross_amount"] ?></td>
-                                            <td><?= $quotation["quotationStatus"] ?></td>
+                                            <td><?= $quotation["quotation_status"] ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
 
                                                     <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Create Sale"
-                                                        href="<?= BASE_URL ?>/sales/store?quotationId=<?= $quotation['quotationId'] ?>"><i class="ri-money-dollar-circle-line mr-0"></i></a>
+                                                        href="<?= BASE_URL ?>/sales/store?quotation_id=<?= $quotation['quotation_id'] ?>"><i class="ri-money-dollar-circle-line mr-0"></i></a>
                                                     <?php if (allows("quotations_detail")) { ?>
                                                         <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
-                                                            href="<?= BASE_URL ?>/quotations/detail/<?= $quotation['quotationId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/quotations/detail/<?= $quotation['quotation_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("quotations_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/quotations/delete/<?= $quotation['quotationId'] ?>"
+                                                            href="<?= BASE_URL ?>/quotations/delete/<?= $quotation['quotation_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this quotation?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
                                                 </div>

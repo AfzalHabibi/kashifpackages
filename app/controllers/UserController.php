@@ -45,7 +45,7 @@ class UserController extends BaseController
         $this->tryCatch(function () {
             // Validate input data
             $rules = [
-                'userName' => [
+                'user_name' => [
                     'required' => true,
                     'message' => 'User Name is required.',
                 ],
@@ -69,8 +69,8 @@ class UserController extends BaseController
             }
 
             // Check if the username already exists
-            if ($this->userModel->findByUsername($_POST['userName'])) {
-                $errors['userName'] = 'User Name already exists.';
+            if ($this->userModel->findByUsername($_POST['user_name'])) {
+                $errors['user_name'] = 'User Name already exists.';
                 $roles = $this->roleModel->getAll();
                 $this->view('users/create', ['errors' => $errors, 'roles' => $roles]);
                 return;
@@ -81,7 +81,7 @@ class UserController extends BaseController
 
             // Prepare data for insertion
             $data = [
-                'userName' => $_POST['userName'],
+                'user_name' => $_POST['user_name'],
                 'password' => $hashedPassword,
                 'role_id' => intval($_POST['role_id']),
                 'email' => $_POST['email'],
@@ -136,7 +136,7 @@ class UserController extends BaseController
         $this->tryCatch(function () use ($id) {
             // Validate input data
             $rules = [
-                'userName' => [
+                'user_name' => [
                     'required' => true,
                     'message' => 'User Name is required.',
                 ],
@@ -145,9 +145,9 @@ class UserController extends BaseController
             $errors = $this->validate($rules, $_POST);
 
             // Check if the username already exists
-            $existingUser = $this->userModel->findByUsername($_POST['userName']);
+            $existingUser = $this->userModel->findByUsername($_POST['user_name']);
             if ($existingUser && $existingUser['user_id'] != $id["id"]) {
-                $errors['userName'] = 'User Name already exists.';
+                $errors['user_name'] = 'User Name already exists.';
             }
 
             // Validate password if provided
@@ -176,7 +176,7 @@ class UserController extends BaseController
 
             // Prepare data for update
             $data = [
-                'userName' => $_POST['userName'],
+                'user_name' => $_POST['user_name'],
                 'password' => $finalPassword,
                 'role_id' => intval($_POST['role_id']),
                 'email' => $_POST['email'],

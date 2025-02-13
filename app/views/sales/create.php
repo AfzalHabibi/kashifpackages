@@ -28,7 +28,7 @@
                                     <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
-                                            <option value="<?= $customer['ext_userId'] ?>"><?= $customer['fullName'] ?></option>
+                                            <option value="<?= $customer['external_user_id'] ?>"><?= $customer['fullName'] ?></option>
                                         <?php } ?>
                                     </select>
                                 </div>
@@ -58,7 +58,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Invoice Number</label>
-                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?= $invoiceNumber ?>" readonly class="form-control-sm form-control">
+                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?= $invoice_number ?>" readonly class="form-control-sm form-control">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                                 <div class="form-group">
                                     <label>Invoice Number</label>
                                     <div>
-                                        <input maxlength="50" type="checkbox" name="invoiceNumber" id="invoiceCheckbox" style="margin: 0 10px;"><span>Yes</span>
+                                        <input maxlength="50" type="checkbox" name="invoice_number" id="invoiceCheckbox" style="margin: 0 10px;"><span>Yes</span>
                                     </div>
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                                 <div class="form-group">
                                     <label>Gate Pass</label>
                                     <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
-                                    <input maxlength="50" type="hidden" name="orderId" value="<?= $nextOrderId ?>">
+                                    <input maxlength="50" type="hidden" name="order_id" value="<?= $nextOrderId ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -94,9 +94,9 @@
                                 <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0">
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
-                                        <option value="<?= $product['productId'] ?>" data-name="<?= $product['productName'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
+                                        <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
                                             data-size="<?= $product['size'] ?>" data-ply="<?= $product['ply'] ?>">
-                                            <?= $product['productName'] ?>
+                                            <?= $product['product_name'] ?>
                                         </option>
                                     <?php } ?>
                                 </select>
@@ -165,8 +165,8 @@
             const size = (initialSize == 0 || !+initialSize) ? 1 : parseFloat(initialSize);
 
             // Update subtotal for this row
-            const subTotal = quantity * price * size;
-            subTotalCell.textContent = subTotal.toFixed(2);
+            const sub_total = quantity * price * size;
+            subTotalCell.textContent = sub_total.toFixed(2);
 
             // Validate inputs and update submit button state
             const isValid = quantity > 0 && price > 0;
@@ -193,14 +193,14 @@
             if (!this.value) return;
 
             const selectedOption = this.options[this.selectedIndex];
-            const productId = this.value;
+            const product_id = this.value;
 
             // Check for duplicate product using proper ID comparison
             const existingRows = Array.from(tableBody.querySelectorAll('tr'));
             const isDuplicate = existingRows.some(row => {
                 const rowProductId = row.id;
                 // console.log(rowProductId)
-                return rowProductId === "product-" + productId;
+                return rowProductId === "product-" + product_id;
             });
 
             if (isDuplicate) {
@@ -219,11 +219,11 @@
             };
 
             const newRow = document.createElement('tr');
-            newRow.id = `product-${productId}`;
+            newRow.id = `product-${product_id}`;
             newRow.innerHTML = `
                 <td></td>
                 <td> 
-                    <input type="hidden" class="productIdinput" value="${productId}">
+                    <input type="hidden" class="productIdinput" value="${product_id}">
                     ${productData.name} 
                 </td>
                 <td>${productData.quantity}</td>
@@ -274,21 +274,21 @@
             // Collect data from the table
             const products = [];
             document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
-                const productId = row.querySelector('.productIdinput').value;
+                const product_id = row.querySelector('.productIdinput').value;
                 const quantity = row.querySelector('.entrquantity').value;
                 const sale_price = row.querySelector('.entrsale_price').value;
 
 
                 const size = row.querySelector('td:nth-child(5)').textContent || 1;
-                const subTotal = row.querySelector('.sub-total').textContent;
+                const sub_total = row.querySelector('.sub-total').textContent;
                 const totalPrice = document.getElementById("totalPrice").innerText;
 
                 products.push({
-                    productId: productId,
+                    product_id: product_id,
                     quantity: quantity,
                     sale_price: sale_price,
                     size: size,
-                    subTotal: subTotal,
+                    sub_total: sub_total,
                     total_price: totalPrice
                 });
             });

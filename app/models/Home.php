@@ -10,7 +10,7 @@ class Home extends BaseModel
 
     public function getById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM brands WHERE brandId = :id", [':id' => $id]);
+        return $this->GenericFetchOne("SELECT * FROM brands WHERE brand_id = :id", [':id' => $id]);
     }
 
     public function getsettingByName($var_name)

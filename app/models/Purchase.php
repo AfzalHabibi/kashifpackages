@@ -114,7 +114,7 @@ class Purchase extends BaseModel
         $query = "
             UPDATE purchaseitems SET 
                 purchaseId = :purchaseId, 
-                productId = :productId, 
+                product_id = :product_id, 
                 customer_id = :customer_id, 
                 sale_price = :sale_price, 
                 quantity = :quantity,
@@ -181,7 +181,7 @@ class Purchase extends BaseModel
             "SELECT COUNT(*) as count, 
                     SUM(gross_amount) as total_amount 
              FROM $this->table 
-             WHERE DATE(purchaseDate) = ?", 
+             WHERE DATE(purchase_date) = ?", 
             [$today]
         );
     }
@@ -199,7 +199,7 @@ class Purchase extends BaseModel
             "SELECT COUNT(*) as count, 
                     SUM(gross_amount) as total_amount 
              FROM $this->table 
-             WHERE purchaseDate BETWEEN ? AND ?",
+             WHERE purchase_date BETWEEN ? AND ?",
             [$firstDay, $lastDay]
         );
     }
@@ -216,7 +216,7 @@ class Purchase extends BaseModel
         return $this->GenericFetchOne(
             "SELECT AVG(gross_amount) as average_amount 
              FROM $this->table 
-             WHERE purchaseDate BETWEEN ? AND ?",
+             WHERE purchase_date BETWEEN ? AND ?",
             [$firstDay, $lastDay]
         );
     }
@@ -229,12 +229,12 @@ class Purchase extends BaseModel
     public function getLastSevenDaysPurchases()
     {
         $query = "SELECT 
-            DATE(purchaseDate) as date,
+            DATE(purchase_date) as date,
             COUNT(*) as count,
             SUM(gross_amount) as total_amount
             FROM purchase 
-            WHERE purchaseDate >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
-            GROUP BY DATE(purchaseDate)
+            WHERE purchase_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+            GROUP BY DATE(purchase_date)
             ORDER BY date ASC";
         
         return $this->GenericFetchAll($query);

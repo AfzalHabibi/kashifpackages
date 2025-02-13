@@ -6,9 +6,9 @@ class CreateOrdersTable extends AbstractMigration
 {
     public function change()
     {
-        $table = $this->table('orders', ['id' => false, 'primary_key' => ['orderId']]);
-        $table->addColumn('orderId', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
-              ->addColumn('invoiceNumber', 'integer', ['signed' => false, 'default' => 266])
+        $table = $this->table('orders', ['id' => false, 'primary_key' => ['order_id']]);
+        $table->addColumn('order_id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
+              ->addColumn('invoice_number', 'integer', ['signed' => false, 'default' => 266])
               ->addColumn('order_date', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
               ->addColumn('delivery_date', 'date', ['null' => true])
               ->addColumn('description', 'string', ['limit' => 500, 'null' => true])
@@ -16,15 +16,15 @@ class CreateOrdersTable extends AbstractMigration
               ->addColumn('gross_amount', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
               ->addColumn('credit', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
               ->addColumn('balance', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
-              ->addColumn('orderStatus', 'string', ['limit' => 20, 'default' => 'pending'])
-              ->addColumn('paymentStatus', 'string', ['limit' => 20, 'default' => 'pending'])
+              ->addColumn('order_status', 'string', ['limit' => 20, 'default' => 'pending'])
+              ->addColumn('payment_status', 'string', ['limit' => 20, 'default' => 'pending'])
               ->addColumn('customer_id', 'integer', ['signed' => false, 'null' => true])
               ->addColumn('purchase_order', 'string', ['limit' => 20, 'null' => true])
-              ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
-              ->addColumn('updated_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'update' => 'CURRENT_TIMESTAMP', 'null' => true])
               ->addColumn('created_by', 'integer', ['signed' => false, 'null' => true])
               ->addColumn('updated_by', 'integer', ['signed' => false, 'null' => true])
-              ->addIndex(['orderId'], ['unique' => true])
+              ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
+              ->addColumn('updated_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'update' => 'CURRENT_TIMESTAMP', 'null' => true])
+              ->addIndex(['order_id'], ['unique' => true])
               ->create();
     }
 }

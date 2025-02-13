@@ -43,18 +43,18 @@ $BaseModel = new BaseModel();
 
                                     ?>
                                         <tr>
-                                            <td><?= $brand["brandId"] ?></td>
-                                            <td><?= $brand["brandName"] ?></td>
+                                            <td><?= $brand["brand_id"] ?></td>
+                                            <td><?= $brand["brand_name"] ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
                                                     <?php if (allows("brands_edit")) { ?>
                                                         <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
-                                                            href="<?= BASE_URL ?>/brands/edit/<?= $brand['brandId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/brands/edit/<?= $brand['brand_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("brands_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/brands/delete/<?= $brand['brandId'] ?>"
+                                                            href="<?= BASE_URL ?>/brands/delete/<?= $brand['brand_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this brand?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
                                                 </div>

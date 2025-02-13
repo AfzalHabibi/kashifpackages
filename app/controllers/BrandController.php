@@ -31,7 +31,7 @@ class BrandController extends BaseController
     {
         
             $rules = [
-                'brandName' => [
+                'brand_name' => [
                     'required' => true,
                     'message' => 'Brand Name is required.',
                     'unique' => [
@@ -55,7 +55,7 @@ class BrandController extends BaseController
 
             // If validation passes, proceed with database insertion
             $data = [
-                'brandName' => $_POST['brandName'],
+                'brand_name' => $_POST['brand_name'],
                 'created_by' => $_SESSION['user_id'],
             ];
             
@@ -99,7 +99,7 @@ class BrandController extends BaseController
     public function update($id)
     {
         $rules = [
-            'brandName' => [
+            'brand_name' => [
                 'required' => true,
                 'message' => 'Brand Name is required.',
                 'unique' => [
@@ -124,7 +124,7 @@ class BrandController extends BaseController
         $this->tryCatch(function () use ($id) {
             $prevData = $this->brandModel->getById($id["id"]);
             $data = [
-                'brandName' => $_POST['brandName'],
+                'brand_name' => $_POST['brand_name'],
                 'updated_by' => $_SESSION['user_id'],
             ];
 

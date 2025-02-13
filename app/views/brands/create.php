@@ -30,7 +30,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Brand Name *</label>
-                                    <input type="text" name="brandName" value="<?php echo $_SESSION['form_data']['brandName'] ?? ''; ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                    <input type="text" name="brand_name" value="<?php echo $_SESSION['form_data']['brand_name'] ?? ''; ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>

@@ -20,7 +20,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     </div>
                 </div>
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/sales/update/<?= $sale['orderId'] ?>" method="POST" data-toggle="validator">
+                    <form action="<?= BASE_URL ?>/sales/update/<?= $sale['order_id'] ?>" method="POST" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
@@ -60,23 +60,23 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Order Status </label>
-                                    <select name="orderStatus" class="selectpicker form-control-sm form-control" data-style="py-0">
-                                        <option value="completed" <?= $sale['orderStatus'] == 'completed' ? 'selected' : '' ?>>Completed</option>
-                                        <option value="pending" <?= $sale['orderStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
-                                        <option value="cancel" <?= $sale['orderStatus'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
-                                        <option value="delivered" <?= $sale['orderStatus'] == 'delivered' ? 'selected' : '' ?>>Delivered</option>
+                                    <select name="order_status" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                        <option value="completed" <?= $sale['order_status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
+                                        <option value="pending" <?= $sale['order_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                                        <option value="cancel" <?= $sale['order_status'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
+                                        <option value="delivered" <?= $sale['order_status'] == 'delivered' ? 'selected' : '' ?>>Delivered</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Payment Status</label>
-                                    <select name="paymentStatus" class="selectpicker form-control-sm form-control" data-style="py-0" id="paymentStatus">
-                                        <option value="pending" <?= $sale['paymentStatus'] == 'pending' ? 'selected' : '' ?>>Pending</option>
-                                        <option value="due" <?= $sale['paymentStatus'] == 'due' ? 'selected' : '' ?>>Due</option>
-                                        <option value="paid" <?= ($sale['balance'] == 0) ? 'selected' : ($sale['paymentStatus'] == 'paid' ? 'selected' : '') ?>>Paid</option>
+                                    <select name="payment_status" class="selectpicker form-control-sm form-control" data-style="py-0" id="payment_status">
+                                        <option value="pending" <?= $sale['payment_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                                        <option value="due" <?= $sale['payment_status'] == 'due' ? 'selected' : '' ?>>Due</option>
+                                        <option value="paid" <?= ($sale['balance'] == 0) ? 'selected' : ($sale['payment_status'] == 'paid' ? 'selected' : '') ?>>Paid</option>
                                     </select>
-                                    <input maxlength="50" type="hidden" name="paymentStatus" value="<?= ($sale['balance'] == 0) ? 'paid' : $sale['paymentStatus'] ?>" id="hiddenPaymentStatus">
+                                    <input maxlength="50" type="hidden" name="payment_status" value="<?= ($sale['balance'] == 0) ? 'paid' : $sale['payment_status'] ?>" id="hiddenPaymentStatus">
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -147,27 +147,27 @@ require_once __DIR__ . '/../layouts/header.php';
         }
     });
     const balance = parseInt("<?= $sale['balance'] ?>", 10);
-        const paymentStatus = document.getElementById("paymentStatus");
+        const payment_status = document.getElementById("payment_status");
         const hiddenPaymentStatus = document.getElementById("hiddenPaymentStatus");
 
         // Disable dropdown if balance is zero
         if (balance === 0) {
-            paymentStatus.value = "paid";
+            payment_status.value = "paid";
             hiddenPaymentStatus.value = "paid";
-            paymentStatus.setAttribute("disabled", "disabled");
+            payment_status.setAttribute("disabled", "disabled");
         }
 
-        paymentStatus.addEventListener('change', function () {
-            if (paymentStatus.value !== "paid" && balance === 0) {
+        payment_status.addEventListener('change', function () {
+            if (payment_status.value !== "paid" && balance === 0) {
                 const confirmChange = confirm("The dues are cleared. Are you sure you want to change the payment status?");
                 if (!confirmChange) {
-                    paymentStatus.value = "paid";
+                    payment_status.value = "paid";
                     hiddenPaymentStatus.value = "paid";
                 } else {
-                    hiddenPaymentStatus.value = paymentStatus.value;
+                    hiddenPaymentStatus.value = payment_status.value;
                 }
             } else {
-                hiddenPaymentStatus.value = paymentStatus.value;
+                hiddenPaymentStatus.value = payment_status.value;
             }
         });
     });

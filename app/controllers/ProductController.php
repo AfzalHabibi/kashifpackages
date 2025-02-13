@@ -63,7 +63,7 @@ class ProductController extends BaseController
 
             // Validate input data
             $rules = [
-                'productName' => [
+                'product_name' => [
                     'required' => true,
                     'message' => 'Product Name is required.',
                 ]
@@ -79,22 +79,22 @@ class ProductController extends BaseController
                 return;
             }
             // Check if the username already exists
-            if ($this->productModel->getByName($_POST['productName'])) {
+            if ($this->productModel->getByName($_POST['product_name'])) {
                 $_SESSION['errors'] = ['Product  already exists.'];
-                $errors['productName'] = 'Product  already exists.';
+                $errors['product_name'] = 'Product  already exists.';
                 $brands = $this->brandModel->getAll();
                 $this->view('products/create', ['brands' => $brands, "errors" => $errors]);
                 return;
             }
             $data = [
-                'productName' => $_POST['productName'],
+                'product_name' => $_POST['product_name'],
                 'description' => $_POST['description'],
                 'sale_price' => $sale_price,
-                'qtyUnit' => !empty($_POST['qtyUnit']) ? $_POST['qtyUnit'] : null,
+                'qty_unit' => !empty($_POST['qty_unit']) ? $_POST['qty_unit'] : null,
                 'purchase_price' =>  $purchase_price,
                 'quantity' => $quantity,
-                'brandId' => !empty($_POST['brandId']) ? $_POST['brandId'] : null,
-                'productType' => $_POST['productType'] ?? "NA",
+                'brand_id' => !empty($_POST['brand_id']) ? $_POST['brand_id'] : null,
+                'product_type' => $_POST['product_type'] ?? "NA",
                 'ply' => $_POST['ply'],
                 'purchase_able' => $purchase_able,
                 'sale_able' => $sale_able,
@@ -128,7 +128,7 @@ class ProductController extends BaseController
     {
         $this->tryCatch(function () use ($id) {
             $product = $this->productModel->getById($id["id"]);
-            $brand = $this->brandModel->getById($product["brandId"]);
+            $brand = $this->brandModel->getById($product["brand_id"]);
             $response = [
                 'product' => $product,
                 'brand' => $brand,
@@ -150,7 +150,7 @@ class ProductController extends BaseController
             $totalLogs = $this->auditLogModel->getTotalInventoryLogCount($id["id"]);
             $totalPages = ceil($totalLogs / $limit);
 
-            $selectedBrand = $this->brandModel->getById($product["brandId"]);
+            $selectedBrand = $this->brandModel->getById($product["brand_id"]);
             $brands = $this->brandModel->getAll();
 
             $this->view('products/edit', [
@@ -193,14 +193,14 @@ class ProductController extends BaseController
                     'update',
                     $_SESSION['user_id'],
                     [
-                        "productName" => $product["productName"],
+                        "product_name" => $product["product_name"],
                         "quantity" => $product["quantity"],
-                        "qtyUnit" => $product["qtyUnit"]
+                        "qty_unit" => $product["qty_unit"]
                     ],
                     [
-                        "productName" => $newData["productName"],
+                        "product_name" => $newData["product_name"],
                         "quantity" => $newData["quantity"],
-                        "qtyUnit" => $newData["qtyUnit"],
+                        "qty_unit" => $newData["qty_unit"],
                         "message" => $message,
                         "description" => $description
                     ]
@@ -222,8 +222,8 @@ class ProductController extends BaseController
 
             // Validate input data
             $rules = [];
-            if (isset($_POST['productName'])) {
-                $rules['productName'] = [
+            if (isset($_POST['product_name'])) {
+                $rules['product_name'] = [
                     'required' => true,
                     'message' => 'Product Name is required.'
                 ];
@@ -241,20 +241,20 @@ class ProductController extends BaseController
                 $_SESSION['errors'] = $errors;
                 $product = $this->productModel->getById($id["id"]);
                 $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
-                $selectedBrand = $this->brandModel->getById($product["brandId"]);
+                $selectedBrand = $this->brandModel->getById($product["brand_id"]);
                 $brands = $this->brandModel->getAll();
                 $this->view('products/edit', ['product' => $product, 'selectedBrand' => $selectedBrand, 'brands' => $brands, 'allInventoryLogs' => $getAllInventoryLogs]);
                 return;
             }
-            $existingProduct = $this->productModel->getByName($_POST['productName']);
+            $existingProduct = $this->productModel->getByName($_POST['product_name']);
             // Check if the ProductName already exists for a different product
             if ($existingProduct) {
-                if ($existingProduct["productId"] != $id["id"]) { // Ensure it's not the same product being updated
+                if ($existingProduct["product_id"] != $id["id"]) { // Ensure it's not the same product being updated
                     $_SESSION['errors'] = ['Product already exists.'];
-                    $errors['productName'] = 'Product already exists.';
+                    $errors['product_name'] = 'Product already exists.';
                     $product = $this->productModel->getById($id["id"]);
                     $getAllInventoryLogs = $this->auditLogModel->getAllInventoryLogs();
-                    $selectedBrand = $this->brandModel->getById($product["brandId"]);
+                    $selectedBrand = $this->brandModel->getById($product["brand_id"]);
                     $brands = $this->brandModel->getAll();
 
                     $this->view('products/edit', [
@@ -275,13 +275,13 @@ class ProductController extends BaseController
             $purchase_price = isset($_POST["purchase_price"]) ? $_POST["purchase_price"] : 0;
             $size = (isset($_POST["size"]) && $_POST["size"] > 1) ? $_POST["size"] : 0;
             $data = [
-                'productName' => $_POST['productName'],
+                'product_name' => $_POST['product_name'],
                 'description' => $_POST['description'],
-                'qtyUnit' => !empty($_POST['qtyUnit']) ? $_POST['qtyUnit'] : null,
+                'qty_unit' => !empty($_POST['qty_unit']) ? $_POST['qty_unit'] : null,
                 'sale_price' => $sale_price,
                 'purchase_price' => $purchase_price,
-                'brandId' => !empty($_POST['brandId']) ? $_POST['brandId'] : null,
-                'productType' => $_POST['productType'] ?? "NA",
+                'brand_id' => !empty($_POST['brand_id']) ? $_POST['brand_id'] : null,
+                'product_type' => $_POST['product_type'] ?? "NA",
                 'ply' => $_POST['ply'],
                 'purchase_able' => $purchase_able,
                 'sale_able' => $sale_able,
@@ -347,8 +347,8 @@ class ProductController extends BaseController
             $products = json_decode($_POST['products'], true);
             foreach ($products as $product) {
                 $data = [
-                    "newProductId" => $_POST["s_aProductId"],
-                    "rawProductId" => $product["productId"],
+                    "product_id" => $_POST["s_aProductId"],
+                    "child_product_id" => $product["product_id"],
                     "quantity_required" => $product["quantity"],
                     "created_by" => $_SESSION['user_id']
                 ];
@@ -382,21 +382,21 @@ class ProductController extends BaseController
                 $this->productModel->updateByOrderPlaced($newProId, $data);
                 // Log the action
 
-                $message = "Added " . $createdQty . " " . $newProduct["qtyUnit"] . "   during Production.";
+                $message = "Added " . $createdQty . " " . $newProduct["qty_unit"] . "   during Production.";
                 $this->auditLogModel->log(
                     'products',
                     $newProId,
                     'update',
                     $_SESSION['user_id'],
                     [
-                        "productName" => $newProduct["productName"],
+                        "product_name" => $newProduct["product_name"],
                         "quantity" => $newProduct["quantity"],
-                        "qtyUnit" => $newProduct["qtyUnit"],
+                        "qty_unit" => $newProduct["qty_unit"],
                     ],
                     [
-                        "productName" => $newProduct["productName"],
+                        "product_name" => $newProduct["product_name"],
                         "quantity" => $resultQty,
-                        "qtyUnit" => $newProduct["qtyUnit"],
+                        "qty_unit" => $newProduct["qty_unit"],
                         "massage" => $message,
                         "Description" => "Added on Production.",
                     ]
@@ -415,10 +415,10 @@ class ProductController extends BaseController
 
                 foreach ($rawProducts as $rawProduct) {
                     $rawReqQty = $rawProduct["quantity_required"];
-                    $rawrawProductId = $rawProduct["rawProductId"];
-                    $newProductId = $rawProduct["newProductId"];
+                    $rawrawProductId = $rawProduct["child_product_id"];
+                    $product_id = $rawProduct["product_id"];
                     $RawPreQty = $this->productModel->getById($rawrawProductId);
-                    $newProduct = $this->productModel->getById($newProductId);
+                    $newProduct = $this->productModel->getById($product_id);
 
 
                     $totalReq = $createdQty * $rawReqQty;
@@ -429,21 +429,21 @@ class ProductController extends BaseController
                     $this->productModel->updateByOrderPlaced($rawrawProductId, $data);
                     // Log the action
 
-                    $message = "Deducted " . $totalReq . " " . $RawPreQty["qtyUnit"] . "  for " . $newProduct["productName"] . " during Production.";
+                    $message = "Deducted " . $totalReq . " " . $RawPreQty["qty_unit"] . "  for " . $newProduct["product_name"] . " during Production.";
                     $this->auditLogModel->log(
                         'products',
                         $rawrawProductId,
                         'update',
                         $_SESSION['user_id'],
                         [
-                            "productName" => $RawPreQty["productName"],
+                            "product_name" => $RawPreQty["product_name"],
                             "quantity" => $RawPreQty["quantity"],
-                            "qtyUnit" => $RawPreQty["qtyUnit"],
+                            "qty_unit" => $RawPreQty["qty_unit"],
                         ],
                         [
-                            "productName" => $RawPreQty["productName"],
+                            "product_name" => $RawPreQty["product_name"],
                             'quantity' => $remainingQty,
-                            "qtyUnit" => $RawPreQty["qtyUnit"],
+                            "qty_unit" => $RawPreQty["qty_unit"],
                             "message" => $message,
                             "Description" => "Reduced on production.",
                         ]
@@ -469,8 +469,8 @@ class ProductController extends BaseController
 
             // Combine raw product data with available quantity
             foreach ($rawProducts as &$rawProduct) { // Use & to modify the original array
-                $rawAvailQty = $this->productModel->getById($rawProduct["rawProductId"])["quantity"] ?? 0;
-                $rawPorductName = $this->productModel->getById($rawProduct["rawProductId"])["productName"];
+                $rawAvailQty = $this->productModel->getById($rawProduct["child_product_id"])["quantity"] ?? 0;
+                $rawPorductName = $this->productModel->getById($rawProduct["child_product_id"])["product_name"];
                 $rawProduct["rawAvailQty"] = $rawAvailQty;  // Add the available quantity to the array
                 $rawProduct["rawPorductName"] = $rawPorductName;  // Add the available quantity to the array
             }
@@ -478,7 +478,7 @@ class ProductController extends BaseController
             // Convert the updated array to JSON
             $jsonData = json_encode($rawProducts);
             // Get new product details
-            $newProduct = $this->productModel->getById($rawProducts[0]["newProductId"]);
+            $newProduct = $this->productModel->getById($rawProducts[0]["product_id"]);
 
             // Pass data to the view
             $this->view('products/executeProduction', [

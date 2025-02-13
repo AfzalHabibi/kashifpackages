@@ -100,7 +100,7 @@ $extUser = new ExtUser();
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($purchases as $purchase):
                                         $sr += 1;
-                                        $created_by = $user->getById($purchase["created_by"])["userName"];
+                                        $created_by = $user->getById($purchase["created_by"])["user_name"];
                                         $customer = $extUser->getById($purchase["customer_id"]);
                                     ?>
                                         <tr>
@@ -109,8 +109,8 @@ $extUser = new ExtUser();
                                             <td><?= $purchase["gross_amount"] ?></td>
                                             <td><?= $purchase["credit"] ?></td>
                                             <td><?= $purchase["balance"] ?></td>
-                                            <td><?= $purchase["purchaseStatus"] ?></td>
-                                            <td><?= date('d-m-Y', strtotime($purchase['purchaseDate'])) ?></td>
+                                            <td><?= $purchase["purchase_status"] ?></td>
+                                            <td><?= date('d-m-Y', strtotime($purchase['purchase_date'])) ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">

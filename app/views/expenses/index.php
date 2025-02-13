@@ -91,28 +91,28 @@ $expenseModel = new Expense();
 
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
-                                    foreach ($expenses as $expense):
+                                    foreach ($expenses as $expense_category_name):
                                         $sr += 1;
-                                        $created_by = $user->getById($expense["created_by"])["userName"];
-                                        $categoryName = $expenseModel->getExCategoryById($expense["exCategoryId"])["exCategoryName"];
+                                        $created_by = $user->getById($expense_category_name["created_by"])["user_name"];
+                                        $categoryName = $expenseModel->getExCategoryById($expense_category_name["expense_category_id"])["expense_category_name"];
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
-                                            <td><?= date('d-m-Y', strtotime($expense["expense_date"])) ?></td>
+                                            <td><?= date('d-m-Y', strtotime($expense_category_name["expense_date"])) ?></td>
                                             <td><?= $categoryName ?></td>
-                                            <td><?= $expense["expense_amount"] ?></td>
-                                            <td><?= $expense["description"] ?></td>
+                                            <td><?= $expense_category_name["expense_amount"] ?></td>
+                                            <td><?= $expense_category_name["description"] ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
 
                                                     <?php if (allows("expenses_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense['expenseId'] ?>" data-category="<?= $expense['exCategoryId'] ?>" data-amount="<?= $expense['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense['expense_date'])) ?>" data-description="<?= $expense['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense_category_name['expense_id'] ?>" data-category="<?= $expense_category_name['expense_category_id'] ?>" data-amount="<?= $expense_category_name['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense_category_name['expense_date'])) ?>" data-description="<?= $expense_category_name['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("expenses_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/expenses/delete/<?= $expense['expenseId'] ?>"
-                                                            onclick="return confirm('Are you sure you want to delete this expense?')"><i class="ri-delete-bin-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/expenses/delete/<?= $expense_category_name['expense_id'] ?>"
+                                                            onclick="return confirm('Are you sure you want to delete this expense_category_name?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
                                                 </div>
                                             </td>
@@ -183,10 +183,10 @@ $expenseModel = new Expense();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Expense Category *</label>
-                            <select name="exCategoryId" id="addExCategoryId" class="form-control-sm form-control" required>
+                            <select name="expense_category_id" id="addExCategoryId" class="form-control-sm form-control" required>
                                 <option value="" disabled selected>Select</option>
                                 <?php foreach($exCategories as $exCategory): ?>
-                                    <option value="<?= $exCategory["exCategoryId"] ?>"><?= $exCategory["exCategoryName"] ?></option>
+                                    <option value="<?= $exCategory["expense_category_id"] ?>"><?= $exCategory["expense_category_name"] ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -225,14 +225,14 @@ $expenseModel = new Expense();
             </div>
             <div class="modal-body">
                 <form action="<?= BASE_URL ?>/expenses/update" method="post" data-toggle="validator">
-                    <input type="hidden" name="expenseId" id="editExpenseId">
+                    <input type="hidden" name="expense_id" id="editExpenseId">
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Expense Category *</label>
-                            <select name="exCategoryId" id="editExCategoryId" class="form-control-sm form-control" required>
+                            <select name="expense_category_id" id="editExCategoryId" class="form-control-sm form-control" required>
                                 <option value="" disabled selected>Select</option>
                                 <?php foreach($exCategories as $exCategory): ?>
-                                    <option value="<?= $exCategory["exCategoryId"] ?>"><?= $exCategory["exCategoryName"] ?></option>
+                                    <option value="<?= $exCategory["expense_category_id"] ?>"><?= $exCategory["expense_category_name"] ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -291,7 +291,7 @@ $expenseModel = new Expense();
             select.empty();
             select.append('<option value="" disabled selected>Select</option>');
             <?php foreach($exCategories as $exCategory): ?>
-                select.append('<option value="<?= $exCategory["exCategoryId"] ?>"><?= $exCategory["exCategoryName"] ?></option>');
+                select.append('<option value="<?= $exCategory["expense_category_id"] ?>"><?= $exCategory["expense_category_name"] ?></option>');
             <?php endforeach; ?>
         });
     });

@@ -88,21 +88,21 @@ $user = new User();
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($exCategories as $exCategory):
                                         $sr += 1;
-                                        $created_by = $user->getById($exCategory["created_by"])["userName"];
+                                        $created_by = $user->getById($exCategory["created_by"])["user_name"];
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
-                                            <td><?= $exCategory["exCategoryName"] ?></td>
+                                            <td><?= $exCategory["expense_category_name"] ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
                                                     
                                                     <?php if(allows("expensesCategory_edit")){ ?>  
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseCategoryModal" data-id="<?= $exCategory['exCategoryId'] ?>" data-name="<?= $exCategory['exCategoryName'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseCategoryModal" data-id="<?= $exCategory['expense_category_id'] ?>" data-name="<?= $exCategory['expense_category_name'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                         <?php } if(allows("expensesCategory_delete")){ ?>
                                                             <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/expensesCategory/delete/<?= $exCategory['exCategoryId'] ?>"
-                                                            onclick="return confirm('Are you sure you want to delete this expense?')"><i class="ri-delete-bin-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/expensesCategory/delete/<?= $exCategory['expense_category_id'] ?>"
+                                                            onclick="return confirm('Are you sure you want to delete this expense_category_name?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                         <?php }?>
                                                     </div>  
                                             </td>
@@ -175,7 +175,7 @@ $user = new User();
                     <div class="row">
                         <div class="form-group col-12">
                             <label>Expense Category Name *</label>
-                            <input type="text" name="exCategoryName" class="form-control-sm form-control" required>
+                            <input type="text" name="expense_category_name" class="form-control-sm form-control" required>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -200,11 +200,11 @@ $user = new User();
             </div>
             <div class="modal-body">
                 <form id="editExpenseCategoryForm" method="post" data-toggle="validator">
-                    <input type="hidden" name="exCategoryId" id="editExCategoryId">
+                    <input type="hidden" name="expense_category_id" id="editExCategoryId">
                     <div class="row">
                         <div class="form-group col-12">
                             <label>Expense Category Name *</label>
-                            <input type="text" name="exCategoryName" id="editExCategoryName" class="form-control-sm form-control" required>
+                            <input type="text" name="expense_category_name" id="editExCategoryName" class="form-control-sm form-control" required>
                         </div>
                     </div>
                     <div class="modal-footer">

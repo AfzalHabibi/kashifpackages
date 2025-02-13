@@ -1,7 +1,7 @@
 <!-- header  -->
 <?php
 require_once __DIR__ . '/../layouts/header.php';
-$_SESSION["product"] = $product["productName"];
+$_SESSION["product"] = $product["product_name"];
 
 ?>
 <?php title("Update Product"); ?>
@@ -25,13 +25,13 @@ $_SESSION["product"] = $product["productName"];
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/products/update/<?= $product["productId"] ?>" id="addProductForm" method="post" data-toggle="validator">
+                    <form action="<?= BASE_URL ?>/products/update/<?= $product["product_id"] ?>" id="addProductForm" method="post" data-toggle="validator">
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Product Name *</label>
-                                    <input maxlength="50" type="text" name="productName" value="<?= $product["productName"] ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                    <input maxlength="50" type="text" name="product_name" value="<?= $product["product_name"] ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -40,13 +40,13 @@ $_SESSION["product"] = $product["productName"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Unit of Quantity</label>
-                                    <select name="qtyUnit" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="qty_unit" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value="" disabled selected> Select Quantity unit </option>
-                                        <option value="Piece" <?= $product["qtyUnit"] == "Piece" ? 'selected' : "" ?>>Piece</option>
-                                        <option value="Carton" <?= $product["qtyUnit"] == "Carton" ? 'selected' : "" ?>>Carton </option>
-                                        <option value="Pack" <?= $product["qtyUnit"] == "Pack" ? 'selected' : "" ?>>Box/Pack </option>
-                                        <option value="Kg" <?= $product["qtyUnit"] == "Kg" ? 'selected' : "" ?>>Kg</option>
-                                        <option value="Liter" <?= $product["qtyUnit"] == "Liter" ? 'selected' : "" ?>>Liter </option>
+                                        <option value="Piece" <?= $product["qty_unit"] == "Piece" ? 'selected' : "" ?>>Piece</option>
+                                        <option value="Carton" <?= $product["qty_unit"] == "Carton" ? 'selected' : "" ?>>Carton </option>
+                                        <option value="Pack" <?= $product["qty_unit"] == "Pack" ? 'selected' : "" ?>>Box/Pack </option>
+                                        <option value="Kg" <?= $product["qty_unit"] == "Kg" ? 'selected' : "" ?>>Kg</option>
+                                        <option value="Liter" <?= $product["qty_unit"] == "Liter" ? 'selected' : "" ?>>Liter </option>
                                     </select>
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -68,9 +68,9 @@ $_SESSION["product"] = $product["productName"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="product-type">Product Type </label>
-                                    <select name="productType" id="product-type" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="product_type" id="product-type" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value="" disabled selected> Select Product type</option>
-                                        <option value="sizeable" <?= $product["productType"] == "sizeable" ? "selected" : "" ?>>Size able</option>
+                                        <option value="sizeable" <?= $product["product_type"] == "sizeable" ? "selected" : "" ?>>Size able</option>
                                     </select>
                                 </div>
                             </div>
@@ -83,12 +83,12 @@ $_SESSION["product"] = $product["productName"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Brands </label>
-                                    <select name="brandId" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="brand_id" class="selectpicker form-control-sm form-control" data-style="py-0">
                                         <option value=""> Select Brand</option>
                                         <?php if (!empty($brands)) {
                                             foreach ($brands as $brand) {
                                         ?>
-                                                <option value="<?= $brand["brandId"] ?>" <?= ($selectedBrand == $brand["brandId"]) ? "selected" : "" ?>><?= $brand["brandName"]  ?></option>
+                                                <option value="<?= $brand["brand_id"] ?>" <?= ($selectedBrand == $brand["brand_id"]) ? "selected" : "" ?>><?= $brand["brand_name"]  ?></option>
                                         <?php }
                                         } ?>
                                     </select>
@@ -128,8 +128,8 @@ $_SESSION["product"] = $product["productName"];
                         <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary btn-success btn-sm mr-0">Update Product</button>
                         <button type="button" class="btn btn-primary btn-sm mr-1 addProductQty"
                             data-availqty="<?= $product['quantity'] ?>"
-                            data-productid="<?= $product['productId'] ?>"
-                            data-productName="<?= $product['productName'] ?>"
+                            data-productid="<?= $product['product_id'] ?>"
+                            data-product_name="<?= $product['product_name'] ?>"
                             data-toggle="modal"
                             data-target="#addQty">
                             Add Quantity
@@ -144,7 +144,7 @@ $_SESSION["product"] = $product["productName"];
     <?php
     $BaseModel = new BaseModel();
     // Define excluded fields
-    $excludedFields = ['brandId', 'created_at', 'updated_at', 'created_by', 'updated_by', 'password'];
+    $excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'updated_by', 'password'];
     ?>
     <style>
         .json-data {
@@ -177,7 +177,7 @@ $_SESSION["product"] = $product["productName"];
         <div class="row">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <h4><?= $product["productName"] ?> Inventory Logs</h4>
+                <h4><?= $product["product_name"] ?> Inventory Logs</h4>
             </div>
         </div>
 
@@ -248,7 +248,7 @@ $_SESSION["product"] = $product["productName"];
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5>No logs found for <?= $product["productName"] ?> .</h5>
+                            <h5>No logs found for <?= $product["product_name"] ?> .</h5>
                         <?php endif; ?>
             </div>
         </div>
@@ -269,11 +269,11 @@ $_SESSION["product"] = $product["productName"];
             </div>
             <div class="modal-body">
                 <form id="addQtyForm" action="" method="post" data-toggle="validator">
-                    <input type="hidden" name="productId" id="productId" value="">
+                    <input type="hidden" name="product_id" id="product_id" value="">
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Product Name</label>
-                            <input readonly id="productName" class="form-control-sm form-control">
+                            <input readonly id="product_name" class="form-control-sm form-control">
                         </div>
                         <div class="form-group col-6">
                             <label>Available Quantity</label>
@@ -306,9 +306,9 @@ $_SESSION["product"] = $product["productName"];
     </div>
 </div>
 <script>
-    var productType = document.getElementById('product-type');
-    if (productType) {
-        productType.addEventListener('change', function() {
+    var product_type = document.getElementById('product-type');
+    if (product_type) {
+        product_type.addEventListener('change', function() {
             var inputSize = document.getElementById('input-size');
             if (this.value === 'sizeable') {
                 inputSize.disabled = false;
@@ -381,21 +381,21 @@ $_SESSION["product"] = $product["productName"];
         const addProductQtyButtons = document.querySelectorAll(".addProductQty");
         const modal = document.getElementById("addQty");
         const availQtyfeild = document.getElementById("availQty");
-        const productNameField = document.getElementById("productName");
-        const productIdInput = document.getElementById("productId");
+        const productNameField = document.getElementById("product_name");
+        const productIdInput = document.getElementById("product_id");
         const form = document.getElementById("addQtyForm");
 
         addProductQtyButtons.forEach(button => {
             button.addEventListener("click", function() {
                 const availQty = this.getAttribute("data-availqty");
-                const productName = this.getAttribute("data-productName");
-                const productId = this.getAttribute("data-productid");
+                const product_name = this.getAttribute("data-product_name");
+                const product_id = this.getAttribute("data-productid");
 
                 availQtyfeild.value = availQty;
-                productNameField.value = productName;
-                productIdInput.value = productId;
+                productNameField.value = product_name;
+                productIdInput.value = product_id;
 
-                form.action = `<?= BASE_URL ?>/products/update/${productId}?type=addQty`;
+                form.action = `<?= BASE_URL ?>/products/update/${product_id}?type=addQty`;
             });
         });
     });

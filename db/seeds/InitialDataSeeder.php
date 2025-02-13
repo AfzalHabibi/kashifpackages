@@ -18,9 +18,9 @@ class InitialDataSeeder extends AbstractSeed
 
         // Insert or update admin user
         $this->execute(" 
-            INSERT INTO users ( email, userName, password, active, resetCode, role_id, created_at, updated_at, created_by, updated_by) 
+            INSERT INTO users ( email, user_name, password, active, reset_code, role_id, created_at, updated_at, created_by, updated_by) 
             VALUES ('admin@gmail.com', 'admin', '{$hashedPassword}', 1, NULL, 1, NOW(), NOW(), 1, 1) 
-            ON DUPLICATE KEY UPDATE email = VALUES(email), userName = VALUES(userName), password = VALUES(password), updated_at = NOW();
+            ON DUPLICATE KEY UPDATE email = VALUES(email), user_name = VALUES(user_name), password = VALUES(password), updated_at = NOW();
         ");
 
         // Load permissions from config file

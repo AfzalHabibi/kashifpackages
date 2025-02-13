@@ -161,9 +161,9 @@ class AuditLog extends BaseModel
      * @param string $tableName Name of the table.
      * @return array Array of audit logs for the specified table.
      */
-    public function getInventoryLogsByProductId($productId, $limit, $offset)
+    public function getInventoryLogsByProductId($product_id, $limit, $offset)
     {
-        return $this->GenericFetchAll("SELECT * FROM `inventory_logs` WHERE row_id = :row_id ORDER BY created_at DESC LIMIT $limit OFFSET $offset", [':row_id' => $productId]);
+        return $this->GenericFetchAll("SELECT * FROM `inventory_logs` WHERE row_id = :row_id ORDER BY created_at DESC LIMIT $limit OFFSET $offset", [':row_id' => $product_id]);
     }
 
     /**
@@ -173,7 +173,7 @@ class AuditLog extends BaseModel
      * @param int $offset
      * @return array
      */
-    public function getPaginatedInventoryLogs($productId, $limit, $offset)
+    public function getPaginatedInventoryLogs($product_id, $limit, $offset)
     {
         // Ensure values are integers to prevent SQL injection
         $limit = (int)$limit;
@@ -190,9 +190,9 @@ class AuditLog extends BaseModel
      *
      * @return int
      */
-    public function getTotalInventoryLogCount($productId)
+    public function getTotalInventoryLogCount($product_id)
     {
-        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->inventory_log_table WHERE row_id = :row_id", [':row_id' => $productId]);
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->inventory_log_table WHERE row_id = :row_id", [':row_id' => $product_id]);
         return $result['count'];
     }
 }

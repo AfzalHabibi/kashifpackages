@@ -29,13 +29,13 @@
                                     <select name="s_aProductId" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Product</option>
                                         <?php
-                                        $excludedProducts = array_column($product_recipes, 'newProductId'); // Get all newProductId values in an array
+                                        $excludedProducts = array_column($product_recipes, 'product_id'); // Get all product_id values in an array
 
                                         foreach ($SaleAbleproducts as $product) {
-                                            if (!in_array($product['productId'], $excludedProducts)) { // Check if productId exists in excluded list
+                                            if (!in_array($product['product_id'], $excludedProducts)) { // Check if product_id exists in excluded list
                                         ?>
-                                                <option value="<?= $product['productId'] ?>">
-                                                    <?= $product['productName'] ?>
+                                                <option value="<?= $product['product_id'] ?>">
+                                                    <?= $product['product_name'] ?>
                                                 </option>
                                         <?php
                                             }
@@ -65,15 +65,15 @@
                                 <select id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                     <option value="" selected disabled>Select Raw Material</option>
                                     <?php foreach ($PurchaseAbleproducts as $product) { ?>
-                                        <option value="<?= $product['productId'] ?>"
-                                            data-name="<?= $product['productName'] ?>"
+                                        <option value="<?= $product['product_id'] ?>"
+                                            data-name="<?= $product['product_name'] ?>"
                                             data-price="<?= $product['purchase_price'] ?>"
                                             data-PurchasePrice="<?= $product['purchase_price'] ?>"
                                             data-quantity="<?= $product['quantity'] ?>"
-                                            data-productType="<?= $product['productType'] ?>"
-                                            data-qtyUnit="<?= $product['qtyUnit'] ?>"
+                                            data-product_type="<?= $product['product_type'] ?>"
+                                            data-qty_unit="<?= $product['qty_unit'] ?>"
                                             data-size="<?= $product['size'] ?>">
-                                            <?= $product['productName'] ?>
+                                            <?= $product['product_name'] ?>
                                         </option>
                                     <?php } ?>
                                 </select>
@@ -128,25 +128,25 @@
                 const quantityInput = row.querySelector('.quantity');
                 const purchasePriceInput = row.querySelector('.purchase_price');
                 const sizeInput = row.querySelector('.size');
-                const qtyUnit = row.querySelector('.qtyUnit');
-                const subTotalCell = row.querySelector('.subTotal');
+                const qty_unit = row.querySelector('.qty_unit');
+                const subTotalCell = row.querySelector('.sub_total');
 
                 // Ensure that the elements exist before manipulating them
                 if (quantityInput && purchasePriceInput && sizeInput && subTotalCell) {
                     const quantity = parseFloat(quantityInput.value) || 0;
                     const purchase_price = parseFloat(purchasePriceInput.value) || 0;
                     const size = parseFloat(sizeInput.value) || 1;
-                    const subTotal = quantity * purchase_price * size;
+                    const sub_total = quantity * purchase_price * size;
 
                     // If the subTotalCell doesn't have an input, set the text directly
                     if (!subTotalCell.querySelector('input')) {
-                        subTotalCell.textContent = subTotal.toFixed(2); // Directly update textContent
+                        subTotalCell.textContent = sub_total.toFixed(2); // Directly update textContent
                     } else {
                         const subTotalInput = subTotalCell.querySelector('input');
-                        subTotalInput.value = subTotal.toFixed(2); // Update input value
+                        subTotalInput.value = sub_total.toFixed(2); // Update input value
                     }
 
-                    total += subTotal;
+                    total += sub_total;
                 }
             });
             totalPriceSpan.textContent = total.toFixed(2);
@@ -154,27 +154,27 @@
 
         productSelect.addEventListener('change', function() {
             if (this.value) {
-                const productId = this.value;
-                const productName = this.options[this.selectedIndex].getAttribute('data-name');
+                const product_id = this.value;
+                const product_name = this.options[this.selectedIndex].getAttribute('data-name');
                 const purchase_price = parseFloat(this.options[this.selectedIndex].getAttribute('data-PurchasePrice')) || 0;
                 const size = this.options[this.selectedIndex].getAttribute('data-size');
-                const qtyUnit = this.options[this.selectedIndex].getAttribute('data-qtyUnit');
+                const qty_unit = this.options[this.selectedIndex].getAttribute('data-qty_unit');
 
-                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.dataset.productId === productId);
+                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.dataset.product_id === product_id);
                 if (existingRow) {
                     alert('This raw material is already added.');
                     return;
                 }
 
                 const newRow = document.createElement('tr');
-                newRow.dataset.productId = productId;
+                newRow.dataset.product_id = product_id;
                 newRow.innerHTML = `
-                <td>${productName}</td>
+                <td>${product_name}</td>
                 <td><input maxlength="50" type="number" step="any"  class="form-control-sm form-control quantity" min="0" required></td>
-                <td><input maxlength="50" readonly class="form-control-sm form-control qtyUnit"  value="${qtyUnit}"></td>
+                <td><input maxlength="50" readonly class="form-control-sm form-control qty_unit"  value="${qty_unit}"></td>
                 <td><input maxlength="50" readonly class="form-control-sm form-control purchase_price"  value="${purchase_price}"></td>
                 <td><input maxlength="50" readonly class="form-control-sm form-control size"  value="${size}"></td>
-                <td class="subTotal"><input maxlength="50" class="form-control-sm form-control" readonly  value="0"></td>
+                <td class="sub_total"><input maxlength="50" class="form-control-sm form-control" readonly  value="0"></td>
                 <td>
                     <a href="#" class="badge badge-danger delete-btn"><i class="ri-delete-bin-line"></i></a>
                 </td>
@@ -222,20 +222,20 @@
 
             let rawProducts = [];
             document.querySelectorAll('#productTableBody tr').forEach(row => {
-                let productId = row.dataset.productId;
+                let product_id = row.dataset.product_id;
                 let quantity = row.querySelector('.quantity').value;
                 let purchase_price = row.querySelector('.purchase_price').value;
                 let size = row.querySelector('.size').value;
-                let qtyUnit = row.querySelector('.qtyUnit').value;
-                let subTotal = row.querySelector('.subTotal input').value;
+                let qty_unit = row.querySelector('.qty_unit').value;
+                let sub_total = row.querySelector('.sub_total input').value;
 
                 rawProducts.push({
-                    productId,
+                    product_id,
                     quantity,
                     purchase_price,
                     size,
-                    qtyUnit,
-                    subTotal
+                    qty_unit,
+                    sub_total
                 });
                 const productsInput = document.createElement('input');
                 productsInput.type = 'hidden';
