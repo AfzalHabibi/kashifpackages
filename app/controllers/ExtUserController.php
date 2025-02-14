@@ -155,8 +155,7 @@ class ExtUserController extends BaseController
                 'update',
                 $_SESSION['user_id'],
                 $this->extUserModel->getById($id["id"]),
-                $newData
-            );
+                $newData);
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' updated successfully!';
             $this->redirect('/customers/view?type=' . $_POST['usertype']);
@@ -175,29 +174,21 @@ class ExtUserController extends BaseController
                 'delete',
                 $_SESSION['user_id'],
                 $ext_user,
-                null
-            );
+                null);
             $_SESSION['success_message'] = $id["type"] . ' deleted successfully!';
             $this->redirect('/customers/view?type=' . $id["type"]);
         });
     }
 
-    public function ledger($id)
-    {
+    public function ledger($id){
         $this->tryCatch(function () use ($id) {
-            $customer = $this->extUserModel->getById($id["id"]);
-            $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
-            
-            // Calculate running balance
-            $balance = 0;
-            foreach ($ledgerEntries as &$entry) {
-                $balance = $balance + $entry['debit'] - $entry['credit'];
-                $entry['balance'] = $balance;
-            }
-            
+            $orders=$this->saleModel->getOrdersByCustomerId($id["id"]);
+            $customer=$this->extUserModel->getById($id["id"]);
+            $payments=$this->paymentModel->getByCustomerId($id["id"]);
             $this->view('ext_users/ledger', [
+                'orders' => $orders,
                 'customer' => $customer,
-                'ledgerEntries' => $ledgerEntries
+                'payments' => $payments
             ]);
         });
     }

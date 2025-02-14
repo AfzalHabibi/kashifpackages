@@ -214,7 +214,7 @@ class ProductController extends BaseController
                     $qty
                 );
                 $_SESSION['success_message'] = 'Product Quantity Added successfully!';
-                $this->redirect('/products/edit/' . $id["id"]);
+                $this->redirect('/products/edit/'.$id["id"]);
                 return;
             }
             // Validate input data
@@ -305,201 +305,19 @@ class ProductController extends BaseController
         });
     }
 
-    public function production($params)
-    {
-        $PurchaseAbleproducts = $this->productModel->getByPurchaseAble();
-        $SaleAbleproducts = $this->productModel->getByOnlySaleAble();
-        $product_recipes = $this->productModel->getAllProduct_recipes();
-        if ($params["type"] == "prList") {
-            $this->view('products/production_list', ['PurchaseAbleproducts' => $PurchaseAbleproducts, "SaleAbleproducts" => $SaleAbleproducts, 'product_recipes' => $product_recipes]);
-        } else if ($params["type"] == "addProduction") {
-            $this->view('products/production_create', ['PurchaseAbleproducts' => $PurchaseAbleproducts, "SaleAbleproducts" => $SaleAbleproducts, 'product_recipes' => $product_recipes]);
-        }
-    }
-
-    public function execute_production()
-    {
-        $this->tryCatch(function () {
-            // Validate input data
-            $rules = [
-                's_aProductId' => [
-                    'required' => true,
-                    'message' => 'New  Product Name is required.',
-                ],
-                'other_expenses' => [
-                    'required' => true,
-                    'message' => 'Other expenses is required.',
-                ]
-            ];
-
-            $errors = $this->validate($rules, $_POST);
-
-            if (!empty($errors)) {
-                $_SESSION['form_data'] = $_POST;
-                $_SESSION['errors'] = $errors;
-                $this->redirectBack();
-                return;
-            }
-
-            $products = json_decode($_POST['products'], true);
-            foreach ($products as $product) {
-                $data = [
-                    "product_id" => $_POST["s_aProductId"],
-                    "child_product_id" => $product["product_id"],
-                    "quantity_required" => $product["quantity"],
-                    "created_by" => $_SESSION['user_id']
-                ];
-                $rowId = $this->productModel->createProductRecipie($data);
-                // Log the action
-                $this->auditLogModel->log(
-                    'product_recipes',
-                    $rowId,
-                    'create',
-                    $_SESSION['user_id'],
-                    null,
-                    $data
-                );
-            }
-            $_SESSION['success_message'] = 'Product Recipie Generated successfully!';
-            $this->redirect("/products/production?type=prList");
-        });
-    }
-
-
-    public function raw_products()
-    {
-        $this->tryCatch(function () {
-            if ($_SERVER["REQUEST_METHOD"] == "POST") {
-                $createdQty = $_POST["createdQty"];
-                $newProId = $_POST["id"];
-                $newProduct = $this->productModel->getById($newProId);
-                $resultQty = $newProduct["quantity"] + $createdQty;
-                $data = ['quantity' => $resultQty];
-
-                $this->productModel->updateByOrderPlaced($newProId, $data);
-                // Log the action
-
-                $message = "Added " . $createdQty . " " . $newProduct["qty_unit"] . "   during Production.";
-                $this->auditLogModel->log(
-                    'products',
-                    $newProId,
-                    'update',
-                    $_SESSION['user_id'],
-                    [
-                        "product_name" => $newProduct["product_name"],
-                        "quantity" => $newProduct["quantity"],
-                        "qty_unit" => $newProduct["qty_unit"],
-                    ],
-                    [
-                        "product_name" => $newProduct["product_name"],
-                        "quantity" => $resultQty,
-                        "qty_unit" => $newProduct["qty_unit"],
-                        "massage" => $message,
-                        "Description" => "Added on Production.",
-                    ]
-                );
-                // inventory Logs
-                $this->auditLogModel->createInventorylog(
-                    $newProId,
-                    'update',
-                    $message,
-                    "Added on Production.",
-                    $_SESSION['user_id'],
-                    "+" . $createdQty
-                );
-                // Get raw products related to the new product ID
-                $rawProducts = $this->productModel->getRawProduct_recipes($_POST["id"]);
-
-                foreach ($rawProducts as $rawProduct) {
-                    $rawReqQty = $rawProduct["quantity_required"];
-                    $rawrawProductId = $rawProduct["child_product_id"];
-                    $product_id = $rawProduct["product_id"];
-                    $RawPreQty = $this->productModel->getById($rawrawProductId);
-                    $newProduct = $this->productModel->getById($product_id);
-
-
-                    $totalReq = $createdQty * $rawReqQty;
-                    $remainingQty = $RawPreQty["quantity"] - $totalReq;
-
-
-                    $data = ['quantity' => $remainingQty];
-                    $this->productModel->updateByOrderPlaced($rawrawProductId, $data);
-                    // Log the action
-
-                    $message = "Deducted " . $totalReq . " " . $RawPreQty["qty_unit"] . "  for " . $newProduct["product_name"] . " during Production.";
-                    $this->auditLogModel->log(
-                        'products',
-                        $rawrawProductId,
-                        'update',
-                        $_SESSION['user_id'],
-                        [
-                            "product_name" => $RawPreQty["product_name"],
-                            "quantity" => $RawPreQty["quantity"],
-                            "qty_unit" => $RawPreQty["qty_unit"],
-                        ],
-                        [
-                            "product_name" => $RawPreQty["product_name"],
-                            'quantity' => $remainingQty,
-                            "qty_unit" => $RawPreQty["qty_unit"],
-                            "message" => $message,
-                            "Description" => "Reduced on production.",
-                        ]
-                    );
-                    // inventory Logs
-                    $this->auditLogModel->createInventorylog(
-                        $rawrawProductId,
-                        'update',
-                        $message,
-                        "Reduced on production.",
-                        $_SESSION['user_id'],
-                        "-" . $totalReq
-                    );
-                }
-                $_SESSION['success_message'] = 'Quantity production successfully execute';
-                $this->redirect('/products/production?type=prList');
-            }
-
-            $newid = $_GET['id'] ?? null;
-
-            // Get raw products related to the new product ID
-            $rawProducts = $this->productModel->getRawProduct_recipes($newid);
-
-            // Combine raw product data with available quantity
-            foreach ($rawProducts as &$rawProduct) { // Use & to modify the original array
-                $rawAvailQty = $this->productModel->getById($rawProduct["child_product_id"])["quantity"] ?? 0;
-                $rawPorductName = $this->productModel->getById($rawProduct["child_product_id"])["product_name"];
-                $rawProduct["rawAvailQty"] = $rawAvailQty;  // Add the available quantity to the array
-                $rawProduct["rawPorductName"] = $rawPorductName;  // Add the available quantity to the array
-            }
-
-            // Convert the updated array to JSON
-            $jsonData = json_encode($rawProducts);
-            // Get new product details
-            $newProduct = $this->productModel->getById($rawProducts[0]["product_id"]);
-
-            // Pass data to the view
-            $this->view('products/executeProduction', [
-                "jsonData" => $jsonData,
-                "newProduct" => $newProduct
-            ]);
-        });
-    }
-
-
-
     public function delete($id)
     {
         $this->tryCatch(function () use ($id) {
-            // Check for references in order_items
+            // Check for references in sale_items
             if ($this->productModel->hasOrderReferences($id["id"])) {
-                $_SESSION['errors'] = ['Cannot delete product - it is referenced in sales orders.'];
+                $_SESSION['errors'] = ['Cannot delete product - it is referenced in sales sales.'];
                 $this->redirect('/products/view');
                 return;
             }
 
             // Check for references in purchase_items
             if ($this->productModel->hasPurchaseReferences($id["id"])) {
-                $_SESSION['errors'] = ['Cannot delete product - it is referenced in purchase orders.'];
+                $_SESSION['errors'] = ['Cannot delete product - it is referenced in purchase sales.'];
                 $this->redirect('/products/view');
                 return;
             }
@@ -529,4 +347,299 @@ class ProductController extends BaseController
             $this->redirect('/products/view');
         });
     }
+// Productions Methods
+    public function productionView()
+    {
+        $PurchaseAbleproducts = $this->productModel->getByPurchaseAble();
+        $SaleAbleproducts = $this->productModel->getByOnlySaleAble();
+        $allProduction_plans = $this->productModel->getAllProduction_plans();
+        $this->view('products/production_list', ['PurchaseAbleproducts' => $PurchaseAbleproducts, "SaleAbleproducts" => $SaleAbleproducts,"allProduction_plans"=>$allProduction_plans]);
+      
+    }
+    public function productionCreate()
+    {
+        // logic for creating production plan
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->tryCatch(function () {
+                // Validate input data
+                $rules = [
+                    's_aProductId' => [
+                        'required' => true,
+                        'message' => 'New  Product Name is required.',
+                    ]
+                ];
+                $errors = $this->validate($rules, $_POST);
+
+                if (!empty($errors)) {
+                    $_SESSION['form_data'] = $_POST;
+                    $_SESSION['errors'] = $errors;
+                    $this->redirectBack();
+                    return;
+                }
+                // createProduction_plans
+                $data = [
+                    'product_id' => $_POST['s_aProductId'],
+                    'description' => $_POST['description'],
+                    'created_by' => $_SESSION['user_id']
+                ];
+                $rowId = $this->productModel->createProduction_plans($data);
+                // Log the action
+                $this->auditLogModel->log(
+                    'production_plans',
+                    $rowId,
+                    'create',
+                    $_SESSION['user_id'],
+                    null,
+                    $data
+                );
+                $products = json_decode($_POST['products'], true);
+                foreach ($products as $product) {
+                    $data = [
+                        'production_plan_id' => $rowId,
+                        'raw_product_id' => $product['product_id'],
+                        'quantity_required' => $product['quantity'],
+                        'unit' => $product['purchase_price'],
+                        'created_by' => $_SESSION['user_id']
+                    ];
+                    $rowId = $this->productModel->createProduction_plan_items($data);
+                    // Log the action
+                    $this->auditLogModel->log(
+                        'production_plan_items',
+                        $rowId,
+                        'create',
+                        $_SESSION['user_id'],
+                        null,
+                        $data
+                    );
+                }
+                $_SESSION['success_message'] = 'Product Recipie Generated successfully!';
+                $this->redirect("/production/view");
+            });
+        }
+        // show the form for creating a new production plan
+        $PurchaseAbleproducts = $this->productModel->getByPurchaseAble();
+        $SaleAbleproducts = $this->productModel->getByOnlySaleAble();
+        $allprodution_plans=$this->productModel->getAllProduction_plans();
+        $product_id_used_in_production=[];
+        foreach($allprodution_plans as $prodution_plan){
+            $product_id_used_in_production[]=$prodution_plan["product_id"];
+        }
+         $this->view('products/production_create',
+          ['PurchaseAbleproducts' => $PurchaseAbleproducts,
+           "SaleAbleproducts" => $SaleAbleproducts,
+           "product_id_used_in_production"=>$product_id_used_in_production
+        ]);
+        
+    }
+    
+
+    public function productionEdit($id)
+    {
+        $this->tryCatch(function () use ($id) {
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                // Validate input data
+                $rules = [
+                    's_aProductId' => [
+                        'required' => true,
+                        'message' => 'New Product Name is required.',
+                    ]
+                ];
+                $errors = $this->validate($rules, $_POST);
+
+                if (!empty($errors)) {
+                    $_SESSION['form_data'] = $_POST;
+                    $_SESSION['errors'] = $errors;
+                    $this->redirectBack();
+                    return;
+                }
+
+                // Update production plan
+                $data = [
+                    'product_id' => $_POST['s_aProductId'],
+                    'description' => $_POST['description'],
+                    'updated_by' => $_SESSION['user_id']
+                ];
+                $this->productModel->updateProductionPlan($id["id"], $data);
+
+                // Log the action
+                $this->auditLogModel->log(
+                    'production_plans',
+                    $id["id"],
+                    'update',
+                    $_SESSION['user_id'],
+                    null,
+                    $data
+                );
+
+                // Update production plan items
+                $products = json_decode($_POST['products'], true);
+                foreach ($products as $product) {
+                    $itemData = [
+                        'production_plan_id' => $id["id"],
+                        'raw_product_id' => $product['product_id'],
+                        'quantity_required' => $product['quantity'],
+                        'unit' => $product['purchase_price'],
+                        'updated_by' => $_SESSION['user_id']
+                    ];
+                    $this->productModel->updateProductionItems($product['production_plan_item_id'], $itemData);
+
+                    // Log the action
+                    $this->auditLogModel->log(
+                        'production_plan_items',
+                        $product['production_plan_item_id'],
+                        'update',
+                        $_SESSION['user_id'],
+                        null,
+                        $itemData
+                    );
+                }
+
+                $_SESSION['success_message'] = 'Production plan updated successfully!';
+                $this->redirect('/production/view');
+            } else {
+                $productionPlan = $this->productModel->getProduction_planById($id["id"]);
+                $productionPlanItems = $this->productModel->getAllProduction_plan_items($id["id"]);
+                $PurchaseAbleproducts = $this->productModel->getByPurchaseAble();
+                $SaleAbleproducts = $this->productModel->getByOnlySaleAble();
+                $this->view('products/production_edit', [
+                    'productionPlan' => $productionPlan,
+                    'productionPlanItems' => $productionPlanItems,
+                    'PurchaseAbleproducts' => $PurchaseAbleproducts,
+                    'SaleAbleproducts' => $SaleAbleproducts
+                ]);
+            }
+        });
+    }
+
+    public function productionDelete($id)
+    {
+        $this->tryCatch(function () use ($id) {
+            // Get production plan items
+            $productionPlanItems = $this->productModel->getAllProduction_plan_items($id["id"]);
+
+            // Delete production plan items
+            foreach ($productionPlanItems as $item) {
+                $this->productModel->deleteProductionItems($item['production_plan_item_id']);
+
+                // Log the action
+                $this->auditLogModel->log(
+                    'production_plan_items',
+                    $item['production_plan_item_id'],
+                    'delete',
+                    $_SESSION['user_id'],
+                    $item,
+                    null
+                );
+            }
+
+            // Delete production plan
+            $productionPlan = $this->productModel->getProduction_planById($id["id"]);
+            $this->productModel->deleteProductionPlan($id["id"]);
+
+            // Log the action
+            $this->auditLogModel->log(
+                'production_plans',
+                $id["id"],
+                'delete',
+                $_SESSION['user_id'],
+                $productionPlan,
+                null
+            );
+
+            $_SESSION['success_message'] = 'Production plan deleted successfully!';
+            $this->redirect('/production/view');
+        });
+    }
+
+    public function executeProduction()
+    {
+         $this->tryCatch(function () {
+                // Validate input data
+                $rules = [
+                    'quantity' => [
+                        'required' => true,
+                        'message' => 'Quantity is required.',
+                        'numeric' => true
+                    ],
+                    'execution_date' => [
+                        'required' => true,
+                        'message' => 'Execution Date is required.',
+                    ]
+                ];
+                $errors = $this->validate($rules, $_POST);
+
+                if (!empty($errors)) {
+                    $_SESSION['form_data'] = $_POST;
+                    $_SESSION['errors'] = $errors;
+                    $this->redirectBack();
+                    return;
+                }
+                $data = [
+                    'production_plan_id' => $_POST['production_plan_id'],
+                    'quantity' => $_POST['quantity'],
+                    'execution_date' => $_POST['execution_date'],
+                    'description' => $_POST['description'],
+                    'created_by' => $_SESSION['user_id']
+                ];
+                $rowId = $this->productModel->createProduction_executions($data);
+                // Log the action
+                $this->auditLogModel->log(
+                    'production_plan_execuations',
+                    $rowId,
+                    'create',
+                    $_SESSION['user_id'],
+                    null,
+                    $data
+                );
+                $products = $this->productModel->getAllProduction_plan_items($_POST['production_plan_id']);
+                foreach ($products as $product) {
+                    $productData = $this->productModel->getById($product['raw_product_id']);
+                    $newQty = $productData["quantity"] - ($product['quantity_required'] * $_POST['quantity']);
+                    $data = [
+                        "quantity" => $newQty
+                    ];
+                    $this->productModel->update($product['raw_product_id'], $data);
+                    $newData = $this->productModel->getById($product['raw_product_id']);
+                    // Log the action
+                    $this->auditLogModel->log(
+                        'products',
+                        $product['raw_product_id'],
+                        'update',
+                        $_SESSION['user_id'],
+                        [
+                            "product_name" => $productData["product_name"],
+                            "quantity" => $productData["quantity"],
+                            "qty_unit" => $productData["qty_unit"]
+                        ],
+                        [
+                            "product_name" => $newData["product_name"],
+                            "quantity" => $newData["quantity"],
+                            "qty_unit" => $newData["qty_unit"],
+                            "message" => "Deducted " . $product['quantity_required'] * $_POST['quantity'] . " " . $productData["qty_unit"] . "  for production plan " . $this->productModel->getById($_POST['production_plan_id'])["product_name"] . " production.",
+                            "description" => "Deducted on Production."
+                        ]
+                    );
+                    $this->auditLogModel->createInventorylog(
+                        $product['raw_product_id'],
+                        'update',
+                        "Deducted " . $product['quantity_required'] * $_POST['quantity'] . " " . $productData["qty_unit"] . "  for production plan " . $this->productModel->getById($_POST['production_plan_id'])["product_name"] . " production.",
+                        "Deducted on Production.",
+                        $_SESSION['user_id'],
+                        "-" . $product['quantity_required'] * $_POST['quantity']
+                    );
+
+                }
+                $_SESSION['success_message'] = 'Production Executed successfully!';
+                $this->redirect("/production/view");
+            });
+    }
+    // executionList
+    public function executionList()
+    {
+        $this->tryCatch(function () {
+            $allproduction_plan_execuations = $this->productModel->getAllproduction_plan_execuations();
+            $this->view('products/execution_list', [ "allproduction_plan_execuations" => $allproduction_plan_execuations]);
+        });
+    }
+
 }

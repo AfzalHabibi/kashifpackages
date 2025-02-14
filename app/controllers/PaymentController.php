@@ -121,7 +121,7 @@ class PaymentController extends BaseController
             $data = [
                 "payment_type" => "sale",
                 "payment_direction" => "credit",
-                "sale_id" => $_POST["order_id"],
+                "sale_id" => $_POST["sale_id"],
                 "customer_id" => $_POST["customer_id"],
                 "amount" => $_POST["amount"],
                 "payment_date" => $_POST["payment_date"],
@@ -144,7 +144,7 @@ class PaymentController extends BaseController
                     $data
                 );
                 // Update Sale 
-                $currentSale = $this->saleModel->getById($_POST["order_id"]);
+                $currentSale = $this->saleModel->getById($_POST["sale_id"]);
                 $prevCredit = $currentSale["credit"];
                 $prevBallance = $currentSale["balance"];
                 $newCredit = $prevCredit + $_POST["amount"];
@@ -153,9 +153,9 @@ class PaymentController extends BaseController
                     "credit" => $newCredit,
                     "balance" => $newBallance
                 ];
-                $rowId = $this->saleModel->update($_POST["order_id"], $data);
+                $rowId = $this->saleModel->update($_POST["sale_id"], $data);
                 $this->auditLog->log(
-                    'orders',
+                    'sales',
                     $rowId,
                     'update',
                     $_SESSION['user_id'],
@@ -173,7 +173,7 @@ class PaymentController extends BaseController
                 $_SESSION['success_message'] = 'Payment added successfully!';
                 unset($_SESSION['form_data']);
                 unset($_SESSION['errors']);
-                $this->redirect('/sales/detail/' . $_POST["order_id"]);
+                $this->redirect('/sales/detail/' . $_POST["sale_id"]);
             });
         }
         if ($params["type"] == "simplePayment") {

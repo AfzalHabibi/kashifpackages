@@ -21,7 +21,7 @@
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/quotations/store" method="POST" data-toggle="validator" id="orderForm">
+                    <form action="<?= BASE_URL ?>/quotations/store" method="POST" data-toggle="validator" id="saleForm">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -134,7 +134,7 @@
         const productSelect = document.getElementById('productSelect');
         const tableBody = document.getElementById('productTableBody');
         const totalPriceSpan = document.getElementById('totalPrice');
-        const form = document.getElementById('orderForm'); // Get the form element
+        const form = document.getElementById('saleForm'); // Get the form element
 
 
         function updateSerialNumbers() {

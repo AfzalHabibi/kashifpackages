@@ -224,7 +224,7 @@ class UserController extends BaseController
     {
     
         $this->tryCatch(function () {
-            // Fetch logs for orders, products, and purchases
+            // Fetch logs for sales, products, and purchases
             // $usersLogs = $this->auditLogModel->getLogsByTable('users');
             $external_usersLogs = $this->auditLogModel->getLogsByTable('external_users');
     

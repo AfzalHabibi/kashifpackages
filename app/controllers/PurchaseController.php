@@ -241,7 +241,7 @@ class PurchaseController extends BaseController
     {
     
         $this->tryCatch(function () {
-            // Fetch logs for orders, products, and purchases
+            // Fetch logs for sales, products, and purchases
             $purchaseLogs = $this->auditLogModel->getLogsByTable('purchase');
             $purchase_itemsLogs = $this->auditLogModel->getLogsByTable('purchase_items');
     

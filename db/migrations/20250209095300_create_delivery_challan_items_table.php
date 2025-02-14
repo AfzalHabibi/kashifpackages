@@ -10,7 +10,7 @@ class CreateDeliveryChallanItemsTable extends AbstractMigration
     $table
       ->addColumn('delivery_challan_item_id', 'integer', ['identity' => true, 'signed' => false, 'null' => false])
       ->addColumn('challan_id', 'integer', ['signed' => false, 'null' => true])
-      ->addColumn('order_item_id', 'integer', ['null' => true])
+      ->addColumn('sale_item_id', 'integer', ['null' => true])
       ->addColumn('product_id', 'integer', ['null' => true])
       ->addColumn('quantity_delivered', 'decimal', [
         'precision' => 10,

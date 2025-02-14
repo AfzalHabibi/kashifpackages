@@ -2,7 +2,7 @@
 
 use Phinx\Migration\AbstractMigration;
 
-class Createpurchase_itemsTable extends AbstractMigration
+class CreatePurchaseItemsTable extends AbstractMigration
 {
     public function change()
     {

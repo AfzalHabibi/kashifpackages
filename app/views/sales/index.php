@@ -94,7 +94,7 @@ $extUser = new ExtUser();
     <hr class="m-3">
     <div class="row">
         <div class="col-sm-12 hideOnPrint">
-            <form action="<?= BASE_URL ?>/sales/view?type=search" method="POST" data-toggle="validator" id="orderForm">
+            <form action="<?= BASE_URL ?>/sales/view?type=search" method="POST" data-toggle="validator" id="saleForm">
                 <div class="row align-items-center"> <!-- Added align-items-center -->
                     <div class="col-md-1 d-flex align-items-center">
                         <h5>Search</h5>
@@ -102,7 +102,7 @@ $extUser = new ExtUser();
                     <div class="col-md-3">
                         <div class="form-group d-flex align-items-center mb-0"> <!-- Added d-flex and mb-0 -->
                             <label class="mr-2 mb-0">Date:</label>
-                            <input type="date" id="order_date" name="order_date" class="form-control-sm form-control">
+                            <input type="date" id="sale_date" name="sale_date" class="form-control-sm form-control">
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -119,7 +119,7 @@ $extUser = new ExtUser();
                     <div class="col-md-3">
                         <div class="form-group d-flex align-items-center mb-0">
                             <label class="mr-2 mb-0">Status:</label>
-                            <select name="order_status" id="order_status" class="selectpicker form-control-sm form-control" data-style="py-0">
+                            <select name="sale_status" id="sale_status" class="selectpicker form-control-sm form-control" data-style="py-0">
                                 <option value="">Select</option>
                                 <option value="delivered">Delivered</option>
                                 <option value="completed">Completed</option>
@@ -148,14 +148,14 @@ $extUser = new ExtUser();
                             <table class="data-ttables table table-striped table-sm table-hover">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
-                                        <th>Order Number</th>
+                                        <th>Sale Number</th>
                                         <th>Invoice Number</th>
                                         <th>Customer</th>
                                         <th>Grand Total</th>
                                         <th>Paid</th>
                                         <th>Due</th>
-                                        <th>Order Status</th>
-                                        <th>Order Date</th>
+                                        <th>Sale Status</th>
+                                        <th>Sale Date</th>
                                         <th class="ladger-action">Action</th>
                                     </tr>
                                 </thead>
@@ -164,19 +164,19 @@ $extUser = new ExtUser();
                                         $customer = $extUser->getById($sale["customer_id"]);
                                     ?>
                                         <tr>
-                                            <td><?= $sale["order_id"] ?></td>
+                                            <td><?= $sale["sale_id"] ?></td>
                                             <td><?= $sale["invoice_number"] ?></td>
                                             <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
                                             <td><?= $sale["gross_amount"] ? $sale["gross_amount"] : "-" ?></td>
                                             <td><?= $sale["credit"] ? $sale["credit"] : "-" ?></td>
                                             <td><?= $sale["balance"] ? $sale["balance"] : "-" ?></td>
-                                            <td><?= $sale["order_status"] ? $sale["order_status"] : "-" ?></td>
-                                            <td><?= date('d-m-Y', strtotime($sale["order_date"])) ?></td>
+                                            <td><?= $sale["sale_status"] ? $sale["sale_status"] : "-" ?></td>
+                                            <td><?= date('d-m-Y', strtotime($sale["sale_date"])) ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
                                                     <?php if (allows("sales_detail")) { ?>
                                                         <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
-                                                            href="<?= BASE_URL ?>/sales/detail/<?= $sale['order_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/sales/detail/<?= $sale['sale_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                          
                                                 </div>
@@ -251,14 +251,14 @@ $extUser = new ExtUser();
 
 
         // Search button functionality start
-        var order_status = document.getElementById("order_status");
+        var sale_status = document.getElementById("sale_status");
         var customer_id = document.getElementById("customer_id");
-        var order_date = document.getElementById("order_date");
+        var sale_date = document.getElementById("sale_date");
         var searchBtn = document.getElementById("searchBtn");
 
         // Function to enable/disable search button
         function toggleSearchButton() {
-            if (order_status.value.trim() !== "" || customer_id.value.trim() !== "" || order_date.value.trim() !== "") {
+            if (sale_status.value.trim() !== "" || customer_id.value.trim() !== "" || sale_date.value.trim() !== "") {
                 searchBtn.disabled = false;
             } else {
                 searchBtn.disabled = true;
@@ -266,9 +266,9 @@ $extUser = new ExtUser();
         }
 
         // Add event listeners to check input changes
-        order_status.addEventListener("change", toggleSearchButton);
+        sale_status.addEventListener("change", toggleSearchButton);
         customer_id.addEventListener("change", toggleSearchButton);
-        order_date.addEventListener("input", toggleSearchButton);
+        sale_date.addEventListener("input", toggleSearchButton);
 
         // Call the function initially to set the correct state
         toggleSearchButton();

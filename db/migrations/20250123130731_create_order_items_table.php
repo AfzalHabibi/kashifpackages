@@ -6,9 +6,9 @@ class CreateOrderItemsTable extends AbstractMigration
 {
     public function change()
     {
-        $table = $this->table('order_items', ['id' => false, 'primary_key' => ['order_item_id']]);
-        $table->addColumn('order_item_id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
-              ->addColumn('order_id', 'integer', ['signed' => false, 'null' => true])
+        $table = $this->table('sale_items', ['id' => false, 'primary_key' => ['sale_item_id']]);
+        $table->addColumn('sale_item_id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
+              ->addColumn('sale_id', 'integer', ['signed' => false, 'null' => true])
               ->addColumn('product_id', 'integer', ['signed' => false, 'null' => true])
               ->addColumn('customer_id', 'integer', ['signed' => true, 'null' => true])
               ->addColumn('sale_price', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
@@ -19,7 +19,7 @@ class CreateOrderItemsTable extends AbstractMigration
               ->addColumn('updated_by', 'integer', ['signed' => false, 'null' => true])
               ->addColumn('created_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'null' => true])
               ->addColumn('updated_at', 'timestamp', ['default' => 'CURRENT_TIMESTAMP', 'update' => 'CURRENT_TIMESTAMP', 'null' => true])
-              ->addIndex(['order_item_id'], ['unique' => true])
+              ->addIndex(['sale_item_id'], ['unique' => true])
               ->create();
     }
 }

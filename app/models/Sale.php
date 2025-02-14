@@ -2,8 +2,7 @@
 
 class Sale extends BaseModel
 {
-    protected $table = 'orders'; // Name of the orders table
-
+    protected $table = 'sales'; // Name of the sales table
     /**
      * Get all sales.
      *
@@ -11,7 +10,7 @@ class Sale extends BaseModel
      */
     public function getAll()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table order by order_id desc");
+        return $this->GenericFetchAll("SELECT * FROM $this->table sale by sale_id desc");
     }
 
     /**
@@ -25,7 +24,7 @@ class Sale extends BaseModel
     public function searchSales($params, $limit, $offset)
     {
         // Ensure at least one parameter is provided
-        if (empty($params['order_date']) && empty($params['customer_id']) && empty($params['order_status'])) {
+        if (empty($params['sale_date']) && empty($params['customer_id']) && empty($params['sale_status'])) {
             return []; // Return empty result if all fields are missing
         }
 
@@ -34,9 +33,9 @@ class Sale extends BaseModel
         $queryParams = [];
 
         // Append conditions dynamically using LIKE
-        if (!empty($params['order_date'])) {
-            $query .= " AND order_date LIKE :order_date";
-            $queryParams[':order_date'] = "%" . $params['order_date'] . "%";
+        if (!empty($params['sale_date'])) {
+            $query .= " AND sale_date LIKE :sale_date";
+            $queryParams[':sale_date'] = "%" . $params['sale_date'] . "%";
         }
 
         if (!empty($params['customer_id'])) {
@@ -44,9 +43,9 @@ class Sale extends BaseModel
             $queryParams[':customer_id'] = "%" . $params['customer_id'] . "%";
         }
 
-        if (!empty($params['order_status'])) {
-            $query .= " AND order_status LIKE :order_status";
-            $queryParams[':order_status'] = "%" . $params['order_status'] . "%";
+        if (!empty($params['sale_status'])) {
+            $query .= " AND sale_status LIKE :sale_status";
+            $queryParams[':sale_status'] = "%" . $params['sale_status'] . "%";
         }
 
         // Add pagination
@@ -65,7 +64,7 @@ class Sale extends BaseModel
     public function getTotalSearchCount($params)
     {
         // Ensure at least one parameter is provided
-        if (empty($params['order_date']) && empty($params['customer_id']) && empty($params['order_status'])) {
+        if (empty($params['sale_date']) && empty($params['customer_id']) && empty($params['sale_status'])) {
             return 0; // Return 0 if all fields are missing
         }
 
@@ -74,9 +73,9 @@ class Sale extends BaseModel
         $queryParams = [];
 
         // Append conditions dynamically using LIKE
-        if (!empty($params['order_date'])) {
-            $query .= " AND order_date LIKE :order_date";
-            $queryParams[':order_date'] = "%" . $params['order_date'] . "%";
+        if (!empty($params['sale_date'])) {
+            $query .= " AND sale_date LIKE :sale_date";
+            $queryParams[':sale_date'] = "%" . $params['sale_date'] . "%";
         }
 
         if (!empty($params['customer_id'])) {
@@ -84,9 +83,9 @@ class Sale extends BaseModel
             $queryParams[':customer_id'] = "%" . $params['customer_id'] . "%";
         }
 
-        if (!empty($params['order_status'])) {
-            $query .= " AND order_status LIKE :order_status";
-            $queryParams[':order_status'] = "%" . $params['order_status'] . "%";
+        if (!empty($params['sale_status'])) {
+            $query .= " AND sale_status LIKE :sale_status";
+            $queryParams[':sale_status'] = "%" . $params['sale_status'] . "%";
         }
 
         // Execute the query
@@ -95,7 +94,7 @@ class Sale extends BaseModel
     }
 
     /**
-     * Get the next order ID.
+     * Get the next sale ID.
      *
      * @return int
      */
@@ -125,14 +124,14 @@ class Sale extends BaseModel
         return $result['maxInvoice'] ? $result['maxInvoice'] + 1 : $defaultInvoiceNumber;
     }
     /**
-     * Update the invoice number in the orders table.
+     * Update the invoice number in the sales table.
      *
      * @param int $invoice_number
      * @return bool
      */
     public function updateInvoiceNumber($invoice_number)
     {
-        $query = "UPDATE $this->table SET invoice_number = ? WHERE order_id = 1";
+        $query = "UPDATE $this->table SET invoice_number = ? WHERE sale_id = 1";
         $this->executeQuery($query, [$invoice_number]);
         return true;
     }
@@ -145,7 +144,7 @@ class Sale extends BaseModel
      */
     public function getById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE order_id = ?", [$id]);
+        return $this->GenericFetchOne("SELECT * FROM $this->table WHERE sale_id = ?", [$id]);
     }
     public function getOrdersByDateMonthWise($month=null)
     {
@@ -153,7 +152,7 @@ class Sale extends BaseModel
             $month = date('n'); // 'n' returns the current month without leading zeros (1-12)
         }
     
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE MONTH(order_date)= ?", [$month]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE MONTH(sale_date)= ?", [$month]);
     }
     
     /**
@@ -169,8 +168,8 @@ class Sale extends BaseModel
 
     public function update($id, $data)
     {
-        $where = "order_id = :order_id";
-        $params = ['order_id' => $id];
+        $where = "sale_id = :sale_id";
+        $params = ['sale_id' => $id];
 
         $this->GenericUpdateMthod($this->table, $data, $where, $params);
 
@@ -191,42 +190,42 @@ class Sale extends BaseModel
 
     public function getOrdersByCustomerId($customer_id)
     {
-        return $this->GenericFetchAll("SELECT * FROM orders WHERE customer_id = :customer_id ORDER BY customer_id  DESC", [':customer_id' => $customer_id]);
+        return $this->GenericFetchAll("SELECT * FROM sales WHERE customer_id = :customer_id sale BY customer_id  DESC", [':customer_id' => $customer_id]);
     }
     /**
-     * Create a new order item.
+     * Create a new sale item.
      *
      * @param array $data
      * @return string
      */
     public function createOrderItem($data)
     {
-        return $this->GenericInsertMethod('order_items', $data);
+        return $this->GenericInsertMethod('sale_items', $data);
     }
 
     /**
-     * Get all order items.
+     * Get all sale items.
      *
      * @return array
      */
     public function getAllOrderItems()
     {
-        return $this->GenericFetchAll("SELECT * FROM order_items");
+        return $this->GenericFetchAll("SELECT * FROM sale_items");
     }
 
     /**
-     * Get an order item by ID.
+     * Get an sale item by ID.
      *
      * @param int $id
      * @return array|null
      */
     public function getOrderItemById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM order_items WHERE order_item_id = ?", [$id]);
+        return $this->GenericFetchOne("SELECT * FROM sale_items WHERE sale_item_id = ?", [$id]);
     }
 
     /**
-     * Update an order item.
+     * Update an sale item.
      *
      * @param int $id
      * @param array $data
@@ -235,17 +234,17 @@ class Sale extends BaseModel
     public function updateOrderItem($id, $data)
     {
         $query = "
-            UPDATE order_items SET 
-                order_id = ?, 
+            UPDATE sale_items SET 
+                sale_id = ?, 
                 product_id = ?, 
                 customer_id = ?, 
                 sale_price = ?, 
                 quantity = ?,
                 updated_by = ? 
-            WHERE order_item_id = ?
+            WHERE sale_item_id = ?
         ";
         $params = [
-            $data['order_id'],
+            $data['sale_id'],
             $data['product_id'],
             $data['customer_id'],
             $data['sale_price'],
@@ -258,19 +257,19 @@ class Sale extends BaseModel
     }
 
     /**
-     * Delete an order item.
+     * Delete an sale item.
      *
      * @param int $id
      * @return bool
      */
     public function deleteOrderItem($id)
     {
-        $this->executeQuery("DELETE FROM order_items WHERE order_item_id = ?", [$id]);
+        $this->executeQuery("DELETE FROM sale_items WHERE order_item_id = ?", [$id]);
         return true;
     }
-    public function getOrderItemsByOrder($order_id)
+    public function getOrderItemsByOrder($sale_id)
     {
-        return $this->GenericFetchAll("SELECT * FROM order_items WHERE order_id = :order_id ORDER BY order_id  DESC", [':order_id' => $order_id]);
+        return $this->GenericFetchAll("SELECT * FROM sale_items WHERE sale_id = :sale_id ORDER BY sale_id  DESC", [':sale_id' => $sale_id]);
     }
 
     /**
@@ -337,7 +336,7 @@ class Sale extends BaseModel
 
 
     /**
-     * Create a new order item.
+     * Create a new sale item.
      *
      * @param array $data
      * @return string
@@ -348,7 +347,7 @@ class Sale extends BaseModel
     }
 
     /**
-     * Get all order items.
+     * Get all sale items.
      *
      * @return array
      */
@@ -358,7 +357,7 @@ class Sale extends BaseModel
     }
 
     /**
-     * Get an order item by ID.
+     * Get an sale item by ID.
      *
      * @param int $id
      * @return array|null
@@ -369,7 +368,7 @@ class Sale extends BaseModel
     }
 
     /**
-     * Update an order item.
+     * Update an sale item.
      *
      * @param int $id
      * @param array $data
@@ -387,10 +386,10 @@ class Sale extends BaseModel
 
     public function getQuotationItemsByQuotationId($quotation_id )
     {
-        return $this->GenericFetchAll("SELECT * FROM quotation_items WHERE quotation_id = :quotation_id ORDER BY quotation_id  DESC", [':quotation_id' => $quotation_id]);
+        return $this->GenericFetchAll("SELECT * FROM quotation_items WHERE quotation_id = :quotation_id sale BY quotation_id  DESC", [':quotation_id' => $quotation_id]);
     }
     /**
-     * Delete an order item.
+     * Delete an sale item.
      *
      * @param int $id
      * @return bool
@@ -435,11 +434,11 @@ class Sale extends BaseModel
         return $result['count'];
     }
 
-    public function getDeliveryChallansByOrderId($order_id)
+    public function getDeliveryChallansByOrderId($sale_id)
     {
         $challans = $this->GenericFetchAll(
-            "SELECT * FROM delivery_challans WHERE order_id = :order_id ORDER BY challan_date DESC",
-            [':order_id' => $order_id]
+            "SELECT * FROM delivery_challans WHERE sale_id = :sale_id ORDER BY challan_date DESC",
+            [':sale_id' => $sale_id]
         );
 
         foreach ($challans as &$challan) {
@@ -494,7 +493,7 @@ class Sale extends BaseModel
 
         // Concatenate directly into the query
         return $this->GenericFetchAll(
-            "SELECT * FROM orders ORDER BY order_id DESC LIMIT $limit OFFSET $offset"
+            "SELECT * FROM sales ORDER BY sale_id DESC LIMIT $limit OFFSET $offset"
         );
     }
 
@@ -505,15 +504,15 @@ class Sale extends BaseModel
      */
     public function getTotalSalesCount()
     {
-        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM orders");
+        $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM sales");
         return $result['count'];
     }
 
-    public function getDeliveredQtyByOrderItemId($order_item_id)
+    public function getDeliveredQtyByOrderItemId($sale_item_id)
     {
         $result = $this->GenericFetchOne(
-            "SELECT SUM(quantity_delivered) as deliveredQty FROM delivery_challan_items WHERE order_item_id = :order_item_id",
-            [':order_item_id' => $order_item_id]
+            "SELECT SUM(quantity_delivered) as deliveredQty FROM delivery_challan_items WHERE sale_item_id = :sale_item_id",
+            [':sale_item_id' => $sale_item_id]
         );
         return $result['deliveredQty'] ?? 0;
     }
@@ -524,7 +523,7 @@ class Sale extends BaseModel
             "SELECT COUNT(*) as count, 
                     SUM(gross_amount) as total_amount 
              FROM $this->table 
-             WHERE DATE(order_date) = ?", 
+             WHERE DATE(sale_date) = ?", 
             [$today]
         );
     }
@@ -536,7 +535,7 @@ class Sale extends BaseModel
             "SELECT COUNT(*) as count, 
                     SUM(gross_amount) as total_amount 
              FROM $this->table 
-             WHERE order_date BETWEEN ? AND ?",
+             WHERE sale_date BETWEEN ? AND ?",
             [$firstDay, $lastDay]
         );
     }
@@ -548,7 +547,7 @@ class Sale extends BaseModel
         return $this->GenericFetchOne(
             "SELECT AVG(gross_amount) as average_amount 
              FROM $this->table 
-             WHERE order_date BETWEEN ? AND ?",
+             WHERE sale_date BETWEEN ? AND ?",
             [$firstDay, $lastDay]
         );
     }
@@ -556,12 +555,12 @@ class Sale extends BaseModel
     public function getLastSevenDaysSales()
     {
         $query = "SELECT 
-            DATE(order_date) as date,
+            DATE(sale_date) as date,
             COUNT(*) as count,
             SUM(gross_amount) as total_amount
-            FROM orders 
-            WHERE order_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
-            GROUP BY DATE(order_date)
+            FROM sales 
+            WHERE sale_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+            GROUP BY DATE(sale_date)
             ORDER BY date ASC";
         
         return $this->GenericFetchAll($query);

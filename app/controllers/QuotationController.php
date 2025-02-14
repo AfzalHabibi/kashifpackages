@@ -110,7 +110,7 @@ class QuotationController extends BaseController
 
             foreach ($products as $product) {
                 $totalQoutationPrice += $product["sub_total"];
-                 // Create order item
+                 // Create sale item
                  $data=[
                     'customer_id' => $_POST['customer_id'],
                     'quotation_id'=> $quotId,
@@ -195,7 +195,7 @@ class QuotationController extends BaseController
                 // Log the action
                 $newData = $this->saleModel->getQuotationById($id["id"]);
                 $this->auditLogModel->log(
-                    'orders',
+                    'sales',
                     $id["id"],
                     'update',
                     $_SESSION['user_id'],
@@ -225,7 +225,7 @@ class QuotationController extends BaseController
             // Log the action
             $newData = $this->saleModel->getQuotationById($id["id"]);
             $this->auditLogModel->log(
-                'orders',
+                'sales',
                 $id["id"],
                 'update',
                 $_SESSION['user_id'],

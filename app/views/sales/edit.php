@@ -20,7 +20,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     </div>
                 </div>
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/sales/update/<?= $sale['order_id'] ?>" method="POST" data-toggle="validator">
+                    <form action="<?= BASE_URL ?>/sales/update/<?= $sale['sale_id'] ?>" method="POST" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
@@ -38,8 +38,8 @@ require_once __DIR__ . '/../layouts/header.php';
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Purchase Order</label>
-                                    <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control-sm form-control" placeholder="Enter Purchase Order No" value="<?= $sale['purchase_order'] ?>">
+                                    <label>Purchase sale</label>
+                                    <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control-sm form-control" placeholder="Enter Purchase sale No" value="<?= $sale['purchase_order'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>

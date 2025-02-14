@@ -295,9 +295,10 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
                         <?php if (allowAny([
-                            "production",
-                            "add_production",
-                            "raw_products"
+                            "production_view",
+                            "production_create",
+                            "production_execution",
+                            "production_executionList",
                         ])) { ?>
                             <li class=" ">
                                 <a href="#manufacture" class="collapsed" data-toggle="collapse" aria-expanded="false">
@@ -316,17 +317,25 @@ function allowAny(array $permissions)
                                 </a>
                                 <ul id="manufacture" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
                                     <?php
-                                    if (allows("production")) { ?>
+                                    if (allows("production_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/products/production?type=prList">
+                                            <a href="<?= BASE_URL ?>/production/view">
                                                 <i class="ri-minus-line"></i><span>Productions List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php
-                                    if (allows("add_production")) { ?>
+                                    if (allows("production_executionList")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/products/production?type=addProduction">
+                                            <a href="<?= BASE_URL ?>/production/execution_list">
+                                                <i class="ri-minus-line"></i><span>Executions List</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php
+                                    if (allows("production_create")) { ?>
+                                        <li class="">
+                                            <a href="<?= BASE_URL ?>/production/create">
                                                 <i class="ri-minus-line"></i><span>Add Production</span>
                                             </a>
                                         </li>
@@ -528,7 +537,7 @@ function allowAny(array $permissions)
                 <div class="modal-content">
                     <div class="modal-body">
                         <div class="popup text-left">
-                            <h4 class="mb-3">New Order</h4>
+                            <h4 class="mb-3">New Sale</h4>
                             <div class="content create-workform bg-body">
                                 <div class="pb-3">
                                     <label class="mb-2">Email</label>

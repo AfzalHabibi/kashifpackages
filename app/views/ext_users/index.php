@@ -28,7 +28,7 @@ require_once __DIR__ . '/../../models/User.php';
                     if (!empty($ext_users)) { ?>
                         <div class="table-responsive rounded mb-3">
 
-                            <table class="table table-sm table-stripped table-hover">
+                            <table class="data-table table mb-0 tbl-server-info">
 
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
@@ -46,7 +46,7 @@ require_once __DIR__ . '/../../models/User.php';
                                     $User = new User();
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($ext_users as $user) {
-                                        $user_name = $User->getById($user["created_by"]);
+                                        $userName = $User->getById($user["created_by"]);
                                         $sr += 1;
                                     ?>
                                         <tr>
@@ -55,20 +55,20 @@ require_once __DIR__ . '/../../models/User.php';
                                             <td><?= $user["email"] ? $user["email"] : "-" ?></td>
                                             <td><?= $user["phone"] ? $user["phone"] : "-" ?></td>
                                             <td><?= $user["address"] ? $user["address"] : "-" ?></td>
-                                            <td><?= $user_name["user_name"] ? $user_name["user_name"] : "-" ?></td>
+                                            <td><?= $userName["userName"] ? $userName["userName"] : "-" ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
                                                     <?php if (allows("customers_ledger")) { ?>
                                                     <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Ledger"
-                                                        href="<?= BASE_URL ?>/customers/ledger/<?= $user['external_user_id'] ?>"><i class="ri-file-list-line mr-0"></i></a>
+                                                        href="<?= BASE_URL ?>/customers/ledger/<?= $user['ext_userId'] ?>"><i class="ri-file-list-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("customers_edit")) { ?>
                                                         <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
-                                                            href="<?= BASE_URL ?>/customers/edit/<?= $user['external_user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
+                                                            href="<?= BASE_URL ?>/customers/edit/<?= $user['ext_userId'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("customers_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/customers/delete/<?= $user['external_user_id'] ?>?type=<?= $user['usertype'] ?>"
+                                                            href="<?= BASE_URL ?>/customers/delete/<?= $user['ext_userId'] ?>?type=<?= $user['usertype'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this <?= $user['usertype'] ?>?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
                                                 </div>

@@ -11,7 +11,7 @@
                     </div>
                     <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                        <a href="<?= BASE_URL ?>/products/production?type=prList" class="btn btn-primary btn-sm add-list">
+                        <a href="<?= BASE_URL ?>/production/view" class="btn btn-primary btn-sm add-list">
                     <i class="ri-file-list-line mr-3"></i>Productions List
                 </a>
 
@@ -21,18 +21,17 @@
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <form id="productionForm" action="<?= BASE_URL ?>/products/execute_production" method="POST">
+                    <form id="productionForm" action="<?= BASE_URL ?>/production/create" method="POST">
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Select Saleable Product *</label>
                                     <select name="s_aProductId" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Product</option>
                                         <?php
-                                        $excludedProducts = array_column($product_recipes, 'product_id'); // Get all product_id values in an array
 
                                         foreach ($SaleAbleproducts as $product) {
-                                            if (!in_array($product['product_id'], $excludedProducts)) { // Check if product_id exists in excluded list
+                                            if (!in_array($product['product_id'], $product_id_used_in_production)) { // Check if product_id exists in excluded list
                                         ?>
                                                 <option value="<?= $product['product_id'] ?>">
                                                     <?= $product['product_name'] ?>
@@ -43,12 +42,6 @@
                                         ?>
                                     </select>
 
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Other Expenditure *</label>
-                                    <input maxlength="50" type="number" class="form-control-sm form-control" name="other_expenses" required />
                                 </div>
                             </div>
                             <div class="col-md-12">

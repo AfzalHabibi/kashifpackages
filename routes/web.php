@@ -47,18 +47,21 @@ return [
     '/expensesCategory/edit/{id}' => ['controller' => 'ExpenseController', 'middleware' => ['auth'], 'method' => 'editCategory'],
     '/expensesCategory/update/{id}' => ['controller' => 'ExpenseController', 'middleware' => ['auth'], 'method' => 'updateCategory'],
     '/expensesCategory/delete/{id}' => ['controller' => 'ExpenseController', 'middleware' => ['auth'], 'method' => 'deleteCategory'],
-
+    //  production routes
+    '/production/view' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'productionView'],
+    '/production/create' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'productionCreate'],
+    '/production/edit/{id}' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'productionEdit'],
+    '/production/delete/{id}' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'productionDelete'],
+    '/production/execute_production' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'executeProduction'],
+    '/production/execution_list' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'executionList'],
     // products routes
-    '/products/production' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'production'],
-    '/products/execute_production' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'execute_production'],
     '/products/view' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'index'],
     '/products/create' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'create'],
     '/products/store' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'store'],
     '/products/edit/{id}' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'edit'],
     '/products/update/{id}' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'update'],
     '/products/delete/{id}' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'delete'],
-    '/products/raw_products' => ['controller' => 'ProductController', 'middleware' => ['auth'], 'method' => 'raw_products'],
-    // sales/order routes
+    // sales/sale routes
     '/sales/view' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'index'],
     '/sales/create_challan/{id}' => [
         'controller' => 'SaleController', 
@@ -67,7 +70,6 @@ return [
     ],
     '/sales/create' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'create'],
     '/sales/store' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'store'],
-    // '/sales/edit/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'edit'],
     '/sales/update/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'update'],
     '/sales/delete/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'delete'],
     '/sales/detail/{id}' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'detail'],

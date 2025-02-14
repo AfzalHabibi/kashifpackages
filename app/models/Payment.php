@@ -2,7 +2,7 @@
 
 class Payment extends BaseModel
 {
-    protected $table = 'payments'; // Name of the orders table
+    protected $table = 'payments'; // Name of the sales table
 
     /**
      * Get all Payments.

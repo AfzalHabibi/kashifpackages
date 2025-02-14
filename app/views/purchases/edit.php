@@ -302,7 +302,7 @@ title("Purchase detail");
                                                 $product = $productModel->getById($purchaseItem["product_id"]);
                                             ?>
                                                 <tr>
-                                                    <th class="text-center" scope="row"><?= $purchaseItem["order_item_id"] ?></th>
+                                                    <th class="text-center" scope="row"><?= $purchaseItem["sale_item_id"] ?></th>
                                                     <td>
                                                         <h6 class="mb-0"><?= $product["product_name"] ?></h6>
                                                         <p class="mb-0"><?= $product["description"] ?></p>
@@ -386,7 +386,7 @@ title("Purchase detail");
             </div>
             <div class="modal-body">
                 <form id="addPaymentForm" action="" method="post" data-toggle="validator">
-                    <input type="hidden" name="order_id" id="orderIdId" value=""> <!-- Hidden field for Product ID -->
+                    <input type="hidden" name="sale_id" id="saleIdId" value=""> <!-- Hidden field for Product ID -->
                     <input type="hidden" name="customer_id" id="customer_idId" value=""> <!-- Hidden field for Product ID -->
                     <div class="row">
                         <div class="form-group col-6">
@@ -453,20 +453,20 @@ title("Purchase detail");
         const gross_amountIn = document.getElementById("gross_amountId");
         const balanceIn = document.getElementById("balanceId");
         const customer_idIn = document.getElementById("customer_idId");
-        const orderIdIn = document.getElementById("orderIdId");
+        const saleIdIn = document.getElementById("saleIdId");
         const invoiceNumberIn = document.getElementById("invoiceNumberId");
         const form = document.getElementById("addPaymentForm");
 
         addPaymentButtons.forEach(button => {
             button.addEventListener("click", function() {
                 const customer_id = this.getAttribute("data-customer_id");
-                const order_id = this.getAttribute("data-order_id");
+                const sale_id = this.getAttribute("data-sale_id");
                 const balance = this.getAttribute("data-balance");
                 const gross_amount = this.getAttribute("data-gross_amount");
                 const invoice_number = this.getAttribute("data-invoice_number");
                 // Set values in the modal
                 customer_idIn.value = customer_id;
-                orderIdIn.value = order_id;
+                saleIdIn.value = sale_id;
                 balanceIn.value = balance;
                 gross_amountIn.value = gross_amount;
                 invoiceNumberIn.innerText = invoice_number;

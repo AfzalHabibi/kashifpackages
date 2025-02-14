@@ -21,7 +21,6 @@ class BaseModel
      */
     protected function executeQuery($query, $params = [])
     {
-       
         try {
             $stmt = $this->conn->prepare($query);
             $stmt->execute($params);
@@ -111,7 +110,7 @@ class BaseModel
     }
     public function GenericGetRowId($tableName)
     {
-        // Fetch the next AUTO_INCREMENT value for the 'orders' table
+        // Fetch the next AUTO_INCREMENT value for the 'sales' table
         $stmt = $this->conn->query("SHOW TABLE STATUS LIKE '$tableName'");
         $tableStatus = $stmt->fetch(PDO::FETCH_ASSOC);
         // Return the next AUTO_INCREMENT value

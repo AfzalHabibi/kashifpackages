@@ -20,7 +20,7 @@
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/sales/store" method="POST" data-toggle="validator" id="orderForm">
+                    <form action="<?= BASE_URL ?>/sales/store" method="POST" data-toggle="validator" id="saleForm">
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
@@ -50,8 +50,8 @@
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Order Date *</label>
-                                    <input maxlength="50" type="date" name="order_date" class="form-control-sm form-control currentDate" placeholder="Order Date" required>
+                                    <label>Sale Date *</label>
+                                    <input maxlength="50" type="date" name="sale_date" class="form-control-sm form-control currentDate" placeholder="Sale Date" required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                                 <div class="form-group">
                                     <label>Gate Pass</label>
                                     <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
-                                    <input maxlength="50" type="hidden" name="order_id" value="<?= $nextOrderId ?>">
+                                    <input maxlength="50" type="hidden" name="sale_id" value="<?= $nextOrderId ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -145,7 +145,7 @@
         const productSelect = document.getElementById('productSelect');
         const tableBody = document.getElementById('productTableBody');
         const totalPriceSpan = document.getElementById('totalPrice');
-        const form = document.getElementById('orderForm');
+        const form = document.getElementById('saleForm');
         const submitBtn = form.querySelector('#submitBtn');
 
         function updateSerialNumbers() {

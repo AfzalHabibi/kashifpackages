@@ -45,24 +45,7 @@ class Product extends BaseModel
     {
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able AND purchase_able = :purchase_able", [':sale_able' => 1, ':purchase_able' => 0]);
     }
-    public function getAllProduct_recipes()
-    {
-        return $this->GenericFetchAll("SELECT * FROM product_recipes");
-    }
-    public function getRawProduct_recipes($id)
-    {
-        return $this->GenericFetchAll("SELECT * FROM product_recipes WHERE product_id = :product_id", [':product_id' => $id]);
-    }
-    /**
-     * Get purchaseable products.
-     *
-     * @return array
-     */
-    public function getByPurchaseAble()
-    {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE purchase_able = :purchase_able", [':purchase_able' => 1]);
-    }
-
+    
     /**
      * Create a new product.
      *
@@ -74,18 +57,7 @@ class Product extends BaseModel
 
         return $this->GenericInsertMethod($this->table, $data);
     }
-    public function createProductRecipie($data)
-    {
-        return $this->GenericInsertMethod("product_recipes", $data);
-    }
 
-    /**
-     * Update a product.
-     *
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
     public function update($id, $data)
     {
         $where = "product_id = :product_id";
@@ -95,41 +67,6 @@ class Product extends BaseModel
 
         return true;
     }
-
-    /**
-     * Update product quantity after an order is placed.
-     *
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
-    public function updateByOrderPlaced($id, $data)
-    {
-        $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";
-        $params = [
-            ':quantity' => $data['quantity'],
-            ':id' => $id,
-        ];
-
-        $this->executeQuery($query, $params);
-        return true;
-    }
-
-    /**
-     * Update product quantity and purchase price after a purchase.
-     *
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
-    public function updateByPurchase($id, $data)
-    {
-        $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";
-        $data[':id'] = $id;
-        $this->executeQuery($query, $data);
-        return true;
-    }
-
     /**
      * Delete a product.
      *
@@ -175,9 +112,125 @@ class Product extends BaseModel
         return $result['count'];
     }
 
+
+    
+    // production methods
+    public function getAllProduction_plans()
+    {
+        return $this->GenericFetchAll("SELECT * FROM production_plans");
+    }
+    public function getProduction_planById($id)
+    {
+        return $this->GenericFetchOne("SELECT * FROM production_plans WHERE production_plan_id = :id", [':id' => $id]);
+    }
+    public function getAllProduction_plan_items($id)
+    {
+        return $this->GenericFetchAll("SELECT * FROM production_plan_items WHERE production_plan_id = :production_plan_id", [':production_plan_id' => $id]);
+    }
+    public function getAllproduction_plan_execuations()
+    {
+        return $this->GenericFetchAll("SELECT * FROM production_plan_execuations ");
+    }
+    /**
+     * Get purchaseable products.
+     *
+     * @return array
+     */
+    public function getByPurchaseAble()
+    {
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE purchase_able = :purchase_able", [':purchase_able' => 1]);
+    }
+
+    public function createProduction_plans($data)
+    {
+        return $this->GenericInsertMethod("production_plans", $data);
+    }
+    public function createProduction_plan_items($data)
+    {
+        return $this->GenericInsertMethod("production_plan_items", $data);
+    }
+    // createProduction_executions
+    public function createProduction_executions($data)
+    {
+        return $this->GenericInsertMethod("production_plan_execuations", $data);
+    }
+    public function updateProductionPlan($id, $data)
+    {
+        $where = "production_plan_id = :production_plan_id";
+        $params = ['production_plan_id' => $id];
+
+        $this->GenericUpdateMthod("production_plans", $data, $where, $params);
+
+        return true;
+    }
+    public function updateProductionItems($id, $data)
+    {
+        $where = "production_plan_item_id = :production_plan_item_id";
+        $params = ['production_plan_item_id' => $id];
+
+        $this->GenericUpdateMthod("production_plan_items", $data, $where, $params);
+
+        return true;
+    }
+    public function deleteProductionItems($id)
+    {
+        $query = "DELETE FROM production_plan_items WHERE production_plan_item_id = :id";
+        $this->executeQuery($query, [':id' => $id]);
+        return true;
+    }
+    public function deleteProductionPlan($id)
+    {
+        $query = "DELETE FROM production_plans WHERE production_plan_id = :id";
+        $this->executeQuery($query, [':id' => $id]);
+        return true;
+    }
+    /**
+     * Update a product.
+     *
+     * @param int $id
+     * @param array $data
+     * @return bool
+     */
+   
+    /**
+     * Update product quantity after an sale is placed.
+     *
+     * @param int $id
+     * @param array $data
+     * @return bool
+     */
+    public function updateByOrderPlaced($id, $data)
+    {
+        $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";
+        $params = [
+            ':quantity' => $data['quantity'],
+            ':id' => $id,
+        ];
+
+        $this->executeQuery($query, $params);
+        return true;
+    }
+
+    /**
+     * Update product quantity and purchase price after a purchase.
+     *
+     * @param int $id
+     * @param array $data
+     * @return bool
+     */
+    public function updateByPurchase($id, $data)
+    {
+        $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";
+        $data[':id'] = $id;
+        $this->executeQuery($query, $data);
+        return true;
+    }
+
+    
+
     public function hasOrderReferences($product_id)
     {
-        $sql = "SELECT COUNT(*) as count FROM order_items WHERE product_id = ?";
+        $sql = "SELECT COUNT(*) as count FROM sale_items WHERE product_id = ?";
         $result = $this->GenericFetchOne($sql, [$product_id]);
         return $result['count'] > 0;
     }

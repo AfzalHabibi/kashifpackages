@@ -37,6 +37,14 @@ return [
     '/payments/edit/{id}' => 'payments_edit',
     '/payments/update/{id}' => 'payments_edit',
     '/payments/delete/{id}' => 'payments_delete',
+    // Production routes
+    '/production/view' => "production_view",
+    '/production/create' => "production_create",
+    '/production/edit/{id}' => "production_edit",
+    '/production/delete/{id}' => "production_delete",
+    '/production/execute_production' =>"production_execution",
+    '/production/execution_list' =>"production_executionList",
+    // products routes
     //Expenses  routes
     '/expenses/view' => 'expenses_view',
     '/expenses/create' => 'expenses_create',
@@ -51,11 +59,10 @@ return [
     '/expensesCategory/edit/{id}' => 'expensesCategory_edit',
     '/expensesCategory/update/{id}' => 'expensesCategory_edit',
     '/expensesCategory/delete/{id}' => 'expensesCategory_delete',
-     // Sales/Order  routes
+     // Sales/sale  routes
      '/sales/view' => 'sales_view',
      '/sales/create' => 'sales_create',
      '/sales/store' => 'sales_create',
-    //  '/sales/edit/{id}' => 'sales_edit',
      '/sales/update/{id}' => 'sales_detail',
      '/sales/delete/{id}' => 'sales_delete',
      '/sales/detail/{id}' => 'sales_detail',
@@ -71,9 +78,6 @@ return [
     '/products/update/{id}' => 'products_edit',
     '/products/update/{id}' => 'products_inventoryLogs',
     '/products/delete/{id}' => 'products_delete',
-    '/products/production' => 'production',
-    '/products/execute_production' => 'add_production',
-    '/products/raw_products'=>'raw_products',
    
 
     // Quotation routes

@@ -89,12 +89,12 @@ const currentMonth = currentDate.getMonth() + 1;
                                             <div class="d-flex align-items-center">
                                                 <div>
                                                     <h5>Today</h5>
-                                                    <p class="mb-0">Orders: <?= $todaySales['count'] ?? 0 ?></p>
+                                                    <p class="mb-0">Sales: <?= $todaySales['count'] ?? 0 ?></p>
                                                     <p class="mb-0"><?= formatCurrency($todaySales['total_amount']) ?></p>
                                                 </div>
                                                 <div class="ml-4">
                                                     <h5>This Month</h5>
-                                                    <p class="mb-0">Orders: <?= $monthSales['count'] ?? 0 ?></p>
+                                                    <p class="mb-0">Sales: <?= $monthSales['count'] ?? 0 ?></p>
                                                     <p class="mb-0"><?= formatCurrency($monthSales['total_amount']) ?></p>
                                                 </div>
                                             </div>

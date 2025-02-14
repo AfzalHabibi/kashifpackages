@@ -123,15 +123,15 @@ class ExtUser extends BaseModel
         $query = "
             SELECT 
                 'Sale Invoice' as type,
-                o.order_id as transaction_id,
-                o.order_date as transaction_date,
+                o.sale_id as transaction_id,
+                o.sale_date as transaction_date,
                 o.invoice_number as reference_no,
                 o.gross_amount as debit,
                 0 as credit,
-                o.order_status as status,
-                CONCAT('Order#', o.order_id,' ',o.description) as description,
-                o.order_date as created_at
-            FROM orders o
+                o.sale_status as status,
+                CONCAT('Order#', o.sale_id,' ',o.description) as description,
+                o.sale_date as created_at
+            FROM sales o
             WHERE o.customer_id = :customer_id
 
             UNION ALL
