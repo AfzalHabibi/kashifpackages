@@ -119,7 +119,7 @@ class User extends BaseModel
 
         // Concatenate directly into the query
         return $this->GenericFetchAll(
-            "SELECT * FROM users ORDER BY user_id DESC LIMIT $limit OFFSET $offset"
+            "SELECT * FROM users LIMIT $limit OFFSET $offset"
         );
     }
 

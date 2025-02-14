@@ -490,6 +490,28 @@ class ProductController extends BaseController
     public function delete($id)
     {
         $this->tryCatch(function () use ($id) {
+            // Check for references in order_items
+            if ($this->productModel->hasOrderReferences($id["id"])) {
+                $_SESSION['errors'] = ['Cannot delete product - it is referenced in sales orders.'];
+                $this->redirect('/products/view');
+                return;
+            }
+
+            // Check for references in purchase_items
+            if ($this->productModel->hasPurchaseReferences($id["id"])) {
+                $_SESSION['errors'] = ['Cannot delete product - it is referenced in purchase orders.'];
+                $this->redirect('/products/view');
+                return;
+            }
+
+            // Check for references in delivery_challan_items
+            if ($this->productModel->hasChallanReferences($id["id"])) {
+                $_SESSION['errors'] = ['Cannot delete product - it is referenced in delivery challans.'];
+                $this->redirect('/products/view');
+                return;
+            }
+
+            // If no references exist, proceed with deletion
             $product = $this->productModel->getById($id["id"]);
             $this->productModel->delete($id["id"]);
 

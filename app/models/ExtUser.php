@@ -23,7 +23,7 @@ class ExtUser extends BaseModel
      */
     public function getAll()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY external_user_id  DESC");
+        return $this->GenericFetchAll("SELECT * FROM $this->table");
     }
 
     /**
@@ -34,7 +34,7 @@ class ExtUser extends BaseModel
      */
     public function getByUsertype($usertype)
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE usertype = :usertype ORDER BY external_user_id  DESC" , [':usertype' => $usertype]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE usertype = :usertype" , [':usertype' => $usertype]);
     }
 
     /**
@@ -53,7 +53,7 @@ class ExtUser extends BaseModel
 
         // Concatenate directly into the query
         return $this->GenericFetchAll(
-            "SELECT * FROM $this->table WHERE usertype = :usertype ORDER BY external_user_id DESC LIMIT $limit OFFSET $offset",
+            "SELECT * FROM $this->table WHERE usertype = :usertype LIMIT $limit OFFSET $offset",
             [':usertype' => $usertype]
         );
     }

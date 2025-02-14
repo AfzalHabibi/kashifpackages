@@ -39,19 +39,19 @@ class Product extends BaseModel
      */
     public function getBySaleAble()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able ORDER BY product_id  DESC", [':sale_able' => 1]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able", [':sale_able' => 1]);
     }
     public function getByOnlySaleAble()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able AND purchase_able = :purchase_able ORDER BY product_id  DESC", [':sale_able' => 1,':purchase_able' => 0]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able AND purchase_able = :purchase_able", [':sale_able' => 1, ':purchase_able' => 0]);
     }
     public function getAllProduct_recipes()
     {
-        return $this->GenericFetchAll("SELECT * FROM product_recipes ORDER BY id  DESC");
+        return $this->GenericFetchAll("SELECT * FROM product_recipes");
     }
     public function getRawProduct_recipes($id)
     {
-        return $this->GenericFetchAll("SELECT * FROM product_recipes WHERE product_id = :product_id ORDER BY id  DESC",[':product_id'=>$id]);
+        return $this->GenericFetchAll("SELECT * FROM product_recipes WHERE product_id = :product_id", [':product_id' => $id]);
     }
     /**
      * Get purchaseable products.
@@ -60,7 +60,7 @@ class Product extends BaseModel
      */
     public function getByPurchaseAble()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE purchase_able = :purchase_able ORDER BY product_id  DESC", [':purchase_able' => 1]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE purchase_able = :purchase_able", [':purchase_able' => 1]);
     }
 
     /**
@@ -71,7 +71,7 @@ class Product extends BaseModel
      */
     public function create($data)
     {
-       
+
         return $this->GenericInsertMethod($this->table, $data);
     }
     public function createProductRecipie($data)
@@ -110,7 +110,7 @@ class Product extends BaseModel
             ':quantity' => $data['quantity'],
             ':id' => $id,
         ];
-        
+
         $this->executeQuery($query, $params);
         return true;
     }
@@ -150,17 +150,17 @@ class Product extends BaseModel
      * @param int $offset
      * @return array
      */
-public function getPaginated($limit, $offset)
-{
-    // Ensure values are integers to prevent SQL injection
-    $limit = (int)$limit;
-    $offset = (int)$offset;
+    public function getPaginated($limit, $offset)
+    {
+        // Ensure values are integers to prevent SQL injection
+        $limit = (int)$limit;
+        $offset = (int)$offset;
 
-    // Concatenate directly into the query
-    return $this->GenericFetchAll(
-        "SELECT * FROM products LIMIT $limit OFFSET $offset"
-    );
-}
+        // Concatenate directly into the query
+        return $this->GenericFetchAll(
+            "SELECT * FROM products LIMIT $limit OFFSET $offset"
+        );
+    }
 
 
 
@@ -173,5 +173,26 @@ public function getPaginated($limit, $offset)
     {
         $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM products");
         return $result['count'];
+    }
+
+    public function hasOrderReferences($product_id)
+    {
+        $sql = "SELECT COUNT(*) as count FROM order_items WHERE product_id = ?";
+        $result = $this->GenericFetchOne($sql, [$product_id]);
+        return $result['count'] > 0;
+    }
+
+    public function hasPurchaseReferences($product_id)
+    {
+        $sql = "SELECT COUNT(*) as count FROM purchase_items WHERE product_id = ?";
+        $result = $this->GenericFetchOne($sql, [$product_id]);
+        return $result['count'] > 0;
+    }
+
+    public function hasChallanReferences($product_id)
+    {
+        $sql = "SELECT COUNT(*) as count FROM delivery_challan_items WHERE product_id = ?";
+        $result = $this->GenericFetchOne($sql, [$product_id]);
+        return $result['count'] > 0;
     }
 }

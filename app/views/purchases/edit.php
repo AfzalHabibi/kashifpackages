@@ -284,7 +284,7 @@ title("Purchase detail");
                             <h5 class="mb-3">Purchase Summary</h5>
                             <div class="table-responsive-sm">
                                 <table class="table">
-                                    <?php if (!empty($purchaseItems)) { ?>
+                                    <?php if (!empty($purchase_items)) { ?>
                                         <thead>
                                             <tr>
                                                 <th class="text-center" scope="col">#</th>
@@ -298,7 +298,7 @@ title("Purchase detail");
                                         </thead>
                                         <tbody>
 
-                                            <?php foreach ($purchaseItems as $purchaseItem) {
+                                            <?php foreach ($purchase_items as $purchaseItem) {
                                                 $product = $productModel->getById($purchaseItem["product_id"]);
                                             ?>
                                                 <tr>

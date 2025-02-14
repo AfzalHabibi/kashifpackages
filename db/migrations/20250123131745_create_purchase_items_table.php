@@ -2,11 +2,11 @@
 
 use Phinx\Migration\AbstractMigration;
 
-class CreatePurchaseItemsTable extends AbstractMigration
+class Createpurchase_itemsTable extends AbstractMigration
 {
     public function change()
     {
-        $table = $this->table('purchaseitems', ['id' => false, 'primary_key' => ['id']]);
+        $table = $this->table('purchase_items', ['id' => false, 'primary_key' => ['id']]);
         $table->addColumn('id', 'integer', ['identity' => true, 'signed' => false,'null'=>false])
               ->addColumn('purchaseId', 'integer', ['null' => true])
               ->addColumn('product_id', 'integer', ['null' => true])

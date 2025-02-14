@@ -12,7 +12,7 @@ class Brand extends BaseModel
     public function getAll()
     {
         // ORDER BY id DESC"
-        return $this->GenericFetchAll("SELECT * FROM brands ORDER BY brand_id DESC");
+        return $this->GenericFetchAll("SELECT * FROM brands");
     }
 
     public function getById($id)

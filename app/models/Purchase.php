@@ -74,7 +74,7 @@ class Purchase extends BaseModel
      */
     public function createPurchaseItem($data)
     {
-        return $this->GenericInsertMethod('purchaseitems', $data);
+        return $this->GenericInsertMethod('purchase_items', $data);
     }
 
     /**
@@ -82,9 +82,9 @@ class Purchase extends BaseModel
      *
      * @return array
      */
-    public function getAllPurchaseItems()
+    public function getAllpurchase_items()
     {
-        return $this->GenericFetchAll("SELECT * FROM purchaseitems");
+        return $this->GenericFetchAll("SELECT * FROM purchase_items");
     }
 
     /**
@@ -95,11 +95,11 @@ class Purchase extends BaseModel
      */
     public function getPurchaseItemById($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM purchaseitems WHERE id = :id", [':id' => $id]);
+        return $this->GenericFetchOne("SELECT * FROM purchase_items WHERE id = :id", [':id' => $id]);
     }
     public function getPurchaseItemByPurchaseId($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM purchaseitems WHERE purchaseId = :purchaseId", [':purchaseId' => $id]);
+        return $this->GenericFetchOne("SELECT * FROM purchase_items WHERE purchaseId = :purchaseId", [':purchaseId' => $id]);
     }
 
     /**
@@ -112,7 +112,7 @@ class Purchase extends BaseModel
     public function updatePurchaseItem($id, $data)
     {
         $query = "
-            UPDATE purchaseitems SET 
+            UPDATE purchase_items SET 
                 purchaseId = :purchaseId, 
                 product_id = :product_id, 
                 customer_id = :customer_id, 
@@ -134,7 +134,7 @@ class Purchase extends BaseModel
      */
     public function deletePurchaseItem($id)
     {
-        $query = "DELETE FROM purchaseitems WHERE id = :id";
+        $query = "DELETE FROM purchase_items WHERE id = :id";
         $this->executeQuery($query, [':id' => $id]);
         return true;
     }

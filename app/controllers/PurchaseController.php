@@ -110,7 +110,7 @@ class PurchaseController extends BaseController
                 $rowId =$this->purchaseModel->createPurchaseItem($data);
                 // Log the action
                 $this->auditLogModel->log(
-                    'purchaseitems',
+                    'purchase_items',
                     $rowId,
                     'create',
                     $_SESSION['user_id'],
@@ -173,11 +173,11 @@ class PurchaseController extends BaseController
         $this->tryCatch(function () use ($id) {
             $purchase = $this->purchaseModel->getById($id["id"]);
             
-            $purchaseItems = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
+            $purchase_items = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
 
             $customer = $this->extUserModel->getById($purchase["customer_id"]);
           
-            $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer,"purchaseItems"=>$purchaseItems]);
+            $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer,"purchase_items"=>$purchase_items]);
         });
     }
 
@@ -243,10 +243,10 @@ class PurchaseController extends BaseController
         $this->tryCatch(function () {
             // Fetch logs for orders, products, and purchases
             $purchaseLogs = $this->auditLogModel->getLogsByTable('purchase');
-            $purchaseitemsLogs = $this->auditLogModel->getLogsByTable('purchaseitems');
+            $purchase_itemsLogs = $this->auditLogModel->getLogsByTable('purchase_items');
     
             // Combine all logs into a  single array
-            $Logs = array_merge($purchaseLogs,$purchaseitemsLogs);
+            $Logs = array_merge($purchaseLogs,$purchase_itemsLogs);
     
             // Sort logs by created_at timestamp (most recent first)
             usort($Logs, function ($a, $b) {
