@@ -16,7 +16,7 @@ class CreateUsersTable extends AbstractMigration
         $table->addColumn('user_id', 'integer', [
             'identity' => true, // Auto-incrementing
             'signed' => false, // UNSIGNED
-            'null' => true,
+            'null' => false,
         ])
         ->addColumn('email', 'string', [
             'limit' => 100,
