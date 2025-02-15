@@ -10,7 +10,7 @@ class Sale extends BaseModel
      */
     public function getAll()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table sale by sale_id desc");
+        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY sale_id desc");
     }
 
     /**
@@ -137,7 +137,7 @@ class Sale extends BaseModel
     }
 
     /**
-     * Get a sale by ID.
+     * Get a ORDER BY ID.
      *
      * @param int $id
      * @return array|null
@@ -190,7 +190,7 @@ class Sale extends BaseModel
 
     public function getOrdersByCustomerId($customer_id)
     {
-        return $this->GenericFetchAll("SELECT * FROM sales WHERE customer_id = :customer_id sale BY customer_id  DESC", [':customer_id' => $customer_id]);
+        return $this->GenericFetchAll("SELECT * FROM sales WHERE customer_id = :customer_id ORDER BY customer_id  DESC", [':customer_id' => $customer_id]);
     }
     /**
      * Create a new sale item.
@@ -386,7 +386,7 @@ class Sale extends BaseModel
 
     public function getQuotationItemsByQuotationId($quotation_id )
     {
-        return $this->GenericFetchAll("SELECT * FROM quotation_items WHERE quotation_id = :quotation_id sale BY quotation_id  DESC", [':quotation_id' => $quotation_id]);
+        return $this->GenericFetchAll("SELECT * FROM quotation_items WHERE quotation_id = :quotation_id ORDER BY quotation_id  DESC", [':quotation_id' => $quotation_id]);
     }
     /**
      * Delete an sale item.

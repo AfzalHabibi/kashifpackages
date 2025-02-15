@@ -47,7 +47,7 @@ class QuotationController extends BaseController
             $this->view('quotations/create', [
                 'customers' => $customers,
                 'products' => $products,
-                'nextquotationId'=>$nextquotationId
+                'nextquotationId' => $nextquotationId
             ]);
         });
     }

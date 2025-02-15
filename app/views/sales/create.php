@@ -28,7 +28,7 @@
                                     <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
-                                            <option value="<?= $customer['external_user_id'] ?>"><?= $customer['fullName'] ?></option>
+                                            <option value="<?= $customer['external_user_id'] ?>" <?= isset($customer['external_user_id']) && $customer['external_user_id'] == $customer['external_user_id'] ? 'selected' : '' ?>><?= $customer['fullName'] ?></option>
                                         <?php } ?>
                                     </select>
                                 </div>
@@ -38,6 +38,7 @@
                                 <div class="form-group">
                                     <label>Purchase Order</label>
                                     <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control-sm form-control" placeholder="Enter Purchase Order No">
+                                    <input type="hidden" name="quotation_id" value="<?= isset($quotation_id)?$quotation_id: "" ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -75,7 +76,7 @@
                                 <div class="form-group">
                                     <label>Gate Pass</label>
                                     <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
-                                    <input maxlength="50" type="hidden" name="sale_id" value="<?= $nextOrderId ?>">
+                   
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -188,36 +189,7 @@
             submitBtn.disabled = !allRowsValid || tableBody.children.length === 0;
         }
 
-        productSelect.addEventListener('change', function() {
-            console.log(this.value);
-            if (!this.value) return;
-
-            const selectedOption = this.options[this.selectedIndex];
-            const product_id = this.value;
-
-            // Check for duplicate product using proper ID comparison
-            const existingRows = Array.from(tableBody.querySelectorAll('tr'));
-            const isDuplicate = existingRows.some(row => {
-                const rowProductId = row.id;
-                // console.log(rowProductId)
-                return rowProductId === "product-" + product_id;
-            });
-
-            if (isDuplicate) {
-                alert('This product is already added to the sale.');
-                this.value = ''; // Reset select to default
-                $(this).selectpicker('refresh'); // Refresh bootstrap-select if using it
-                return;
-            }
-
-            const productData = {
-                name: selectedOption.getAttribute('data-name'),
-                price: selectedOption.getAttribute('data-price'),
-                quantity: selectedOption.getAttribute('data-quantity'),
-                size: selectedOption.getAttribute('data-size'),
-                ply: selectedOption.getAttribute('data-ply')
-            };
-
+        function addProductRow(product_id, productData) {
             const newRow = document.createElement('tr');
             newRow.id = `product-${product_id}`;
             newRow.innerHTML = `
@@ -262,22 +234,88 @@
 
             updateSerialNumbers();
             updateRowCalculations(newRow);
+        }
+
+        productSelect.addEventListener('change', function() {
+            if (!this.value) return;
+
+            const selectedOption = this.options[this.selectedIndex];
+            const product_id = this.value;
+
+            // Check for duplicate product using proper ID comparison
+            const existingRows = Array.from(tableBody.querySelectorAll('tr'));
+            const isDuplicate = existingRows.some(row => {
+                const rowProductId = row.id;
+                return rowProductId === "product-" + product_id;
+            });
+
+            if (isDuplicate) {
+                alert('This product is already added to the sale.');
+                this.value = ''; // Reset select to default
+                $(this).selectpicker('refresh'); // Refresh bootstrap-select if using it
+                return;
+            }
+
+            const productData = {
+                name: selectedOption.getAttribute('data-name'),
+                price: selectedOption.getAttribute('data-price'),
+                quantity: selectedOption.getAttribute('data-quantity'),
+                size: selectedOption.getAttribute('data-size'),
+                ply: selectedOption.getAttribute('data-ply')
+            };
+
+            addProductRow(product_id, productData);
 
             // Reset product select to default option
             this.value = '';
             $(this).selectpicker('refresh'); // If using bootstrap-select
         });
+
+
+        // Pre-select products if quotationItemsProducts are provided
+        <?php if (isset($quotationItemsProducts)) { ?>
+            const quotationItemsProducts = <?= json_encode($quotationItemsProducts) ?>;
+            quotationItemsProducts.forEach(product => {
+                console.log(product);
+                
+                const productData = {
+                    name: product.product_name,
+                    price: product.sale_price,
+                    quantity: product.quantity,
+                    size: product.size,
+                    ply: product.ply
+                };
+                addProductRow(product.product_id, productData);
+            });
+        <?php } ?>
+
         form.addEventListener('submit', function(e) {
             // Prevent the default form submission
             e.preventDefault();
 
+            // Check if productTableBody has no rows
+            if (tableBody.children.length === 0) {
+                alert('Please add at least one product to the sale.');
+                return;
+            }
+
             // Collect data from the table
             const products = [];
+            let valid = true;
             document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
                 const product_id = row.querySelector('.productIdinput').value;
                 const quantity = row.querySelector('.entrquantity').value;
                 const sale_price = row.querySelector('.entrsale_price').value;
 
+                // Check if quantity and sale price fields are empty
+                if (!quantity || !sale_price) {
+                    valid = false;
+                    row.querySelector('.entrquantity').classList.add('is-invalid');
+                    row.querySelector('.entrsale_price').classList.add('is-invalid');
+                } else {
+                    row.querySelector('.entrquantity').classList.remove('is-invalid');
+                    row.querySelector('.entrsale_price').classList.remove('is-invalid');
+                }
 
                 const size = row.querySelector('td:nth-child(5)').textContent || 1;
                 const sub_total = row.querySelector('.sub-total').textContent;
@@ -293,6 +331,12 @@
                 });
             });
 
+            // If any row is invalid, prevent form submission
+            if (!valid) {
+                alert('Please fill in all required fields for each product.');
+                return;
+            }
+
             // Create a hidden input for the products array
             const productsInput = document.createElement('input');
             productsInput.type = 'hidden';
@@ -305,7 +349,6 @@
             // Submit the form
             form.submit();
         });
-        // ... rest of your form submission code ...
     });
 </script>
 <!-- footer -->

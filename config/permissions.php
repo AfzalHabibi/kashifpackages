@@ -97,6 +97,7 @@ return [
     '/purchases/update/{id}' => 'purchases_edit',
     '/purchases/delete/{id}' => 'purchases_delete',
     '/purchases/detail/{id}' => 'purchases_detail',
+    '/purchases/print/{id}' => 'purchases_print',
 
     // Brands routes
     '/brands/view' => 'brands_view',

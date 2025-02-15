@@ -99,7 +99,7 @@ class Purchase extends BaseModel
     }
     public function getPurchaseItemByPurchaseId($id)
     {
-        return $this->GenericFetchOne("SELECT * FROM purchase_items WHERE purchaseId = :purchaseId", [':purchaseId' => $id]);
+        return $this->GenericFetchAll("SELECT * FROM purchase_items WHERE purchaseId = :purchaseId", [':purchaseId' => $id]);
     }
 
     /**

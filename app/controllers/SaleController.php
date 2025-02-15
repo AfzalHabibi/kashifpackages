@@ -56,114 +56,62 @@ class SaleController extends BaseController
         });
     }
 
-    public function create()
+    public function create($params)
     {
-        $this->tryCatch(function () {
-            $nextsaleId = $this->BaseModel->GenericGetRowId("sales") ?? 1;
-            $invoice_number = $this->saleModel->getLatestInvoiceNumber();
-            $customers = $this->extUserModel->getByUsertype('customer');
-            $products = $this->productModel->getBySaleAble();
-            $this->view('sales/create', [
-                'customers' => $customers,
-                'products' => $products,
-                'invoice_number' => $invoice_number,
-                'nextsaleId' => $nextsaleId,
-            ]);
-        });
+        if (isset($params["quotation_id"])) {
+            $this->tryCatch(function () use ($params) {
+                $quotationItems = $this->saleModel->getQuotationItemsByQuotationId($params["quotation_id"]);
+                if (empty($quotationItems)) {
+                    $_SESSION['error_message'] = 'No items found for the given quotation.';
+                    $this->redirect('/quotations/view');
+                    return;
+                }
+                $quotationItemsProducts = [];
+                // Collect all products used in quotationItems
+                foreach ($quotationItems as $quotationItem) {
+                    $product = $this->productModel->getById($quotationItem["product_id"]);
+                    if ($product) {
+                        $product['ordered_quantity'] = $quotationItem["quantity"];
+                        $product['sale_price'] = $quotationItem["sale_price"];
+                        $quotationItemsProducts[] = $product;
+                    }
+                }
+                 $customer = $this->extUserModel->getById($quotationItems[0]["customer_id"]);    
+                $nextsaleId = $this->BaseModel->GenericGetRowId("sales") ?? 1;
+                $invoice_number = $this->saleModel->getLatestInvoiceNumber();
+                $customers = $this->extUserModel->getByUsertype('customer');
+                $products = $this->productModel->getBySaleAble();
+                $this->view('sales/create', [
+                    'customers' => $customers,
+                    'products' => $products,
+                    'invoice_number' => $invoice_number,
+                    'nextsaleId' => $nextsaleId,
+                    'quotationItems' => $quotationItems,
+                    'customer' => $customer,
+                    'quotationItemsProducts' => $quotationItemsProducts,
+                    'quotation_id' => $params["quotation_id"]
+
+                ]);
+            });
+        } else {
+            $this->tryCatch(function () {
+                $nextsaleId = $this->BaseModel->GenericGetRowId("sales") ?? 1;
+                $invoice_number = $this->saleModel->getLatestInvoiceNumber();
+                $customers = $this->extUserModel->getByUsertype('customer');
+                $products = $this->productModel->getBySaleAble();
+                $this->view('sales/create', [
+                    'customers' => $customers,
+                    'products' => $products,
+                    'invoice_number' => $invoice_number,
+                    'nextsaleId' => $nextsaleId,
+                ]);
+            });
+        }
     }
 
     public function store($params)
     {
-        // Qoutation to Sale Conversion
-        if (isset($params["quotation_id"])) {
-            //die("Quotation to Sale Conversion");
-            $quotation = $this->saleModel->getQuotationById($params["quotation_id"]);
-
-            $quotationItems = $this->saleModel->getQuotationItemsByQuotationId($params["quotation_id"]);
-            $invoice_number = $this->saleModel->getLatestInvoiceNumber();
-
-            $data = [
-                'customer_id' => $quotation['customer_id'],
-                'sale_date' => date('Y-m-d', strtotime($quotation['quotation_date'])),
-                'sale_date' => date('Y-m-d', strtotime($quotation['quotation_date'])),
-                'description' => "Qotation to Sale Conversion",
-                'invoice_number' => $invoice_number,
-                'gross_amount' => $quotation["gross_amount"],
-                'created_by' => $_SESSION['user_id'],
-            ];
-
-            $sale_id = $this->saleModel->create($data);
-            // Log the action
-            $this->auditLogModel->log(
-                'sales',
-                $sale_id,
-                'create',
-                $_SESSION['user_id'],
-                null,
-                $data
-            );
-            foreach ($quotationItems as $quotationItem) {
-                $enteredQty = $quotationItem["quantity"];
-                $product_id = $quotationItem["product_id"];
-                $previousProduct = $this->productModel->getById($product_id);
-                $prodcutQty = $previousProduct["quantity"];
-                // Update product quantity
-                $remainingQty = $prodcutQty - $enteredQty;
-                // Create sale item
-                $data = [
-                    'customer_id' => $quotation['customer_id'],
-                    'sale_id' => intval($sale_id),
-                    'product_id' => intval($quotationItem["product_id"]),
-                    'quantity' => $enteredQty,
-                    'sub_total' => $quotationItem["sub_total"],
-                    'sale_price' => $quotationItem["sale_price"],
-                    'created_by' => $_SESSION['user_id']
-                ];
-                $rowId = $this->saleModel->createOrderItem($data);
-                $this->auditLogModel->log(
-                    'sale_items',
-                    $rowId,
-                    'create',
-                    $_SESSION['user_id'],
-                    null,
-                    $data
-                );
-
-                $data = ['quantity' => $remainingQty];
-                $rowId = $this->productModel->updateByOrderPlaced($product["product_id"], $data);
-                // Log the action
-                $message = "Deducted " . $enteredQty . " " . $previousProduct["qty_unit"] . "  for invoice number" . $invoice_number . " and " . $this->extUserModel->getById($quotation['customer_id'])["fullName"] . " sale.";
-                $this->auditLogModel->log(
-                    'products',
-                    $quotationItem["product_id"],
-                    'update',
-                    $_SESSION['user_id'],
-                    [
-                        "product_name" => $previousProduct["product_name"],
-                        "quantity" => $prodcutQty,
-                        $previousProduct["qty_unit"]
-                    ],
-                    [
-                        "product_name" => $previousProduct["product_name"],
-                        'quantity' => $remainingQty,
-                        $previousProduct["qty_unit"],
-                        $message,
-                        "Reduced on Sales.",
-                    ]
-                );
-                // inventory Logs
-                $this->auditLogModel->createInventorylog(
-                    $previousProduct["product_id"],
-                    'update',
-                    $message,
-                    "Reduced on Sales.",
-                    $_SESSION['user_id'],
-                    "-" . $enteredQty
-                );
-            }
-            $_SESSION['success_message'] = 'Sale created from Quotation successfully!';
-            $this->redirect('/sales/view');
-        }
+        
         $this->tryCatch(function () {
             // Validate input data
             $rules = [
@@ -207,6 +155,7 @@ class SaleController extends BaseController
                 'description' => $_POST['description'],
                 'invoice_number' => $invoice_number,
                 'gate_pass' => !empty($_POST['gate_pass']) ? $_POST['gate_pass'] : null,
+                'quotation_id' => !empty($_POST['quotation_id']) ? $_POST['quotation_id'] : null,
                 'gross_amount' => $totalsalePrice,
                 'credit' => $credit,
                 'balance' => $remBalance,
@@ -321,10 +270,10 @@ class SaleController extends BaseController
     }
     public function detail($id)
     {
+        
+        
         $this->tryCatch(function () use ($id) {
             $sale = $this->saleModel->getById($id["id"]);
-            // var_dump($sale);
-            // die;
             $customer = $this->extUserModel->getById($sale["customer_id"]);
             $saleItems = $this->saleModel->getOrderItemsByOrder($id["id"]);
             $products = $this->productModel->getBySaleAble();

@@ -550,7 +550,6 @@ class ProductController extends BaseController
             $this->redirect('/production/view');
         });
     }
-
     public function executeProduction()
     {
          $this->tryCatch(function () {
@@ -574,6 +573,7 @@ class ProductController extends BaseController
                     $this->redirectBack();
                     return;
                 }
+
                 $data = [
                     'production_plan_id' => $_POST['production_plan_id'],
                     'quantity' => $_POST['quantity'],
@@ -591,6 +591,44 @@ class ProductController extends BaseController
                     null,
                     $data
                 );
+                // Update product quantity
+                $newProductId=$this->productModel->getProduction_planById($_POST['production_plan_id'])["product_id"];
+                $newQty = $this->productModel->getById($newProductId)["quantity"] + $_POST['quantity'];
+                $data = [
+                    "quantity" => $newQty
+                ];
+                $this->productModel->update($newProductId, $data);
+                $newData = $this->productModel->getById($newProductId);
+                // Log the action
+                $this->auditLogModel->log(
+                    'products',
+                    $newProductId,
+                    'update',
+                    $_SESSION['user_id'],
+                    [
+                        "product_name" => $this->productModel->getById($newProductId)["product_name"],
+                        "quantity" => $this->productModel->getById($newProductId)["quantity"],
+                        "qty_unit" => $this->productModel->getById($newProductId)["qty_unit"]
+                    ],
+                    [
+                        "product_name" => $newData["product_name"],
+                        "quantity" => $newData["quantity"],
+                        "qty_unit" => $newData["qty_unit"],
+                        "message" => "Added " . $_POST['quantity'] . " " . $newData["qty_unit"] . "  for production plan " . $this->productModel->getById($_POST['production_plan_id'])["product_name"] . " production.",
+                        "description" => "Added on Production."
+                    ]
+                );
+                $this->auditLogModel->createInventorylog(
+                    $newProductId,
+                    'update',
+                    "Added " . $_POST['quantity'] . " " . $newData["qty_unit"] . "  for production plan " . $this->productModel->getById($_POST['production_plan_id'])["product_name"] . " production.",
+                    "Added on Production.",
+                    $_SESSION['user_id'],
+                    "+" . $_POST['quantity']
+                );
+
+
+                // Deduct raw products quantity
                 $products = $this->productModel->getAllProduction_plan_items($_POST['production_plan_id']);
                 foreach ($products as $product) {
                     $productData = $this->productModel->getById($product['raw_product_id']);

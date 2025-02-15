@@ -26,6 +26,7 @@ class ExtUserController extends BaseController
             $offset = ($page - 1) * $limit;
 
             $ext_users = $this->extUserModel->getPaginatedByUsertype($usertype, $limit, $offset);
+            
             $totalUsers = $this->extUserModel->getTotalCountByUsertype($usertype);
             $totalPages = ceil($totalUsers / $limit);
 

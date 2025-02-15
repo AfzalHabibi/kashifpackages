@@ -6,12 +6,14 @@ class PurchaseController extends BaseController
     private $extUserModel;
     private $productModel;
     private $auditLogModel;
+    private $paymentModel;
 
     public function __construct()
     {
         $this->purchaseModel = $this->model('Purchase');
         $this->extUserModel = $this->model('ExtUser');
         $this->productModel = $this->model('Product');
+        $this->paymentModel = $this->model('Payment');
         $this->auditLogModel = $this->model('AuditLog');
     }
 
@@ -171,13 +173,12 @@ class PurchaseController extends BaseController
     public function edit($id)
     {
         $this->tryCatch(function () use ($id) {
-            $purchase = $this->purchaseModel->getById($id["id"]);
             
+            $purchase = $this->purchaseModel->getById($id["id"]);
             $purchase_items = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
-
             $customer = $this->extUserModel->getById($purchase["customer_id"]);
-          
-            $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer,"purchase_items"=>$purchase_items]);
+            $customers = $this->extUserModel->getByUsertype('vendor');
+            $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer,"purchase_items"=>$purchase_items,"customers"=>$customers]);
         });
     }
 
@@ -254,6 +255,28 @@ class PurchaseController extends BaseController
             });
             // Pass logs to the view
             $this->view('purchases/logs', ['logs' => $Logs]);
+        });
+    }
+
+    public function detail($id)
+    {
+        $this->tryCatch(function () use ($id) {
+            $purchase = $this->purchaseModel->getById($id["id"]);
+            $purchase_items = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
+            $customer = $this->extUserModel->getById($purchase["customer_id"]);
+            $payments = $this->paymentModel->getByPurchaseId($id["id"]);
+           
+            $this->view('purchases/detail', ['purchase' => $purchase, 'customer' => $customer, 'purchase_items' => $purchase_items,"payments"=>$payments]);
+        });
+    }
+
+    public function print($id)
+    {
+        $this->tryCatch(function () use ($id) {
+            $purchase = $this->purchaseModel->getById($id["id"]);
+            $purchase_items = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
+            $customer = $this->extUserModel->getById($purchase["customer_id"]);
+            $this->view('purchases/printInvoice', ['purchase' => $purchase, 'customer' => $customer, 'purchase_items' => $purchase_items]);
         });
     }
 }

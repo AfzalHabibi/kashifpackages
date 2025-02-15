@@ -196,8 +196,10 @@ $productModel = new Product;
                                             <p class="card-text"><strong>Challan#</strong> <?= $delivery_challan[0]["challan_id"] ?? '-' ?></p>
 
                                         <?php } ?>
-                                        <?php if ($type == "tax") { ?>
+                                        <?php if ($type == "tax") { 
+                                            if ($sale["invoice_number"]) { ?>
                                             <p class="card-text"><strong>Invoice#</strong> <?= $sale["invoice_number"] ?></p>
+                                        <?php } ?>
                                             <p class="card-text"><strong>GST:</strong> <?= COMPANY_GST ?></p>
                                             <p class="card-text"><strong>NTN:</strong> <?= COMPANY_NTN ?></p>
                                         <?php } ?>

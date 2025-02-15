@@ -13,15 +13,13 @@
                     </div>
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-
                             <a href="<?= BASE_URL ?>/quotations/view" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Quotations List</a>
-
                         </div>
                     </div>
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <form action="<?= BASE_URL ?>/quotations/store" method="POST" data-toggle="validator" id="saleForm">
+                    <form action="<?= BASE_URL ?>/quotations/store" method="POST" data-toggle="validator" id="quotationForm">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -68,7 +66,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
+                                <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0">
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
@@ -103,11 +101,12 @@
                             </div>
                         </div>
                         <div class="col-md-12">
-                            <div class="form-group total_price" style="display: flex; justify-content: end;">
-                                Total Price: <span id="totalPrice">0</span>
+                            <div class="form-group total_price" style="display: flex; justify-content: flex-end; align-items: center;">
+                                <h3 class="mr-2" id="totalPrice" style="font-weight: bold; color:rgb(0, 0, 0);">0</h3>
+                                <h5>Total</h5>
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0">Add Sale</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0">Add Quotation</button>
                         <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                     </form>
                 </div>
@@ -118,178 +117,213 @@
 </div>
 
 <script>
-    // Get the current date in the format YYYY-MM-DD
-    const today = new Date().toISOString().split('T')[0];
-
-    // Get all elements with the class 'currentDate'
-    const dateInputs = document.getElementsByClassName('currentDate');
-
-    // Loop through all elements and set their value to the current date
-    for (let i = 0; i < dateInputs.length; i++) {
-        dateInputs[i].value = today;
-    }
-</script>
-<script>
     document.addEventListener('DOMContentLoaded', function() {
         const productSelect = document.getElementById('productSelect');
         const tableBody = document.getElementById('productTableBody');
         const totalPriceSpan = document.getElementById('totalPrice');
-        const form = document.getElementById('saleForm'); // Get the form element
-
+        const form = document.getElementById('quotationForm');
+        const submitBtn = form.querySelector('#submitBtn');
 
         function updateSerialNumbers() {
             document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
-                row.querySelector('td:first-child').textContent = index + 1; // Update SR number
+                row.querySelector('td:first-child').textContent = index + 1;
             });
         }
 
-        // Function to calculate total price
-        function calculateTotalPrice() {
-            let total = 0;
+        function updateRowCalculations(row) {
+            const quantityInput = row.querySelector('.entrquantity');
+            const priceInput = row.querySelector('.entrsale_price');
+            const subTotalCell = row.querySelector('.sub-total');
 
-            document.querySelectorAll('#productTableBody tr').forEach(row => {
+            const quantity = parseFloat(quantityInput.value) || 0;
+            const price = parseFloat(priceInput.value) || 0;
+            const initialSize = row.querySelector('td:nth-child(6)').textContent;
+            const size = (initialSize == 0 || !+initialSize) ? 1 : parseFloat(initialSize);
 
-                const quantityInput = row.querySelector('.entrquantity');
-                const quantity = quantityInput.value ? parseInt(quantityInput.value) : 0; // Default to 0 if empty
-                const priceInput = row.querySelector('.entrsale_price'); // Sale price column
+            // Update subtotal for this row
+            const sub_total = quantity * price * size;
+            subTotalCell.textContent = sub_total.toFixed(2);
 
+            // Validate inputs and update submit button state
+            const isValid = quantity > 0 && price > 0;
+            quantityInput.classList.toggle('is-invalid', !isValid);
+            priceInput.classList.toggle('is-invalid', !isValid);
 
-                const price = priceInput.value ? parseInt(priceInput.value) : 0;
-
-                const initialsize = row.querySelector('td:nth-child(5)').textContent || 1; // Size column
-                const size = (initialsize == 0 || !+initialsize) ? 1 : initialsize;
-
-                total += quantity * price * size;
-            });
+            // Calculate total price across all rows
+            const total = Array.from(tableBody.querySelectorAll('.sub-total'))
+                .reduce((sum, cell) => sum + (parseFloat(cell.textContent) || 0), 0);
             totalPriceSpan.textContent = total;
+
+            // Enable/disable submit button based on all rows being valid
+            const allRowsValid = Array.from(tableBody.querySelectorAll('tr'))
+                .every(row => {
+                    const qty = parseFloat(row.querySelector('.entrquantity').value) || 0;
+                    const price = parseFloat(row.querySelector('.entrsale_price').value) || 0;
+                    return qty > 0 && price > 0;
+                });
+            submitBtn.disabled = !allRowsValid || tableBody.children.length === 0;
         }
 
-        // Event listener for product selection
         productSelect.addEventListener('change', function() {
-            if (this.value) {
-                // Get selected product details
-                const product_id = this.value;
-                const product_name = this.options[this.selectedIndex].getAttribute('data-name');
-                const sale_price = this.options[this.selectedIndex].getAttribute('data-price');
-                const initialsize = this.options[this.selectedIndex].getAttribute('data-size');
-                const size = (initialsize == 0 || initialsize == "") ? 1 : initialsize;
-                const ply = this.options[this.selectedIndex].getAttribute('data-ply');
-                let totalQuantity = parseInt(this.options[this.selectedIndex].getAttribute('data-quantity'));
+            if (!this.value) return;
 
-                // Check if the product is already in the table
-                const existingRow = Array.from(tableBody.querySelectorAll('tr')).find(row => row.querySelector('td:nth-child(1)').textContent === product_id);
-                if (existingRow) {
-                    alert('This product is already added.');
-                    return;
+            const selectedOption = this.options[this.selectedIndex];
+            const product_id = this.value;
+
+            // Check for duplicate product using proper ID comparison
+            const existingRows = Array.from(tableBody.querySelectorAll('tr'));
+            const isDuplicate = existingRows.some(row => {
+                const rowProductId = row.id;
+                return rowProductId === "product-" + product_id;
+            });
+
+            if (isDuplicate) {
+                alert('This product is already added to the quotation.');
+                this.value = ''; // Reset select to default
+                $(this).selectpicker('refresh'); // Refresh bootstrap-select if using it
+                return;
+            }
+
+            const productData = {
+                name: selectedOption.getAttribute('data-name'),
+                price: selectedOption.getAttribute('data-price'),
+                quantity: selectedOption.getAttribute('data-quantity'),
+                size: selectedOption.getAttribute('data-size'),
+                ply: selectedOption.getAttribute('data-ply')
+            };
+
+            const newRow = document.createElement('tr');
+            newRow.id = `product-${product_id}`;
+            newRow.innerHTML = `
+                <td></td>
+                <td> 
+                    <input type="hidden" class="productIdinput" value="${product_id}">
+                    ${productData.name} 
+                </td>
+                <td>${productData.quantity}</td>
+                <td><input type="number" step="any" class="form-control-sm form-control entrquantity" required min="1" value="1"></td>
+                <td><input type="number" step="any" class="form-control-sm form-control entrsale_price" value="${productData.price}" required min="1"></td>
+                <td>${productData.size == 0 ? "-" : productData.size}</td>
+                <td>${productData.ply || "-"}</td>
+                <td class="sub-total">0</td>
+                <td>
+                    <a href="#" class="badge badge-danger mr-2 delete-btn">
+                        <i class="ri-delete-bin-line mr-0"></i>
+                    </a>
+                </td>
+            `;
+
+            tableBody.appendChild(newRow);
+            tableBody.style.display = 'table-row-group';
+            document.querySelector('.total_price').style.display = 'flex';
+
+            // Add event listeners for the new row
+            ['input', 'change'].forEach(eventType => {
+                newRow.querySelector('.entrquantity').addEventListener(eventType, () => updateRowCalculations(newRow));
+                newRow.querySelector('.entrsale_price').addEventListener(eventType, () => updateRowCalculations(newRow));
+            });
+
+            newRow.querySelector('.delete-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                newRow.remove();
+                updateSerialNumbers();
+                updateRowCalculations(newRow);
+                if (tableBody.children.length === 0) {
+                    tableBody.style.display = 'none';
+                    document.querySelector('.total_price').style.display = 'none';
                 }
-                // Create a new row for the table
+            });
+
+            updateSerialNumbers();
+            updateRowCalculations(newRow);
+
+            // Reset product select to default option
+            this.value = '';
+            $(this).selectpicker('refresh'); // If using bootstrap-select
+        });
+
+        // Pre-select products if quotationItems are provided
+        <?php if (isset($quotationItems)) { ?>
+            const quotationItems = <?= json_encode($quotationItems) ?>;
+            quotationItems.forEach(item => {
                 const newRow = document.createElement('tr');
+                newRow.id = `product-${item.product_id}`;
                 newRow.innerHTML = `
                     <td></td>
-                    <td>${product_name}</td>
-                    <td>${totalQuantity}</td>
-                    <td>
-                        <input maxlength="50" type="number" step="any" class="form-control-sm form-control quantity entrquantity"  required  min="1" max="${totalQuantity}">
+                    <td> 
+                        <input type="hidden" class="productIdinput" value="${item.product_id}">
+                        ${item.product_name} 
                     </td>
-                    <td>
-                        <input maxlength="50" type="number" step="any" class="form-control-sm form-control sale_price entrsale_price"  value='${sale_price}' required min="1"">
-                    </td>
-                    <td>${initialsize==0?"-":initialsize}</td>
-                    <td>${ply || "-"}</td>
+                    <td>${item.available_quantity}</td>
+                    <td><input type="number" step="any" class="form-control-sm form-control entrquantity" required min="1" value="${item.quantity}"></td>
+                    <td><input type="number" step="any" class="form-control-sm form-control entrsale_price" value="${item.sale_price}" required min="1"></td>
+                    <td>${item.size == 0 ? "-" : item.size}</td>
+                    <td>${item.ply || "-"}</td>
                     <td class="sub-total">0</td>
                     <td>
-                        <a href="#" class="badge badge-danger mr-2 delete-btn" data-toggle="tooltip" data-placement="top" title="Delete">
+                        <a href="#" class="badge badge-danger mr-2 delete-btn">
                             <i class="ri-delete-bin-line mr-0"></i>
                         </a>
                     </td>
                 `;
 
-                // Add the new row to the table body
                 tableBody.appendChild(newRow);
-
-                // Show the table body and total price
                 tableBody.style.display = 'table-row-group';
-                document.querySelector('.col-md-12 .total_price').style.display = 'flex';
+                document.querySelector('.total_price').style.display = 'flex';
 
-                // Calculate total price
-                calculateTotalPrice();
-                updateSerialNumbers();
-                // Add event listener for quantity change
-                if (newRow.querySelector('.quantity').value == 0 || newRow.querySelector('.quantity').value == "") {
-                    submitBtn.disabled = true;
-                }
-
-                newRow.querySelector('.quantity').addEventListener('input', function() {
-                    if (this.value < 0) {
-                        this.value = 1;
-                    }
-                    if (this.value == 0 || this.value == "") {
-                        submitBtn.disabled = true; // Disable the submit button
-                    } else {
-                        submitBtn.disabled = false; // Enable the submit button
-                    }
-                    const quantityInput = this;
-                    const enteredQuantity = quantityInput.value ? parseInt(quantityInput.value) : 0; // Default to 0 if empty
-
-
-                    // Update the subtotal and total price
-                    const priceInput = newRow.querySelector('.entrsale_price'); // Sale price column
-                    const price = priceInput.value ? parseInt(priceInput.value) : 0;
-                    const subTotalCell = newRow.querySelector('.sub-total');
-                    subTotalCell.textContent = enteredQuantity * price * size;
-                    calculateTotalPrice();
-                });
-                newRow.querySelector('.entrsale_price').addEventListener('input', function() {
-                    if (this.value < 0) {
-                        this.value = 1;
-                    }
-                    if (this.value == 0 || this.value == "") {
-                        submitBtn.disabled = true; // Disable the submit button
-                    } else {
-                        submitBtn.disabled = false; // Enable the submit button
-                    }
-                    const priceInput = this;
-                    const enteredPrice = priceInput.value ? parseInt(priceInput.value) : 0; // Default to 0 if empty
-
-
-                    // Update the subtotal and total price
-                    const quantityInput = newRow.querySelector('.quantity');
-                    const enteredQuantity = quantityInput.value ? parseInt(quantityInput.value) : 0;
-                    const subTotalCell = newRow.querySelector('.sub-total');
-                    subTotalCell.textContent = enteredQuantity * enteredPrice * size;
-                    calculateTotalPrice();
+                // Add event listeners for the new row
+                ['input', 'change'].forEach(eventType => {
+                    newRow.querySelector('.entrquantity').addEventListener(eventType, () => updateRowCalculations(newRow));
+                    newRow.querySelector('.entrsale_price').addEventListener(eventType, () => updateRowCalculations(newRow));
                 });
 
-                // Add event listener for delete button
                 newRow.querySelector('.delete-btn').addEventListener('click', function(e) {
                     e.preventDefault();
                     newRow.remove();
-                    calculateTotalPrice();
                     updateSerialNumbers();
-                    // Hide table body and total price if no rows are left
+                    updateRowCalculations(newRow);
                     if (tableBody.children.length === 0) {
                         tableBody.style.display = 'none';
-                        document.querySelector('.col-md-12 .total_price').style.display = 'none';
+                        document.querySelector('.total_price').style.display = 'none';
                     }
                 });
-            }
-        });
 
-        // Add event listener for form submission
+                updateSerialNumbers();
+                updateRowCalculations(newRow);
+            });
+        <?php } ?>
+
         form.addEventListener('submit', function(e) {
             // Prevent the default form submission
             e.preventDefault();
 
+            // Check if productTableBody has no rows
+            if (tableBody.children.length === 0) {
+                alert('Please add at least one product to the quotation.');
+                return;
+            }
+
             // Collect data from the table
             const products = [];
+            let valid = true;
             document.querySelectorAll('#productTableBody tr').forEach((row, index) => {
-                const product_id = row.querySelector('td:nth-child(1)').textContent;
-                const quantity = row.querySelector('.quantity').value;
+                const product_id = row.querySelector('.productIdinput').value;
+                const quantity = row.querySelector('.entrquantity').value;
                 const sale_price = row.querySelector('.entrsale_price').value;
-                const total_price = document.getElementById("totalPrice").innerText;
+
+                // Check if quantity and sale price fields are empty
+                if (!quantity || !sale_price) {
+                    valid = false;
+                    row.querySelector('.entrquantity').classList.add('is-invalid');
+                    row.querySelector('.entrsale_price').classList.add('is-invalid');
+                } else {
+                    row.querySelector('.entrquantity').classList.remove('is-invalid');
+                    row.querySelector('.entrsale_price').classList.remove('is-invalid');
+                }
 
                 const size = row.querySelector('td:nth-child(5)').textContent || 1;
                 const sub_total = row.querySelector('.sub-total').textContent;
+                const totalPrice = document.getElementById("totalPrice").innerText;
 
                 products.push({
                     product_id: product_id,
@@ -297,9 +331,15 @@
                     sale_price: sale_price,
                     size: size,
                     sub_total: sub_total,
-                    total_price: total_price
+                    total_price: totalPrice
                 });
             });
+
+            // If any row is invalid, prevent form submission
+            if (!valid) {
+                alert('Please fill in all required fields for each product.');
+                return;
+            }
 
             // Create a hidden input for the products array
             const productsInput = document.createElement('input');

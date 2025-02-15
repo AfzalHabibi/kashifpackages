@@ -18,6 +18,7 @@ class CreateOrdersTable extends AbstractMigration
               ->addColumn('balance', 'decimal', ['precision' => 50, 'scale' => 2, 'null' => true])
               ->addColumn('sale_status', 'string', ['limit' => 20, 'default' => 'pending'])
               ->addColumn('payment_status', 'string', ['limit' => 20, 'default' => 'pending'])
+              ->addColumn('quotation_id', 'integer', ['signed' => false, 'null' => true])
               ->addColumn('customer_id', 'integer', ['signed' => false, 'null' => true])
               ->addColumn('purchase_order', 'string', ['limit' => 20, 'null' => true])
               ->addColumn('created_by', 'integer', ['signed' => false, 'null' => true])

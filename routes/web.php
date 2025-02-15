@@ -92,6 +92,7 @@ return [
     '/purchases/update/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'update'],
     '/purchases/delete/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'delete'],
     '/purchases/detail/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'detail'],
+    '/purchases/print/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'print'],
     // Brands routes
     '/brands/view' => ['controller' => 'BrandController', 'middleware' => ['auth'], 'method' => 'index'],
     '/brands/create' => ['controller' => 'BrandController', 'middleware' => ['auth'], 'method' => 'create'],

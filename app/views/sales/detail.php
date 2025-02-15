@@ -32,7 +32,9 @@ title("Sale detail");
                         <div class="col-lg-12">
                             <div class="d-flex">
                                 <p><small>Sale# </small> <strong class="text-dark"><?= $sale["sale_id"] ?></strong></p>
+                                <?php if($sale["invoice_number"]){?>
                                 <p class="ml-3"><small>Invoice# </small> <strong class="text-dark"><?= $sale["invoice_number"] ?></strong></p>
+                                <?php }?>
                                 <p class="ml-3"><small>Date</small> <strong class="text-dark"><?= date('j F, Y', strtotime($sale["sale_date"])) ?></strong></p>
                             </div>
                             <div class="d-flex">

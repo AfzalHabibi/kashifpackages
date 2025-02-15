@@ -72,7 +72,7 @@ $userModel = new User();
                             </thead>
                             <tbody class="ligth-body">
                                 <?php foreach ($payments as $payment) {
-                                    $createdBy = $userModel->getById($payment["created_by"])["userName"];
+                                    $createdBy = $userModel->getById($payment["created_by"])["user_name"];
                                 ?>
                                     <tr>
                                         <td><?= $payment["payment_id"] ?></td>
@@ -93,7 +93,7 @@ $userModel = new User();
                     </div>
                     <button type="button" class="btn btn-primary btn-sm mr-0">
                         <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                            data-customer_id="<?= $customer["ext_userId"] ?>">Add Payment</a>
+                            data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
                     </button>
                 </div>
             </div>
@@ -113,7 +113,7 @@ $userModel = new User();
             </div>
             <div class="modal-body">
                 <form id="addPaymentForm" action="<?= BASE_URL ?>/payments/store?type=simplePayment" method="post" data-toggle="validator">
-                    <input type="hidden" name="customer_id" id="customer_idId" value="<?= $customer["ext_userId"] ?>"> <!-- Hidden field for Customer ID -->
+                    <input type="hidden" name="customer_id" id="customer_idId" value="<?= $customer["external_user_id"] ?>"> <!-- Hidden field for Customer ID -->
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Payment Amount *</label>

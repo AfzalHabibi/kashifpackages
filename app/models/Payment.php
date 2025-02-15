@@ -30,6 +30,11 @@ class Payment extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_id = :sale_id ", [':sale_id' => $id]);
         
     }
+    public function getByPurchaseId($id)
+    {
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE purchase_id = :purchase_id ", [':purchase_id' => $id]);
+        
+    }
     public function getByCustomerId($customer_id)
     {
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE customer_id = :customer_id ", [':customer_id' => $customer_id]);
