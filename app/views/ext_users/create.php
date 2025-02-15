@@ -1,5 +1,3 @@
-
-
 <!-- header  -->
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
     
@@ -10,12 +8,12 @@
         <div class="row">
             <div class="col-sm-12">
                         
-            <div class="card p-3">
-                <div class="row">
-                    <div class="col-2">
-                        <h5 class="text-left">Add <span style="text-transform: capitalize;"><?= $usertype?></span></h5>
+            <div class="card">
+                <div class="row p-3">
+                    <div class="col-6">
+                        <h5 class="text-left">Add <span style="text-transform: capitalize;"><?= $usertype ?></span></h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                         <?php if(allows("customers_view")){ ?>
 
@@ -73,7 +71,7 @@
                                     </div>
                                 </div>
                             </div>                            
-                            <button type="submit" class="btn btn-primary btn-sm mr-0" style="text-transform:capitalize" >Add <?= $usertype?></button>
+                            <button type="submit" class="btn btn-primary btn-sm sm-full-width" style="text-transform:capitalize" >Add <?= $usertype?></button>
                         </form>
                     </div>
                 </div>

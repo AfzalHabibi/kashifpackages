@@ -9,16 +9,17 @@ $userModel = new User();
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card p-3">
-                <div class="row">
-                    <div class="col-4">
+            <div class="card">
+                <div class="row p-3">
+                    <div class="col-6">
                         <h5 class="text-left">Ledger for <?= $customer["fullName"] ?></h5>
                     </div>
-                    <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $customer["usertype"] ?>" class="btn btn-primary btn-sm mr-0">Customers List</a>
+                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $customer["usertype"] ?>" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Customers List</a>
                         </div>
                     </div>
+                    <!-- Page end  -->
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
@@ -91,7 +92,7 @@ $userModel = new User();
                             </tr>
                         <?php }?>
                     </div>
-                    <button type="button" class="btn btn-primary btn-sm mr-0">
+                    <button type="button" class="btn btn-primary btn-sm sm-full-width">
                         <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
                             data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
                     </button>

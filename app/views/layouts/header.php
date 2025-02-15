@@ -15,6 +15,13 @@ require_once __DIR__ . '/../../../config/config.php';
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/fontawesome/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/remixicon/fonts/remixicon.css">
 
+    <style>
+        @media (max-width: 500px) {
+            .sm-full-width{
+                width: 100% !important;
+            }
+        }
+    </style>
     <!-- Google Tag Manager -->
     <script>
         (function(w, d, s, l, i) {
@@ -414,7 +421,7 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["roles_view", "activity_logs", "general_setting"])) { ?>
+                        <?php if (allowAny(["roles_view", "activityLogs_view", "general_setting","activityLogs_delete"])) { ?>
                             <li class=" ">
                                 <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
                                     <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -436,9 +443,9 @@ function allowAny(array $permissions)
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("activity_logs")) { ?>
+                                    <?php if (allows("activityLogs_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/activity_logs">
+                                            <a href="<?= BASE_URL ?>/activity_logs/view">
                                                 <i class="ri-minus-line"></i><span>Activity Logs</span>
                                             </a>
                                         </li>

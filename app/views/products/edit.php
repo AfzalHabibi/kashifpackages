@@ -10,15 +10,14 @@ $_SESSION["product"] = $product["product_name"];
 <div class="container-fluid add-form-list">
     <div class="row">
         <div class="col-sm-12">
-            <div class="card p-3">
-                <div class="row">
-                    <div class="col-2">
+            <div class="card">
+                <div class="row p-3">
+                    <div class="col-6">
                         <h5 class="text-left">Update Product</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Products List</a>
-
+                            <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Products List</a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -125,7 +124,7 @@ $_SESSION["product"] = $product["product_name"];
                                 </div>
                             </div>
                         </div>
-                        <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary btn-success btn-sm mr-0">Update Product</button>
+                        <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Update Product</button>
                         <button type="button" class="btn btn-primary btn-sm mr-1 addProductQty"
                             data-availqty="<?= $product['quantity'] ?>"
                             data-productid="<?= $product['product_id'] ?>"
@@ -180,11 +179,18 @@ $_SESSION["product"] = $product["product_name"];
                 <h4><?= $product["product_name"] ?> Inventory Logs</h4>
             </div>
         </div>
+        <?php if(allows("inventory_logs_delete")) ?>
+        <div class="col-lg-6">
+            <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
+                <!-- with confirm -->
+                <a href="<?= BASE_URL ?>/inventory_logs/delete/<?= $product["product_id"] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete all inventory logs for this product?')">Delete Inventory Logs</a>
+            </div>
+        </div>
 
         <div class="col-lg-12">
             <div class="table-responsive rounded mb-3">
-                <?php if (!empty($allInventoryLogs)): ?>
-                    <table class="data-tables table table-striped table-sm table-hover">
+                <?php if (!empty($allInventoryLogs)){ ?>
+                    <table class="data-ttables table table-striped table-sm table-hover">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
                                 <th>Message</th>
@@ -247,7 +253,11 @@ $_SESSION["product"] = $product["product_name"];
                                     </ul>
                                 </nav>
                             <?php endif; ?>
-                        <?php endif; ?>
+                        <?php } else{ ?>
+                            <tr>
+                                <h5 class="text-center">Inventory logs are not found</h5>
+                            </tr>
+                        <?php } ?>
             </div>
         </div>
     </div>

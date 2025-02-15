@@ -6,7 +6,7 @@
 <div class="container-fluid add-form-list">
     <div class="row">
         <div class="col-sm-12">
-            <div class="card ">
+            <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
                         <h5 class="text-left">Add Brand</h5>
@@ -14,10 +14,8 @@
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             <?php if (allows("brands_view")) { ?>
-                                <a href="<?= BASE_URL ?>/brands/view" class="btn btn-primary btn-sm "><i class="ri-file-list-line mr-3"></i>Brands List</a>
-
+                                <a href="<?= BASE_URL ?>/brands/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Brands List</a>
                             <?php } ?>
-
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -34,7 +32,7 @@
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-sm mr-0">Add Brand</button>
+                        <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Brand</button>
                     </form>
                 </div>
             </div>

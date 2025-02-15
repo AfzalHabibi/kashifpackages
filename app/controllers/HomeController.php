@@ -42,43 +42,7 @@ class HomeController extends BaseController
         });
     }
 
-    public function activity_logs()
-    {
-        $this->tryCatch(function () {
-            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
-            $offset = ($page - 1) * $limit;
-
-            $allLogs = $this->auditLogModel->getPaginatedLogs($limit, $offset);
-            $totalLogs = $this->auditLogModel->getTotalLogCount();
-            $totalPages = ceil($totalLogs / $limit);
-
-            $this->view('others/showLogs', [
-                'allLogs' => $allLogs,
-                'totalPages' => $totalPages,
-                'currentPage' => $page
-            ]);
-        });
-    }
-
-    public function inventoryLogs()
-    {
-        $this->tryCatch(function () {
-            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
-            $offset = ($page - 1) * $limit;
-
-            $getAllInventoryLogs = $this->auditLogModel->getPaginatedInventoryLogs($limit, $offset);
-            $totalLogs = $this->auditLogModel->getTotalInventoryLogCount();
-            $totalPages = ceil($totalLogs / $limit);
-
-            $this->view('others/inventory_logs', [
-                'allInventoryLogs' => $getAllInventoryLogs,
-                'totalPages' => $totalPages,
-                'currentPage' => $page
-            ]);
-        });
-    }
+    
 
     public function challan_detail()
     {

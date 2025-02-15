@@ -15,13 +15,13 @@ $Role = new Role();
                         
             <div class="card p-3">
                 <div class="row">
-                    <div class="col-2">
+                    <div class="col-6">
                         <h5 class="text-left">Users List</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             
-                    <a href="<?= BASE_URL?>/users/create" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add User</a>
+                    <a href="<?= BASE_URL?>/users/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add User</a>
 
                         </div>
                     </div>

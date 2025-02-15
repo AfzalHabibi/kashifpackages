@@ -35,16 +35,22 @@ $excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'update
 <!-- header  -->
 <!-- main -->
 <div class="container-fluid">
-    <div class="row">
+    <div class="row p-3">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
                 <h4>Audit Logs</h4>
             </div>
         </div>
+        <div class="col-lg-6">
+            <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
+                <!-- with confirm -->
+                <a href="<?= BASE_URL ?>/activity_logs/delete_all" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete all logs?')">Delete All Logs</a>
+            </div>
+        </div>
 
         <div class="col-lg-12">
             <div class="table-responsive rounded mb-3">
-                <?php if (!empty($allLogs)): ?>
+                <?php if (!empty($allLogs)){?>
                     <table class="data-ttables table table-striped table-sm table-hover">
                         <thead class="bg-white text-uppercase">
                             <tr class="ligth ligth-data">
@@ -161,7 +167,11 @@ $excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'update
                             </ul>
                         </nav>
                     <?php endif; ?>
-                <?php endif; ?>
+                <?php } else{ ?>
+                    <tr>
+                        <h5 class="text-center">Activity logs are not found</h5>
+                    </tr>
+                <?php } ?>
             </div>
         </div>
     </div>

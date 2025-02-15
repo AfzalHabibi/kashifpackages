@@ -74,20 +74,18 @@ $extUser = new ExtUser();
 
             <div class="card p-3">
                 <div class="row">
-                    <div class="col-2">
-                        <h5 class="text-left">Qoutations List</h5>
+                    <div class="col-6">
+                        <h5 class="text-left">Quotations List</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/quotations/create" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Quotation</a>
-
+                            <a href="<?= BASE_URL ?>/quotations/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Quotation</a>
                             <?php if (!empty($quotations)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
-
+                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
-
                         </div>
                     </div>
+                    <!-- Page end  -->
                 </div>
                 <hr class="m-3">
                 <div class="card-body">

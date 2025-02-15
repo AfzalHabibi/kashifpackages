@@ -9,17 +9,17 @@ require_once __DIR__ . '/../../models/User.php';
     <div class="row">
         <div class="col-lg-12">
 
-            <div class="card p-3">
-                <div class="row">
-                    <div class="col-2">
+            <div class="card">
+                <div class="row p-3">
+                    <div class="col-6">
                         <h5 class="text-left"><?= $usertype == "customer" ? "Customers" : "Vendors" ?> List</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm add-list"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
-
+                            <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
                         </div>
                     </div>
+                    <!-- Page end  -->
                 </div>
                 <hr class="m-3">
                 <div class="card-body">

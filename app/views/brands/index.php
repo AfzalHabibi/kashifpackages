@@ -7,18 +7,16 @@ $BaseModel = new BaseModel();
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card p-3">
-                <div class="row">
-                    <div class="col-2">
+            <div class="card">
+                <div class="row p-3">
+                    <div class="col-6">
                         <h5 class="text-left">Brands List</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             <?php if (allows("brands_create")) { ?>
-
-                                <a href="<?= BASE_URL ?>/brands/create" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Brand</a>
+                                <a href="<?= BASE_URL ?>/brands/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Brand</a>
                             <?php } ?>
-
                         </div>
                     </div>
                     <!-- Page end  -->

@@ -5,7 +5,7 @@
 <div class="container-fluid add-form-list">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card ">
+            <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
                         <h5 class="text-left">Execution List</h5>

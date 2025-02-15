@@ -18,16 +18,14 @@
 <div class="container-fluid add-form-list">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card ">
+            <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
                         <h5 class="text-left">Production Plans List</h5>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/production/create" class="btn btn-primary btn-sm add-list">
-                                <i class="ri-file-list-line mr-3"></i>Add Production
-                            </a>
+                            <a href="<?= BASE_URL ?>/production/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Production</a>
                         </div>
                     </div>
                     <!-- Page end  -->

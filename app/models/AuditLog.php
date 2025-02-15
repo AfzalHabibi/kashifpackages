@@ -133,6 +133,17 @@ class AuditLog extends BaseModel
         return $result['count'];
     }
 
+    /**
+     * Delete all audit logs.
+     *
+     * @return bool
+     */
+    public function deleteAllAuditLogs()
+    {
+        $this->executeQuery("DELETE FROM $this->table");
+        return true;
+    }
+
     // Inventory Logs
     public function createInventorylog($rowId, $action, $message, $description, $createdBy, $qty)
     {
@@ -194,5 +205,18 @@ class AuditLog extends BaseModel
     {
         $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->inventory_log_table WHERE row_id = :row_id", [':row_id' => $product_id]);
         return $result['count'];
+    }
+
+    /**
+     * Delete inventory logs by row ID.
+     *
+     * @param int $rowId
+     * @return bool
+     */
+    public function deleteInventoryLogsByRowId($rowId)
+    {
+        $query = "DELETE FROM $this->inventory_log_table WHERE row_id = :id";
+        $this->executeQuery($query, [':id' => $rowId]);
+        return true;
     }
 }

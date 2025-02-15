@@ -4,7 +4,7 @@
 <div class="col-sm-12 col-lg-12">
     <div class="card p-3">
         <div class="row">
-            <div class="col-2">
+            <div class="col-6">
                 <h5 class="text-left"><?= htmlspecialchars($role["name"]) ?> Group Permission</h5>
             </div>
         </div>
@@ -71,7 +71,7 @@
                         </li>
                     </ul>
 
-                    <button type="submit" class="btn btn-primary btn-sm mt-3">Save Permissions</button>
+                    <button type="submit" class="btn btn-primary btn-sm mt-3 sm-full-width">Save Permissions</button>
                 </form>
             <?php else: ?>
                 <p>No role selected or role data missing.</p>

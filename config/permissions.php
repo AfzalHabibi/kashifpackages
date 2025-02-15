@@ -8,8 +8,9 @@ return [
     '/unauthorized' => null,
     '/error_404' => null,
     // Protected routes with permissions
-    '/activity_logs' => 'activity_logs',
-    '/inventory/logs' => 'inventory_logs',
+    '/activity_logs/view' => 'activityLogs_view',
+    '/activity_logs/delete_all' => 'activityLogs_delete',
+    '/inventory_logs/delete/{id}' => 'inventory_logs_delete',
     '/dashboard' => 'dashboard',
     '/settings/general_setting' => 'general_setting',
     

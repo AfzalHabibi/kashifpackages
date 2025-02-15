@@ -8,10 +8,10 @@
         <div class="col-sm-12">
             <div class="container-fluid card p-3">
                 <div class="row">
-                    <div class="col-2">
+                    <div class="col-6">
                         <h5 class="text-left">New Sale</h5>
                     </div>
-                    <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
                         </div>
@@ -132,7 +132,7 @@
                                 <h5>Total</h5>
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0">Add Sale</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Sale</button>
                         <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                     </form>
                 </div>

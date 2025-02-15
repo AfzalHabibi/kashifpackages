@@ -53,21 +53,20 @@ $user = new User();
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card p-3">
-                <div class="row">
-                    <div class="col-4">
+            <div class="card">
+                <div class="row p-3">
+                    <div class="col-6">
                         <h5 class="text-left">Expense Categories List</h5>
                     </div>
-                    <div class="col-8 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            
-                <button data-toggle="modal" data-target="#addExpenseCategoryModal" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Add Expense Category</button>
-                <?php if (!empty($exCategories)){ ?>
-                <button id="print-ladger" class="btn btn-secondary btn-sm dark add-list"><i class="ri-printer-line"></i>Print</button>
-            
-        <?php }?>
+                            <button data-toggle="modal" data-target="#addExpenseCategoryModal" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Expense Category</button>
+                            <?php if (!empty($exCategories)) { ?>
+                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                            <?php } ?>
                         </div>
                     </div>
+                    <!-- Page end  -->
                 </div>
                 <hr class="m-3">
                 <div class="card-body">

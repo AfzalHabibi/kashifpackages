@@ -7,7 +7,9 @@ return [
     '/authenticate' => ['controller' => 'AuthController', 'method' => 'authenticate'],
     '/unauthorized' => ['controller' => 'HomeController', 'method' => 'unauthorized'],
     '/error_404' => ['controller' => 'HomeController', 'method' => 'error_404'],
-    '/activity_logs' => ['controller' => 'HomeController','middleware' => ['auth'], 'method' => 'activity_logs'],
+    '/activity_logs/view' => ['controller' => 'AuditLogController','middleware' => ['auth'], 'method' => 'activity_logs_view'],
+    '/activity_logs/delete_all' => ['controller' => 'AuditLogController','middleware' => ['auth'], 'method' => 'activity_logs_delete'],
+    '/inventory_logs/delete/{id}' => ['controller' => 'AuditLogController','middleware' => ['auth'], 'method' => 'deleteInventoryLogsByRowId'],
     // other routes
     '/dashboard' => ['controller' => 'HomeController', 'middleware' => ['auth'],'method' => 'index'],
     '/' => ['controller' => 'HomeController', 'middleware' => ['auth'],'method' => 'index'],
