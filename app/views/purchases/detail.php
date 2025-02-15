@@ -45,35 +45,35 @@ title("Purchase detail");
                                 <div class="card-body">
                                     <form action="<?= BASE_URL ?>/purchases/update/<?= $purchase['purchase_id'] ?>" method="POST" data-toggle="validator">
                                         <div class="row">
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Vendor Name</label>
                                                     <input maxlength="50" readonly class="form-control-sm form-control" value="<?= $customer['fullName'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Gate Pass</label>
                                                     <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Purchase Title</label>
                                                     <input maxlength="50" type="text" name="purchase_title" class="form-control-sm form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchase_title'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Purchase Date</label>
                                                     <input maxlength="50" type="date" name="purchase_date" class="form-control-sm form-control" value="<?= date('Y-m-d', strtotime($purchase['purchase_date'])) ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Status </label>
                                                     <select name="purchase_status" class="selectpicker form-control-sm form-control" data-style="py-0">
@@ -83,7 +83,7 @@ title("Purchase detail");
                                                     </select>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Total</label>
                                                     <input maxlength="50" type="number" step="any" value="<?= $purchase['gross_amount'] ?>" disabled class="form-control-sm form-control ">
@@ -91,7 +91,7 @@ title("Purchase detail");
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Due</label>
                                                     <input maxlength="50" type="number" step="any" name="balance" disabled class="form-control-sm form-control " id="remainingAmmount" value="<?= $purchase['balance'] ?>">
@@ -285,15 +285,6 @@ title("Purchase detail");
                                 <option value="bank_transfer">Bank Transfer</option>
                                 <option value="online_transfer">Online Transfer</option>
                                 <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Payment Status </label>
-                            <select name="payment_status" class="form-control">
-                                <option value="" disabled selected>Select</option>
-                                <option value="pending">pending</option>
-                                <option value="due">Due</option>
-                                <option value="paid">Paid</option>
                             </select>
                         </div>
 

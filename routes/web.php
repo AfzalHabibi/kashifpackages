@@ -90,7 +90,6 @@ return [
     '/purchases/view' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'index'],
     '/purchases/create' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'create'],
     '/purchases/store' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'store'],
-    '/purchases/edit/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'edit'],
     '/purchases/update/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'update'],
     '/purchases/delete/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'delete'],
     '/purchases/detail/{id}' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'detail'],

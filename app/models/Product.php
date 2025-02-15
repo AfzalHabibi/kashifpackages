@@ -4,12 +4,7 @@ class Product extends BaseModel
 {
     protected $table = 'products'; // Name of the products table
 
-    /**
-     * Get all products.
-     *
-     * @param int $page
-     * @return array
-     */
+    
     public function getAll($page = 1)
     {
         $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
@@ -17,12 +12,6 @@ class Product extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM $this->table LIMIT $offset, $limit");
     }
 
-    /**
-     * Get a product by ID.
-     *
-     * @param int $id
-     * @return array|null
-     */
     public function getById($id)
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE product_id = :id", [':id' => $id]);
@@ -32,11 +21,6 @@ class Product extends BaseModel
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE product_name = :name", [':name' => $name]);
     }
 
-    /**
-     * Get saleable products.
-     *
-     * @return array
-     */
     public function getBySaleAble()
     {
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able", [':sale_able' => 1]);
@@ -46,12 +30,6 @@ class Product extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able AND purchase_able = :purchase_able", [':sale_able' => 1, ':purchase_able' => 0]);
     }
     
-    /**
-     * Create a new product.
-     *
-     * @param array $data
-     * @return string
-     */
     public function create($data)
     {
 
@@ -67,12 +45,6 @@ class Product extends BaseModel
 
         return true;
     }
-    /**
-     * Delete a product.
-     *
-     * @param int $id
-     * @return bool
-     */
     public function delete($id)
     {
         $query = "DELETE FROM $this->table WHERE product_id = :id";
@@ -80,13 +52,6 @@ class Product extends BaseModel
         return true;
     }
 
-    /**
-     * Get paginated products.
-     *
-     * @param int $limit
-     * @param int $offset
-     * @return array
-     */
     public function getPaginated($limit, $offset)
     {
         // Ensure values are integers to prevent SQL injection
@@ -100,12 +65,6 @@ class Product extends BaseModel
     }
 
 
-
-    /**
-     * Get total product count.
-     *
-     * @return int
-     */
     public function getTotalCount()
     {
         $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM products");
@@ -184,21 +143,6 @@ class Product extends BaseModel
         $this->executeQuery($query, [':id' => $id]);
         return true;
     }
-    /**
-     * Update a product.
-     *
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
-   
-    /**
-     * Update product quantity after an sale is placed.
-     *
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
     public function updateByOrderPlaced($id, $data)
     {
         $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";
@@ -211,13 +155,6 @@ class Product extends BaseModel
         return true;
     }
 
-    /**
-     * Update product quantity and purchase price after a purchase.
-     *
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
     public function updateByPurchase($id, $data)
     {
         $query = "UPDATE $this->table SET quantity = :quantity WHERE product_id = :id";

@@ -64,7 +64,6 @@ class PaymentController extends BaseController
                 "amount" => $_POST["amount"],
                 "payment_date" => $_POST["payment_date"],
                 "payment_method" => $_POST["payment_method"],
-                "status" => $_POST["payment_status"],
                 "reference_number" => $_POST["reference_number"],
                 "description" => $_POST["description"],
                 "created_by" => $_SESSION['user_id']

@@ -10,7 +10,7 @@ return [
     // Protected routes with permissions
     '/activity_logs/view' => 'activityLogs_view',
     '/activity_logs/delete_all' => 'activityLogs_delete',
-    '/inventory_logs/delete/{id}' => 'inventory_logs_delete',
+    '/inventory_logs/delete/{id}' => 'inventory_logsDelete',
     '/dashboard' => 'dashboard',
     '/settings/general_setting' => 'general_setting',
     
@@ -68,7 +68,7 @@ return [
      '/sales/delete/{id}' => 'sales_delete',
      '/sales/detail/{id}' => 'sales_detail',
      '/sales/print/{id}' => 'sales_print',
-     '/sales/create_challan/{id}' => 'create_challan',
+     '/sales/create_challan/{id}' => 'sales_create_challan',
     
     // Products routes
    
@@ -94,8 +94,7 @@ return [
     '/purchases/view' => 'purchases_view',
     '/purchases/create' => 'purchases_create',
     '/purchases/store' => 'purchases_create',
-    '/purchases/edit/{id}' => 'purchases_edit',
-    '/purchases/update/{id}' => 'purchases_edit',
+    '/purchases/update/{id}' => 'purchases_detail',
     '/purchases/delete/{id}' => 'purchases_delete',
     '/purchases/detail/{id}' => 'purchases_detail',
     '/purchases/print/{id}' => 'purchases_print',

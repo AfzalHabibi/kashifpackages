@@ -179,7 +179,7 @@ $_SESSION["product"] = $product["product_name"];
                 <h4><?= $product["product_name"] ?> Inventory Logs</h4>
             </div>
         </div>
-        <?php if(allows("inventory_logs_delete")) ?>
+        <?php if(allows("inventory_logsDelete")) ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
                 <!-- with confirm -->

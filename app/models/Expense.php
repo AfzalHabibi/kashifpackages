@@ -35,13 +35,6 @@ class Expense extends BaseModel
         return true;
     }
 
-    /**
-     * Get paginated expenses.
-     *
-     * @param int $limit
-     * @param int $offset
-     * @return array
-     */
     public function getPaginated($limit, $offset)
     {
         // Ensure values are integers to prevent SQL injection
@@ -54,11 +47,6 @@ class Expense extends BaseModel
         );
     }
 
-    /**
-     * Get total expense_category_name count.
-     *
-     * @return int
-     */
     public function getTotalCount()
     {
         $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM $this->table");

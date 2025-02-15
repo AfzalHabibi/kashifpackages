@@ -110,16 +110,8 @@ $extUser = new ExtUser();
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
-                                                    <span class="badge bg-success mr-2 pointer" style=" cursor: pointer;
-                                                            " data-toggle="tooltip" data-placement="top" title="" data-original-title="Add Payment">
-                                                        <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                                            data-purchase_id="<?= $purchase["purchase_id"] ?>"
-                                                            data-gross_amount="<?= $purchase["gross_amount"] ?>"
-                                                            data-balance="<?= $purchase["balance"] ?>"
-                                                            data-customer_id="<?= $purchase["customer_id"] ?>"><i class="ri-money-dollar-circle-line mr-0"></i></a>
-                                                    </span>
                                                     <?php if (allows("purchases_detail")) { ?>
-                                                        <a class="badge bg-primary mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="badge bg-primary mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
                                                             href="<?= BASE_URL ?>/purchases/detail/<?= $purchase['purchase_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("purchases_delete")) { ?>
@@ -175,77 +167,6 @@ $extUser = new ExtUser();
     <!-- Page end  -->
 </div>
 
-<div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Add Payment for Purchase <span id="purchase_idIdShow"></span></h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form id="addPaymentForm" action="" method="post" data-toggle="validator">
-                    <input type="hidden" name="purchase_id" id="purchase_idId" value=""> <!-- Hidden field for Product ID -->
-                    <input type="hidden" name="customer_id" id="customer_idId" value=""> <!-- Hidden field for Product ID -->
-                    <div class="row">
-                        <div class="form-group col-6">
-                            <label>Grand Total</label>
-                            <input readonly id="gross_amountId" class="form-control">
-                        </div>
-                        <div class="form-group col-6">
-                            <label>Due/Remaining</label>
-                            <input readonly id="balanceId" class="form-control">
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Payment Amount *</label>
-                            <input type="number" name="amount" class="form-control" required maxlength="20" min="0">
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Payment Date </label>
-                            <input type="date" name="payment_date" class="form-control currentDate">
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Payment Method *</label>
-                            <select name="payment_method" class="form-control" required>
-                                <option value="" disabled selected>Select</option>
-                                <option value="cash">Cash</option>
-                                <option value="bank_transfer">Bank Transfer</option>
-                                <option value="online_transfer">Online Transfer</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Payment Status </label>
-                            <select name="payment_status" class="form-control">
-                                <option value="" disabled selected>Select</option>
-                                <option value="pending">pending</option>
-                                <option value="due">Due</option>
-                                <option value="paid">Paid</option>
-                            </select>
-                        </div>
-
-
-                        <div class="form-group col-md-6">
-                            <label>Reference Number </label>
-                            <input type="text" name="reference_number" class="form-control" maxlength="20">
-                        </div>
-                        <div class="form-group col-12">
-                            <label>Description </label>
-                            <textarea class="form-control" maxlength="100" name="description" rows="2"></textarea>
-                        </div>
-                    </div>
-
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn-sm btn-primary">Save Changes</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         const printBtn = document.getElementById("print-ladger");
@@ -261,34 +182,6 @@ $extUser = new ExtUser();
                 window.print();
             });
         }
-
-
-        const addPaymentButtons = document.querySelectorAll(".addPayment");
-        // const modal = document.getElementById("addQty");
-        const gross_amountIn = document.getElementById("gross_amountId");
-        const balanceIn = document.getElementById("balanceId");
-        const customer_idIn = document.getElementById("customer_idId");
-        const purchase_idIn = document.getElementById("purchase_idId");
-        const purchase_idShowIn = document.getElementById("purchase_idIdShow");
-        const invoiceNumberIn = document.getElementById("invoiceNumberId");
-        const form = document.getElementById("addPaymentForm");
-
-        addPaymentButtons.forEach(button => {
-            button.addEventListener("click", function() {
-                const customer_id = this.getAttribute("data-customer_id");
-                const purchase_id = this.getAttribute("data-purchase_id");
-                const balance = this.getAttribute("data-balance");
-                const gross_amount = this.getAttribute("data-gross_amount");
-                // Set values in the modal
-                customer_idIn.value = customer_id;
-                purchase_idIn.value = purchase_id;
-                balanceIn.value = balance;
-                gross_amountIn.value = gross_amount;
-                purchase_idShowIn.innerText = purchase_id;
-                // Dynamically set the form action
-                form.action = `<?= BASE_URL ?>/payments/store?type=purchasePayment`;
-            });
-        });
     });
 </script>
 

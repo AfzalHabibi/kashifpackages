@@ -2,17 +2,11 @@
 
 class HomeController extends BaseController
 {
-    private $auditLogModel;
     private $homeModel;
-    private $saleModel;
-    private $baseModel;
 
     public function __construct()
     {
-        $this->auditLogModel = $this->model('AuditLog');
         $this->homeModel = $this->model('Home');
-        $this->saleModel = $this->model('Sale');
-        $this->baseModel = new BaseModel;
     }
     public function index()
     {   
@@ -28,35 +22,6 @@ class HomeController extends BaseController
         });
     }
 
-    public function stock()
-    {
-        $this->tryCatch(function () {
-            $this->view('others/stocks');
-        });
-    }
-
-    public function report()
-    {
-        $this->tryCatch(function () {
-            $this->view('others/reports');
-        });
-    }
-
-    
-
-    public function challan_detail()
-    {
-        $this->tryCatch(function () {
-            $this->view('others/challan_detail');
-        });
-    }
-
-    public function delivery_detail()
-    {
-        $this->tryCatch(function () {
-            $this->view('others/delivery_detail');
-        });
-    }
 
     public function unauthorized()
     {

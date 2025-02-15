@@ -27,13 +27,15 @@
                                 <b><?= htmlspecialchars(ucfirst($module)) ?></b>
                                 <ul>
                                     <?php
-                                    $validActions = ['view', 'create', 'delete'];
+                                    $validActions = ['view', 'delete'];
                                     if (in_array('edit', $actions)) $validActions[] = 'edit';
+                                    if (in_array('create', $actions)) $validActions[] = 'create';
                                     if (in_array('detail', $actions)) $validActions[] = 'detail';
                                     if (in_array('print', $actions)) $validActions[] = 'print';
                                     if (in_array('inventoryLogs', $actions)) $validActions[] = 'inventoryLogs';
                                     if (in_array('execution', $actions)) $validActions[] = 'execution';
                                     if (in_array('executionList', $actions)) $validActions[] = 'executionList';
+                                    if (in_array('ledger', $actions)) $validActions[] = 'ledger';
                                   
 
                                     foreach ($validActions as $action): ?>

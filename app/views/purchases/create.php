@@ -21,7 +21,7 @@
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/purchases/store" id="purchaseForm" method="POST" data-toggle="validator">
                         <div class="row">
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Vendor *</label>
                                     <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
@@ -32,7 +32,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Purchase Date</label>
                                     <input maxlength="50" type="date" name="purchase_date" class="form-control-sm form-control currentDate" placeholder="Purchase Date">
@@ -40,24 +40,24 @@
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
                                     <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Purchase Title</label>
                                     <input maxlength="50" type="text" name="purchase_title" class="form-control-sm form-control" placeholder="Enter Purchase Title">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control-sm form-control" name="description" rows="1"></textarea>
+                                    <textarea class="form-control-sm form-control" name="description" rows="2"></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>

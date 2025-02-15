@@ -1,8 +1,13 @@
 <!-- header -->
 
-<?php require_once __DIR__ . '/../layouts/header.php' ?>
-<!-- import purchase class -->
-<?php require_once __DIR__ . '/../../models/Purchase.php'; ?>
+<?php
+
+ require_once __DIR__ . '/../layouts/header.php'
+  ?>
+<?php 
+require_once __DIR__ . '/../../models/Purchase.php'; 
+require_once __DIR__ . '/../../models/Sale.php'; 
+?>
     
 <?php 
 title("Dashboard"); 
@@ -77,7 +82,7 @@ const currentMonth = currentDate.getMonth() + 1;
             <?php if(allows("dashboard")){?>
                 <div class="col-lg-12">
                     <div class="row">
-                        <div class="col-lg-4 col-md-4">
+                        <div class="col-lg-6 col-md-6">
                             <div class="card card-block card-stretch card-height">
                                 <div class="card-body">
                                     <div class="d-flex align-items-center mb-4 card-total-sale">
@@ -103,7 +108,7 @@ const currentMonth = currentDate.getMonth() + 1;
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-md-4">
+                        <div class="col-lg-6 col-md-6">
                             <div class="card card-block card-stretch card-height">
                                 <div class="card-body">
                                     <div class="d-flex align-items-center mb-4 card-total-sale">
@@ -155,14 +160,14 @@ const currentMonth = currentDate.getMonth() + 1;
                         <div class="card-body">
                             <div class="d-flex flex-wrap align-items-center mt-2">
                                 <div class="d-flex align-items-center progress-order-left">
-                                    <div class="progress progress-round m-0 orange conversation-bar" data-percent="46">
+                                    <div class="progress progress-round m-0 orange conversation-bar" data-percent="100">
                                         <span class="progress-left">
                                             <span class="progress-bar"></span>
                                         </span>
                                         <span class="progress-right">
                                             <span class="progress-bar"></span>
                                         </span>
-                                        <div class="progress-value text-secondary">46%</div>
+                                        <div class="progress-value text-secondary">100%</div>
                                     </div>
                                     <div class="progress-value ml-3 pr-5 border-right">
                                         <h5><?= formatCurrency($avgSales['average_amount']) ?></h5>
@@ -170,14 +175,14 @@ const currentMonth = currentDate.getMonth() + 1;
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center ml-5 progress-order-right">
-                                    <div class="progress progress-round m-0 primary conversation-bar" data-percent="46">
+                                    <div class="progress progress-round m-0 primary conversation-bar" data-percent="100">
                                         <span class="progress-left">
                                             <span class="progress-bar"></span>
                                         </span>
                                         <span class="progress-right">
                                             <span class="progress-bar"></span>
                                         </span>
-                                        <div class="progress-value text-primary">46%</div>
+                                        <div class="progress-value text-primary">100%</div>
                                     </div>
                                     <div class="progress-value ml-3">
                                         <h5><?= formatCurrency($avgPurchases['average_amount']) ?></h5>

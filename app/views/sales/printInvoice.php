@@ -153,6 +153,15 @@ $productModel = new Product;
         font-size: 24px;
         line-height: 30px;
     }
+
+    table {
+        width: 100%;
+        border: 1px solid black !important;
+        border-collapse: collapse !important;
+    }
+    th, td {
+        border: 1px solid black !important;
+    }
 </style>
 
 <body>

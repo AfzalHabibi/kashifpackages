@@ -170,17 +170,6 @@ class PurchaseController extends BaseController
         });
     }
 
-    public function edit($id)
-    {
-        $this->tryCatch(function () use ($id) {
-            
-            $purchase = $this->purchaseModel->getById($id["id"]);
-            $purchase_items = $this->purchaseModel->getPurchaseItemByPurchaseId($id["id"]);
-            $customer = $this->extUserModel->getById($purchase["customer_id"]);
-            $customers = $this->extUserModel->getByUsertype('vendor');
-            $this->view('purchases/edit', ['purchase' => $purchase, 'customer' => $customer,"purchase_items"=>$purchase_items,"customers"=>$customers]);
-        });
-    }
 
     public function update($id)
     {
@@ -236,25 +225,6 @@ class PurchaseController extends BaseController
 
             $_SESSION['success_message'] = 'Purchase deleted successfully!';
             $this->redirect('/purchases/view');
-        });
-    }
-    public function logs()
-    {
-    
-        $this->tryCatch(function () {
-            // Fetch logs for sales, products, and purchases
-            $purchaseLogs = $this->auditLogModel->getLogsByTable('purchase');
-            $purchase_itemsLogs = $this->auditLogModel->getLogsByTable('purchase_items');
-    
-            // Combine all logs into a  single array
-            $Logs = array_merge($purchaseLogs,$purchase_itemsLogs);
-    
-            // Sort logs by created_at timestamp (most recent first)
-            usort($Logs, function ($a, $b) {
-                return strtotime($b['created_at']) - strtotime($a['created_at']);
-            });
-            // Pass logs to the view
-            $this->view('purchases/logs', ['logs' => $Logs]);
         });
     }
 

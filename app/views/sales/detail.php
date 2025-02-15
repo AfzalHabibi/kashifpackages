@@ -103,7 +103,7 @@ title("Sale detail");
                                                     </select>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Payment Status</label>
                                                     <select disabled name="payment_status" class="selectpicker form-control-sm form-control" data-style="py-0" id="payment_status">
@@ -114,7 +114,7 @@ title("Sale detail");
                                                     <input maxlength="50" type="hidden" name="payment_status" value="<?= ($sale['balance'] == 0) ? 'paid' : $sale['payment_status'] ?>" id="hiddenPaymentStatus">
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Total</label>
                                                     <input maxlength="50" type="number" step="any" value="<?= $sale['gross_amount'] ?>" disabled class="form-control-sm form-control ">
@@ -122,7 +122,7 @@ title("Sale detail");
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Due</label>
                                                     <input maxlength="50" type="number" step="any" name="balance" disabled class="form-control-sm form-control " id="remainingAmmount" value="<?= $sale['balance'] ?>">
@@ -368,6 +368,10 @@ title("Sale detail");
                                                                     step="0.01" required>
                                                             </td>
                                                         </tr>
+                                                        <?php } else { ?>
+                                                        <tr>
+                                                            <td colspan="5" class="text-center">All quantities are delivered</td>
+                                                        </tr>
                                                         <?php } } ?>
                                                     </tbody>
                                                 </table>
@@ -484,6 +488,7 @@ title("Sale detail");
         const challanForm = document.getElementById("deliveryChallanForm");
         const submitButton = challanForm.querySelector('button[type="submit"]');
         const requiredFields = challanForm.querySelectorAll('[required]');
+        const remainingQtyInputs = challanForm.querySelectorAll('input[name^="items"]');
 
         function checkRequiredFields() {
             let allFilled = true;
@@ -493,6 +498,16 @@ title("Sale detail");
                 }
             });
             submitButton.disabled = !allFilled;
+        }
+
+        function checkRemainingQuantities() {
+            let hasRemainingQty = false;
+            remainingQtyInputs.forEach(input => {
+                if (parseFloat(input.max) > 0) {
+                    hasRemainingQty = true;
+                }
+            });
+            submitButton.disabled = !hasRemainingQty;
         }
 
         requiredFields.forEach(field => {
@@ -507,6 +522,7 @@ title("Sale detail");
         });
 
         checkRequiredFields(); // Initial check
+        checkRemainingQuantities(); // Initial check for remaining quantities
 
         const editButtons = document.querySelectorAll('.edit-challan');
         editButtons.forEach(button => {
