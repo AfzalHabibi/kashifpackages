@@ -73,7 +73,7 @@
                         </li>
                     </ul>
 
-                    <button type="submit" class="btn btn-primary btn-sm mt-3 sm-full-width">Save Permissions</button>
+                    <button type="submit" class="btn btn-primary btn-sm mt-3 sm-full-width" <?= ($role["id"] == 1) ? 'disabled title="Cannot modify admin permissions"' : '' ?>>Save Permissions</button>
                 </form>
             <?php else: ?>
                 <p>No role selected or role data missing.</p>
