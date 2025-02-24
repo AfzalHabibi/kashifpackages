@@ -310,14 +310,14 @@ class ProductController extends BaseController
         $this->tryCatch(function () use ($id) {
             // Check for references in sale_items
             if ($this->productModel->hasOrderReferences($id["id"])) {
-                $_SESSION['errors'] = ['Cannot delete product - it is referenced in sales sales.'];
+                $_SESSION['errors'] = ['Cannot delete product - it is referenced in sales orders.'];
                 $this->redirect('/products/view');
                 return;
             }
 
             // Check for references in purchase_items
             if ($this->productModel->hasPurchaseReferences($id["id"])) {
-                $_SESSION['errors'] = ['Cannot delete product - it is referenced in purchase sales.'];
+                $_SESSION['errors'] = ['Cannot delete product - it is referenced in purchase orders.'];
                 $this->redirect('/products/view');
                 return;
             }

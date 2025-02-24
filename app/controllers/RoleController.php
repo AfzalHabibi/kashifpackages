@@ -232,7 +232,7 @@ class RoleController extends BaseController
             }
 
             // Check if permission follows the CRUD pattern (module_action)
-            if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print|inventoryLogs|execution|executionList|ledger)$/', $permission['name'], $matches)) {
+            if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print|inventoryLogs|execution|executionList|ledger|mark|report|slip|pay|generate)$/', $permission['name'], $matches)) {
                 $module = $matches[1];
                 $action = $matches[2];
 

@@ -25,6 +25,7 @@ class User extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE user_id = ?", [$id]);
     }
+
     /**
      * Get all users.
      *
@@ -77,18 +78,18 @@ class User extends BaseModel
         $this->executeQuery($query, $params);
         return true;
     }
-    public function updateLastLogin($id, $data)
+
+    /**
+     * Update last login date for a user.
+     *
+     * @param int $id
+     * @param string $date
+     * @return bool
+     */
+    public function updateLastLogin($id, $date)
     {
-        $query = "
-            UPDATE $this->table SET 
-                last_login_date = ?
-            WHERE user_id = ?
-        ";
-        $params = [
-            $data['last_login_date'],
-            $id,
-        ];
-        $this->executeQuery($query, $params);
+        $query = "UPDATE $this->table SET last_login_date = ? WHERE user_id = ?";
+        $this->executeQuery($query, [$date, $id]);
         return true;
     }
 
@@ -113,14 +114,9 @@ class User extends BaseModel
      */
     public function getPaginated($limit, $offset)
     {
-        // Ensure values are integers to prevent SQL injection
         $limit = (int)$limit;
         $offset = (int)$offset;
-
-        // Concatenate directly into the query
-        return $this->GenericFetchAll(
-            "SELECT * FROM users LIMIT $limit OFFSET $offset"
-        );
+        return $this->GenericFetchAll("SELECT * FROM users LIMIT $limit OFFSET $offset");
     }
 
     /**
@@ -133,4 +129,34 @@ class User extends BaseModel
         $result = $this->GenericFetchOne("SELECT COUNT(*) as count FROM users");
         return $result['count'];
     }
+
+    // Record login history and return the inserted ID
+    public function recordLogin($user_id, $ip_address, $user_agent)
+    {
+        $data = [
+            'user_id' => $user_id,
+            'ip_address' => $ip_address,
+            'user_agent' => $user_agent
+        ];
+        return $this->GenericInsertMethod('login_history', $data);
+    }
+
+    // Update logout time
+    public function recordLogout($login_history_id)
+    {
+        $data = ['logout_time' => date('Y-m-d H:i:s')];
+        $where = "id = :id";
+        $params = ['id' => $login_history_id];
+        $this->GenericUpdateMthod('login_history', $data, $where, $params);
+        return true;
+    }
+
+    public function getLoginHistory($user_id) {
+        return $this->GenericFetchAll("SELECT * FROM login_history WHERE user_id = ? ORDER BY login_time DESC", [$user_id]);
+    }
 }
+
+
+
+
+

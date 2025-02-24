@@ -166,6 +166,14 @@ class ExtUserController extends BaseController
     public function delete($id)
     {
         $this->tryCatch(function () use ($id) {
+            // Check if there are any orders/sales against the customer
+            $orders = $this->saleModel->getOrdersByCustomerId($id["id"]);
+            if (!empty($orders)) {
+                $_SESSION['error_message'] = 'Cannot delete customer with existing orders/sales.';
+                $this->redirect('/customers/view?type=' . $id["type"]);
+                return;
+            }
+
             $ext_user = $this->extUserModel->getById($id["id"]);
             $this->extUserModel->delete($id["id"]);
             // Log the action

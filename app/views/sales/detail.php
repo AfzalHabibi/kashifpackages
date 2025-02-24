@@ -19,7 +19,7 @@ title("Sale detail");
                         <h4 class="card-title mb-0">Sale # <?= $sale["sale_id"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
+                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-secondary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Bill
                         </a>
                         <a type="button" style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=tax" target="_blank" class="btn btn-secondary btn-sm-dark mr-2">
@@ -149,7 +149,7 @@ title("Sale detail");
                         <div class="col-sm-12">
                             <h5 class="mb-3">Sale Summary</h5>
                             <div class="table-responsive-sm">
-                                <table class="table">
+                                <table class="table" style="border-radius: 0;">
                                     <?php if (!empty($saleItems)) { ?>
                                         <thead>
                                             <tr>
@@ -281,10 +281,10 @@ title("Sale detail");
                                                 <td class="text-center">
                                                     <a data-toggle="tooltip" data-placement="top" title="" data-original-title="Print Challan" 
                                                        href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=challan&challan_id=<?= $challan['delivery_challan_id'] ?>" 
-                                                       class="btn btn-sm btn-primary" target="_blank">
+                                                       class="btn btn-sm btn-secondary" target="_blank">
                                                         <i class="ri-printer-line"></i>
                                                     </a>
-                                                    <button type="button" class="btn btn-sm btn-success edit-challan" 
+                                                    <button type="button" class="btn btn-sm btn-primary edit-challan" 
                                                             data-challan-id="<?= $challan['delivery_challan_id'] ?>"
                                                             data-challan-date="<?= $challan['challan_date'] ?>"
                                                             data-delivery-status="<?= $challan['delivery_status'] ?>"

@@ -7,9 +7,7 @@ require_once __DIR__ . '/../../../config/config.php';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title id="title"></title>
-
     <!-- Favicon -->
-
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backend-plugin.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backende209.css?v=1.0.0">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/fontawesome/fontawesome-free/css/all.min.css">
@@ -17,7 +15,7 @@ require_once __DIR__ . '/../../../config/config.php';
 
     <style>
         @media (max-width: 500px) {
-            .sm-full-width{
+            .sm-full-width {
                 width: 100% !important;
             }
         }
@@ -60,6 +58,16 @@ if (isset($_SESSION['user_id'])) {
     $user_id = $_SESSION['user_id'];
     $user = $userModel->getById($user_id);
     $formattedDate = date('j F, Y', strtotime($user["created_at"]));
+    $loginHistory = $userModel->getLoginHistory($_SESSION['user_id']);
+    $date_current = new DateTime($loginHistory[0]["login_time"]);
+    if ($loginHistory[1]) {
+        $date_last = new DateTime($loginHistory[1]["login_time"]);
+        $lastLoginTime = $date_last->format("h:i A, d M Y");
+    } else {
+        $lastLoginTime = "";
+    }
+    // Format the date
+    $currentLoginTime = $date_current->format("h:i A, d M Y");
 }
 ?>
 <?php
@@ -421,7 +429,81 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["roles_view", "activityLogs_view", "general_setting","activityLogs_delete"])) { ?>
+                        <?php if (allowAny([
+                            "departments_view",
+                            "departments_create",
+                            "departments_edit",
+                            "departments_delete",
+                            "employees_view",
+                            "employees_create",
+                            "employees_edit",
+                            "employees_delete",
+                            "attendance_view",
+                            "attendance_mark",
+                            "attendance_report",
+                            "payroll_view",
+                            "payroll_generate",
+                            "payroll_pay",
+                            "payroll_slip",
+                            "holidays_view",
+                            "holidays_create",
+                            "holidays_edit",
+                            "holidays_delete"
+                        ])) { ?>
+                            <li class=" ">
+                                <a href="#hrm" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                                    <svg class="svg-icon" id="hrm-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 21v-2a4 4 0 0 0-8 0v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                        <rect x="2" y="16" width="20" height="6" rx="2" ry="2"></rect>
+                                    </svg>
+                                    <span class="ml-4">HRM</span>
+                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="10 15 15 20 20 15"></polyline>
+                                        <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
+                                    </svg>
+                                </a>
+                                <ul id="hrm" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                    <?php if (allows("departments_view")) { ?>
+                                        <li>
+                                            <a href="<?= BASE_URL ?>/departments/view">
+                                                <i class="ri-minus-line"></i><span>Departments</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("employees_view")) { ?>
+                                        <li>
+                                            <a href="<?= BASE_URL ?>/employees/view">
+                                                <i class="ri-minus-line"></i><span>Employees</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("attendance_view")) { ?>
+                                        <li>
+                                            <a href="<?= BASE_URL ?>/attendance/view">
+                                                <i class="ri-minus-line"></i><span>Attendance</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("payroll_view")) { ?>
+                                        <li>
+                                            <a href="<?= BASE_URL ?>/payroll/view">
+                                                <i class="ri-minus-line"></i><span>Payroll</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if (allows("holidays_view")) { ?>
+                                        <li>
+                                            <a href="<?= BASE_URL ?>/holidays/view">
+                                                <i class="ri-minus-line"></i><span>Holidays</span>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </li>
+                        <?php } ?>
+
+                        <?php if (allowAny(["roles_view", "activityLogs_view", "general_setting", "activityLogs_delete"])) { ?>
                             <li class=" ">
                                 <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
                                     <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -450,7 +532,7 @@ function allowAny(array $permissions)
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    
+
                                     <?php if (allows("general_setting")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/settings/general_setting">
@@ -524,7 +606,11 @@ function allowAny(array $permissions)
                                                 </div>
                                                 <div class="p-3">
                                                     <h5 class="mb-1"><?= $user["user_name"] ?></h5>
-                                                    <p class="mb-0">Since <?= $formattedDate ?></p>
+                                                    <p class="mb-0">Since: <?= $formattedDate ?></p>
+                                                    <p class="mb-0">Synced: <?= $currentLoginTime ?></p>
+                                                    <?php if ($lastLoginTime) { ?>
+                                                        <p class="mb-0">Last Login: <?= $lastLoginTime ?></p>
+                                                    <?php } ?>
                                                     <div class="d-flex align-items-center justify-content-center mt-3">
                                                         <a href="<?= BASE_URL ?>/logout" class="btn border">Sign Out</a>
                                                     </div>
@@ -577,7 +663,7 @@ function allowAny(array $permissions)
                     <?php
                         unset($_SESSION["success_message"]);
                     } else if (isset($_SESSION["error_message"])) { ?>
-                        <div class="alert col-md-6 text-white bg-denger" role="alert">
+                        <div class="alert col-md-6 text-white bg-danger" role="alert">
                             <div class="iq-alert-text"><?= $_SESSION["error_message"] ?></div>
                             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                                 <i class="ri-close-line"></i>

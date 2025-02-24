@@ -108,7 +108,6 @@ class ExtUser extends BaseModel
                 pay.created_at as created_at
             FROM payments pay
             WHERE pay.customer_id = :customer_id
-
             ORDER BY created_at DESC";
 
         return $this->GenericFetchAll($query, [':customer_id' => $customerId]);

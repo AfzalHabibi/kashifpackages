@@ -11,7 +11,7 @@ $productModel = new Product;
                         <h4 class="card-title mb-0">Quotation Number: <?= $quotation["quotation_number"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotation_id']?>?type=bill" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
+                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotation_id']?>?type=bill" target="_blank" type="button" class="btn btn-secondary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i> Print Bill
                         </a>
                     </div>

@@ -13,7 +13,7 @@ title("Purchase detail");
                         <h4 class="card-title mb-0">Purchase # <?= $purchase["purchase_id"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/purchases/print/<?= $purchase['purchase_id'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-primary btn-sm-dark mr-2">
+                        <a href="<?= BASE_URL ?>/purchases/print/<?= $purchase['purchase_id'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-secondary btn-sm-dark mr-2">
                             <i class="ri-printer-line"></i>Bill
                         </a>
                     </div>

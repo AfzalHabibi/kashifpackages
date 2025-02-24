@@ -7,12 +7,12 @@ return [
     '/authenticate' => ['controller' => 'AuthController', 'method' => 'authenticate'],
     '/unauthorized' => ['controller' => 'HomeController', 'method' => 'unauthorized'],
     '/error_404' => ['controller' => 'HomeController', 'method' => 'error_404'],
-    '/activity_logs/view' => ['controller' => 'AuditLogController','middleware' => ['auth'], 'method' => 'activity_logs_view'],
-    '/activity_logs/delete_all' => ['controller' => 'AuditLogController','middleware' => ['auth'], 'method' => 'activity_logs_delete'],
-    '/inventory_logs/delete/{id}' => ['controller' => 'AuditLogController','middleware' => ['auth'], 'method' => 'deleteInventoryLogsByRowId'],
+    '/activity_logs/view' => ['controller' => 'AuditLogController', 'middleware' => ['auth'], 'method' => 'activity_logs_view'],
+    '/activity_logs/delete_all' => ['controller' => 'AuditLogController', 'middleware' => ['auth'], 'method' => 'activity_logs_delete'],
+    '/inventory_logs/delete/{id}' => ['controller' => 'AuditLogController', 'middleware' => ['auth'], 'method' => 'deleteInventoryLogsByRowId'],
     // other routes
-    '/dashboard' => ['controller' => 'HomeController', 'middleware' => ['auth'],'method' => 'index'],
-    '/' => ['controller' => 'HomeController', 'middleware' => ['auth'],'method' => 'index'],
+    '/dashboard' => ['controller' => 'HomeController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/' => ['controller' => 'HomeController', 'middleware' => ['auth'], 'method' => 'index'],
     // Users routes
     '/users/view' => ['controller' => 'UserController', 'middleware' => ['auth'], 'method' => 'index'],
     '/users/create' => ['controller' => 'UserController', 'middleware' => ['auth'], 'method' => 'create'],
@@ -66,8 +66,8 @@ return [
     // sales/sale routes
     '/sales/view' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'index'],
     '/sales/create_challan/{id}' => [
-        'controller' => 'SaleController', 
-        'middleware' => ['auth'], 
+        'controller' => 'SaleController',
+        'middleware' => ['auth'],
         'method' => 'createChallan'
     ],
     '/sales/create' => ['controller' => 'SaleController', 'middleware' => ['auth'], 'method' => 'create'],
@@ -85,7 +85,7 @@ return [
     '/quotations/delete/{id}' => ['controller' => 'QuotationController', 'middleware' => ['auth'], 'method' => 'delete'],
     '/quotations/detail/{id}' => ['controller' => 'QuotationController', 'middleware' => ['auth'], 'method' => 'detail'],
     '/quotations/print/{id}' => ['controller' => 'QuotationController', 'middleware' => ['auth'], 'method' => 'print'],
-    
+
     // Purchases routes
     '/purchases/view' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'index'],
     '/purchases/create' => ['controller' => 'PurchaseController', 'middleware' => ['auth'], 'method' => 'create'],
@@ -111,4 +111,41 @@ return [
     '/roles/assignPermissions/{id}' => ['controller' => 'RoleController', 'middleware' => ['auth'], 'method' => 'assignPermissions'],
     // settings
     '/settings/general_setting' => ['controller' => 'HomeController', 'middleware' => ['auth'], 'method' => 'general_setting'],
+
+    // HRM start
+
+    // Departments routes
+    '/departments/view' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/departments/create' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'create'],
+    '/departments/store' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'store'],
+    '/departments/edit/{id}' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'edit'],
+    '/departments/update/{id}' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'update'],
+    '/departments/delete/{id}' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'delete'],
+
+    // Employee routes
+    '/employees/view' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/employees/create' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'create'],
+    '/employees/store' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'store'],
+    '/employees/edit/{id}' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'edit'],
+    '/employees/update/{id}' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'update'],
+    '/employees/delete/{id}' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'delete'],
+
+    // attendance routes
+    '/attendance/view' => ['controller' => 'AttendanceController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/attendance/mark' => ['controller' => 'AttendanceController', 'middleware' => ['auth'], 'method' => 'mark'],
+    '/attendance/report' => ['controller' => 'AttendanceController', 'middleware' => ['auth'], 'method' => 'report'],
+    // Payroll Routes
+    '/payroll/view' => ['controller' => 'PayrollController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/payroll/generate' => ['controller' => 'PayrollController', 'middleware' => ['auth'], 'method' => 'store'],
+    '/payroll/pay/{id}' => ['controller' => 'PayrollController', 'middleware' => ['auth'], 'method' => 'pay'],
+    '/payroll/slip/{id}' => ['controller' => 'PayrollController', 'middleware' => ['auth'], 'method' => 'slip'],
+    // Holidays routes
+    '/holidays/view' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/holidays/create' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'create'],
+    '/holidays/store' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'store'],
+    '/holidays/edit/{id}' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'edit'],
+    '/holidays/update/{id}' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'update'],
+    '/holidays/delete/{id}' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'delete'],
+    // HRM ends
+  
 ];

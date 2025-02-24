@@ -144,7 +144,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const productSelect = document.getElementById('productSelect');
-        const tableBody = document.getElementById('productTableBody');
+        const tableBody = document.getElementById('productTableBody'); // Corrected the ID reference
         const totalPriceSpan = document.getElementById('totalPrice');
         const form = document.getElementById('saleForm');
         const submitBtn = form.querySelector('#submitBtn');
@@ -199,7 +199,7 @@
                     ${productData.name} 
                 </td>
                 <td>${productData.quantity}</td>
-                <td><input type="number" step="any" class="form-control-sm form-control entrquantity" required min="1" value="1"></td>
+                <td><input type="number" step="any" class="form-control-sm form-control entrquantity" required min="1" value="${productData.ordered_quantity}"></td>
                 <td><input type="number" step="any" class="form-control-sm form-control entrsale_price" value="${productData.price}" required min="1"></td>
                 <td>${productData.size == 0 ? "-" : productData.size}</td>
                 <td>${productData.ply || "-"}</td>
@@ -276,12 +276,11 @@
         <?php if (isset($quotationItemsProducts)) { ?>
             const quotationItemsProducts = <?= json_encode($quotationItemsProducts) ?>;
             quotationItemsProducts.forEach(product => {
-                console.log(product);
-                
                 const productData = {
                     name: product.product_name,
                     price: product.sale_price,
                     quantity: product.quantity,
+                    ordered_quantity: product.ordered_quantity,
                     size: product.size,
                     ply: product.ply
                 };

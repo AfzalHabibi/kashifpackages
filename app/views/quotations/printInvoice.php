@@ -64,6 +64,7 @@ $productModel = new Product;
         font-size: 14px;
     }
 
+
     .company-logo img {
         width: 200px;
     }
@@ -92,8 +93,6 @@ $productModel = new Product;
             display: flex;
         }
 
-        .company-logo {
-        }
 
         .company-logo img {
             width: 200px;
@@ -102,6 +101,7 @@ $productModel = new Product;
         .company-name h1 {
             font-size: 3.5rem !important;
             text-transform: uppercase !important;
+
         }
 
         .package-name {
@@ -130,22 +130,33 @@ $productModel = new Product;
         font-size: 24px;
         line-height: 30px;
     }
+    table {
+        width: 100%;
+        border: 1px solid #DCDFE8 !important;
+        border-collapse: collapse !important;
+    }
+    th, td {
+        border: 1px solid #DCDFE8 !important;
+    }
+    #invoice-container{
+        position: absolute;
+        bottom: 10px;
+        right: 20px;
+    }
 </style>
 
 <body>
 
-    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn" class="btn btn-primary btn-sm-dark mr-2">
+    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn" class="btn btn-secondary btn-sm-dark mr-2">
             <i class="ri-printer-line"></i> Print Bill
         </button></div>
 
     <div class="Print-container py-5 card px-3">
         <div class="row justify-content-center">
             <div class="col-lg-10">
-                <div id="invoice">
-                    <p> <span id="invoiceDateTime"></span></p>
-                </div>
+              
 
-                <div class="print rounded">
+                <div class="print ">
                     <div class=" bg-white header-invoice d-flex justify-content-between border-bottom align-items-center pb-3">
                         <div class="invoice-header">
                             <div class="company-logo">
@@ -196,7 +207,7 @@ $productModel = new Product;
                         </div>
                         <div class="col-sm-12">
                             <div class="table-responsive-sm w-100">
-                                <table class="table" style="width: 100% !important; table-layout: fixed;">
+                                <table class="table" style="width: 100% !important; table-layout: fixed;border-radius:0">
                                     <thead>
                                         <tr>
                                             <th class="text-center" scope="col" style="width: 7%;">Sr#</th>
@@ -250,6 +261,9 @@ $productModel = new Product;
                     </div>
                 </div>
             </div>
+            <div id="invoice-container">
+                    <p> <span id="invoiceDateTime"></span></p>
+                </div>
         </div>
     </div>
 <script>

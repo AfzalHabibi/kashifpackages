@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backend-plugin.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backende209.css?v=1.0.0">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/fontawesome/fontawesome-free/css/all.min.css">
-    <!-- <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css"> -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/remixicon/fonts/remixicon.css">
     <!-- Google Tag Manager -->
     <script>
@@ -73,7 +72,6 @@ $productModel = new Product;
         font-size: 14px;
     }
 
-
     .company-logo img {
         width: 200px;
     }
@@ -89,16 +87,6 @@ $productModel = new Product;
             border: none !important;
         }
 
-        /* table { */
-            /* width: 100% !important; */
-        /* } */
-
-        /* tr { */
-            /* width: 100% !important; */
-            /* display: flex !important; */
-            /* justify-content: space-between !important; */
-        /* } */
-
         .header-invoice {
             color: #000;
             padding: 10px 0;
@@ -112,25 +100,13 @@ $productModel = new Product;
             display: flex;
         }
 
-        .company-logo {
-            /* align-self: center; */
-        }
-
         .company-logo img {
-            /* text-align: center; */
             width: 200px;
         }
 
         .company-name h1 {
             font-size: 3.5rem !important;
             text-transform: uppercase !important;
-
-        }
-
-        .package-name {
-            text-transform: uppercase;
-            font-size: 24px;
-            line-height: 30px;
         }
 
         .print-button {
@@ -156,29 +132,32 @@ $productModel = new Product;
 
     table {
         width: 100%;
-        border: 1px solid black !important;
+        border: 1px solid #DCDFE8 !important;
         border-collapse: collapse !important;
     }
     th, td {
-        border: 1px solid black !important;
+        border: 1px solid #DCDFE8 !important;
+    }
+    #invoice-container{
+        position: absolute;
+        bottom: 10px;
+        right: 20px;
     }
 </style>
 
 <body>
 
 
-    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn" class="btn btn-primary btn-sm-dark mr-2">
+    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn" class="btn btn-secondary btn-sm-dark mr-2">
             <i class="ri-printer-line"></i> Print <?= ($type == "bill") ? "Sale Bill" : (($type == "tax") ? "tax Bill" : (($type == "challan") ? "Delivery Challan" : "None")) ?>
         </button></div>
 
     <div class="Print-container py-5 card px-3">
         <div class="row justify-content-center">
             <div class="col-lg-10">
-                <div id="invoice">
-                    <p> <span id="invoiceDateTime"></span></p>
-                </div>
+                
 
-                <div class="print rounded">
+                <div class="print">
                     <div class=" bg-white header-invoice d-flex justify-content-between border-bottom align-items-center pb-3">
                         <div class="invoice-header">
                             <div class="company-logo">
@@ -196,7 +175,6 @@ $productModel = new Product;
                             <div class="col-lg-6 col-sm-6">
                                 <div class="card mb-3">
                                     <div class="card-body">
-                                    <!-- array(1) { [0]=> array(9) { ["delivery_challan_item_id"]=> int(1) ["challan_id"]=> int(3) ["sale_item_id"]=> int(1) ["product_id"]=> NULL ["quantity_delivered"]=> string(4) "9.00" ["created_by"]=> int(1) ["updated_by"]=> NULL ["created_at"]=> string(19) "2025-02-10 22:35:25" ["updated_at"]=> string(19) "2025-02-10 22:35:25" } } -->
                                         <h4 class="card-title text-dark"><?= ($type == "bill") ? "Sale Bill" : (($type == "tax") ? "Invoice" : (($type == "challan") ? "Delivery Challan" : "None")) ?></h4>
                                         <p class="card-text"><strong>From:</strong> <?= PACKAGE_NAME ?></p>
                                         <p class="card-text"><strong>Date:</strong> <?= date('j F, Y', strtotime($sale["sale_date"])) ?></p>
@@ -248,46 +226,48 @@ $productModel = new Product;
                             </div>
                         </div>
                         <?php if ($type == "tax") { ?>
-                            <div class="table-responsive-sm">
-                                <table class="table">
+                            <div class="col-sm-12">
+                                <div class="table-responsive-sm w-100">
+                                    <table class="table" style="width: 100% !important; table-layout: fixed;border-radius:0">
                                     <thead>
-                                        <tr>
-                                            <th class="text-center" scope="col">Sr#</th>
-                                            <th class="text-center" scope="col">Name</th>
-                                            <th class="text-center" scope="col">Qty</th>
-                                            <th class="text-center" scope="col">Price</th>
-                                            <th class="text-center" scope="col">Total</th>
-                                            <th class="text-center" scope="col">Sales Tax</th>
-                                            <th class="text-center" scope="col">Total including S.T</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php if (!empty($saleItems)) {
-                                            $total = 0;
-                                            $sr = 0;
-                                        ?>
-                                            <?php foreach ($saleItems as $saleItem) {
-                                                $sr += 1;
-                                                $total += $saleItem["sub_total"];
-                                                $product = $productModel->getById($saleItem["product_id"]);
-                                            ?>
-                                                <tr>
-                                                    <th class="text-center" scope="row"><?= $sr ?></th>
-                                                    <th class="text-center" scope="row"><?= $product["product_name"] ?></th>
-                                                    <td class="text-center"><?= $saleItem["quantity"] . " " . $product["qty_unit"] ?></td>
-                                                    <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $saleItem["sale_price"] ?></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] ?></b></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] * 0.18 ?></b></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . ($saleItem["sub_total"] * 0.18 + $saleItem["sub_total"]) ?></b></td>
-                                                </tr>
-                                            <?php }
-                                        } else { ?>
                                             <tr>
-                                                <h3>Sales are not Found</h3>
+                                                <th class="text-center" scope="col" style="width: 7%;">Sr#</th>
+                                                <th class="text-center" scope="col" style="width:10%;">Name</th>
+                                                <th class="text-center" scope="col" style="width: 8%;">Qty</th>
+                                                <th class="text-center" scope="col" style="width: 15%;">Price</th>
+                                                <th class="text-center" scope="col" style="width: 15%;">Total</th>
+                                                <th class="text-center" scope="col" style="width: 10%;">Sales Tax</th>
+                                                <th class="text-center" scope="col" style="width: 15%;">Total including S.T</th>
                                             </tr>
-                                        <?php } ?>
-                                    </tbody>
-                                </table>
+                                        </thead>
+                                        <tbody>
+                                            <?php if (!empty($saleItems)) {
+                                                $total = 0;
+                                                $sr = 0;
+                                            ?>
+                                                <?php foreach ($saleItems as $saleItem) {
+                                                    $sr += 1;
+                                                    $total += $saleItem["sub_total"];
+                                                    $product = $productModel->getById($saleItem["product_id"]);
+                                                ?>
+                                                    <tr>
+                                                        <th class="text-center" scope="row"><?= $sr ?></th>
+                                                        <th class="text-center" scope="row"><?= $product["product_name"] ?></th>
+                                                        <td class="text-center"><?= $saleItem["quantity"] . " " . $product["qty_unit"] ?></td>
+                                                        <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $saleItem["sale_price"] ?></td>
+                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] ?></b></td>
+                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] * 0.18 ?></b></td>
+                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . ($saleItem["sub_total"] * 0.18 + $saleItem["sub_total"]) ?></b></td>
+                                                    </tr>
+                                                <?php }
+                                            } else { ?>
+                                                <tr>
+                                                    <h3>Sales are not Found</h3>
+                                                </tr>
+                                            <?php } ?>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                             <div class="mt-4 mb-3 d-flex justify-content-end w-100">
                                 <div class="offset-md-7 col-md-5 offset-sm-7 col-sm-5">
@@ -314,7 +294,7 @@ $productModel = new Product;
                         <?php if ($type == "bill" || $type == "challan") { ?>
                             <div class="col-sm-12">
                                 <div class="table-responsive-sm w-100">
-                                    <table class="table" style="width: 100% !important; table-layout: fixed;">
+                                    <table class="table" style="width: 100% !important; table-layout: fixed;border-radius:0">
                                         <thead>
                                             <tr>
                                                 <th class="text-center" scope="col" style="width: 7%;">Sr#</th>
@@ -349,7 +329,7 @@ $productModel = new Product;
                                                         <td class="text-center"> <?= $product["ply"] ? $product["ply"] : "-" ?></td>
                                                         <td class="text-center"> <?= $product["size"] ? $product["size"] : "-" ?></td>
                                                         <?php if ($type == "bill") { ?>
-                                                            <td class="text-center"> <?= $saleItem["quantity"] ? $saleItem["quantity"] : "-" ?></td>
+                                                            <td class="text-center delQtyHeading"> <?= $saleItem["quantity"] ? $saleItem["quantity"] : "-" ?></td>
                                                         <?php } ?>
                                                        
                                                         <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $saleItem["sale_price"] ?></td>
@@ -383,9 +363,14 @@ $productModel = new Product;
                         <?php } ?>
                     </div>
                 </div>
+               
             </div>
         </div>
+        <div  id="invoice-container">
+            <p class="text-end"> <span id="invoiceDateTime"></span></p>
+        </div>
     </div>
+    
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             if (document.querySelectorAll(".delQty") && document.querySelector(".delQtyHeading")) {
@@ -404,13 +389,12 @@ $productModel = new Product;
                             allFull = false; // At least one input is not at totalQty
                         }
                     });
-
                     // If all inputs are at totalQty, hide the heading, otherwise show it
-                    if (allFull) {
-                        delQtyHeading.classList.add("hideOnPrint");
-                    } else {
-                        delQtyHeading.classList.remove("hideOnPrint");
-                    }
+                    // if (allFull) {
+                    //     delQtyHeading.classList.add("hideOnPrint");
+                    // } else {
+                    //     delQtyHeading.classList.remove("hideOnPrint");
+                    // }
                 }
 
                 // Initial check on page load

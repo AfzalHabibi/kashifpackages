@@ -13,7 +13,7 @@ return [
     '/inventory_logs/delete/{id}' => 'inventory_logsDelete',
     '/dashboard' => 'dashboard',
     '/settings/general_setting' => 'general_setting',
-    
+
     // create|edit|delete|view
     // Users routes
     '/users/view' => 'users_view',
@@ -43,8 +43,8 @@ return [
     '/production/create' => "production_create",
     '/production/edit/{id}' => "production_edit",
     '/production/delete/{id}' => "production_delete",
-    '/production/execute_production' =>"production_execution",
-    '/production/execution_list' =>"production_executionList",
+    '/production/execute_production' => "production_execution",
+    '/production/execution_list' => "production_executionList",
     // products routes
     //Expenses  routes
     '/expenses/view' => 'expenses_view',
@@ -60,18 +60,18 @@ return [
     '/expensesCategory/edit/{id}' => 'expensesCategory_edit',
     '/expensesCategory/update/{id}' => 'expensesCategory_edit',
     '/expensesCategory/delete/{id}' => 'expensesCategory_delete',
-     // Sales/sale  routes
-     '/sales/view' => 'sales_view',
-     '/sales/create' => 'sales_create',
-     '/sales/store' => 'sales_create',
-     '/sales/update/{id}' => 'sales_detail',
-     '/sales/delete/{id}' => 'sales_delete',
-     '/sales/detail/{id}' => 'sales_detail',
-     '/sales/print/{id}' => 'sales_print',
-     '/sales/create_challan/{id}' => 'sales_create_challan',
-    
+    // Sales/sale  routes
+    '/sales/view' => 'sales_view',
+    '/sales/create' => 'sales_create',
+    '/sales/store' => 'sales_create',
+    '/sales/update/{id}' => 'sales_detail',
+    '/sales/delete/{id}' => 'sales_delete',
+    '/sales/detail/{id}' => 'sales_detail',
+    '/sales/print/{id}' => 'sales_print',
+    '/sales/create_challan/{id}' => 'sales_create_challan',
+
     // Products routes
-   
+
     '/products/view' => 'products_view',
     '/products/create' => 'products_create',
     '/products/store' => 'products_create',
@@ -79,7 +79,7 @@ return [
     '/products/update/{id}' => 'products_edit',
     '/products/update/{id}' => 'products_inventoryLogs',
     '/products/delete/{id}' => 'products_delete',
-   
+
 
     // Quotation routes
     '/quotations/view' => 'quotations_view',
@@ -115,4 +115,47 @@ return [
     '/roles/update/{id}' => 'roles_edit',
     '/roles/delete/{id}' => 'roles_delete',
     '/roles/assignPermissions/{id}' => 'roles_assign_permissions',
+
+
+    // HRM start
+
+    // Departments routes
+    '/departments/view' => 'departments_view',
+    '/departments/create' => 'departments_create',
+    '/departments/store' => 'departments_create',
+    '/departments/edit/{id}' => 'departments_edit',
+    '/departments/update/{id}' => 'departments_edit',
+    '/departments/delete/{id}' => 'departments_delete',
+
+    // Employee routes
+    '/employees/view' => 'employees_view',
+    '/employees/create' => 'employees_create',
+    '/employees/store' => 'employees_create',
+    '/employees/edit/{id}' => 'employees_edit',
+    '/employees/update/{id}' => 'employees_edit',
+    '/employees/delete/{id}' => 'employees_delete',
+
+    // Attendance routes
+    '/attendance/view' => 'attendance_view',
+    '/attendance/mark' => 'attendance_mark',
+    '/attendance/report' => 'attendance_report',
+
+    // Payroll Routes
+    '/payroll/view' => 'payroll_view',
+    '/payroll/generate' => 'payroll_generate',
+    '/payroll/pay/{id}' => 'payroll_pay',
+    '/payroll/slip/{id}' => 'payroll_slip',
+
+    // Holidays routes
+    '/holidays/view' => 'holidays_view',
+    '/holidays/create' => 'holidays_create',
+    '/holidays/store' => 'holidays_create',
+    '/holidays/edit/{id}' => 'holidays_edit',
+    '/holidays/update/{id}' => 'holidays_edit',
+    '/holidays/delete/{id}' => 'holidays_delete',
+
+    // HRM ends
+
+
+
 ];

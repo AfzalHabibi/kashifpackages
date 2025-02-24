@@ -225,7 +225,7 @@ $expenseModel = new Expense();
                 </button>
             </div>
             <div class="modal-body">
-                <form action="<?= BASE_URL ?>/expenses/update" method="post" data-toggle="validator">
+                <form id="editExpenseForm" method="post" data-toggle="validator">
                     <input type="hidden" name="expense_id" id="editExpenseId">
                     <div class="row">
                         <div class="form-group col-md-6">
@@ -285,6 +285,9 @@ $expenseModel = new Expense();
             modal.find('#editExpenseAmount').val(amount);
             modal.find('#editExpenseDate').val(date);
             modal.find('#editDescription').val(description);
+
+            // Update the form action dynamically
+            modal.find('#editExpenseForm').attr('action', '<?= BASE_URL ?>/expenses/update/' + id);
         });
 
         $('#addExpenseModal').on('show.bs.modal', function () {

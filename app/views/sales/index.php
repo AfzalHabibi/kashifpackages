@@ -12,11 +12,9 @@ $extUser = new ExtUser();
     #invoice {
         display: none;
     }
-
     .pointer {
         cursor: pointer !important;
     }
-
     @media print {
         body * {
             visibility: hidden;
@@ -82,7 +80,7 @@ $extUser = new ExtUser();
             <div class="d-flex" style="gap: 5px;">
                 <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Sale</a>
                 <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
-                <button id="print-ladger" class="btn btn-primary btn-sm"><i class="ri-printer-line mr-2"></i>Print</button>
+                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line mr-2"></i>Print</button>
             </div>
         </div>
         <!-- Page end  -->
@@ -161,7 +159,7 @@ $extUser = new ExtUser();
                                     ?>
                                         <tr>
                                             <td><?= $sale["sale_id"] ?></td>
-                                            <td><?= $sale["invoice_number"] ?></td>
+                                            <td><?= $sale["invoice_number"]?$sale["invoice_number"]:"-" ?></td>
                                             <td><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></td>
                                             <td><?= $sale["gross_amount"] ? $sale["gross_amount"] : "-" ?></td>
                                             <td><?= $sale["credit"] ? $sale["credit"] : "-" ?></td>
@@ -268,10 +266,7 @@ $extUser = new ExtUser();
 
         // Call the function initially to set the correct state
         toggleSearchButton();
-
-
         // search button functionality end
-
         
     });
 </script>

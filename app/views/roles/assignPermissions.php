@@ -27,11 +27,17 @@
                                 <b><?= htmlspecialchars(ucfirst($module)) ?></b>
                                 <ul>
                                     <?php
-                                    $validActions = ['view', 'delete'];
+                                    $validActions = ['view'];
                                     if (in_array('edit', $actions)) $validActions[] = 'edit';
                                     if (in_array('create', $actions)) $validActions[] = 'create';
+                                    if (in_array('delete', $actions)) $validActions[] = 'delete';
                                     if (in_array('detail', $actions)) $validActions[] = 'detail';
                                     if (in_array('print', $actions)) $validActions[] = 'print';
+                                    if (in_array('mark', $actions)) $validActions[] = 'mark';
+                                    if (in_array('report', $actions)) $validActions[] = 'report';
+                                    if (in_array('slip', $actions)) $validActions[] = 'slip';
+                                    if (in_array('pay', $actions)) $validActions[] = 'pay';
+                                    if (in_array('generate', $actions)) $validActions[] = 'generate';
                                     if (in_array('inventoryLogs', $actions)) $validActions[] = 'inventoryLogs';
                                     if (in_array('execution', $actions)) $validActions[] = 'execution';
                                     if (in_array('executionList', $actions)) $validActions[] = 'executionList';
