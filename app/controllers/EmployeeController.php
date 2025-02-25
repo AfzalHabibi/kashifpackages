@@ -3,13 +3,11 @@
 class EmployeeController extends BaseController
 {
     private $employeeModel;
-    private $departmentModel;
     private $auditLogModel;
 
     public function __construct()
     {
         $this->employeeModel = $this->model('Employee');
-        $this->departmentModel = $this->model('Department');
         $this->auditLogModel = $this->model('AuditLog');
     }
 
@@ -23,12 +21,10 @@ class EmployeeController extends BaseController
             $employees = $this->employeeModel->getPaginated($limit, $offset);
             $totalEmployees = $this->employeeModel->getTotalCount();
             $totalPages = ceil($totalEmployees / $limit);
-            $departments = $this->departmentModel->getAll();
             $this->view('employees/index', [
                 'employees' => $employees,
                 'totalPages' => $totalPages,
                 'currentPage' => $page,
-                'departments' => $departments
             ]);
         });
     }
@@ -57,10 +53,6 @@ class EmployeeController extends BaseController
                     'required' => true,
                     'message' => 'Hire Date is required.',
                 ],
-                'department_id' => [
-                    'required' => true,
-                    'message' => 'Department is required.',
-                ],
             ];
 
             $errors = $this->validate($rules, $_POST);
@@ -78,7 +70,6 @@ class EmployeeController extends BaseController
                 'phone' => $_POST['phone'],
                 'salary' => $_POST['salary'],
                 'hire_date' => $_POST['hire_date'],
-                'department_id' => $_POST['department_id'],
                 'status' => $_POST['status'],
                 'created_by' => $_SESSION['user_id'],
             ];
@@ -124,10 +115,6 @@ class EmployeeController extends BaseController
                     'required' => true,
                     'message' => 'Hire Date is required.',
                 ],
-                'department_id' => [
-                    'required' => true,
-                    'message' => 'Department is required.',
-                ],
             ];
 
             $errors = $this->validate($rules, $_POST);
@@ -145,7 +132,6 @@ class EmployeeController extends BaseController
                 'phone' => $_POST['phone'],
                 'salary' => $_POST['salary'],
                 'hire_date' => $_POST['hire_date'],
-                'department_id' => $_POST['department_id'],
                 'status' => $_POST['status'],
                 'updated_by' => $_SESSION['user_id'],
             ];

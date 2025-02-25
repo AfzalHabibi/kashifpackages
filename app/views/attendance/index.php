@@ -1,9 +1,19 @@
 <?php
 require_once __DIR__ . '/../layouts/header.php';
-
 ?>
-<?php title("Attendance"); ?>
+
 <style>
+    .attendance-table {
+        overflow-x: auto;
+    }
+
+    .attendance-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
     @media print {
         body * {
             visibility: hidden !important;
@@ -44,7 +54,6 @@ require_once __DIR__ . '/../layouts/header.php';
         }
     }
 </style>
-<!-- main -->
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
@@ -55,138 +64,70 @@ require_once __DIR__ . '/../layouts/header.php';
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <button data-toggle="modal" data-target="#markAttendanceModal" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Mark Attendance</button>
-                            <?php if (!empty($attendanceRecords)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
-                            <?php } ?>
+                            <button class="btn btn-primary btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i>
+                            </button>
+                            <button class="btn btn-default go-to-today btn_refresh">Today</button>
+                            <button class="btn btn-default btn_refresh" type="button" id="week-range">24 Feb - 02 Mar, 2025</button>
+                            <button class="btn btn-primary btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i>
+                            </button>
                         </div>
                     </div>
+                    <!-- Page end  -->
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
-                        <?php if (!empty($attendanceRecords)): ?>
-                            <table class="table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
-                                        <th>Sr#</th>
-                                        <th>Employee</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                        <th>Check In</th>
-                                        <th>Check Out</th>
-                                        <th class="hideOnPrint">Action</th>
+                        <table class="table table-striped table-sm table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Staff</th>
+                                    <script>
+                                        const days = ["Mon 24 Feb", "Tue 25 Feb", "Wed 26 Feb", "Thu 27 Feb", "Fri 28 Feb", "Sat 29 Feb", "Sun 01 Mar"];
+                                        for (let i = 0; i < 7; i++) {
+                                            document.write(`<th>${days[i]}</th>`);
+                                        }
+                                    </script>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($employees as $employee): ?>
+                                    <tr>
+                                        <td><?= $employee['name'] ?></td>
+                                        <script>
+                                            for (let i = 0; i < 7; i++) {
+                                                document.write(`<td><button class="btn btn-sm btn-light mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="${days[i]}">Mark</button></td>`);
+                                            }
+                                        </script>
                                     </tr>
-                                </thead>
-                                <tbody class="ligth-body">
-                                    <?php
-                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT;
-                                    foreach ($attendanceRecords as $record):
-                                        $sr += 1;
-                                        $employee = array_filter($employees, function($emp) use ($record) {
-                                            return $emp['id'] == $record['employee_id'];
-                                        });
-                                        $employeeName = !empty($employee) ? array_values($employee)[0]['name'] : '-';
-                                    ?>
-                                        <tr>
-                                            <td><?= $sr ?></td>
-                                            <td><?= $employeeName ?></td>
-                                            <td><?= date('d-m-Y', strtotime($record["date"])) ?></td>
-                                            <td><?= ucfirst($record["status"]) ?></td>
-                                            <td><?= $record["check_in"] ?></td>
-                                            <td><?= $record["check_out"] ?></td>
-                                            <td>
-                                                <div class="d-flex align-items-center list-action">
-                                                    <?php if (allows("attendance_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editAttendanceModal" data-id="<?= $record['id'] ?>" data-employee_id="<?= $record['employee_id'] ?>" data-date="<?= date("Y-m-d",strtotime($record['date'])) ?>" data-status="<?= $record['status'] ?>" data-check_in="<?= $record['check_in'] ?>" data-check_out="<?= $record['check_out'] ?>"><i class="ri-pencil-line mr-0"></i></button>
-                                                    <?php }
-                                                    if (allows("attendance_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
-                                                            href="<?= BASE_URL ?>/attendance/delete/<?= $record['id'] ?>"
-                                                            onclick="return confirm('Are you sure you want to delete this record?')"><i class="ri-delete-bin-line mr-0"></i></a>
-                                                    <?php } ?>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
-                            <?php if ($totalPages > 1): ?>
-                                <nav aria-label="Page navigation">
-                                    <ul class="pagination" style=" justify-self: end;">
-                                        <?php if ($currentPage > 1): ?>
-                                            <li class="page-item">
-                                                <a class="page-link" href="?page=<?= $currentPage - 1 ?>" aria-label="Previous">
-                                                    <span aria-hidden="true">&laquo;</span>
-                                                </a>
-                                            </li>
-                                        <?php endif; ?>
-
-                                        <li class="page-item <?= $currentPage == 1 ? 'active' : '' ?>"><a class="page-link" href="?page=1">1</a></li>
-                                        <?php if ($currentPage > 3): ?>
-                                            <li class="page-item"><span class="page-link">...</span></li>
-                                        <?php endif; ?>
-
-                                        <?php for ($i = max(2, $currentPage - 1); $i <= min($totalPages - 1, $currentPage + 1); $i++): ?>
-                                            <li class="page-item <?= $i == $currentPage ? 'active' : '' ?>">
-                                                <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
-                                            </li>
-                                        <?php endfor; ?>
-                                        <?php if ($currentPage < $totalPages - 2): ?>
-                                            <li class="page-item"><span class="page-link">...</span></li>
-                                        <?php endif; ?>
-                                        <li class="page-item <?= $currentPage == $totalPages ? 'active' : '' ?>"><a class="page-link" href="?page=<?= $totalPages ?>"><?= $totalPages ?></a></li>
-
-                                        <?php if ($currentPage < $totalPages): ?>
-                                            <li class="page-item">
-                                                <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
-                                                    <span aria-hidden="true">&raquo;</span>
-                                                </a>
-                                            </li>
-                                        <?php endif; ?>
-                                    </ul>
-                                </nav>
-                            <?php endif; ?>
-                        <?php else: ?>
-                            <h5 class="text-center">No Attendance records found.</h5>
-                        <?php endif; ?>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
 
-<!-- Mark Attendance Modal -->
-<div class="modal fade" id="markAttendanceModal" tabindex="-1" role="dialog" aria-labelledby="markAttendanceModalLabel" aria-hidden="true">
+
+<!-- Attendance Modal -->
+<div class="modal fade" id="attendanceModal" tabindex="-1" role="dialog" aria-labelledby="attendanceModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="markAttendanceModalLabel">Mark Attendance</h5>
+                <h5 class="modal-title" id="attendanceModalLabel">Mark Attendance</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <form id="markAttendanceForm" action="<?= BASE_URL ?>/attendance/mark" method="post" data-toggle="validator">
+                <form id="attendanceForm" action="<?= BASE_URL ?>/attendance/mark" method="post" data-toggle="validator">
+                    <input type="hidden" id="employeeId" name="employee_id">
+                    <input type="hidden" id="attendanceDate" name="date">
                     <div class="row">
-                        <div class="form-group col-md-6">
-                            <label>Employee *</label>
-                            <select name="employee_id" id="markEmployeeId" class="form-control-sm form-control" required>
-                                <option value="" disabled selected>Select</option>
-                                <?php foreach($employees as $employee): ?>
-                                    <option value="<?= $employee["id"] ?>"><?= $employee["name"] ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Date *</label>
-                            <input type="date" name="date" class="form-control-sm form-control currentDate" required>
-                        </div>
-                        <div class="form-group col-md-6">
+                        <div class="form-group col-md-12">
                             <label>Status *</label>
-                            <select name="status" class="form-control-sm form-control" required>
+                            <select class="form-control-sm form-control" id="status" name="status" required>
                                 <option value="present">Present</option>
                                 <option value="absent">Absent</option>
                                 <option value="leave">Leave</option>
@@ -194,70 +135,16 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
                         <div class="form-group col-md-6">
                             <label>Check In</label>
-                            <input type="time" name="check_in" class="form-control-sm form-control">
+                            <input type="time" class="form-control-sm form-control" id="clockIn" name="check_in" disabled>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Check Out</label>
-                            <input type="time" name="check_out" class="form-control-sm form-control">
+                            <input type="time" class="form-control-sm form-control" id="clockOut" name="check_out" disabled>
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Mark Attendance</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Edit Attendance Modal -->
-<div class="modal fade" id="editAttendanceModal" tabindex="-1" role="dialog" aria-labelledby="editAttendanceModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="editAttendanceModalLabel">Edit Attendance</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form id="editAttendanceForm" method="post" data-toggle="validator">
-                    <input type="hidden" name="id" id="editAttendanceId">
-                    <div class="row">
-                        <div class="form-group col-md-6">
-                            <label>Employee *</label>
-                            <select name="employee_id" id="editEmployeeId" class="form-control-sm form-control" required>
-                                <option value="" disabled selected>Select</option>
-                                <?php foreach($employees as $employee): ?>
-                                    <option value="<?= $employee["id"] ?>"><?= $employee["name"] ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Date *</label>
-                            <input type="date" name="date" id="editDate" class="form-control-sm form-control currentDate" required>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Status *</label>
-                            <select name="status" id="editStatus" class="form-control-sm form-control" required>
-                                <option value="present">Present</option>
-                                <option value="absent">Absent</option>
-                                <option value="leave">Leave</option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Check In</label>
-                            <input type="time" name="check_in" id="editCheckIn" class="form-control-sm form-control">
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Check Out</label>
-                            <input type="time" name="check_out" id="editCheckOut" class="form-control-sm form-control">
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Update Attendance</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
                     </div>
                 </form>
             </div>
@@ -267,38 +154,99 @@ require_once __DIR__ . '/../layouts/header.php';
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
+        const statusInput = document.getElementById("status");
+        const clockInInput = document.getElementById("clockIn");
+        const clockOutInput = document.getElementById("clockOut");
 
-        const printBtn = document.getElementById("print-ladger");
-        if (printBtn != null) {
-            printBtn.addEventListener("click", function() {
-                const now = new Date();
-                const formattedDateTime = now.toLocaleString();
-                window.print();
+        statusInput.addEventListener("change", function() {
+            if (statusInput.value === "present") {
+                clockInInput.disabled = false;
+                clockInInput.required = true;
+                clockOutInput.disabled = false;
+                clockOutInput.required = true;
+            } else {
+                clockInInput.disabled = true;
+                clockInInput.required = false;
+                clockInInput.value = "";
+                clockOutInput.disabled = true;
+                clockOutInput.required = false;
+                clockOutInput.value = "";
+            }
+        });
+
+        clockInInput.addEventListener("change", function() {
+            if (clockInInput.value) {
+                clockOutInput.min = clockInInput.value;
+            }
+        });
+
+        document.querySelectorAll('.mark-attendance-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const employeeId = this.getAttribute('data-employee-id');
+                const date = this.getAttribute('data-date');
+
+                const modal = new bootstrap.Modal(document.getElementById('attendanceModal'));
+                document.getElementById('employeeId').value = employeeId;
+                document.getElementById('attendanceDate').value = date;
+                modal.show();
             });
+        });
+
+
+        // Handle week navigation
+        const weekRange = document.getElementById("week-range");
+        let currentWeekStart = new Date("2025-02-24");
+
+        function updateWeekRange() {
+            const weekEnd = new Date(currentWeekStart);
+            weekEnd.setDate(weekEnd.getDate() + 6);
+            weekRange.textContent = `${currentWeekStart.toLocaleDateString()} - ${weekEnd.toLocaleDateString()}`;
         }
 
-        $('#editAttendanceModal').on('show.bs.modal', function (event) {
-            const button = $(event.relatedTarget);
-            const id = button.data('id');
-            const employee_id = button.data('employee_id');
-            const date = button.data('date');
-            const status = button.data('status');
-            const check_in = button.data('check_in');
-            const check_out = button.data('check_out');
-
-            const modal = $(this);
-            modal.find('#editAttendanceId').val(id);
-            modal.find('#editEmployeeId').val(employee_id);
-            modal.find('#editDate').val(date);
-            modal.find('#editStatus').val(status);
-            modal.find('#editCheckIn').val(check_in);
-            modal.find('#editCheckOut').val(check_out);
-
-            // Update the form action dynamically
-            modal.find('#editAttendanceForm').attr('action', '<?= BASE_URL ?>/attendance/update/' + id);
+        document.querySelector(".back-one-week").addEventListener("click", function() {
+            currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+            updateWeekRange();
+            updateTableDates();
         });
+
+        document.querySelector(".forward-one-week").addEventListener("click", function() {
+            currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+            updateWeekRange();
+            updateTableDates();
+        });
+
+        document.querySelector(".go-to-today").addEventListener("click", function() {
+            currentWeekStart = new Date();
+            currentWeekStart.setDate(currentWeekStart.getDate() - currentWeekStart.getDay() + 1);
+            updateWeekRange();
+            updateTableDates();
+        });
+
+        function updateTableDates() {
+    const days = [];
+    const current = new Date(currentWeekStart);
+    for (let i = 0; i < 7; i++) {
+        days.push(current.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
+        current.setDate(current.getDate() + 1);
+    }
+
+    const headers = document.querySelectorAll('thead th');
+    for (let i = 1; i <= 7; i++) {
+        headers[i].textContent = days[i - 1].substring(0, days[i - 1].lastIndexOf(",")); // Display without year
+    }
+
+    document.querySelectorAll('tbody tr').forEach(row => {
+        const buttons = row.querySelectorAll('td button');
+        for (let i = 0; i < 7; i++) {
+            buttons[i].setAttribute('data-date', days[i]); // Store full date with year
+        }
+    });
+}
+
+
+        updateWeekRange();
+        updateTableDates();
     });
 </script>
 
-<!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

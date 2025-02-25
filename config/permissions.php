@@ -119,13 +119,6 @@ return [
 
     // HRM start
 
-    // Departments routes
-    '/departments/view' => 'departments_view',
-    '/departments/create' => 'departments_create',
-    '/departments/store' => 'departments_create',
-    '/departments/edit/{id}' => 'departments_edit',
-    '/departments/update/{id}' => 'departments_edit',
-    '/departments/delete/{id}' => 'departments_delete',
 
     // Employee routes
     '/employees/view' => 'employees_view',

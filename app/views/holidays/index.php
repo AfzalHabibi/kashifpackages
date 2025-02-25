@@ -151,7 +151,6 @@ $user = new User();
 
         </div>
     </div>
-    <!-- Page end  -->
 </div>
 
 <!-- Add Holiday Modal -->
@@ -253,7 +252,6 @@ $user = new User();
             const end_date = button.data('end_date');
             const title = button.data('title');
             const description = button.data('description');
-
             const modal = $(this);
             modal.find('#editHolidayId').val(id);
             modal.find('#editHolidayStartDate').val(start_date);

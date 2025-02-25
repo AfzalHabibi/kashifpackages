@@ -83,7 +83,6 @@ $user = new User();
                                         <th>Phone</th>
                                         <th>Salary</th>
                                         <th>Hire Date</th>
-                                        <th>Department</th>
                                         <th>Status</th>
                                         <th>Created By</th>
                                         <th class="hideOnPrint">Action</th>
@@ -96,10 +95,6 @@ $user = new User();
                                     foreach ($employees as $employee):
                                         $sr += 1;
                                         $created_by = $user->getById($employee["created_by"])["user_name"];
-                                        $department = array_filter($departments, function($dept) use ($employee) {
-                                            return $dept['id'] == $employee['department_id'];
-                                        });
-                                        $departmentName = !empty($department) ? array_values($department)[0]['name'] : '-';
                                     ?>
                                         <tr>
                                             <td><?= $sr ?></td>
@@ -108,14 +103,13 @@ $user = new User();
                                             <td><?= $employee["phone"] ?></td>
                                             <td><?= $employee["salary"] ?></td>
                                             <td><?= date('d-m-Y', strtotime($employee["hire_date"])) ?></td>
-                                            <td><?= $departmentName ?></td>
                                             <td><?= ucfirst($employee["status"]) ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
 
                                                     <?php if (allows("employees_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editEmployeeModal" data-id="<?= $employee['id'] ?>" data-name="<?= $employee['name'] ?>" data-email="<?= $employee['email'] ?>" data-phone="<?= $employee['phone'] ?>" data-salary="<?= $employee['salary'] ?>" data-hire_date="<?= date("Y-m-d",strtotime($employee['hire_date'])) ?>" data-department_id="<?= $employee['department_id'] ?>" data-status="<?= $employee['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editEmployeeModal" data-id="<?= $employee['id'] ?>" data-name="<?= $employee['name'] ?>" data-email="<?= $employee['email'] ?>" data-phone="<?= $employee['phone'] ?>" data-salary="<?= $employee['salary'] ?>" data-hire_date="<?= date("Y-m-d",strtotime($employee['hire_date'])) ?>" data-status="<?= $employee['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("employees_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
@@ -210,15 +204,6 @@ $user = new User();
                             <input type="date" name="hire_date" class="form-control-sm form-control currentDate" required>
                         </div>
                         <div class="form-group col-md-6">
-                            <label>Department *</label>
-                            <select name="department_id" class="form-control-sm form-control" required>
-                                <option value="" disabled selected>Select</option>
-                                <?php foreach($departments as $department): ?>
-                                    <option value="<?= $department["id"] ?>"><?= $department["name"] ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
                             <label>Status *</label>
                             <select name="status" class="form-control-sm form-control" required>
                                 <option value="active">Active</option>
@@ -271,15 +256,6 @@ $user = new User();
                             <input type="date" name="hire_date" id="editEmployeeHireDate" class="form-control-sm form-control currentDate" required>
                         </div>
                         <div class="form-group col-md-6">
-                            <label>Department *</label>
-                            <select name="department_id" id="editEmployeeDepartmentId" class="form-control-sm form-control" required>
-                                <option value="" disabled selected>Select</option>
-                                <?php foreach($departments as $department): ?>
-                                    <option value="<?= $department["id"] ?>"><?= $department["name"] ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
                             <label>Status *</label>
                             <select name="status" id="editEmployeeStatus" class="form-control-sm form-control" required>
                                 <option value="active">Active</option>
@@ -316,7 +292,6 @@ $user = new User();
             const phone = button.data('phone');
             const salary = button.data('salary');
             const hire_date = button.data('hire_date');
-            const department_id = button.data('department_id');
             const status = button.data('status');
 
             const modal = $(this);
@@ -326,7 +301,6 @@ $user = new User();
             modal.find('#editEmployeePhone').val(phone);
             modal.find('#editEmployeeSalary').val(salary);
             modal.find('#editEmployeeHireDate').val(hire_date);
-            modal.find('#editEmployeeDepartmentId').val(department_id);
             modal.find('#editEmployeeStatus').val(status);
 
             // Update the form action dynamically

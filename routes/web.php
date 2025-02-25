@@ -114,14 +114,6 @@ return [
 
     // HRM start
 
-    // Departments routes
-    '/departments/view' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'index'],
-    '/departments/create' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'create'],
-    '/departments/store' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'store'],
-    '/departments/edit/{id}' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'edit'],
-    '/departments/update/{id}' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'update'],
-    '/departments/delete/{id}' => ['controller' => 'DepartmentController', 'middleware' => ['auth'], 'method' => 'delete'],
-
     // Employee routes
     '/employees/view' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'index'],
     '/employees/create' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'create'],

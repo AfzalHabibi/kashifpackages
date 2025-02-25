@@ -51,7 +51,6 @@ class AttendanceController extends BaseController
                     'message' => 'Status is required.',
                 ],
             ];
-
             $errors = $this->validate($rules, $_POST);
 
             if (!empty($errors)) {

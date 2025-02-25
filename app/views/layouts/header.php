@@ -430,10 +430,6 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
                         <?php if (allowAny([
-                            "departments_view",
-                            "departments_create",
-                            "departments_edit",
-                            "departments_delete",
                             "employees_view",
                             "employees_create",
                             "employees_edit",
@@ -464,13 +460,7 @@ function allowAny(array $permissions)
                                     </svg>
                                 </a>
                                 <ul id="hrm" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("departments_view")) { ?>
-                                        <li>
-                                            <a href="<?= BASE_URL ?>/departments/view">
-                                                <i class="ri-minus-line"></i><span>Departments</span>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
+                                   
                                     <?php if (allows("employees_view")) { ?>
                                         <li>
                                             <a href="<?= BASE_URL ?>/employees/view">
@@ -607,7 +597,7 @@ function allowAny(array $permissions)
                                                 <div class="p-3">
                                                     <h5 class="mb-1"><?= $user["user_name"] ?></h5>
                                                     <p class="mb-0">Since: <?= $formattedDate ?></p>
-                                                    <p class="mb-0">Synced: <?= $currentLoginTime ?></p>
+                                                    <p class="mb-0">Current Session Time: <?= $currentLoginTime ?></p>
                                                     <?php if ($lastLoginTime) { ?>
                                                         <p class="mb-0">Last Login: <?= $lastLoginTime ?></p>
                                                     <?php } ?>
