@@ -42,7 +42,6 @@ require_once __DIR__ . '/../../../config/config.php';
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const today = new Date().toISOString().split('T')[0];
-            console.log(today);
             const dateInputs = document.getElementsByClassName('currentDate');
             for (let i = 0; i < dateInputs.length; i++) {
                 dateInputs[i].value = today;
@@ -54,21 +53,29 @@ require_once __DIR__ . '/../../../config/config.php';
 <?php
 require_once __DIR__ . '/../../../app/models/User.php';
 $userModel = new User();
+
 if (isset($_SESSION['user_id'])) {
     $user_id = $_SESSION['user_id'];
     $user = $userModel->getById($user_id);
     $formattedDate = date('j F, Y', strtotime($user["created_at"]));
+    
     $loginHistory = $userModel->getLoginHistory($_SESSION['user_id']);
-    $date_current = new DateTime($loginHistory[0]["login_time"]);
-    if ($loginHistory[1]) {
+
+    if (!empty($loginHistory) && isset($loginHistory[0]["login_time"])) {
+        $date_current = new DateTime($loginHistory[0]["login_time"]);
+        $currentLoginTime = $date_current->format("h:i A, d M Y");
+    } else {
+        $currentLoginTime = "No login history found";
+    }
+
+    if (isset($loginHistory[1]["login_time"])) {
         $date_last = new DateTime($loginHistory[1]["login_time"]);
         $lastLoginTime = $date_last->format("h:i A, d M Y");
     } else {
-        $lastLoginTime = "";
+        $lastLoginTime = "No previous login record";
     }
-    // Format the date
-    $currentLoginTime = $date_current->format("h:i A, d M Y");
 }
+
 ?>
 <?php
 
@@ -441,10 +448,10 @@ function allowAny(array $permissions)
                             "payroll_generate",
                             "payroll_pay",
                             "payroll_slip",
-                            "holidays_view",
-                            "holidays_create",
-                            "holidays_edit",
-                            "holidays_delete"
+                            "leaves_view",
+                            "leaves_create",
+                            "leaves_edit",
+                            "leaves_delete"
                         ])) { ?>
                             <li class=" ">
                                 <a href="#hrm" class="collapsed" data-toggle="collapse" aria-expanded="false">
@@ -482,10 +489,10 @@ function allowAny(array $permissions)
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("holidays_view")) { ?>
+                                    <?php if (allows("leaves_view")) { ?>
                                         <li>
-                                            <a href="<?= BASE_URL ?>/holidays/view">
-                                                <i class="ri-minus-line"></i><span>Holidays</span>
+                                            <a href="<?= BASE_URL ?>/leaves/view">
+                                                <i class="ri-minus-line"></i><span>Leaves</span>
                                             </a>
                                         </li>
                                     <?php } ?>
@@ -597,7 +604,7 @@ function allowAny(array $permissions)
                                                 <div class="p-3">
                                                     <h5 class="mb-1"><?= $user["user_name"] ?></h5>
                                                     <p class="mb-0">Since: <?= $formattedDate ?></p>
-                                                    <p class="mb-0">Current Session Time: <?= $currentLoginTime ?></p>
+                                                    <p class="mb-0">Current Session: <?= $currentLoginTime ?></p>
                                                     <?php if ($lastLoginTime) { ?>
                                                         <p class="mb-0">Last Login: <?= $lastLoginTime ?></p>
                                                     <?php } ?>

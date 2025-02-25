@@ -99,8 +99,8 @@ $user = new User();
                                         <tr>
                                             <td><?= $sr ?></td>
                                             <td><?= $employee["name"] ?></td>
-                                            <td><?= $employee["email"] ?></td>
-                                            <td><?= $employee["phone"] ?></td>
+                                            <td><?= $employee["email"]?$employee["email"]:"-" ?></td>
+                                            <td><?= $employee["phone"]?$employee["phone"]:"-" ?></td>
                                             <td><?= $employee["salary"] ?></td>
                                             <td><?= date('d-m-Y', strtotime($employee["hire_date"])) ?></td>
                                             <td><?= ucfirst($employee["status"]) ?></td>
@@ -188,12 +188,12 @@ $user = new User();
                             <input type="text" name="name" class="form-control-sm form-control" required maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
-                            <label>Email *</label>
-                            <input type="email" name="email" class="form-control-sm form-control" required maxlength="255">
+                            <label>Email </label>
+                            <input type="email" name="email" class="form-control-sm form-control"  maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
-                            <label>Phone *</label>
-                            <input type="text" name="phone" class="form-control-sm form-control" required maxlength="20">
+                            <label>Phone </label>
+                            <input type="text" name="phone" class="form-control-sm form-control"  maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Salary *</label>
@@ -238,14 +238,14 @@ $user = new User();
                         <div class="form-group col-md-6">
                             <label>Employee Name *</label>
                             <input type="text" name="name" id="editEmployeeName" class="form-control-sm form-control" required maxlength="255">
+                        </div>  
+                        <div class="form-group col-md-6">
+                            <label>Email </label>
+                            <input type="email" name="email" id="editEmployeeEmail" class="form-control-sm form-control"  maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
-                            <label>Email *</label>
-                            <input type="email" name="email" id="editEmployeeEmail" class="form-control-sm form-control" required maxlength="255">
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label>Phone *</label>
-                            <input type="text" name="phone" id="editEmployeePhone" class="form-control-sm form-control" required maxlength="20">
+                            <label>Phone </label>
+                            <input type="text" name="phone" id="editEmployeePhone" class="form-control-sm form-control"  maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Salary *</label>

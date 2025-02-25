@@ -244,7 +244,7 @@ $user = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Date *</label>
-                            <input type="date" name="payment_date" class="form-control-sm form-control" required>
+                            <input type="date" name="payment_date" class="form-control-sm form-control currentDate" required>
                         </div>
                     </div>
                     <div class="modal-footer">

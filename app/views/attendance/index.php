@@ -1,10 +1,8 @@
 <?php
 require_once __DIR__ . '/../layouts/header.php';
 
-// Define the current week start date dynamically
 $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d', strtotime('monday this week'));
 ?>
-
 <style>
     .attendance-table {
         overflow-x: auto;
@@ -56,6 +54,14 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
             display: none !important;
         }
     }
+    table {
+        width: 100%;
+        border: 1px solid #DCDFE8 !important;
+        border-collapse: collapse !important;
+    }
+    th, td {
+        border: 1px solid #DCDFE8 !important;
+    }
 </style>
 <div class="container-fluid">
     <div class="row">
@@ -80,10 +86,10 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                 <hr class="m-3">
                 <div class="card-body">
                     <div class="table-responsive rounded mb-3">
-                        <table class="table table-striped table-sm table-hover">
+                        <table class="table table-striped table-sm table-hover" style="border-radius: 0;">
                             <thead>
                                 <tr>
-                                    <th>Staff</th>
+                                    <th class="p-2">Staff</th>
                                     <script>
                                         const currentWeekStart = new Date("<?= $currentWeekStart ?>");
                                         const days = [];
@@ -107,15 +113,7 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                                             $date = date('Y-m-d', strtotime($currentWeekStart . " +$i days"));
                                             $attendance = $attendanceRecords[$employee['id']][$date] ?? null;
                                             ?>
-                                            <td>
-                                                <?php if ($attendance): ?>
-                                                    <?php foreach ($attendance as $entry): ?>
-                                                        <div class="attendance-entry" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>">
-                                                            <?= $entry['check_in'] ?> - <?= $entry['check_out'] ?>
-                                                        </div>
-                                                    <?php endforeach; ?>
-                                                <?php endif; ?>
-                                                <button class="btn btn-sm btn-light mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>">Mark</button>
+                                            <td class=" mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>" style="cursor:pointer">
                                             </td>
                                         <?php endfor; ?>
                                     </tr>
@@ -144,7 +142,7 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     <input type="hidden" id="employeeId" name="employee_id">
                     <input type="hidden" id="attendanceDate" name="date">
                     <div class="row">
-                        <div class="form-group col-md-12">
+                        <!-- <div class="form-group col-md-12">
                             <label>Status *</label>
                             <select class="form-control-sm form-control" id="status" name="status" required>
                                 <option value="">Select one of them </option>
@@ -152,14 +150,14 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                                 <option value="absent">Absent</option>
                                 <option value="leave">Leave</option>
                             </select>
-                        </div>
+                        </div> -->
                         <div class="form-group col-md-6">
                             <label>Check In</label>
-                            <input type="time" class="form-control-sm form-control" id="clockIn" name="check_in" disabled>
+                            <input type="time" class="form-control-sm form-control" id="clockIn" name="check_in">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Check Out</label>
-                            <input type="time" class="form-control-sm form-control" id="clockOut" name="check_out" disabled>
+                            <input type="time" class="form-control-sm form-control" id="clockOut" name="check_out">
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -174,25 +172,25 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        const statusInput = document.getElementById("status");
+        // const statusInput = document.getElementById("status");
         const clockInInput = document.getElementById("clockIn");
         const clockOutInput = document.getElementById("clockOut");
 
-        statusInput.addEventListener("change", function() {
-            if (statusInput.value === "present") {
-                clockInInput.disabled = false;
-                clockInInput.required = true;
-                clockOutInput.disabled = false;
-                clockOutInput.required = true;
-            } else {
-                clockInInput.disabled = true;
-                clockInInput.required = false;
-                clockInInput.value = "";
-                clockOutInput.disabled = true;
-                clockOutInput.required = false;
-                clockOutInput.value = "";
-            }
-        });
+        // statusInput.addEventListener("change", function() {
+        //     if (statusInput.value === "present") {
+        //         clockInInput.disabled = false;
+        //         clockInInput.required = true;
+        //         clockOutInput.disabled = false;
+        //         clockOutInput.required = true;
+        //     } else {
+        //         clockInInput.disabled = true;
+        //         clockInInput.required = false;
+        //         clockInInput.value = "";
+        //         clockOutInput.disabled = true;
+        //         clockOutInput.required = false;
+        //         clockOutInput.value = "";
+        //     }
+        // });
 
         clockInInput.addEventListener("change", function() {
             if (clockInInput.value) {
@@ -215,7 +213,8 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
         // Handle week navigation
         const weekRange = document.getElementById("week-range");
         let currentWeekStart = new Date("<?= $currentWeekStart ?>");
-
+        // console.log(currentWeekStart);
+        
         function updateWeekRange() {
             const weekEnd = new Date(currentWeekStart);
             weekEnd.setDate(weekEnd.getDate() + 6);

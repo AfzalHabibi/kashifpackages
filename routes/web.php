@@ -121,6 +121,13 @@ return [
     '/employees/edit/{id}' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'edit'],
     '/employees/update/{id}' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'update'],
     '/employees/delete/{id}' => ['controller' => 'EmployeeController', 'middleware' => ['auth'], 'method' => 'delete'],
+    // Leaves routes
+    '/leaves/view' => ['controller' => 'LeaveController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/leaves/create' => ['controller' => 'LeaveController', 'middleware' => ['auth'], 'method' => 'create'],
+    '/leaves/store' => ['controller' => 'LeaveController', 'middleware' => ['auth'], 'method' => 'store'],
+    '/leaves/edit/{id}' => ['controller' => 'LeaveController', 'middleware' => ['auth'], 'method' => 'edit'],
+    '/leaves/update/{id}' => ['controller' => 'LeaveController', 'middleware' => ['auth'], 'method' => 'update'],
+    '/leaves/delete/{id}' => ['controller' => 'LeaveController', 'middleware' => ['auth'], 'method' => 'delete'],
 
     // attendance routes
     '/attendance/view' => ['controller' => 'AttendanceController', 'middleware' => ['auth'], 'method' => 'index'],

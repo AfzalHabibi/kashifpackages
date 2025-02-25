@@ -127,6 +127,13 @@ return [
     '/employees/edit/{id}' => 'employees_edit',
     '/employees/update/{id}' => 'employees_edit',
     '/employees/delete/{id}' => 'employees_delete',
+    // Leaves routes
+    '/leaves/view' => 'leaves_view',
+    '/leaves/create' => 'leaves_create',
+    '/leaves/store' => 'leaves_create',
+    '/leaves/edit/{id}' => 'leaves_edit',
+    '/leaves/update/{id}' => 'leaves_edit',
+    '/leaves/delete/{id}' => 'leaves_delete',
 
     // Attendance routes
     '/attendance/view' => 'attendance_view',

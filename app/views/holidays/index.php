@@ -168,11 +168,11 @@ $user = new User();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Start Date *</label>
-                            <input type="date" name="start_date" class="form-control-sm form-control" required>
+                            <input type="date" name="start_date" class="form-control-sm form-control currentDate" required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>End Date *</label>
-                            <input type="date" name="end_date" class="form-control-sm form-control" required>
+                            <input type="date" name="end_date" class="form-control-sm form-control currentDate" required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Title *</label>

@@ -37,14 +37,6 @@ class EmployeeController extends BaseController
                     'required' => true,
                     'message' => 'Employee Name is required.',
                 ],
-                'email' => [
-                    'required' => true,
-                    'message' => 'Email is required.',
-                ],
-                'phone' => [
-                    'required' => true,
-                    'message' => 'Phone is required.',
-                ],
                 'salary' => [
                     'required' => true,
                     'message' => 'Salary is required.',
@@ -66,8 +58,8 @@ class EmployeeController extends BaseController
 
             $data = [
                 'name' => $_POST['name'],
-                'email' => $_POST['email'],
-                'phone' => $_POST['phone'],
+                'email' => $_POST['email']?$_POST['email']:null,
+                'phone' => $_POST['phone']?$_POST['phone']:null,
                 'salary' => $_POST['salary'],
                 'hire_date' => $_POST['hire_date'],
                 'status' => $_POST['status'],
@@ -99,14 +91,6 @@ class EmployeeController extends BaseController
                     'required' => true,
                     'message' => 'Employee Name is required.',
                 ],
-                'email' => [
-                    'required' => true,
-                    'message' => 'Email is required.',
-                ],
-                'phone' => [
-                    'required' => true,
-                    'message' => 'Phone is required.',
-                ],
                 'salary' => [
                     'required' => true,
                     'message' => 'Salary is required.',
@@ -128,8 +112,8 @@ class EmployeeController extends BaseController
 
             $data = [
                 'name' => $_POST['name'],
-                'email' => $_POST['email'],
-                'phone' => $_POST['phone'],
+                'email' => $_POST['email'] ?$_POST['email']:null,
+                'phone' => $_POST['phone']?$_POST['phone']:null,
                 'salary' => $_POST['salary'],
                 'hire_date' => $_POST['hire_date'],
                 'status' => $_POST['status'],

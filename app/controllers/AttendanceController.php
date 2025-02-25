@@ -17,7 +17,6 @@ class AttendanceController extends BaseController
             $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
             $limit = PAGINATION_LIMIT;
             $offset = ($page - 1) * $limit;
-
             $attendanceRecords = $this->attendanceModel->getPaginated($limit, $offset);
             $totalRecords = $this->attendanceModel->getTotalCount();
             $totalPages = ceil($totalRecords / $limit);
@@ -51,10 +50,10 @@ class AttendanceController extends BaseController
                     'required' => true,
                     'message' => 'Date is required.',
                 ],
-                'status' => [
-                    'required' => true,
-                    'message' => 'Status is required.',
-                ],
+                // 'status' => [
+                //     'required' => true,
+                //     'message' => 'Status is required.',
+                // ],
             ];
             $errors = $this->validate($rules, $_POST);
 
@@ -68,7 +67,7 @@ class AttendanceController extends BaseController
             $data = [
                 'employee_id' => $_POST['employee_id'],
                 'date' => $_POST['date'],
-                'status' => $_POST['status'],
+                // 'status' => $_POST['status'],
                 'check_in' => $_POST['check_in'] ?? null,
                 'check_out' => $_POST['check_out'] ?? null,
                 'created_by' => $_SESSION['user_id'],
