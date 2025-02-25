@@ -73,4 +73,22 @@ class Attendance extends BaseModel
 
         return $this->GenericFetchAll($query, $params);
     }
+
+    public function getAttendanceForWeek($startDate, $endDate)
+    {
+        $query = "SELECT * FROM attendance WHERE date BETWEEN :start_date AND :end_date ORDER BY date DESC";
+        $params = [
+            ':start_date' => $startDate,
+            ':end_date' => $endDate
+        ];
+
+        $records = $this->GenericFetchAll($query, $params);
+
+        $attendanceRecords = [];
+        foreach ($records as $record) {
+            $attendanceRecords[$record['employee_id']][$record['date']][] = $record;
+        }
+
+        return $attendanceRecords;
+    }
 }

@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . '/../layouts/header.php';
+
+// Define the current week start date dynamically
+$currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d', strtotime('monday this week'));
 ?>
 
 <style>
@@ -67,7 +70,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             <button class="btn btn-primary btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i>
                             </button>
                             <button class="btn btn-default go-to-today btn_refresh">Today</button>
-                            <button class="btn btn-default btn_refresh" type="button" id="week-range">24 Feb - 02 Mar, 2025</button>
+                            <button class="btn btn-default btn_refresh" type="button" id="week-range"></button>
                             <button class="btn btn-primary btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i>
                             </button>
                         </div>
@@ -82,7 +85,13 @@ require_once __DIR__ . '/../layouts/header.php';
                                 <tr>
                                     <th>Staff</th>
                                     <script>
-                                        const days = ["Mon 24 Feb", "Tue 25 Feb", "Wed 26 Feb", "Thu 27 Feb", "Fri 28 Feb", "Sat 29 Feb", "Sun 01 Mar"];
+                                        const currentWeekStart = new Date("<?= $currentWeekStart ?>");
+                                        const days = [];
+                                        for (let i = 0; i < 7; i++) {
+                                            const day = new Date(currentWeekStart);
+                                            day.setDate(day.getDate() + i);
+                                            days.push(day.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }));
+                                        }
                                         for (let i = 0; i < 7; i++) {
                                             document.write(`<th>${days[i]}</th>`);
                                         }
@@ -93,11 +102,22 @@ require_once __DIR__ . '/../layouts/header.php';
                                 <?php foreach ($employees as $employee): ?>
                                     <tr>
                                         <td><?= $employee['name'] ?></td>
-                                        <script>
-                                            for (let i = 0; i < 7; i++) {
-                                                document.write(`<td><button class="btn btn-sm btn-light mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="${days[i]}">Mark</button></td>`);
-                                            }
-                                        </script>
+                                        <?php for ($i = 0; $i < 7; $i++): ?>
+                                            <?php
+                                            $date = date('Y-m-d', strtotime($currentWeekStart . " +$i days"));
+                                            $attendance = $attendanceRecords[$employee['id']][$date] ?? null;
+                                            ?>
+                                            <td>
+                                                <?php if ($attendance): ?>
+                                                    <?php foreach ($attendance as $entry): ?>
+                                                        <div class="attendance-entry" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>">
+                                                            <?= $entry['check_in'] ?> - <?= $entry['check_out'] ?>
+                                                        </div>
+                                                    <?php endforeach; ?>
+                                                <?php endif; ?>
+                                                <button class="btn btn-sm btn-light mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>">Mark</button>
+                                            </td>
+                                        <?php endfor; ?>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
@@ -108,7 +128,6 @@ require_once __DIR__ . '/../layouts/header.php';
         </div>
     </div>
 </div>
-
 
 <!-- Attendance Modal -->
 <div class="modal fade" id="attendanceModal" tabindex="-1" role="dialog" aria-labelledby="attendanceModalLabel" aria-hidden="true">
@@ -128,6 +147,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         <div class="form-group col-md-12">
                             <label>Status *</label>
                             <select class="form-control-sm form-control" id="status" name="status" required>
+                                <option value="">Select one of them </option>
                                 <option value="present">Present</option>
                                 <option value="absent">Absent</option>
                                 <option value="leave">Leave</option>
@@ -180,7 +200,7 @@ require_once __DIR__ . '/../layouts/header.php';
             }
         });
 
-        document.querySelectorAll('.mark-attendance-btn').forEach(button => {
+        document.querySelectorAll('.mark-attendance-btn, .attendance-entry').forEach(button => {
             button.addEventListener('click', function() {
                 const employeeId = this.getAttribute('data-employee-id');
                 const date = this.getAttribute('data-date');
@@ -192,10 +212,9 @@ require_once __DIR__ . '/../layouts/header.php';
             });
         });
 
-
         // Handle week navigation
         const weekRange = document.getElementById("week-range");
-        let currentWeekStart = new Date("2025-02-24");
+        let currentWeekStart = new Date("<?= $currentWeekStart ?>");
 
         function updateWeekRange() {
             const weekEnd = new Date(currentWeekStart);
@@ -223,26 +242,27 @@ require_once __DIR__ . '/../layouts/header.php';
         });
 
         function updateTableDates() {
-    const days = [];
-    const current = new Date(currentWeekStart);
-    for (let i = 0; i < 7; i++) {
-        days.push(current.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
-        current.setDate(current.getDate() + 1);
-    }
+            const days = [];
+            const current = new Date(currentWeekStart);
+            for (let i = 0; i < 7; i++) {
+                days.push(current.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
+                current.setDate(current.getDate() + 1);
+            }
 
-    const headers = document.querySelectorAll('thead th');
-    for (let i = 1; i <= 7; i++) {
-        headers[i].textContent = days[i - 1].substring(0, days[i - 1].lastIndexOf(",")); // Display without year
-    }
+            const headers = document.querySelectorAll('thead th');
+            for (let i = 1; i <= 7; i++) {
+                headers[i].textContent = days[i - 1].substring(0, days[i - 1].lastIndexOf(",")); // Display without year
+            }
 
-    document.querySelectorAll('tbody tr').forEach(row => {
-        const buttons = row.querySelectorAll('td button');
-        for (let i = 0; i < 7; i++) {
-            buttons[i].setAttribute('data-date', days[i]); // Store full date with year
+            document.querySelectorAll('tbody tr').forEach(row => {
+                const buttons = row.querySelectorAll('td button, .attendance-entry');
+                for (let i = 0; i < 7; i++) {
+                    if (buttons[i]) {
+                        buttons[i].setAttribute('data-date', days[i]); // Store full date with year
+                    }
+                }
+            });
         }
-    });
-}
-
 
         updateWeekRange();
         updateTableDates();

@@ -5,14 +5,12 @@ class AttendanceController extends BaseController
     private $attendanceModel;
     private $employeeModel;
     private $auditLogModel;
-
     public function __construct()
     {
         $this->attendanceModel = $this->model('Attendance');
         $this->employeeModel = $this->model('Employee');
         $this->auditLogModel = $this->model('AuditLog');
     }
-
     public function index()
     {
         $this->tryCatch(function () {
@@ -25,11 +23,18 @@ class AttendanceController extends BaseController
             $totalPages = ceil($totalRecords / $limit);
             $employees = $this->employeeModel->getAll();
 
+            // Fetch attendance records for the current week dynamically
+            $currentWeekStart = new DateTime(date('Y-m-d', strtotime('monday this week')));
+            $currentWeekEnd = clone $currentWeekStart;
+            $currentWeekEnd->modify('+6 days');
+            $weekAttendanceRecords = $this->attendanceModel->getAttendanceForWeek($currentWeekStart->format('Y-m-d'), $currentWeekEnd->format('Y-m-d'));
+
             $this->view('attendance/index', [
-                'attendanceRecords' => $attendanceRecords,
+                'attendanceRecords' => $weekAttendanceRecords,
                 'totalPages' => $totalPages,
                 'currentPage' => $page,
-                'employees' => $employees
+                'employees' => $employees,
+                'currentWeekStart' => $currentWeekStart->format('Y-m-d')
             ]);
         });
     }
