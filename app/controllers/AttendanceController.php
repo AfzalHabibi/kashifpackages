@@ -28,6 +28,8 @@ class AttendanceController extends BaseController
             $currentWeekEnd->modify('+6 days');
             $weekAttendanceRecords = $this->attendanceModel->getAttendanceForWeek($currentWeekStart->format('Y-m-d'), $currentWeekEnd->format('Y-m-d'));
 
+            // print_r($weekAttendanceRecords);
+            // die();
             $this->view('attendance/index', [
                 'attendanceRecords' => $weekAttendanceRecords,
                 'totalPages' => $totalPages,

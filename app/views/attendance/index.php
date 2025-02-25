@@ -62,6 +62,15 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
     th, td {
         border: 1px solid #DCDFE8 !important;
     }
+    .mark-attendance-btn {
+        padding: 8px !important;
+        text-align: center;
+        min-width: 100px;
+    }
+    .mark-attendance-btn .small {
+        font-size: 0.8rem;
+        line-height: 1.2;
+    }
 </style>
 <div class="container-fluid">
     <div class="row">
@@ -111,9 +120,15 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                                         <?php for ($i = 0; $i < 7; $i++): ?>
                                             <?php
                                             $date = date('Y-m-d', strtotime($currentWeekStart . " +$i days"));
-                                            $attendance = $attendanceRecords[$employee['id']][$date] ?? null;
+                                            $attendance = $attendanceRecords[$employee['id']][$date][0] ?? null;
                                             ?>
-                                            <td class=" mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>" style="cursor:pointer">
+                                            <td class="mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>" style="cursor:pointer">
+                                                <?php if ($attendance): ?>
+                                                    <div class="small">
+                                                        <div>In: <?= date('h:i A', strtotime($attendance['check_in'])) ?></div>
+                                                        <div>Out: <?= date('h:i A', strtotime($attendance['check_out'])) ?></div>
+                                                    </div>
+                                                <?php endif; ?>
                                             </td>
                                         <?php endfor; ?>
                                     </tr>
@@ -142,15 +157,6 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     <input type="hidden" id="employeeId" name="employee_id">
                     <input type="hidden" id="attendanceDate" name="date">
                     <div class="row">
-                        <!-- <div class="form-group col-md-12">
-                            <label>Status *</label>
-                            <select class="form-control-sm form-control" id="status" name="status" required>
-                                <option value="">Select one of them </option>
-                                <option value="present">Present</option>
-                                <option value="absent">Absent</option>
-                                <option value="leave">Leave</option>
-                            </select>
-                        </div> -->
                         <div class="form-group col-md-6">
                             <label>Check In</label>
                             <input type="time" class="form-control-sm form-control" id="clockIn" name="check_in">
@@ -172,25 +178,8 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        // const statusInput = document.getElementById("status");
         const clockInInput = document.getElementById("clockIn");
         const clockOutInput = document.getElementById("clockOut");
-
-        // statusInput.addEventListener("change", function() {
-        //     if (statusInput.value === "present") {
-        //         clockInInput.disabled = false;
-        //         clockInInput.required = true;
-        //         clockOutInput.disabled = false;
-        //         clockOutInput.required = true;
-        //     } else {
-        //         clockInInput.disabled = true;
-        //         clockInInput.required = false;
-        //         clockInInput.value = "";
-        //         clockOutInput.disabled = true;
-        //         clockOutInput.required = false;
-        //         clockOutInput.value = "";
-        //     }
-        // });
 
         clockInInput.addEventListener("change", function() {
             if (clockInInput.value) {
@@ -202,7 +191,6 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
             button.addEventListener('click', function() {
                 const employeeId = this.getAttribute('data-employee-id');
                 const date = this.getAttribute('data-date');
-
                 const modal = new bootstrap.Modal(document.getElementById('attendanceModal'));
                 document.getElementById('employeeId').value = employeeId;
                 document.getElementById('attendanceDate').value = date;
@@ -210,11 +198,9 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
             });
         });
 
-        // Handle week navigation
         const weekRange = document.getElementById("week-range");
         let currentWeekStart = new Date("<?= $currentWeekStart ?>");
-        // console.log(currentWeekStart);
-        
+
         function updateWeekRange() {
             const weekEnd = new Date(currentWeekStart);
             weekEnd.setDate(weekEnd.getDate() + 6);
@@ -247,12 +233,10 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                 days.push(current.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
                 current.setDate(current.getDate() + 1);
             }
-
             const headers = document.querySelectorAll('thead th');
             for (let i = 1; i <= 7; i++) {
                 headers[i].textContent = days[i - 1].substring(0, days[i - 1].lastIndexOf(",")); // Display without year
             }
-
             document.querySelectorAll('tbody tr').forEach(row => {
                 const buttons = row.querySelectorAll('td button, .attendance-entry');
                 for (let i = 0; i < 7; i++) {
