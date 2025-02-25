@@ -201,22 +201,63 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
         const weekRange = document.getElementById("week-range");
         let currentWeekStart = new Date("<?= $currentWeekStart ?>");
 
-        function updateWeekRange() {
-            const weekEnd = new Date(currentWeekStart);
-            weekEnd.setDate(weekEnd.getDate() + 6);
-            weekRange.textContent = `${currentWeekStart.toLocaleDateString()} - ${weekEnd.toLocaleDateString()}`;
+        function loadAttendanceData(weekStart) {
+            // Show loading indicator if needed
+            const formattedDate = weekStart.toISOString().split('T')[0];
+            fetch(`${BASE_URL}/attendance/index?ajax=1&week_start=${formattedDate}`)
+                .then(response => response.json())
+                .then(data => {
+                    updateAttendanceGrid(data.attendanceRecords);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Handle error - show message to user if needed
+                });
+        }
+
+        function updateAttendanceGrid(attendanceRecords) {
+            document.querySelectorAll('tbody tr').forEach(row => {
+                const employeeId = row.querySelector('.mark-attendance-btn').dataset.employeeId;
+                row.querySelectorAll('.mark-attendance-btn').forEach((cell, index) => {
+                    const date = new Date(currentWeekStart);
+                    date.setDate(date.getDate() + index);
+                    const dateStr = date.toISOString().split('T')[0];
+                    
+                    // Update the cell's date attribute
+                    cell.setAttribute('data-date', dateStr);
+                    
+                    const attendance = attendanceRecords[employeeId]?.[dateStr]?.[0];
+                    cell.innerHTML = attendance ? `
+                        <div class="small">
+                            <div>In: ${formatTime(attendance.check_in)}</div>
+                            <div>Out: ${formatTime(attendance.check_out)}</div>
+                        </div>
+                    ` : '';
+                });
+            });
+        }
+
+        function formatTime(timeStr) {
+            if (!timeStr) return '';
+            return new Date('2000-01-01T' + timeStr).toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
         }
 
         document.querySelector(".back-one-week").addEventListener("click", function() {
             currentWeekStart.setDate(currentWeekStart.getDate() - 7);
             updateWeekRange();
             updateTableDates();
+            loadAttendanceData(currentWeekStart);
         });
 
         document.querySelector(".forward-one-week").addEventListener("click", function() {
             currentWeekStart.setDate(currentWeekStart.getDate() + 7);
             updateWeekRange();
             updateTableDates();
+            loadAttendanceData(currentWeekStart);
         });
 
         document.querySelector(".go-to-today").addEventListener("click", function() {
@@ -224,31 +265,37 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
             currentWeekStart.setDate(currentWeekStart.getDate() - currentWeekStart.getDay() + 1);
             updateWeekRange();
             updateTableDates();
+            loadAttendanceData(currentWeekStart);
         });
+
+        function updateWeekRange() {
+            const weekEnd = new Date(currentWeekStart);
+            weekEnd.setDate(weekEnd.getDate() + 6);
+            weekRange.textContent = `${currentWeekStart.toLocaleDateString()} - ${weekEnd.toLocaleDateString()}`;
+        }
 
         function updateTableDates() {
             const days = [];
             const current = new Date(currentWeekStart);
             for (let i = 0; i < 7; i++) {
-                days.push(current.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
-                current.setDate(current.getDate() + 1);
+                const date = new Date(current);
+                date.setDate(date.getDate() + i);
+                days.push(date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }));
             }
+            
+            // Update header dates
             const headers = document.querySelectorAll('thead th');
             for (let i = 1; i <= 7; i++) {
-                headers[i].textContent = days[i - 1].substring(0, days[i - 1].lastIndexOf(",")); // Display without year
+                headers[i].textContent = days[i - 1];
             }
-            document.querySelectorAll('tbody tr').forEach(row => {
-                const buttons = row.querySelectorAll('td button, .attendance-entry');
-                for (let i = 0; i < 7; i++) {
-                    if (buttons[i]) {
-                        buttons[i].setAttribute('data-date', days[i]); // Store full date with year
-                    }
-                }
-            });
+            
+            // Load new attendance data
+            loadAttendanceData(currentWeekStart);
         }
 
         updateWeekRange();
         updateTableDates();
+        loadAttendanceData(currentWeekStart);
     });
 </script>
 

@@ -14,28 +14,28 @@ class AttendanceController extends BaseController
     public function index()
     {
         $this->tryCatch(function () {
-            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-            $limit = PAGINATION_LIMIT;
-            $offset = ($page - 1) * $limit;
-            $attendanceRecords = $this->attendanceModel->getPaginated($limit, $offset);
-            $totalRecords = $this->attendanceModel->getTotalCount();
-            $totalPages = ceil($totalRecords / $limit);
+            $currentWeekStart = isset($_GET['week_start']) 
+                ? date('Y-m-d', strtotime($_GET['week_start']))
+                : date('Y-m-d', strtotime('monday this week'));
+            
+            $currentWeekEnd = date('Y-m-d', strtotime($currentWeekStart . ' +6 days'));
             $employees = $this->employeeModel->getAll();
+            $weekAttendanceRecords = $this->attendanceModel->getAttendanceForWeek($currentWeekStart, $currentWeekEnd);
 
-            // Fetch attendance records for the current week dynamically
-            $currentWeekStart = new DateTime(date('Y-m-d', strtotime('monday this week')));
-            $currentWeekEnd = clone $currentWeekStart;
-            $currentWeekEnd->modify('+6 days');
-            $weekAttendanceRecords = $this->attendanceModel->getAttendanceForWeek($currentWeekStart->format('Y-m-d'), $currentWeekEnd->format('Y-m-d'));
+            if (isset($_GET['ajax'])) {
+                header('Content-Type: application/json');
+                echo json_encode([
+                    'attendanceRecords' => $weekAttendanceRecords,
+                    'weekStart' => $currentWeekStart,
+                    'success' => true
+                ]);
+                exit;
+            }
 
-            // print_r($weekAttendanceRecords);
-            // die();
             $this->view('attendance/index', [
                 'attendanceRecords' => $weekAttendanceRecords,
-                'totalPages' => $totalPages,
-                'currentPage' => $page,
                 'employees' => $employees,
-                'currentWeekStart' => $currentWeekStart->format('Y-m-d')
+                'currentWeekStart' => $currentWeekStart
             ]);
         });
     }
