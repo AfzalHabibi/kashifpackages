@@ -6,21 +6,19 @@ class InitialDataSeeder extends AbstractSeed
 {
     public function run(): void
     {
-        // Insert or update roles
+        // Insert roles if not exists
         $this->execute(" 
-            INSERT INTO roles (name, description, created_at, updated_at, created_by, updated_by)
-            VALUES ('admin', 'Admin can do everything', NOW(), NOW(), 1, 1)
-            ON DUPLICATE KEY UPDATE name = VALUES(name), description = VALUES(description), updated_at = NOW();
+            INSERT IGNORE INTO roles (name, description, created_at, updated_at, created_by, updated_by)
+            VALUES ('admin', 'Admin can do everything', NOW(), NOW(), 1, 1);
         ");
 
         // Hash password once and use it in query
         $hashedPassword = password_hash('admin123', PASSWORD_BCRYPT);
 
-        // Insert or update admin user
+        // Insert admin user if not exists
         $this->execute(" 
-            INSERT INTO users ( email, user_name, password, active, reset_code, role_id, created_at, updated_at, created_by, updated_by) 
-            VALUES ('admin@gmail.com', 'admin', '{$hashedPassword}', 1, NULL, 1, NOW(), NOW(), 1, 1) 
-            ON DUPLICATE KEY UPDATE email = VALUES(email), user_name = VALUES(user_name), password = VALUES(password), updated_at = NOW();
+            INSERT IGNORE INTO users (email, user_name, password, active, reset_code, role_id, created_at, updated_at, created_by, updated_by) 
+            VALUES ('admin@gmail.com', 'admin', '{$hashedPassword}', 1, NULL, 1, NOW(), NOW(), 1, 1);
         ");
 
         // Load permissions from config file
@@ -36,8 +34,7 @@ class InitialDataSeeder extends AbstractSeed
         foreach ($uniquePermissions as $permissionName) {
             if (!empty($permissionName)) {
                 $this->execute(" 
-                    INSERT INTO permissions (name) VALUES ('" . addslashes($permissionName) . "')
-                    ON DUPLICATE KEY UPDATE name = VALUES(name);
+                    INSERT IGNORE INTO permissions (name) VALUES ('" . addslashes($permissionName) . "');
                 ");
             }
         }
@@ -47,12 +44,11 @@ class InitialDataSeeder extends AbstractSeed
 
         foreach ($permissionIds as $permission) {
             $this->execute(" 
-                INSERT INTO role_permission (role_id, permission_id) VALUES (1, {$permission['id']})
-                ON DUPLICATE KEY UPDATE permission_id = VALUES(permission_id);
+                INSERT IGNORE INTO role_permission (role_id, permission_id) VALUES (1, {$permission['id']});
             ");
         }
 
-        // Insert or update settings
+        // Insert settings if not exists
         $settings = [
             ['site_url', 'https://kashifpackages.corelogix.dev', 'general'],
             ['currency_symbol', 'Rs', 'general'],
@@ -70,8 +66,7 @@ class InitialDataSeeder extends AbstractSeed
 
         foreach ($settings as $setting) {
             $this->execute(" 
-                INSERT INTO settings (var_name, var_value, `group`) VALUES ('" . addslashes($setting[0]) . "', '" . addslashes($setting[1]) . "', '" . addslashes($setting[2]) . "')
-                ON DUPLICATE KEY UPDATE var_value = VALUES(var_value), updated_at = NOW();
+                INSERT IGNORE INTO settings (var_name, var_value, `group`) VALUES ('" . addslashes($setting[0]) . "', '" . addslashes($setting[1]) . "', '" . addslashes($setting[2]) . "');
             ");
         }
     }
