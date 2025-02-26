@@ -82,10 +82,10 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/attendance/index?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' -7 days')) ?>" class="btn btn-primary btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i></a>
-                            <a href="<?= BASE_URL ?>/attendance/index" class="btn btn-default go-to-today btn_refresh">Today</a>
+                            <a href="<?= BASE_URL ?>/attendance/view?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' -7 days')) ?>" class="btn btn-primary btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i></a>
+                            <a href="<?= BASE_URL ?>/attendance/view" class="btn btn-default go-to-today btn_refresh">Today</a>
                             <button class="btn btn-default btn_refresh" type="button" id="week-range"></button>
-                            <a href="<?= BASE_URL ?>/attendance/index?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' +7 days')) ?>" class="btn btn-primary btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i></a>
+                            <a href="<?= BASE_URL ?>/attendance/view?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' +7 days')) ?>" class="btn btn-primary btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i></a>
                         </div>
                     </div>
                     <!-- Page end  -->
