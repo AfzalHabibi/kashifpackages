@@ -82,12 +82,10 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <button class="btn btn-primary btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i>
-                            </button>
-                            <button class="btn btn-default go-to-today btn_refresh">Today</button>
+                            <a href="<?= BASE_URL ?>/attendance/index?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' -7 days')) ?>" class="btn btn-primary btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i></a>
+                            <a href="<?= BASE_URL ?>/attendance/index" class="btn btn-default go-to-today btn_refresh">Today</a>
                             <button class="btn btn-default btn_refresh" type="button" id="week-range"></button>
-                            <button class="btn btn-primary btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i>
-                            </button>
+                            <a href="<?= BASE_URL ?>/attendance/index?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' +7 days')) ?>" class="btn btn-primary btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i></a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -120,13 +118,15 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                                         <?php for ($i = 0; $i < 7; $i++): ?>
                                             <?php
                                             $date = date('Y-m-d', strtotime($currentWeekStart . " +$i days"));
-                                            $attendance = $attendanceRecords[$employee['id']][$date][0] ?? null;
+                                            $attendances = $attendanceRecords[$employee['id']][$date] ?? [];
                                             ?>
                                             <td class="mark-attendance-btn" data-employee-id="<?= $employee['id'] ?>" data-date="<?= $date ?>" style="cursor:pointer">
-                                                <?php if ($attendance): ?>
+                                                <?php if ($attendances): ?>
                                                     <div class="small">
-                                                        <div>In: <?= date('h:i A', strtotime($attendance['check_in'])) ?></div>
-                                                        <div>Out: <?= date('h:i A', strtotime($attendance['check_out'])) ?></div>
+                                                        <?php foreach ($attendances as $attendance): ?>
+                                                            <div>In: <?= date('h:i A', strtotime($attendance['check_in'])) ?></div>
+                                                            <div>Out: <?= date('h:i A', strtotime($attendance['check_out'])) ?></div>
+                                                        <?php endforeach; ?>
                                                     </div>
                                                 <?php endif; ?>
                                             </td>
@@ -180,7 +180,7 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
     document.addEventListener("DOMContentLoaded", function() {
         const clockInInput = document.getElementById("clockIn");
         const clockOutInput = document.getElementById("clockOut");
-
+        const BASE_URL =`<?=BASE_URL?>`;
         clockInInput.addEventListener("change", function() {
             if (clockInInput.value) {
                 clockOutInput.min = clockInInput.value;
@@ -200,73 +200,6 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
 
         const weekRange = document.getElementById("week-range");
         let currentWeekStart = new Date("<?= $currentWeekStart ?>");
-
-        function loadAttendanceData(weekStart) {
-            // Show loading indicator if needed
-            const formattedDate = weekStart.toISOString().split('T')[0];
-            fetch(`${BASE_URL}/attendance/index?ajax=1&week_start=${formattedDate}`)
-                .then(response => response.json())
-                .then(data => {
-                    updateAttendanceGrid(data.attendanceRecords);
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    // Handle error - show message to user if needed
-                });
-        }
-
-        function updateAttendanceGrid(attendanceRecords) {
-            document.querySelectorAll('tbody tr').forEach(row => {
-                const employeeId = row.querySelector('.mark-attendance-btn').dataset.employeeId;
-                row.querySelectorAll('.mark-attendance-btn').forEach((cell, index) => {
-                    const date = new Date(currentWeekStart);
-                    date.setDate(date.getDate() + index);
-                    const dateStr = date.toISOString().split('T')[0];
-                    
-                    // Update the cell's date attribute
-                    cell.setAttribute('data-date', dateStr);
-                    
-                    const attendance = attendanceRecords[employeeId]?.[dateStr]?.[0];
-                    cell.innerHTML = attendance ? `
-                        <div class="small">
-                            <div>In: ${formatTime(attendance.check_in)}</div>
-                            <div>Out: ${formatTime(attendance.check_out)}</div>
-                        </div>
-                    ` : '';
-                });
-            });
-        }
-
-        function formatTime(timeStr) {
-            if (!timeStr) return '';
-            return new Date('2000-01-01T' + timeStr).toLocaleTimeString('en-US', {
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true
-            });
-        }
-
-        document.querySelector(".back-one-week").addEventListener("click", function() {
-            currentWeekStart.setDate(currentWeekStart.getDate() - 7);
-            updateWeekRange();
-            updateTableDates();
-            loadAttendanceData(currentWeekStart);
-        });
-
-        document.querySelector(".forward-one-week").addEventListener("click", function() {
-            currentWeekStart.setDate(currentWeekStart.getDate() + 7);
-            updateWeekRange();
-            updateTableDates();
-            loadAttendanceData(currentWeekStart);
-        });
-
-        document.querySelector(".go-to-today").addEventListener("click", function() {
-            currentWeekStart = new Date();
-            currentWeekStart.setDate(currentWeekStart.getDate() - currentWeekStart.getDay() + 1);
-            updateWeekRange();
-            updateTableDates();
-            loadAttendanceData(currentWeekStart);
-        });
 
         function updateWeekRange() {
             const weekEnd = new Date(currentWeekStart);
@@ -288,14 +221,29 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
             for (let i = 1; i <= 7; i++) {
                 headers[i].textContent = days[i - 1];
             }
-            
-            // Load new attendance data
-            loadAttendanceData(currentWeekStart);
         }
+
+        document.querySelector(".back-one-week").addEventListener("click", function() {
+            currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+            updateWeekRange();
+            updateTableDates();
+        });
+
+        document.querySelector(".forward-one-week").addEventListener("click", function() {
+            currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+            updateWeekRange();
+            updateTableDates();
+        });
+
+        document.querySelector(".go-to-today").addEventListener("click", function() {
+            currentWeekStart = new Date();
+            currentWeekStart.setDate(currentWeekStart.getDate() - currentWeekStart.getDay() + 1);
+            updateWeekRange();
+            updateTableDates();
+        });
 
         updateWeekRange();
         updateTableDates();
-        loadAttendanceData(currentWeekStart);
     });
 </script>
 

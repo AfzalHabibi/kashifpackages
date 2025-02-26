@@ -22,16 +22,6 @@ class AttendanceController extends BaseController
             $employees = $this->employeeModel->getAll();
             $weekAttendanceRecords = $this->attendanceModel->getAttendanceForWeek($currentWeekStart, $currentWeekEnd);
 
-            if (isset($_GET['ajax'])) {
-                header('Content-Type: application/json');
-                echo json_encode([
-                    'attendanceRecords' => $weekAttendanceRecords,
-                    'weekStart' => $currentWeekStart,
-                    'success' => true
-                ]);
-                exit;
-            }
-
             $this->view('attendance/index', [
                 'attendanceRecords' => $weekAttendanceRecords,
                 'employees' => $employees,
@@ -52,10 +42,6 @@ class AttendanceController extends BaseController
                     'required' => true,
                     'message' => 'Date is required.',
                 ],
-                // 'status' => [
-                //     'required' => true,
-                //     'message' => 'Status is required.',
-                // ],
             ];
             $errors = $this->validate($rules, $_POST);
 
@@ -69,7 +55,6 @@ class AttendanceController extends BaseController
             $data = [
                 'employee_id' => $_POST['employee_id'],
                 'date' => $_POST['date'],
-                // 'status' => $_POST['status'],
                 'check_in' => $_POST['check_in'] ?? null,
                 'check_out' => $_POST['check_out'] ?? null,
                 'created_by' => $_SESSION['user_id'],
