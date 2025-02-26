@@ -17,7 +17,7 @@
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             
-            <a href="<?= BASE_URL?>/users/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Users List</a>
+                        <a href="<?= BASE_URL?>/users/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Users List</a>
                         </div>
                     </div>
                 </div>
@@ -28,8 +28,10 @@
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Name *</label>
-                                    <input  type="text" name="user_name" class="form-control-sm form-control" value="<?= $currentuser["user_name"] ?>" placeholder="Enter User Name" required maxlength="50">
-                                    
+                                    <input  type="text" name="user_name" class="form-control-sm form-control" value="<?= $currentuser["user_name"] ?>"  <?=$_SESSION['user_name']=="admin"?"disabled":"" ?> placeholder="Enter User Name" required maxlength="50">
+                                    <?php if($_SESSION['user_name']=="admin"){?>
+                                    <input type="hidden" name="user_name" value="<?= $currentuser["user_name"] ?>">
+                                    <?php }?>
                                 </div>
                             </div>    
                             <div class="col-md-6">
@@ -42,7 +44,7 @@
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Role *</label>
-                                    <select name="role_id" class="form-control-sm form-control" id="" required>
+                                    <select name="role_id" class="form-control-sm form-control" <?=$_SESSION['user_name']=="admin"?"disabled":"" ?> id="" required>
                                         <option value="" disabled selected>Selected the Role</option>
                                         <?php 
                                         
@@ -52,17 +54,23 @@
                                                 <option value="<?= $role["id"] ?>" <?= ($role["id"] == $currentuser["role_id"])?"selected":""?>><?= $role["name"] ?></option>
                                         <?php }}?>
                                     </select>
+                                    <?php if($_SESSION['user_name']=="admin"){?>
+                                    <input type="hidden" name="role_id" value="<?= $currentuser["role_id"] ?>">
+                                    <?php }?>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Active Status</label>
-                                    <select name="active" class="form-control-sm form-control">
+                                    <select name="active" class="form-control-sm form-control" <?=$_SESSION['user_name']=="admin"?"disabled":"" ?>>
                                         <option  >Select the Active Status</option>
                                         <option value="1" <?= ($currentuser["active"]==1)?"selected":""?>>Active</option>
                                         <option value="0" <?= ($currentuser["active"]==0)?"selected":""?>>Inactive</option>
                                     </select>
+                                    <?php if($_SESSION['user_name']=="admin"){?>
+                                    <input type="hidden" name="active" value="<?= $currentuser["active"] ?>">
+                                    <?php }?>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -77,7 +85,7 @@
                             <div class="col-md-4">                      
                                 <div class="form-group">
                                     <label>New Password </label>
-                                    <input maxlength="50" type="password" name="newpasword" class="form-control-sm form-control" placeholder="New Password" >
+                                    <input maxlength="50" type="password" name="newpassword" class="form-control-sm form-control" placeholder="New Password" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 

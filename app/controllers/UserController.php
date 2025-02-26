@@ -157,8 +157,7 @@ class UserController extends BaseController
                 if (empty($_POST['oldpassword']) || !password_verify($_POST['oldpassword'], $storedPassword)) {
                     $errors['oldpassword'] = 'Incorrect old password.';
                 }
-
-                if ($_POST['newpassword'] !== $_POST['confirmPassword']) {
+                if ($_POST['newpassword'] != $_POST['confirmPassword']) {
                     $errors['confirmPassword'] = 'New password and confirmation do not match.';
                 }
             }

@@ -58,11 +58,11 @@ $Role = new Role();
                                             <td><span class="badge <?= $user["active"] ? 'bg-success' : 'bg-danger' ?>"><?= $user["active"] ? 'Active' : 'Inactive' ?></span></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
-                                                    <?php if (allows("users_edit") && $user["user_name"] !== 'admin') { ?>
+                                                    <?php if (allows("users_edit") && $_SESSION['user_name']=="admin") { ?>
                                                         <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/users/edit/<?= $user['user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
-                                                    if (allows("user_delete")) { ?>
+                                                    if (allows("users_delete") && $user["user_name"] !== 'admin') { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/users/delete/<?= $user['user_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this user?')"><i class="ri-delete-bin-line mr-0"></i></a>
