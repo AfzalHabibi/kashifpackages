@@ -48,6 +48,10 @@ class AuthController extends Controller
                 // Insert login history
                 $_SESSION['login_history_id'] = $userModel->recordLogin($user['user_id'], $ip_address, $user_agent);
 
+                // Store permissions in session
+                $roleModel = new Role();
+                $_SESSION['permissions'] = $roleModel->getPermissionsByRoleId($user['role_id']);
+
                 // Redirect to dashboard
                 header("Location: $this->base_url/dashboard");
                 exit();

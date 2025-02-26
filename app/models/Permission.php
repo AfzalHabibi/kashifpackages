@@ -4,7 +4,6 @@ class Permission extends BaseModel
 {
     protected $table = 'permissions'; // Name of the permissions table
 
-
     public function checkPermission($roleId, $permission)
     {    
         $query = "
@@ -25,4 +24,5 @@ class Permission extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE name = ?", [$name]);
     }
+
 }

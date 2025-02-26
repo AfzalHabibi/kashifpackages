@@ -104,7 +104,6 @@ class App
         
         // Get the requested URL
         $requestedUrl = $this->getRequestedUrl();
-        
 
         // Skip middleware and permission checks for public routes
         if (in_array($requestedUrl, $publicRoutes)) {
@@ -113,44 +112,32 @@ class App
 
         // Apply middleware for protected routes
         if (isset($route['middleware'])) {
-            
             foreach ($route['middleware'] as $middleware) {
-                
                 if ($middleware === 'auth') {
                     Middleware::auth(); // Ensure the user is authenticated
                 }
             }
         }
+
         // Load the static permissions array
         $permissions = require_once __DIR__ . '/../config/permissions.php';
-       
+
         // Get the permission name for the requested route
         $permissionName = $this->getPermissionNameForRoute($requestedUrl, $permissions);
-       
-       
-        if ($permissionName) {
-            
-            // Check if the user has the 'allowAll' permission
-            // if (Gate::allows('allowAll')) {
-            //     var_dump("hj");
-            //     die;
-            //     return; // Allow access without further checks
-            // }
 
+        if ($permissionName) {
             // Check if the user has the permission to access the route
-            // if (!Gate::allows($permissionName)) {
-                
-                // $allowedPermissions = $this->roleModel->getPermissionsByRoleId($_SESSION['role_id']);
-                // if ($allowedPermissions) {
-                //     echo "<script>
-                //     alert('You are not allowed to this Route. Redirecting to Dashboard.');
-                //     window.location.href = '$this->baseUrl/dashboard';
-                // </script>";
-                //     exit();
-                // }
-                // header("Location: $this->baseUrl/unauthorized");
-                // exit();
-            // }
+            if (!isset($_SESSION['permissions'])) {
+                $_SESSION['permissions'] = $this->roleModel->getPermissionsByRoleId($_SESSION['role_id']);
+            }
+
+            if (!in_array($permissionName, array_column($_SESSION['permissions'], 'name'))) {
+                echo "<script>
+                    alert('You are not allowed to this Route. Redirecting to Dashboard.');
+                    window.location.href = '$this->baseUrl/dashboard';
+                </script>";
+                exit();
+            }
         }
     }
 

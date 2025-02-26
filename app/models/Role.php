@@ -103,11 +103,13 @@ class Role extends BaseModel
      */
     public function getPermissionsByRoleId($roleId)
     {
-        return $this->GenericFetchAll("
-            SELECT p.* FROM permissions p
+        $query = "
+            SELECT p.name FROM permissions p
             JOIN role_permission rp ON p.id = rp.permission_id
             WHERE rp.role_id = ?
-        ", [$roleId]);
+        ";
+        $results = $this->GenericFetchAll($query, [$roleId]);
+        return $results;
     }
 
     /**
