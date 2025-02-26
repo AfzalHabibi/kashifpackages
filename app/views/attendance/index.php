@@ -47,9 +47,6 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
         .pagination,
         .dataTables_filter,
         #print-ladger,
-        .dataTables_length,
-        .dataTables_info,
-        .dataTables_paginate,
         .hideOnPrint {
             display: none !important;
         }
@@ -159,11 +156,11 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Check In</label>
-                            <input type="time" class="form-control-sm form-control" id="clockIn" name="check_in">
+                            <input type="time" class="form-control-sm form-control" id="clockIn" name="check_in" required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Check Out</label>
-                            <input type="time" class="form-control-sm form-control" id="clockOut" name="check_out">
+                            <input type="time" class="form-control-sm form-control" id="clockOut" name="check_out" required>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -180,20 +177,73 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
     document.addEventListener("DOMContentLoaded", function() {
         const clockInInput = document.getElementById("clockIn");
         const clockOutInput = document.getElementById("clockOut");
-        const BASE_URL =`<?=BASE_URL?>`;
+        const BASE_URL = `<?=BASE_URL?>`;
+        let previousCheckOutTime = null;
+
+        function parseTime(timeStr) {
+            const [timePart, modifier] = timeStr.split(' ');
+            let [hours, minutes] = timePart.split(':').map(num => parseInt(num, 10));
+            if (modifier === 'PM' && hours !== 12) {
+                hours += 12;
+            } else if (modifier === 'AM' && hours === 12) {
+                hours = 0;
+            }
+            return hours * 60 + minutes;
+        }
+
+        function formatTime(totalMinutes) {
+            const hours = Math.floor(totalMinutes / 60);
+            const minutes = totalMinutes % 60;
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+        }
+
         clockInInput.addEventListener("change", function() {
             if (clockInInput.value) {
                 clockOutInput.min = clockInInput.value;
+                if (previousCheckOutTime && clockInInput.value < previousCheckOutTime) {
+                    alert("Next check-in time should be after the previous check-out time.");
+                    clockInInput.value = previousCheckOutTime;
+                    clockOutInput.min = previousCheckOutTime;
+                }
             }
         });
 
-        document.querySelectorAll('.mark-attendance-btn, .attendance-entry').forEach(button => {
+        clockOutInput.addEventListener("change", function() {
+            if (clockOutInput.value) {
+                previousCheckOutTime = clockOutInput.value;
+            }
+        });
+
+        document.querySelectorAll('.mark-attendance-btn').forEach(button => {
             button.addEventListener('click', function() {
                 const employeeId = this.getAttribute('data-employee-id');
                 const date = this.getAttribute('data-date');
                 const modal = new bootstrap.Modal(document.getElementById('attendanceModal'));
                 document.getElementById('employeeId').value = employeeId;
                 document.getElementById('attendanceDate').value = date;
+
+                // Reset previous check out time
+                previousCheckOutTime = null;
+
+                // Get existing check-out times
+                const outEntries = this.querySelectorAll('.small div:nth-child(2)');
+                const outTimes = Array.from(outEntries).map(div => {
+                    const timeStr = div.textContent.replace('Out:', '').trim();
+                    return parseTime(timeStr);
+                });
+
+                if (outTimes.length > 0) {
+                    const latestOutTime = Math.max(...outTimes);
+                    previousCheckOutTime = formatTime(latestOutTime);
+                    clockInInput.min = previousCheckOutTime;
+                    clockInInput.value = previousCheckOutTime;
+                } else {
+                    clockInInput.min = '';
+                    clockInInput.value = '';
+                }
+
+                clockOutInput.min = clockInInput.value;
+                clockOutInput.value = '';
                 modal.show();
             });
         });
@@ -216,7 +266,6 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                 days.push(date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }));
             }
             
-            // Update header dates
             const headers = document.querySelectorAll('thead th');
             for (let i = 1; i <= 7; i++) {
                 headers[i].textContent = days[i - 1];
