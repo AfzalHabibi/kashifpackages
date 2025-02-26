@@ -6,20 +6,26 @@ class InitialDataSeeder extends AbstractSeed
 {
     public function run(): void
     {
-        // Insert roles if not exists
-        $this->execute(" 
-            INSERT IGNORE INTO roles (name, description, created_at, updated_at, created_by, updated_by)
-            VALUES ('admin', 'Admin can do everything', NOW(), NOW(), 1, 1);
-        ");
+        // Check if role exists before inserting
+        $roleExists = $this->fetchRow("SELECT * FROM roles WHERE name = 'admin'");
+        if (!$roleExists) {
+            $this->execute(" 
+                INSERT INTO roles (name, description, created_at, updated_at, created_by, updated_by)
+                VALUES ('admin', 'Admin can do everything', NOW(), NOW(), 1, 1);
+            ");
+        }
 
         // Hash password once and use it in query
         $hashedPassword = password_hash('admin123', PASSWORD_BCRYPT);
 
-        // Insert admin user if not exists
-        $this->execute(" 
-            INSERT IGNORE INTO users (email, user_name, password, active, reset_code, role_id, created_at, updated_at, created_by, updated_by) 
-            VALUES ('admin@gmail.com', 'admin', '{$hashedPassword}', 1, NULL, 1, NOW(), NOW(), 1, 1);
-        ");
+        // Check if admin user exists before inserting       
+         $userExists = $this->fetchRow("SELECT * FROM users WHERE email = 'admin@gmail.com'");
+        if (!$userExists) {
+            $this->execute(" 
+                INSERT INTO users (email, user_name, password, active, reset_code, role_id, created_at, updated_at, created_by, updated_by) 
+                VALUES ('admin@gmail.com', 'admin', '{$hashedPassword}', 1, NULL, 1, NOW(), NOW(), 1, 1);
+            ");
+        }
 
         // Load permissions from config file
         $permissionsFile = __DIR__ . '/../../config/permissions.php';
@@ -33,9 +39,12 @@ class InitialDataSeeder extends AbstractSeed
 
         foreach ($uniquePermissions as $permissionName) {
             if (!empty($permissionName)) {
-                $this->execute(" 
-                    INSERT IGNORE INTO permissions (name) VALUES ('" . addslashes($permissionName) . "');
-                ");
+                $permissionExists = $this->fetchRow("SELECT * FROM permissions WHERE name = '" . addslashes($permissionName) . "'");
+                if (!$permissionExists) {
+                    $this->execute(" 
+                        INSERT INTO permissions (name) VALUES ('" . addslashes($permissionName) . "');
+                    ");
+                }
             }
         }
 
@@ -43,9 +52,12 @@ class InitialDataSeeder extends AbstractSeed
         $permissionIds = $this->fetchAll("SELECT id FROM permissions");
 
         foreach ($permissionIds as $permission) {
-            $this->execute(" 
-                INSERT IGNORE INTO role_permission (role_id, permission_id) VALUES (1, {$permission['id']});
-            ");
+            $rolePermissionExists = $this->fetchRow("SELECT * FROM role_permission WHERE role_id = 1 AND permission_id = {$permission['id']}");
+            if (!$rolePermissionExists) {
+                $this->execute(" 
+                    INSERT INTO role_permission (role_id, permission_id) VALUES (1, {$permission['id']});
+                ");
+            }
         }
 
         // Insert settings if not exists
@@ -65,9 +77,12 @@ class InitialDataSeeder extends AbstractSeed
         ];
 
         foreach ($settings as $setting) {
-            $this->execute(" 
-                INSERT IGNORE INTO settings (var_name, var_value, `group`) VALUES ('" . addslashes($setting[0]) . "', '" . addslashes($setting[1]) . "', '" . addslashes($setting[2]) . "');
-            ");
+            $settingExists = $this->fetchRow("SELECT * FROM settings WHERE var_name = '" . addslashes($setting[0]) . "'");
+            if (!$settingExists) {
+                $this->execute(" 
+                    INSERT INTO settings (var_name, var_value, `group`) VALUES ('" . addslashes($setting[0]) . "', '" . addslashes($setting[1]) . "', '" . addslashes($setting[2]) . "');
+                ");
+            }
         }
     }
 }

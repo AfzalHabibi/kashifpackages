@@ -11,7 +11,7 @@ return [
     '/activity_logs/view' => 'activityLogs_view',
     '/activity_logs/delete_all' => 'activityLogs_delete',
     '/inventory_logs/delete/{id}' => 'inventory_logsDelete',
-    // '/dashboard' => 'dashboard',
+    '/dash' => 'dashboard',
     '/settings/general_setting' => 'general_setting',
 
     // create|edit|delete|view

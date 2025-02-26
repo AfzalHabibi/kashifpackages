@@ -9,7 +9,6 @@
 <div class="container-fluid add-form-list">
     <div class="row">
         <div class="col-sm-12">
-                    
             <div class="card p-3">
                 <div class="row">
                     <div class="col-6">
@@ -42,28 +41,6 @@
                             </div> 
                             <div class="col-md-6">                      
                                 <div class="form-group">
-                                    <label>Old Password </label>
-                                    <input maxlength="50" type="password" name="oldpassword" class="form-control-sm form-control" placeholder="Enter Old Password" >
-                                    <div class="help-block with-errors"></div>
-
-                                </div>
-                            </div>  
-                            <div class="col-md-6">                      
-                                <div class="form-group">
-                                    <label>New Password </label>
-                                    <input maxlength="50" type="password" name="newpasword" class="form-control-sm form-control" placeholder="New Password" >
-                                    <div class="help-block with-errors"></div>
-                                </div>
-                            </div> 
-                            <div class="col-md-6">                      
-                                <div class="form-group">
-                                    <label>Confirm New Password </label>
-                                    <input maxlength="50" type="password" name="confirmPassword" class="form-control-sm form-control" placeholder="Confirm New Password" >
-                                    <div class="help-block with-errors"></div>
-                                </div>
-                            </div> 
-                            <div class="col-md-6">                      
-                                <div class="form-group">
                                     <label>User Role *</label>
                                     <select name="role_id" class="form-control-sm form-control" id="" required>
                                         <option value="" disabled selected>Selected the Role</option>
@@ -78,6 +55,40 @@
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Active Status</label>
+                                    <select name="active" class="form-control-sm form-control">
+                                        <option  >Select the Active Status</option>
+                                        <option value="1" <?= ($currentuser["active"]==1)?"selected":""?>>Active</option>
+                                        <option value="0" <?= ($currentuser["active"]==0)?"selected":""?>>Inactive</option>
+                                    </select>
+                                    <div class="help-block with-errors"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">                      
+                                <div class="form-group">
+                                    <label>Old Password </label>
+                                    <input maxlength="50" type="password" name="oldpassword" class="form-control-sm form-control" placeholder="Enter Old Password" >
+                                    <div class="help-block with-errors"></div>
+
+                                </div>
+                            </div>  
+                            <div class="col-md-4">                      
+                                <div class="form-group">
+                                    <label>New Password </label>
+                                    <input maxlength="50" type="password" name="newpasword" class="form-control-sm form-control" placeholder="New Password" >
+                                    <div class="help-block with-errors"></div>
+                                </div>
+                            </div> 
+                            <div class="col-md-4">                      
+                                <div class="form-group">
+                                    <label>Confirm New Password </label>
+                                    <input maxlength="50" type="password" name="confirmPassword" class="form-control-sm form-control" placeholder="Confirm New Password" >
+                                    <div class="help-block with-errors"></div>
+                                </div>
+                            </div> 
+                            
                         </div>                            
                         <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Update User</button>
                         <button type="reset" class="btn btn-danger btn-sm">Reset</button>
