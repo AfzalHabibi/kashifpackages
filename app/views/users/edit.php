@@ -28,8 +28,8 @@
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Name *</label>
-                                    <input  type="text" name="user_name" class="form-control-sm form-control" value="<?= $currentuser["user_name"] ?>"  <?=$_SESSION['user_name']=="admin"?"disabled":"" ?> placeholder="Enter User Name" required maxlength="50">
-                                    <?php if($_SESSION['user_name']=="admin"){?>
+                                    <input  type="text" name="user_name" class="form-control-sm form-control" value="<?= $currentuser["user_name"] ?>"  <?=$currentuser["user_name"]=="admin"?"disabled":"" ?> placeholder="Enter User Name" required maxlength="50">
+                                    <?php if($currentuser["user_name"]=="admin"){?>
                                     <input type="hidden" name="user_name" value="<?= $currentuser["user_name"] ?>">
                                     <?php }?>
                                 </div>
@@ -44,7 +44,7 @@
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Role *</label>
-                                    <select name="role_id" class="form-control-sm form-control" <?=$_SESSION['user_name']=="admin"?"disabled":"" ?> id="" required>
+                                    <select name="role_id" class="form-control-sm form-control" <?=$currentuser["user_name"]=="admin"?"disabled":"" ?> id="" required>
                                         <option value="" disabled selected>Selected the Role</option>
                                         <?php 
                                         
@@ -54,7 +54,7 @@
                                                 <option value="<?= $role["id"] ?>" <?= ($role["id"] == $currentuser["role_id"])?"selected":""?>><?= $role["name"] ?></option>
                                         <?php }}?>
                                     </select>
-                                    <?php if($_SESSION['user_name']=="admin"){?>
+                                    <?php if($currentuser["user_name"]=="admin"){?>
                                     <input type="hidden" name="role_id" value="<?= $currentuser["role_id"] ?>">
                                     <?php }?>
                                     <div class="help-block with-errors"></div>
@@ -63,12 +63,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Active Status</label>
-                                    <select name="active" class="form-control-sm form-control" <?=$_SESSION['user_name']=="admin"?"disabled":"" ?>>
+                                    <select name="active" class="form-control-sm form-control" <?=$currentuser["user_name"]=="admin"?"disabled":"" ?>>
                                         <option  >Select the Active Status</option>
                                         <option value="1" <?= ($currentuser["active"]==1)?"selected":""?>>Active</option>
                                         <option value="0" <?= ($currentuser["active"]==0)?"selected":""?>>Inactive</option>
                                     </select>
-                                    <?php if($_SESSION['user_name']=="admin"){?>
+                                    <?php if($currentuser["user_name"]=="admin"){?>
                                     <input type="hidden" name="active" value="<?= $currentuser["active"] ?>">
                                     <?php }?>
                                     <div class="help-block with-errors"></div>
