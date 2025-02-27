@@ -40,12 +40,12 @@ $userModel = new User();
                             <tbody class="ligth-body">
                                 <?php foreach ($orders as $order) { ?>
                                     <tr>
-                                        <td><?= $order["orderId"] ?></td>
-                                        <td><?= date('j F, Y', strtotime($order["order_date"])) ?></td>
-                                        <td><?= $order["invoiceNumber"] ?></td>
+                                        <td><?= $order["sale_id"] ?></td>
+                                        <td><?= date('j F, Y', strtotime($order["sale_date"])) ?></td>
+                                        <td><?= $order["invoice_number"] ?></td>
                                         <td><?= CURRENCY_SYMBOL1 . " " . $order["gross_amount"] ?></td>
                                         <td><?= CURRENCY_SYMBOL1 . " " . $order["balance"] ?></td>
-                                        <td><?= $order["orderStatus"] ?></td>
+                                        <td><?= $order["sale_status"] ?></td>
                                     </tr>
                                 <?php } ?>
                             </tbody>

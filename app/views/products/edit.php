@@ -68,7 +68,7 @@ $_SESSION["product"] = $product["product_name"];
                                 <div class="form-group">
                                     <label for="product-type">Product Type </label>
                                     <select name="product_type" id="product-type" class="selectpicker form-control-sm form-control" data-style="py-0">
-                                        <option value="" disabled selected> Select Product type</option>
+                                        <option value="" selected> Select Product type</option>
                                         <option value="sizeable" <?= $product["product_type"] == "sizeable" ? "selected" : "" ?>>Size able</option>
                                     </select>
                                 </div>
@@ -76,7 +76,7 @@ $_SESSION["product"] = $product["product_name"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="input-size">Size </label>
-                                    <input maxlength="50" type="number" step="any" id="input-size" value="<?= $product["size"] ? $product["size"] : "NA" ?>" disabled name="size" class="form-control-sm form-control" placeholder="Enter Size of the Product">
+                                    <input maxlength="50" type="number" step="any" id="input-size" value="<?= $product["size"] ? $product["size"] : "NA" ?>" name="size" class="form-control-sm form-control" placeholder="Enter Size of the Product">
                                 </div>
                             </div>
                             <div class="col-md-6">
