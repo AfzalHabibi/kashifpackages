@@ -191,13 +191,19 @@ class ExtUserController extends BaseController
 
     public function ledger($id){
         $this->tryCatch(function () use ($id) {
-            $orders=$this->saleModel->getOrdersByCustomerId($id["id"]);
-            $customer=$this->extUserModel->getById($id["id"]);
-            $payments=$this->paymentModel->getByCustomerId($id["id"]);
+            $customer = $this->extUserModel->getById($id["id"]);
+            $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
+            
+            // Calculate running balance
+            $balance = 0;
+            foreach ($ledgerEntries as &$entry) {
+                $balance = $balance + $entry['debit'] - $entry['credit'];
+                $entry['balance'] = $balance;
+            }
             $this->view('ext_users/ledger', [
-                'orders' => $orders,
+                
                 'customer' => $customer,
-                'payments' => $payments
+                'ledgerEntries' => $ledgerEntries
             ]);
         });
     }

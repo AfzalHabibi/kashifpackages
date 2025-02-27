@@ -23,79 +23,56 @@ $userModel = new User();
                 </div>
                 <hr class="m-3">
                 <div class="card-body">
-                    <h5>Orders</h5>
-                    <div class="table-responsive rounded mb-3">
-                    <?php if($orders){?>
-                        <table class="data-table table mb-0 tbl-server-info">
-                            <thead class="bg-white text-uppercase">
-                                <tr class="ligth ligth-data">
-                                    <th>Order ID</th>
-                                    <th>Order Date</th>
-                                    <th>Invoice Number</th>
-                                    <th>Gross Amount</th>
-                                    <th>Balance</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="ligth-body">
-                                <?php foreach ($orders as $order) { ?>
-                                    <tr>
-                                        <td><?= $order["orderId"] ?></td>
-                                        <td><?= date('j F, Y', strtotime($order["order_date"])) ?></td>
-                                        <td><?= $order["invoiceNumber"] ?></td>
-                                        <td><?= CURRENCY_SYMBOL1 . " " . $order["gross_amount"] ?></td>
-                                        <td><?= CURRENCY_SYMBOL1 . " " . $order["balance"] ?></td>
-                                        <td><?= $order["orderStatus"] ?></td>
-                                    </tr>
-                                <?php } ?>
-                            </tbody>
-                        </table>
-                        <?php }else{?>
-                            <tr>
-                                <p class="text-center">No Payment Found</p>
-                            </tr>
-                        <?php }?>
+                    <div class="col-12 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                            <button type="button" class="btn btn-primary btn-sm mr-0">
+                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                    data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
+                            </button>
+                        </div>
                     </div>
-                    <hr>
-                    <h5>Payments</h5>
                     <div class="table-responsive rounded mb-3">
-                        <?php if($payments){?>
+                    <?php if($ledgerEntries){ ?>
                         <table class="data-table table mb-0 tbl-server-info">
                             <thead class="bg-white text-uppercase">
                                 <tr class="ligth ligth-data">
-                                    <th>Payment ID</th>
-                                    <th>Payment Date</th>
-                                    <th>Payment Method</th>
+                        <table class="data-table table mb-0 tbl-server-info">
+                            <thead class="bg-white text-uppercase">
+                                <tr class="ligth ligth-data">
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Reference</th>
                                     <th>Description</th>
-                                    <th>Amount</th>
-                                    <th>Created By</th>
+                                    <th>Debit</th>
+                                    <th>Credit</th>
+                                    <th>Balance</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody class="ligth-body">
-                                <?php foreach ($payments as $payment) {
-                                    $createdBy = $userModel->getById($payment["created_by"])["user_name"];
-                                ?>
+                                    <?php foreach ($ledgerEntries as $entry) { ?>
                                     <tr>
-                                        <td><?= $payment["payment_id"] ?></td>
-                                        <td><?= date('j F, Y', strtotime($payment["payment_date"])) ?></td>
-                                        <td><?= $payment["payment_method"] ? $payment["payment_method"] : "-" ?></td>
-                                        <td><?= $payment["description"] ? $payment["description"] : "-" ?></td>
-                                        <td><?= CURRENCY_SYMBOL1 . " " . $payment["amount"] ?></td>
-                                        <td><?= $createdBy ?></td>
+                                        <td><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
+                                        <td><?= ucfirst($entry["type"]) ?></td>
+                                        <td><?= $entry["reference_no"] ?></td>
+                                        <td><?= $entry["status"] ?></td>
+                                        <td><?= $entry["debit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["debit"], 2) : '-' ?></td>
+                                        <td><?= $entry["credit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["credit"], 2) : '-' ?></td>
+                                        <td><?= CURRENCY_SYMBOL1 . " " . number_format($entry["balance"], 2) ?></td>
+                                        <td>
+                                        <?php if($entry["type"] == 'Sale Invoice'): ?>
+                                                <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/sales/detail/<?= $entry['transaction_id'] ?>">View</a>
+                                            <?php elseif($entry["type"] == 'purchase'): ?>
+                                                <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/purchases/detail/<?= $entry['transaction_id'] ?>">View</a>
+                                            <?php endif; ?>
+                                        </td>
                                     </tr>
                                 <?php } ?>
                             </tbody>
                         </table>
-                        <?php }else{?>
-                            <tr>
-                                <p class="text-center">No Payment Found</p>
-                            </tr>
-                        <?php }?>
+                        <?php } else { ?>
+                            <p class="text-center">No transactions found</p>
+                        <?php } ?>
                     </div>
-                    <button type="button" class="btn btn-primary btn-sm sm-full-width">
-                        <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                            data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
-                    </button>
                 </div>
             </div>
         </div>
