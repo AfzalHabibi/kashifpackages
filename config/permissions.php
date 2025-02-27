@@ -87,21 +87,21 @@ return [
 
     // Nested permissions
         // External Users routes
-        '/customers/view' => 'parties_customers_view',
-        '/customers/create' => 'parties_customers_create',
-        '/customers/store' => 'parties_customers_create',
-        '/customers/edit/{id}' => 'parties_customers_edit',
-        '/customers/update/{id}' => 'parties_customers_edit',
-        '/customers/delete/{id}' => 'parties_customers_delete',
-        '/customers/ledger/{id}' => 'parties_customers_ledger',
+        '/customers/view?type=customer' => 'parties_customers_view',
+        '/customers/create?type=customer' => 'parties_customers_create',
+        '/customers/store?type=customer' => 'parties_customers_create',
+        '/customers/edit/{id}?type=customer' => 'parties_customers_edit',
+        '/customers/update/{id}?type=customer' => 'parties_customers_edit',
+        '/customers/delete/{id}?type=customer' => 'parties_customers_delete',
+        '/customers/ledger/{id}?type=customer' => 'parties_customers_ledger',
         // Vendors
-        '/vendors/view' => 'parties_vendors_view',
-        '/vendors/create' => 'parties_vendors_create',
-        '/vendors/store' => 'parties_vendors_create',
-        '/vendors/edit/{id}' => 'parties_vendors_edit',
-        '/vendors/update/{id}' => 'parties_vendors_edit',
-        '/vendors/delete/{id}' => 'parties_vendors_delete',
-        '/vendors/ledger/{id}' => 'parties_vendors_ledger',
+        '/customers/view?type=vendor' => 'parties_vendors_view',
+        '/customers/create?type=vendor' => 'parties_vendors_create',
+        '/customers/store?type=vendor' => 'parties_vendors_create',
+        '/customers/edit/{id}?type=vendor' => 'parties_vendors_edit',
+        '/customers/update/{id}?type=vendor' => 'parties_vendors_edit',
+        '/customers/delete/{id}?type=vendor' => 'parties_vendors_delete',
+        '/customers/ledger/{id}?type=vendor' => 'parties_vendors_ledger',
     
         // Employee routes
         '/employees/view' => 'hr_employees_view',

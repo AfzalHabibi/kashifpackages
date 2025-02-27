@@ -60,7 +60,7 @@ if (isset($_SESSION['user_id'])) {
     $user_id = $_SESSION['user_id'];
     $user = $userModel->getById($user_id);
     $formattedDate = date('j F, Y', strtotime($user["created_at"]));
-    
+
     $loginHistory = $userModel->getLoginHistory($_SESSION['user_id']);
 
     if (!empty($loginHistory) && isset($loginHistory[0]["login_time"])) {
@@ -257,7 +257,11 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", "parties_customers_view", "parties_customers_create", "parties_customers_edit", "parties_customers_delete"])) { ?>
+                        <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", 
+                        "parties_customers_view", "parties_customers_create", "parties_customers_edit", "parties_customers_delete",
+                        "parties_vendors_view", "parties_vendors_create", "parties_vendors_edit", "parties_vendors_delete"
+                        
+                        ])) { ?>
                             <li class=" ">
                                 <a href="#people" class="collapsed" data-toggle="collapse" aria-expanded="false">
                                     <svg class="svg-icon" id="p-dash8" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -469,7 +473,7 @@ function allowAny(array $permissions)
                                     </svg>
                                 </a>
                                 <ul id="hrm" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                   
+
                                     <?php if (allows("hr_employees_view")) { ?>
                                         <li>
                                             <a href="<?= BASE_URL ?>/employees/view">
