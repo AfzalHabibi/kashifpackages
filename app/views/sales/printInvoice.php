@@ -228,16 +228,16 @@ $productModel = new Product;
                         <?php if ($type == "tax") { ?>
                             <div class="col-sm-12">
                                 <div class="table-responsive-sm w-100">
-                                    <table class="table" style="width: 100% !important; table-layout: fixed;border-radius:0">
+                                    <table class="table p-1" style="width: 100% !important; table-layout: fixed;border-radius:0;">
                                     <thead>
                                             <tr>
-                                                <th class="text-center" scope="col" style="width: 7%;">Sr#</th>
-                                                <th class="text-center" scope="col" style="width:10%;">Name</th>
-                                                <th class="text-center" scope="col" style="width: 8%;">Qty</th>
-                                                <th class="text-center" scope="col" style="width: 15%;">Price</th>
-                                                <th class="text-center" scope="col" style="width: 15%;">Total</th>
-                                                <th class="text-center" scope="col" style="width: 10%;">Sales Tax</th>
-                                                <th class="text-center" scope="col" style="width: 15%;">Total including S.T</th>
+                                                <th class="text-center p-1" scope="col" style="width: 7%; ">Sr#</th>
+                                                <th class="text-center p-1" scope="col" style="width:10%; ">Name</th>
+                                                <th class="text-center p-1" scope="col" style="width: 8%; ">Qty</th>
+                                                <th class="text-center p-1" scope="col" style="width: 15%;">Price</th>
+                                                <th class="text-center p-1" scope="col" style="width: 15%;">Total</th>
+                                                <th class="text-center p-1" scope="col" style="width: 10%;">Sales Tax</th>
+                                                <th class="text-center p-1" scope="col" style="width: 15%;">Total including S.T</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -251,13 +251,13 @@ $productModel = new Product;
                                                     $product = $productModel->getById($saleItem["product_id"]);
                                                 ?>
                                                     <tr>
-                                                        <th class="text-center" scope="row"><?= $sr ?></th>
-                                                        <th class="text-center" scope="row"><?= $product["product_name"] ?></th>
-                                                        <td class="text-center"><?= $saleItem["quantity"] . " " . $product["qty_unit"] ?></td>
-                                                        <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $saleItem["sale_price"] ?></td>
-                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] ?></b></td>
-                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] * 0.18 ?></b></td>
-                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . ($saleItem["sub_total"] * 0.18 + $saleItem["sub_total"]) ?></b></td>
+                                                        <th class="text-center p-1" scope="row"><?= $sr ?></th>
+                                                        <th class="text-center p-1" scope="row"><?= $product["product_name"] ?></th>
+                                                        <td class="text-center p-1"><?= $saleItem["quantity"] . " " . $product["qty_unit"] ?></td>
+                                                        <td class="text-center p-1"><?= CURRENCY_SYMBOL1 . " " . $saleItem["sale_price"] ?></td>
+                                                        <td class="text-center p-1"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] ?></b></td>
+                                                        <td class="text-center p-1"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] * 0.18 ?></b></td>
+                                                        <td class="text-center p-1"><b><?= CURRENCY_SYMBOL1 . " " . ($saleItem["sub_total"] * 0.18 + $saleItem["sub_total"]) ?></b></td>
                                                     </tr>
                                                 <?php }
                                             } else { ?>

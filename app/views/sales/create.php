@@ -28,7 +28,7 @@
                                     <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
-                                            <option value="<?= $customer['external_user_id'] ?>" <?= isset($customer['external_user_id']) && $customer['external_user_id'] == $customer['external_user_id'] ? 'selected' : '' ?>><?= $customer['fullName'] ?></option>
+                                            <option value="<?= $customer['external_user_id'] ?>" <?= isset($currentcustomer['external_user_id']) && $currentcustomer['external_user_id'] == $customer['external_user_id'] ? 'selected' : '' ?>><?= $customer['fullName'] ?></option>
                                         <?php } ?>
                                     </select>
                                 </div>

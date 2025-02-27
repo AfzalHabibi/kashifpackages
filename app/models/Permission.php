@@ -17,7 +17,7 @@ class Permission extends BaseModel
 
     public function getAllPermissions()
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table");
+        return $this->GenericFetchAll("SELECT * FROM $this->table ORDER BY name");
     }
 
     public function getPermissionByName($name)

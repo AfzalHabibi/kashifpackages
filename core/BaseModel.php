@@ -4,7 +4,6 @@ require_once __DIR__ . '/Database.php';
 class BaseModel
 {
     protected $conn;
-
     public function __construct()
     {
         // Use the singleton pattern to get the database instance
@@ -46,7 +45,6 @@ class BaseModel
         $stmt = $this->executeQuery($query, $params);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-
     /**
      * Fetch a single row from a query.
      *

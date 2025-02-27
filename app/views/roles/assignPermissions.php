@@ -12,7 +12,6 @@
         <div class="card-body">
             <?php if (isset($role) && isset($role["id"])): ?>
                 <form action="<?= BASE_URL ?>/roles/assignPermissions/<?= htmlspecialchars($role["id"]) ?>" method="POST" id="permissionForm">
-
                     <label>
                         <span id="toggleAll" style="cursor: pointer; font-size: 18px;">➕</span>
                         <input type="checkbox" id="allcheck">
@@ -32,6 +31,7 @@
                                     if (in_array('create', $actions)) $validActions[] = 'create';
                                     if (in_array('delete', $actions)) $validActions[] = 'delete';
                                     if (in_array('detail', $actions)) $validActions[] = 'detail';
+                                    if (in_array('create_challan', $actions)) $validActions[] = 'create_challan';
                                     if (in_array('print', $actions)) $validActions[] = 'print';
                                     if (in_array('mark', $actions)) $validActions[] = 'mark';
                                     if (in_array('report', $actions)) $validActions[] = 'report';

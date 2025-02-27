@@ -76,7 +76,7 @@ class SaleController extends BaseController
                         $quotationItemsProducts[] = $product;
                     }
                 }
-                 $customer = $this->extUserModel->getById($quotationItems[0]["customer_id"]);    
+                 $currentcustomer = $this->extUserModel->getById($quotationItems[0]["customer_id"]);    
                 $nextsaleId = $this->BaseModel->GenericGetRowId("sales") ?? 1;
                 $invoice_number = $this->saleModel->getLatestInvoiceNumber();
                 $customers = $this->extUserModel->getByUsertype('customer');
@@ -87,7 +87,7 @@ class SaleController extends BaseController
                     'invoice_number' => $invoice_number,
                     'nextsaleId' => $nextsaleId,
                     'quotationItems' => $quotationItems,
-                    'customer' => $customer,
+                    'currentcustomer' => $currentcustomer,
                     'quotationItemsProducts' => $quotationItemsProducts,
                     'quotation_id' => $params["quotation_id"]
 

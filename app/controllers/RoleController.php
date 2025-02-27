@@ -208,6 +208,7 @@ class RoleController extends BaseController
 
             $role = $this->roleModel->getById($roleId);
             $allPermissions = $this->getGroupedPermissions($this->permissionModel->getAllPermissions());
+            
             $assignedPermissions = $this->roleModel->getPermissionsByRoleId($roleId);
 
             $this->view('roles/assignPermissions', [
@@ -230,9 +231,8 @@ class RoleController extends BaseController
             if (!isset($permission['name']) || !is_string($permission['name'])) {
                 continue; // Skip invalid entries
             }
-
             // Check if permission follows the CRUD pattern (module_action)
-            if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print|inventoryLogs|execution|executionList|ledger|mark|report|slip|pay|generate)$/', $permission['name'], $matches)) {
+            if (preg_match('/^(\w+?)_(create|edit|delete|view|detail|print|inventoryLogs|execution|executionList|ledger|mark|report|slip|pay|generate|create_challan)$/', $permission['name'], $matches)) {
                 $module = $matches[1];
                 $action = $matches[2];
 

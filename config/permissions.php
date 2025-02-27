@@ -146,13 +146,6 @@ return [
     '/payroll/pay/{id}' => 'payroll_pay',
     '/payroll/slip/{id}' => 'payroll_slip',
 
-    // Holidays routes
-    '/holidays/view' => 'holidays_view',
-    '/holidays/create' => 'holidays_create',
-    '/holidays/store' => 'holidays_create',
-    '/holidays/edit/{id}' => 'holidays_edit',
-    '/holidays/update/{id}' => 'holidays_edit',
-    '/holidays/delete/{id}' => 'holidays_delete',
 
     // HRM ends
 

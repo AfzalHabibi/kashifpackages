@@ -138,13 +138,6 @@ return [
     '/payroll/generate' => ['controller' => 'PayrollController', 'middleware' => ['auth'], 'method' => 'store'],
     '/payroll/pay/{id}' => ['controller' => 'PayrollController', 'middleware' => ['auth'], 'method' => 'pay'],
     '/payroll/slip/{id}' => ['controller' => 'PayrollController', 'middleware' => ['auth'], 'method' => 'slip'],
-    // Holidays routes
-    '/holidays/view' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'index'],
-    '/holidays/create' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'create'],
-    '/holidays/store' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'store'],
-    '/holidays/edit/{id}' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'edit'],
-    '/holidays/update/{id}' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'update'],
-    '/holidays/delete/{id}' => ['controller' => 'HolidayController', 'middleware' => ['auth'], 'method' => 'delete'],
     // HRM ends
   
 ];
