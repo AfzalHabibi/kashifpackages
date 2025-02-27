@@ -7,8 +7,8 @@ class BaseModel
 
     public function __construct()
     {
-        $db = new Database();
-        $this->conn = $db->connect();
+        // Use the singleton pattern to get the database instance
+        $this->conn = Database::getInstance()->connect();
     }
 
     /**
