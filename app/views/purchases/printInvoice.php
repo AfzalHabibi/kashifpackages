@@ -218,16 +218,16 @@ $productModel = new Product;
                         
                         <div class="col-sm-12">
                             <div class="table-responsive-sm w-100">
-                                <table class="table" style="width: 100% !important; table-layout: fixed;border-radius:0">
+                                <table class="table p-1" style="width: 100% !important; table-layout: fixed;border-radius:0">
                                     <thead>
                                         <tr>
-                                            <th class="text-center" scope="col" style="width: 7%;">Sr#</th>
-                                            <th class="text-center" scope="col" style="width: 10%;">Product</th>
-                                            <th class="text-center" scope="col" style="width: 8%;">Ply</th>
-                                            <th class="text-center" scope="col" style="width: 15%;">Size</th>
-                                            <th class="text-center" scope="col" style="width: 15%;">Quantity</th>
-                                            <th class="text-center" scope="col" style="width: 10%;">Price</th>
-                                            <th class="text-center" scope="col" style="width: 15%;">Sub Totals</th>
+                                            <th class="text-center p-1" scope="col" style="width: 7%;">Sr#</th>
+                                            <th class="text-center p-1" scope="col" style="width: 10%;">Product</th>
+                                            <th class="text-center p-1" scope="col" style="width: 8%;">Ply</th>
+                                            <th class="text-center p-1" scope="col" style="width: 15%;">Size</th>
+                                            <th class="text-center p-1" scope="col" style="width: 15%;">Quantity</th>
+                                            <th class="text-center p-1" scope="col" style="width: 10%;">Price</th>
+                                            <th class="text-center p-1" scope="col" style="width: 15%;">Sub Totals</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -235,16 +235,16 @@ $productModel = new Product;
                                             $product = $productModel->getById($purchaseItem["product_id"]);
                                         ?>
                                             <tr>
-                                                <th class="text-center" scope="row"><?= $purchaseItem["id"] ?></th>
+                                                <th class="text-center p-1" scope="row"><?= $purchaseItem["id"] ?></th>
                                                 <td>
                                                     <h6 class="mb-0"><?= $product["product_name"] ?></h6>
                                                     <p class="mb-0"><?= $product["description"] ?></p>
                                                 </td>
-                                                <td class="text-center"><?= $product["ply"] ? $product["ply"] : "-" ?></td>
-                                                <td class="text-center"><?= $product["size"] ? $product["size"] : "-" ?></td>
-                                                <td class="text-center"><?= $purchaseItem["quantity"] . " " . $product["qty_unit"] ?></td>
-                                                <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $purchaseItem["purchase_price"] ?></td>
-                                                <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $purchaseItem["sub_total"] ?></b></td>
+                                                <td class="text-center p-1"><?= $product["ply"] ? $product["ply"] : "-" ?></td>
+                                                <td class="text-center p-1"><?= $product["size"] ? $product["size"] : "-" ?></td>
+                                                <td class="text-center p-1"><?= $purchaseItem["quantity"] . " " . $product["qty_unit"] ?></td>
+                                                <td class="text-center p-1"><?= CURRENCY_SYMBOL1 . " " . $purchaseItem["purchase_price"] ?></td>
+                                                <td class="text-center p-1"><b><?= CURRENCY_SYMBOL1 . " " . $purchaseItem["sub_total"] ?></b></td>
                                             </tr>
                                         <?php } ?>
                                     </tbody>

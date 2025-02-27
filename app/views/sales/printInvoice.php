@@ -294,20 +294,20 @@ $productModel = new Product;
                         <?php if ($type == "bill" || $type == "challan") { ?>
                             <div class="col-sm-12">
                                 <div class="table-responsive-sm w-100">
-                                    <table class="table" style="width: 100% !important; table-layout: fixed;border-radius:0">
+                                    <table class="table p-1" style="width: 100% !important; table-layout: fixed;border-radius:0">
                                         <thead>
                                             <tr>
-                                                <th class="text-center" scope="col" style="width: 7%;">Sr#</th>
-                                                <th class="text-center" scope="col" style="width: 10%;">Name</th>
-                                                <th class="text-center" scope="col" style="width: 10%;">Ply</th>
-                                                <th class="text-center" scope="col" style="width: 8%;">Size</th>
+                                                <th class="text-center p-1" scope="col" style="width: 7%;">Sr#</th>
+                                                <th class="text-center p-1" scope="col" style="width: 10%;">Name</th>
+                                                <th class="text-center p-1" scope="col" style="width: 10%;">Ply</th>
+                                                <th class="text-center p-1" scope="col" style="width: 8%;">Size</th>
                                                 <?php if ($type == "bill") { ?>
-                                                    <th class="text-center delQtyHeading" scope="col" style="width: 15%;">Qty</th>
+                                                    <th class="text-center p-1 delQtyHeading" scope="col" style="width: 15%;">Qty</th>
                                                 <?php } ?>
-                                                <th class="text-center" scope="col" style="width: 10%;">Rate</th>
-                                                <th class="text-center" scope="col" style="width: 15%;">Amount</th>
+                                                <th class="text-center p-1" scope="col" style="width: 10%;">Rate</th>
+                                                <th class="text-center p-1" scope="col" style="width: 15%;">Amount</th>
                                                 <?php if ($type == "challan") { ?>
-                                                    <th class="text-center" scope="col" style="width: 15%;">Qty</th>
+                                                    <th class="text-center p-1" scope="col" style="width: 15%;">Qty</th>
                                                 <?php }?>
                                             </tr>
                                         </thead>
@@ -324,18 +324,18 @@ $productModel = new Product;
                                                     $remainingQty = $saleItem["quantity"] - $deliveredQty;
                                                 ?>
                                                     <tr class="orders-tr">
-                                                        <th class="text-center" scope="row"><?= $sr ?></th>
-                                                        <td class="text-center"> <?= $product["product_name"] ? $product["product_name"] : "-" ?></td>
-                                                        <td class="text-center"> <?= $product["ply"] ? $product["ply"] : "-" ?></td>
-                                                        <td class="text-center"> <?= $product["size"] ? $product["size"] : "-" ?></td>
+                                                        <th class="text-center p-1" scope="row"><?= $sr ?></th>
+                                                        <td class="text-center p-1"> <?= $product["product_name"] ? $product["product_name"] : "-" ?></td>
+                                                        <td class="text-center p-1"> <?= $product["ply"] ? $product["ply"] : "-" ?></td>
+                                                        <td class="text-center p-1"> <?= $product["size"] ? $product["size"] : "-" ?></td>
                                                         <?php if ($type == "bill") { ?>
-                                                            <td class="text-center delQtyHeading"> <?= $saleItem["quantity"] ? $saleItem["quantity"] : "-" ?></td>
+                                                            <td class="text-center p-1 delQtyHeading"> <?= $saleItem["quantity"] ? $saleItem["quantity"] : "-" ?></td>
                                                         <?php } ?>
                                                        
-                                                        <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $saleItem["sale_price"] ?></td>
-                                                        <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] ?></b></td>
+                                                        <td class="text-center p-1"><?= CURRENCY_SYMBOL1 . " " . $saleItem["sale_price"] ?></td>
+                                                        <td class="text-center p-1"><b><?= CURRENCY_SYMBOL1 . " " . $saleItem["sub_total"] ?></b></td>
                                                         <?php if ($type == "challan") { ?>
-                                                            <td class="text-center"><?= $deliveredQty ?></td>
+                                                            <td class="text-center p-1"><?= $deliveredQty ?></td>
                                                         <?php } ?>
                                                     </tr>
                                                 <?php }

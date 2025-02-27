@@ -207,16 +207,16 @@ $productModel = new Product;
                         </div>
                         <div class="col-sm-12">
                             <div class="table-responsive-sm w-100">
-                                <table class="table" style="width: 100% !important; table-layout: fixed;border-radius:0">
+                                <table class="table p-1" style="width: 100% !important; table-layout: fixed;border-radius:0">
                                     <thead>
                                         <tr>
-                                            <th class="text-center" scope="col" style="width: 7%;">Sr#</th>
-                                            <th class="text-center" scope="col" style="width: 10%;">Name</th>
-                                            <th class="text-center" scope="col" style="width: 10%;">Ply</th>
-                                            <th class="text-center" scope="col" style="width: 8%;">Size</th>
-                                            <th class="text-center" scope="col" style="width: 15%;">Qty</th>
-                                            <th class="text-center" scope="col" style="width: 10%;">Rate</th>
-                                            <th class="text-center" scope="col" style="width: 15%;">Amount</th>
+                                            <th class="text-center p-1" scope="col" style="width: 7%;">Sr#</th>
+                                            <th class="text-center p-1" scope="col" style="width: 10%;">Name</th>
+                                            <th class="text-center p-1" scope="col" style="width: 10%;">Ply</th>
+                                            <th class="text-center p-1" scope="col" style="width: 8%;">Size</th>
+                                            <th class="text-center p-1" scope="col" style="width: 15%;">Qty</th>
+                                            <th class="text-center p-1" scope="col" style="width: 10%;">Rate</th>
+                                            <th class="text-center p-1" scope="col" style="width: 15%;">Amount</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -230,13 +230,13 @@ $productModel = new Product;
                                                 $product = $productModel->getById($quotaionItem["product_id"]);
                                             ?>
                                                 <tr class="orders-tr">
-                                                    <th class="text-center" scope="row"><?= $sr ?></th>
-                                                    <td class="text-center"> <?= $product["product_name"] ? $product["product_name"] : "-" ?></td>
-                                                    <td class="text-center"> <?= $product["ply"] ? $product["ply"] : "-" ?></td>
-                                                    <td class="text-center"> <?= $product["size"] ? $product["size"] : "-" ?></td>
-                                                    <td class="text-center"> <?= $quotaionItem["quantity"] ? $quotaionItem["quantity"] : "-" ?></td>
-                                                    <td class="text-center"><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sale_price"] ?></td>
-                                                    <td class="text-center"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sub_total"] ?></b></td>
+                                                    <th class="text-center p-1" scope="row"><?= $sr ?></th>
+                                                    <td class="text-center p-1"> <?= $product["product_name"] ? $product["product_name"] : "-" ?></td>
+                                                    <td class="text-center p-1"> <?= $product["ply"] ? $product["ply"] : "-" ?></td>
+                                                    <td class="text-center p-1"> <?= $product["size"] ? $product["size"] : "-" ?></td>
+                                                    <td class="text-center p-1"> <?= $quotaionItem["quantity"] ? $quotaionItem["quantity"] : "-" ?></td>
+                                                    <td class="text-center p-1"><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sale_price"] ?></td>
+                                                    <td class="text-center p-1"><b><?= CURRENCY_SYMBOL1 . " " . $quotaionItem["sub_total"] ?></b></td>
                                                 </tr>
                                             <?php }
                                         } else { ?>
