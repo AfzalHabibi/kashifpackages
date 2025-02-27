@@ -116,10 +116,10 @@ $user = new User();
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
 
-                                                    <?php if (allows("payroll_edit")) { ?>
+                                                    <?php if (allows("finance_payroll_edit")) { ?>
                                                         <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editPayrollModal" data-id="<?= $payroll['id'] ?>" data-employee_id="<?= $payroll['employee_id'] ?>" data-month="<?= $payroll['month'] ?>" data-year="<?= $payroll['year'] ?>" data-basic_salary="<?= $payroll['basic_salary'] ?>" data-bonus="<?= $payroll['bonus'] ?>" data-deductions="<?= $payroll['deductions'] ?>" data-net_salary="<?= $payroll['net_salary'] ?>" data-payment_date="<?= date("Y-m-d",strtotime($payroll['payment_date'])) ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
-                                                    if (allows("payroll_delete")) { ?>
+                                                    if (allows("finance_payroll_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/payroll/delete/<?= $payroll['id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this payroll?')"><i class="ri-delete-bin-line mr-0"></i></a>

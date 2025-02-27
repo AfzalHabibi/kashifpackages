@@ -107,10 +107,10 @@ $expenseModel = new Expense();
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
 
-                                                    <?php if (allows("expenses_edit")) { ?>
+                                                    <?php if (allows("finance_expenses_edit")) { ?>
                                                         <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense_category_name['expense_id'] ?>" data-category="<?= $expense_category_name['expense_category_id'] ?>" data-amount="<?= $expense_category_name['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense_category_name['expense_date'])) ?>" data-description="<?= $expense_category_name['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
-                                                    if (allows("expenses_delete")) { ?>
+                                                    if (allows("finance_expenses_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/expenses/delete/<?= $expense_category_name['expense_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this expense_category_name?')"><i class="ri-delete-bin-line mr-0"></i></a>

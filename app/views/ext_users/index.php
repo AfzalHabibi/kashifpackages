@@ -57,15 +57,15 @@ require_once __DIR__ . '/../../models/User.php';
                                             <td><?= $userName["user_name"] ? $userName["user_name"] : "-" ?></td>
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
-                                                    <?php if (allows("customers_ledger")) { ?>
+                                                    <?php if (allows("parties_customers_ledger")) { ?>
                                                     <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Ledger"
                                                         href="<?= BASE_URL ?>/customers/ledger/<?= $user['external_user_id'] ?>"><i class="ri-file-list-line mr-0"></i></a>
                                                     <?php } ?>
-                                                    <?php if (allows("customers_edit")) { ?>
+                                                    <?php if (allows("parties_customers_edit")) { ?>
                                                         <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/customers/edit/<?= $user['external_user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
-                                                    <?php if (allows("customers_delete")) { ?>
+                                                    <?php if (allows("parties_customers_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/customers/delete/<?= $user['external_user_id'] ?>?type=<?= $user['usertype'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this <?= $user['usertype'] ?>?')"><i class="ri-delete-bin-line mr-0"></i></a>

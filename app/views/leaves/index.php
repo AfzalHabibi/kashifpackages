@@ -109,10 +109,10 @@ $employee = new Employee();
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
 
-                                                    <?php if (allows("leaves_edit")) { ?>
+                                                    <?php if (allows("hr_leaves_edit")) { ?>
                                                         <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editLeaveModal" data-id="<?= $leave['id'] ?>" data-employee_id="<?= $leave['employee_id'] ?>" data-leave_reason="<?= $leave['leave_reason'] ?>" data-start_date="<?= date("Y-m-d",strtotime($leave['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($leave['end_date'])) ?>" data-status="<?= $leave['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
-                                                    if (allows("leaves_delete")) { ?>
+                                                    if (allows("hr_leaves_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/leaves/delete/<?= $leave['id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this leave?')"><i class="ri-delete-bin-line mr-0"></i></a>

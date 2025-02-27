@@ -5,7 +5,6 @@ class Gate
     public static function allows($permission)
     {
         $roleId = $_SESSION['role_id'];
-        // Check if the user has the 'allowAll' permission
         if (self::hasAllowAllPermission($roleId)) {
             return true;
         }

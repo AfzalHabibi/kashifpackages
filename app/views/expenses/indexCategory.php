@@ -96,14 +96,15 @@ $user = new User();
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
                                                     
-                                                    <?php if(allows("expensesCategory_edit")){ ?>  
+                                                    <?php if (allows("finance_expensesCategory_edit")) { ?>
                                                         <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseCategoryModal" data-id="<?= $exCategory['expense_category_id'] ?>" data-name="<?= $exCategory['expense_category_name'] ?>"><i class="ri-pencil-line mr-0"></i></button>
-                                                        <?php } if(allows("expensesCategory_delete")){ ?>
-                                                            <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                    <?php }
+                                                    if (allows("finance_expensesCategory_delete")) { ?>
+                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/expensesCategory/delete/<?= $exCategory['expense_category_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this expense_category_name?')"><i class="ri-delete-bin-line mr-0"></i></a>
-                                                        <?php }?>
-                                                    </div>  
+                                                    <?php } ?>
+                                                </div>  
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

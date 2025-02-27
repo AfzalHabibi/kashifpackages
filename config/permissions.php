@@ -23,21 +23,6 @@ return [
     '/users/update/{id}' => 'users_edit',
     '/users/delete/{id}' => 'users_delete',
 
-    // External Users routes
-    '/customers/view' => 'customers_view',
-    '/customers/create' => 'customers_create',
-    '/customers/store' => 'customers_create',
-    '/customers/edit/{id}' => 'customers_edit',
-    '/customers/update/{id}' => 'customers_edit',
-    '/customers/delete/{id}' => 'customers_delete',
-    '/customers/ledger/{id}' => 'customers_ledger',
-    // Payments routes
-    '/payments/view' => 'payments_view',
-    '/payments/create' => 'payments_create',
-    '/payments/store' => 'payments_create',
-    '/payments/edit/{id}' => 'payments_edit',
-    '/payments/update/{id}' => 'payments_edit',
-    '/payments/delete/{id}' => 'payments_delete',
     // Production routes
     '/production/view' => "production_view",
     '/production/create' => "production_create",
@@ -46,20 +31,6 @@ return [
     '/production/execute_production' => "production_execution",
     '/production/execution_list' => "production_executionList",
     // products routes
-    //Expenses  routes
-    '/expenses/view' => 'expenses_view',
-    '/expenses/create' => 'expenses_create',
-    '/expenses/store' => 'expenses_create',
-    '/expenses/edit/{id}' => 'expenses_edit',
-    '/expenses/update/{id}' => 'expenses_edit',
-    '/expenses/delete/{id}' => 'expenses_delete',
-    //ExpensesCategory  routes
-    '/expensesCategory/view' => 'expensesCategory_view',
-    '/expensesCategory/create' => 'expensesCategory_create',
-    '/expensesCategory/store' => 'expensesCategory_create',
-    '/expensesCategory/edit/{id}' => 'expensesCategory_edit',
-    '/expensesCategory/update/{id}' => 'expensesCategory_edit',
-    '/expensesCategory/delete/{id}' => 'expensesCategory_delete',
     // Sales/sale  routes
     '/sales/view' => 'sales_view',
     '/sales/create' => 'sales_create',
@@ -71,7 +42,6 @@ return [
     '/sales/create_challan/{id}' => 'sales_create_challan',
 
     // Products routes
-
     '/products/view' => 'products_view',
     '/products/create' => 'products_create',
     '/products/store' => 'products_create',
@@ -79,7 +49,6 @@ return [
     '/products/update/{id}' => 'products_edit',
     '/products/update/{id}' => 'products_inventoryLogs',
     '/products/delete/{id}' => 'products_delete',
-
 
     // Quotation routes
     '/quotations/view' => 'quotations_view',
@@ -116,40 +85,70 @@ return [
     '/roles/delete/{id}' => 'roles_delete',
     '/roles/assignPermissions/{id}' => 'roles_assign_permissions',
 
+    // Nested permissions
+        // External Users routes
+        '/customers/view' => 'parties_customers_view',
+        '/customers/create' => 'parties_customers_create',
+        '/customers/store' => 'parties_customers_create',
+        '/customers/edit/{id}' => 'parties_customers_edit',
+        '/customers/update/{id}' => 'parties_customers_edit',
+        '/customers/delete/{id}' => 'parties_customers_delete',
+        '/customers/ledger/{id}' => 'parties_customers_ledger',
+        // Vendors
+        '/vendors/view' => 'parties_vendors_view',
+        '/vendors/create' => 'parties_vendors_create',
+        '/vendors/store' => 'parties_vendors_create',
+        '/vendors/edit/{id}' => 'parties_vendors_edit',
+        '/vendors/update/{id}' => 'parties_vendors_edit',
+        '/vendors/delete/{id}' => 'parties_vendors_delete',
+        '/vendors/ledger/{id}' => 'parties_vendors_ledger',
+    
+        // Employee routes
+        '/employees/view' => 'hr_employees_view',
+        '/employees/create' => 'hr_employees_create',
+        '/employees/store' => 'hr_employees_create',
+        '/employees/edit/{id}' => 'hr_employees_edit',
+        '/employees/update/{id}' => 'hr_employees_edit',
+        '/employees/delete/{id}' => 'hr_employees_delete',
+        // Leaves routes
+        '/leaves/view' => 'hr_leaves_view',
+        '/leaves/create' => 'hr_leaves_create',
+        '/leaves/store' => 'hr_leaves_create',
+        '/leaves/edit/{id}' => 'hr_leaves_edit',
+        '/leaves/update/{id}' => 'hr_leaves_edit',
+        '/leaves/delete/{id}' => 'hr_leaves_delete',
+        // Attendance routes
+        '/attendance/view' => 'hr_attendance_view',
+        '/attendance/mark' => 'hr_attendance_mark',
+        '/attendance/report' => 'hr_attendance_report',
+    
 
-    // HRM start
-
-
-    // Employee routes
-    '/employees/view' => 'employees_view',
-    '/employees/create' => 'employees_create',
-    '/employees/store' => 'employees_create',
-    '/employees/edit/{id}' => 'employees_edit',
-    '/employees/update/{id}' => 'employees_edit',
-    '/employees/delete/{id}' => 'employees_delete',
-    // Leaves routes
-    '/leaves/view' => 'leaves_view',
-    '/leaves/create' => 'leaves_create',
-    '/leaves/store' => 'leaves_create',
-    '/leaves/edit/{id}' => 'leaves_edit',
-    '/leaves/update/{id}' => 'leaves_edit',
-    '/leaves/delete/{id}' => 'leaves_delete',
-
-    // Attendance routes
-    '/attendance/view' => 'attendance_view',
-    '/attendance/mark' => 'attendance_mark',
-    '/attendance/report' => 'attendance_report',
-
-    // Payroll Routes
-    '/payroll/view' => 'payroll_view',
-    '/payroll/generate' => 'payroll_generate',
-    '/payroll/pay/{id}' => 'payroll_pay',
-    '/payroll/slip/{id}' => 'payroll_slip',
-
-
-    // HRM ends
-
-
-
+        // Payroll Routes
+        '/payroll/view' => 'finance_payroll_view',
+        '/payroll/generate' => 'finance_payroll_generate',
+        '/payroll/pay/{id}' => 'finance_payroll_pay',
+        '/payroll/slip/{id}' => 'finance_payroll_slip',
+        // Expenses routes
+        '/expenses/view' => 'finance_expenses_view',
+        '/expenses/create' => 'finance_expenses_create',
+        '/expenses/store' => 'finance_expenses_create',
+        '/expenses/edit/{id}' => 'finance_expenses_edit',
+        '/expenses/update/{id}' => 'finance_expenses_edit',
+        '/expenses/delete/{id}' => 'finance_expenses_delete',
+        // ExpensesCategory routes
+        '/expensesCategory/view' => 'finance_expensesCategory_view',
+        '/expensesCategory/create' => 'finance_expensesCategory_create',
+        '/expensesCategory/store' => 'finance_expensesCategory_create',
+        '/expensesCategory/edit/{id}' => 'finance_expensesCategory_edit',
+        '/expensesCategory/update/{id}' => 'finance_expensesCategory_edit',
+        '/expensesCategory/delete/{id}' => 'finance_expensesCategory_delete',
+        // Payments routes
+        '/payments/view' => 'finance_payments_view',
+        '/payments/create' => 'finance_payments_create',
+        '/payments/store' => 'finance_payments_create',
+        '/payments/edit/{id}' => 'finance_payments_edit',
+        '/payments/update/{id}' => 'finance_payments_edit',
+        '/payments/delete/{id}' => 'finance_payments_delete',
+   
 ];
 

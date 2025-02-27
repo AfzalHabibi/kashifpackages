@@ -49,6 +49,7 @@ class AuthController extends Controller
                 // Store permissions in session
                 $roleModel = new Role();
                 $_SESSION['permissions'] = $roleModel->getPermissionsByRoleId($user['role_id']);
+                
                 // Redirect to dashboard
                 header("Location: $this->base_url/dashboard");
                 exit();

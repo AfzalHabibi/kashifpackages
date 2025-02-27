@@ -108,10 +108,10 @@ $user = new User();
                                             <td>
                                                 <div class="d-flex align-items-center list-action">
 
-                                                    <?php if (allows("employees_edit")) { ?>
+                                                    <?php if (allows("hr_employees_edit")) { ?>
                                                         <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editEmployeeModal" data-id="<?= $employee['id'] ?>" data-name="<?= $employee['name'] ?>" data-email="<?= $employee['email'] ?>" data-phone="<?= $employee['phone'] ?>" data-salary="<?= $employee['salary'] ?>" data-hire_date="<?= date("Y-m-d",strtotime($employee['hire_date'])) ?>" data-status="<?= $employee['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
-                                                    if (allows("employees_delete")) { ?>
+                                                    if (allows("hr_employees_delete")) { ?>
                                                         <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/employees/delete/<?= $employee['id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this employee?')"><i class="ri-delete-bin-line mr-0"></i></a>

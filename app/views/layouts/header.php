@@ -1,6 +1,8 @@
 <html lang="en">
 <?php
 require_once __DIR__ . '/../../../config/config.php';
+
+
 ?>
 
 <head>
@@ -255,7 +257,7 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", "customers_view", "customers_create", "customers_edit", "customers_delete"])) { ?>
+                        <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", "parties_customers_view", "parties_customers_create", "parties_customers_edit", "parties_customers_delete"])) { ?>
                             <li class=" ">
                                 <a href="#people" class="collapsed" data-toggle="collapse" aria-expanded="false">
                                     <svg class="svg-icon" id="p-dash8" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -271,28 +273,28 @@ function allowAny(array $permissions)
                                     </svg>
                                 </a>
                                 <ul id="people" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("customers_view")) { ?>
+                                    <?php if (allows("parties_customers_view")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/customers/view?type=customer">
                                                 <i class="ri-minus-line"></i><span>Customers List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("customers_create")) { ?>
+                                    <?php if (allows("parties_customers_create")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/customers/create?type=customer">
                                                 <i class="ri-minus-line"></i><span>Add Customer</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("customers_view")) { ?>
+                                    <?php if (allows("parties_vendors_view")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/customers/view?type=vendor">
                                                 <i class="ri-minus-line"></i><span>Vendors List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("customers_create")) { ?>
+                                    <?php if (allows("parties_vendors_create")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/customers/create?type=vendor">
                                                 <i class="ri-minus-line"></i><span>Add Vendor</span>
@@ -365,7 +367,7 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-                        <?php if (allowAny(["expenses_view", "expenses_create", "expenses_edit", "expenses_delete", "expensesCategory_view", "expensesCategory_create", "expensesCategory_edit", "expensesCategory_delete"])) { ?>
+                        <?php if (allowAny(["finance_expenses_view", "finance_expenses_create", "finance_expenses_edit", "finance_expenses_delete", "finance_expensesCategory_view", "finance_expensesCategory_create", "finance_expensesCategory_edit", "finance_expensesCategory_delete"])) { ?>
                             <li class=" ">
                                 <a href="#expenses" class="collapsed" data-toggle="collapse" aria-expanded="false">
                                     <svg class="svg-icon" id="expenses-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -381,14 +383,14 @@ function allowAny(array $permissions)
                                     </svg>
                                 </a>
                                 <ul id="expenses" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php if (allows("expensesCategory_view")) { ?>
+                                    <?php if (allows("finance_expensesCategory_view")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/expensesCategory/view">
                                                 <i class="ri-minus-line"></i><span>Expense Categories</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("expenses_view")) { ?>
+                                    <?php if (allows("finance_expenses_view")) { ?>
                                         <li class="">
                                             <a href="<?= BASE_URL ?>/expenses/view">
                                                 <i class="ri-minus-line"></i><span>Expenses List</span>
@@ -437,21 +439,21 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
                         <?php if (allowAny([
-                            "employees_view",
-                            "employees_create",
-                            "employees_edit",
-                            "employees_delete",
-                            "attendance_view",
-                            "attendance_mark",
-                            "attendance_report",
-                            "payroll_view",
-                            "payroll_generate",
-                            "payroll_pay",
-                            "payroll_slip",
-                            "leaves_view",
-                            "leaves_create",
-                            "leaves_edit",
-                            "leaves_delete"
+                            "hr_employees_view",
+                            "hr_employees_create",
+                            "hr_employees_edit",
+                            "hr_employees_delete",
+                            "hr_attendance_view",
+                            "hr_attendance_mark",
+                            "hr_attendance_report",
+                            "finance_payroll_view",
+                            "finance_payroll_generate",
+                            "finance_payroll_pay",
+                            "finance_payroll_slip",
+                            "hr_leaves_view",
+                            "hr_leaves_create",
+                            "hr_leaves_edit",
+                            "hr_leaves_delete"
                         ])) { ?>
                             <li class=" ">
                                 <a href="#hrm" class="collapsed" data-toggle="collapse" aria-expanded="false">
@@ -468,28 +470,28 @@ function allowAny(array $permissions)
                                 </a>
                                 <ul id="hrm" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
                                    
-                                    <?php if (allows("employees_view")) { ?>
+                                    <?php if (allows("hr_employees_view")) { ?>
                                         <li>
                                             <a href="<?= BASE_URL ?>/employees/view">
                                                 <i class="ri-minus-line"></i><span>Employees</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("attendance_view")) { ?>
+                                    <?php if (allows("hr_attendance_view")) { ?>
                                         <li>
                                             <a href="<?= BASE_URL ?>/attendance/view">
                                                 <i class="ri-minus-line"></i><span>Attendance</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("payroll_view")) { ?>
+                                    <?php if (allows("finance_payroll_view")) { ?>
                                         <li>
                                             <a href="<?= BASE_URL ?>/payroll/view">
                                                 <i class="ri-minus-line"></i><span>Payroll</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php if (allows("leaves_view")) { ?>
+                                    <?php if (allows("hr_leaves_view")) { ?>
                                         <li>
                                             <a href="<?= BASE_URL ?>/leaves/view">
                                                 <i class="ri-minus-line"></i><span>Leaves</span>

@@ -19,32 +19,58 @@
                     </label>
 
                     <ul class="permission-tree">
-                        <?php foreach ($allPermissions['crud'] as $module => $actions): ?>
+                        <?php
+                        $groupedModules = ['hr' => [], 'finance' => [], 'parties' => [], 'other' => []];
+                        foreach ($allPermissions['crud'] as $module => $actions) {
+                            if (preg_match('/^(hr|finance|parties)_(.+)$/', $module, $matches)) {
+                                $groupedModules[$matches[1]][$matches[2]] = $actions;
+                            } else {
+                                $groupedModules['other'][$module] = $actions;
+                            }
+                        }
+                        ?>
+
+                        <?php foreach ($groupedModules as $group => $modules): ?>
+                            <?php if (!empty($modules) && $group !== 'other'): ?>
+                                <li>
+                                    <span class="toggle-icon" style="cursor: pointer;">➕</span>
+                                    <input type="checkbox" class="module-checkbox">
+                                    <b><?= htmlspecialchars(ucfirst($group)) ?></b>
+                                    <ul>
+                                        <?php foreach ($modules as $module => $actions): ?>
+                                            <li>
+                                                <span class="toggle-icon" style="cursor: pointer;">➕</span>
+                                                <input type="checkbox" class="module-checkbox">
+                                                <b><?= htmlspecialchars(ucfirst($module)) ?></b>
+                                                <ul>
+                                                    <?php foreach ($actions as $action): ?>
+                                                        <li>
+                                                            <label>
+                                                                <input type="checkbox"
+                                                                    name="permissions[]"
+                                                                    value="<?= htmlspecialchars($group . "_" . $module . "_" . $action) ?>"
+                                                                    class="permission-checkbox"
+                                                                    <?= in_array(htmlspecialchars($group . "_" . $module . "_" . $action), array_column($assignedPermissions, 'name')) ? 'checked' : '' ?>>
+                                                                <?= ucfirst($action) ?>
+                                                            </label>
+                                                        </li>
+                                                    <?php endforeach; ?>
+                                                </ul>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </li>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+
+                        <!-- Other CRUD Permissions -->
+                        <?php foreach ($groupedModules['other'] as $module => $actions): ?>
                             <li>
                                 <span class="toggle-icon" style="cursor: pointer;">➕</span>
                                 <input type="checkbox" class="module-checkbox">
                                 <b><?= htmlspecialchars(ucfirst($module)) ?></b>
                                 <ul>
-                                    <?php
-                                    $validActions = ['view'];
-                                    if (in_array('edit', $actions)) $validActions[] = 'edit';
-                                    if (in_array('create', $actions)) $validActions[] = 'create';
-                                    if (in_array('delete', $actions)) $validActions[] = 'delete';
-                                    if (in_array('detail', $actions)) $validActions[] = 'detail';
-                                    if (in_array('create_challan', $actions)) $validActions[] = 'create_challan';
-                                    if (in_array('print', $actions)) $validActions[] = 'print';
-                                    if (in_array('mark', $actions)) $validActions[] = 'mark';
-                                    if (in_array('report', $actions)) $validActions[] = 'report';
-                                    if (in_array('slip', $actions)) $validActions[] = 'slip';
-                                    if (in_array('pay', $actions)) $validActions[] = 'pay';
-                                    if (in_array('generate', $actions)) $validActions[] = 'generate';
-                                    if (in_array('inventoryLogs', $actions)) $validActions[] = 'inventoryLogs';
-                                    if (in_array('execution', $actions)) $validActions[] = 'execution';
-                                    if (in_array('executionList', $actions)) $validActions[] = 'executionList';
-                                    if (in_array('ledger', $actions)) $validActions[] = 'ledger';
-                                  
-
-                                    foreach ($validActions as $action): ?>
+                                    <?php foreach ($actions as $action): ?>
                                         <li>
                                             <label>
                                                 <input type="checkbox"

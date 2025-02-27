@@ -24,11 +24,12 @@ $userModel = new User();
                 <hr class="m-3">
                 <div class="card-body">
                     <div class="col-12 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                        <?php if (allows("finance_payments_create")) { ?>
                             <button type="button" class="btn btn-primary btn-sm mr-0">
                                 <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
                                     data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
                             </button>
-                        </div>
+                        <?php } ?>
                     </div>
                     <div class="table-responsive rounded mb-3">
                     <?php if($ledgerEntries){ ?>
