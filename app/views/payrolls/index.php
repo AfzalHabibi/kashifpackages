@@ -228,7 +228,8 @@ $user = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Basic Salary *</label>
-                            <input type="number" name="basic_salary" class="form-control-sm form-control" required step="0.01">
+                            <input type="number" name="basic_salary" id="basic_salary" class="form-control-sm form-control" required step="0.01" disabled>
+                            <input type="hidden" name="basic_salary" id="hidden_basic_salary">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Bonus</label>
@@ -240,7 +241,8 @@ $user = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Net Salary *</label>
-                            <input type="number" name="net_salary" class="form-control-sm form-control" required step="0.01">
+                            <input type="number" name="net_salary" id="net_salary" class="form-control-sm form-control" required step="0.01" disabled>
+                            <input type="hidden" name="net_salary" id="hidden_net_salary">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Date *</label>
@@ -367,6 +369,35 @@ $user = new User();
             // Update the form action dynamically
             modal.find('#editPayrollForm').attr('action', '<?= BASE_URL ?>/payroll/update/' + id);
         });
+
+        const employees = <?= json_encode($employees) ?>;
+        const basicSalaryInput = document.getElementById("basic_salary");
+        const hiddenBasicSalaryInput = document.getElementById("hidden_basic_salary");
+        const bonusInput = document.querySelector("input[name='bonus']");
+        const deductionsInput = document.querySelector("input[name='deductions']");
+        const netSalaryInput = document.getElementById("net_salary");
+        const hiddenNetSalaryInput = document.getElementById("hidden_net_salary");
+
+        function calculateNetSalary() {
+            const basicSalary = parseFloat(basicSalaryInput.value) || 0;
+            const bonus = parseFloat(bonusInput.value) || 0;
+            const deductions = parseFloat(deductionsInput.value) || 0;
+            const netSalary = basicSalary + bonus - deductions;
+            netSalaryInput.value = netSalary.toFixed(2);
+            hiddenNetSalaryInput.value = netSalary.toFixed(2);
+        }
+
+        document.querySelector("select[name='employee_id']").addEventListener("change", function() {
+            const selectedEmployee = employees.find(emp => emp.id == this.value);
+            if (selectedEmployee) {
+                basicSalaryInput.value = selectedEmployee.salary;
+                hiddenBasicSalaryInput.value = selectedEmployee.salary;
+                calculateNetSalary();
+            }
+        });
+
+        bonusInput.addEventListener("input", calculateNetSalary);
+        deductionsInput.addEventListener("input", calculateNetSalary);
     });
 </script>
 

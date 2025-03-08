@@ -123,9 +123,7 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                                                         <?php foreach ($attendances as $attendance): ?>
                                                             <div>In: <?= date('h:i A', strtotime($attendance['check_in'])) ?></div>
                                                             <div>Out: <?= date('h:i A', strtotime($attendance['check_out'])) ?></div>
-                                                            <?php if (allows("hr_attendance_mark")) { ?>
-                                                                <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editAttendanceModal" data-id="<?= $attendance['id'] ?>" data-employee_id="<?= $attendance['employee_id'] ?>" data-date="<?= $attendance['date'] ?>" data-check_in="<?= $attendance['check_in'] ?>" data-check_out="<?= $attendance['check_out'] ?>"><i class="ri-pencil-line mr-0"></i></button>
-                                                            <?php }
+                                                            <?php
                                                             if (allows("hr_attendance_delete")) { ?>
                                                                 <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                                     href="<?= BASE_URL ?>/attendance/delete/<?= $attendance['id'] ?>"

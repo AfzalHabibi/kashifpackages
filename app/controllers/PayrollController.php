@@ -19,7 +19,7 @@ class PayrollController extends BaseController
             $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
             $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
             $offset = ($page - 1) * $limit;
-
+            
             $payrolls = $this->payrollModel->getPaginated($limit, $offset);
             $totalPayrolls = $this->payrollModel->getTotalCount();
             $totalPages = ceil($totalPayrolls / $limit);

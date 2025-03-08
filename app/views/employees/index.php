@@ -81,7 +81,7 @@ $user = new User();
                                         <th>Name</th>
                                         <th>Email</th>
                                         <th>Phone</th>
-                                        <th>Salary</th>
+                                        <th>Basic Salary</th>
                                         <th>Hire Date</th>
                                         <th>Status</th>
                                         <th>Created By</th>
@@ -196,8 +196,8 @@ $user = new User();
                             <input type="text" name="phone" class="form-control-sm form-control"  maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
-                            <label>Salary *</label>
-                            <input type="number" name="salary" class="form-control-sm form-control" required step="0.01">
+                            <label>Basic Salary *</label>
+                            <input type="number" name="salary" class="form-control-sm form-control"  required step="0.01" require>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Hire Date *</label>
@@ -248,7 +248,7 @@ $user = new User();
                             <input type="text" name="phone" id="editEmployeePhone" class="form-control-sm form-control"  maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
-                            <label>Salary *</label>
+                            <label>Basic Salary *</label>
                             <input type="number" name="salary" id="editEmployeeSalary" class="form-control-sm form-control" required step="0.01">
                         </div>
                         <div class="form-group col-md-6">
