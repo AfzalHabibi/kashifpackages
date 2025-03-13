@@ -237,7 +237,6 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     const timeStr = div.textContent.replace('Out:', '').trim();
                     return parseTime(timeStr);
                 });
-
                 if (outTimes.length > 0) {
                     const latestOutTime = Math.max(...outTimes);
                     previousCheckOutTime = formatTime(latestOutTime);
@@ -247,22 +246,18 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     clockInInput.min = '';
                     clockInInput.value = '';
                 }
-
                 clockOutInput.min = clockInInput.value;
                 clockOutInput.value = '';
                 modal.show();
             });
         });
-
         const weekRange = document.getElementById("week-range");
         let currentWeekStart = new Date("<?= $currentWeekStart ?>");
-
         function updateWeekRange() {
             const weekEnd = new Date(currentWeekStart);
             weekEnd.setDate(weekEnd.getDate() + 6);
             weekRange.textContent = `${currentWeekStart.toLocaleDateString()} - ${weekEnd.toLocaleDateString()}`;
         }
-
         function updateTableDates() {
             const days = [];
             const current = new Date(currentWeekStart);
@@ -271,25 +266,21 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                 date.setDate(date.getDate() + i);
                 days.push(date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }));
             }
-            
             const headers = document.querySelectorAll('thead th');
             for (let i = 1; i <= 7; i++) {
                 headers[i].textContent = days[i - 1];
             }
         }
-
         document.querySelector(".back-one-week").addEventListener("click", function() {
             currentWeekStart.setDate(currentWeekStart.getDate() - 7);
             updateWeekRange();
             updateTableDates();
         });
-
         document.querySelector(".forward-one-week").addEventListener("click", function() {
             currentWeekStart.setDate(currentWeekStart.getDate() + 7);
             updateWeekRange();
             updateTableDates();
         });
-
         document.querySelector(".go-to-today").addEventListener("click", function() {
             currentWeekStart = new Date();
             currentWeekStart.setDate(currentWeekStart.getDate() - currentWeekStart.getDay() + 1);
