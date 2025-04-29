@@ -37,3 +37,11 @@
 └──.htaccess
 │
 └──.index.php
+
+*For running the Project ensure composer must installed otherwise download and install composer globally
+(1)Than run this command
+composer install
+(2)and 
+php vendor/bin/phinx migrate
+(3) and than 
+php vendor/bin/phinx seed:run
