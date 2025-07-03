@@ -19,14 +19,14 @@
                         </div>
                     </div>
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                         <form action="<?= BASE_URL?>/roles/update/<?= $role["id"]?>" method="POST" data-toggle="validator">
                             <div class="row">
                                 <div class="col-md-12">                      
                                     <div class="form-group">
                                         <label>Role Name *</label>
-                                        <input maxlength="50" type="text" name="name" class="form-control-sm form-control" placeholder="Enter Role Name" data-errors="Please Enter Name." value="<?= isset($role['name']) ? $role['name'] : '' ?>" required>
+                                        <input maxlength="50" type="text" name="name"  placeholder="Enter Role Name" data-errors="Please Enter Name." value="<?= isset($role['name']) ? $role['name'] : '' ?>" required>
                                         <div class="help-block with-errors"></div>
                                         <?php if (isset($errors['name'])) { ?>
                                             <div class="text-danger"><?= $errors['name'] ?></div>
@@ -36,11 +36,13 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label>Description / Role Details</label>
-                                        <textarea class="form-control-sm form-control" value="<?= $role["description"]?>" name="description" rows="4" required><?= $role["description"]?></textarea>
+                                        <textarea  value="<?= $role["description"]?>" name="description" rows="4" required><?= $role["description"]?></textarea>
                                     </div>
                                 </div>
-                            </div>                            
-                            <button type="submit" class="btn btn-primary btn-sm sm-full-width">Update Role</button>
+                            </div>     
+                            <div class="form-actions">                        
+                                <button type="submit" class="btn btn-primary btn-sm sm-full-width">Update Role</button>
+                            </div>
                         </form>
                     </div>
                 </div>

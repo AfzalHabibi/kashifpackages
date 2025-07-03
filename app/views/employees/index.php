@@ -70,13 +70,13 @@ $user = new User();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($employees)): ?>
-                            <table class="table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Name</th>
                                         <th>Email</th>
@@ -85,10 +85,14 @@ $user = new User();
                                         <th>Hire Date</th>
                                         <th>Status</th>
                                         <th>Created By</th>
-                                        <th class="hideOnPrint">Action</th>
+                                        <th class="hideOnPrint">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
 
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
@@ -106,13 +110,13 @@ $user = new User();
                                             <td><?= ucfirst($employee["status"]) ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
 
                                                     <?php if (allows("hr_employees_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editEmployeeModal" data-id="<?= $employee['id'] ?>" data-name="<?= $employee['name'] ?>" data-email="<?= $employee['email'] ?>" data-phone="<?= $employee['phone'] ?>" data-salary="<?= $employee['salary'] ?>" data-hire_date="<?= date("Y-m-d",strtotime($employee['hire_date'])) ?>" data-status="<?= $employee['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="edit-btn" data-toggle="modal" data-target="#editEmployeeModal" data-id="<?= $employee['id'] ?>" data-name="<?= $employee['name'] ?>" data-email="<?= $employee['email'] ?>" data-phone="<?= $employee['phone'] ?>" data-salary="<?= $employee['salary'] ?>" data-hire_date="<?= date("Y-m-d",strtotime($employee['hire_date'])) ?>" data-status="<?= $employee['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("hr_employees_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/employees/delete/<?= $employee['id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this employee?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -159,7 +163,7 @@ $user = new User();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No Employees found.</h5>
+                            <h5 class="empty-message">No Employees found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -185,19 +189,19 @@ $user = new User();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Employee Name *</label>
-                            <input type="text" name="name" class="form-control-sm form-control" required maxlength="255">
+                            <input type="text" name="name"  required maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Email </label>
-                            <input type="email" name="email" class="form-control-sm form-control"  maxlength="255">
+                            <input type="email" name="email"   maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Phone </label>
-                            <input type="text" name="phone" class="form-control-sm form-control"  maxlength="20">
+                            <input type="text" name="phone"   maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Basic Salary *</label>
-                            <input type="number" name="salary" class="form-control-sm form-control"  required step="0.01" require>
+                            <input type="number" name="salary"   required step="0.01" require>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Hire Date *</label>
@@ -205,7 +209,7 @@ $user = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Status *</label>
-                            <select name="status" class="form-control-sm form-control" required>
+                            <select name="status"  required>
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
                             </select>
@@ -237,19 +241,19 @@ $user = new User();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Employee Name *</label>
-                            <input type="text" name="name" id="editEmployeeName" class="form-control-sm form-control" required maxlength="255">
+                            <input type="text" name="name" id="editEmployeeName"  required maxlength="255">
                         </div>  
                         <div class="form-group col-md-6">
                             <label>Email </label>
-                            <input type="email" name="email" id="editEmployeeEmail" class="form-control-sm form-control"  maxlength="255">
+                            <input type="email" name="email" id="editEmployeeEmail"   maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Phone </label>
-                            <input type="text" name="phone" id="editEmployeePhone" class="form-control-sm form-control"  maxlength="20">
+                            <input type="text" name="phone" id="editEmployeePhone"   maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Basic Salary *</label>
-                            <input type="number" name="salary" id="editEmployeeSalary" class="form-control-sm form-control" required step="0.01">
+                            <input type="number" name="salary" id="editEmployeeSalary"  required step="0.01">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Hire Date *</label>
@@ -257,7 +261,7 @@ $user = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Status *</label>
-                            <select name="status" id="editEmployeeStatus" class="form-control-sm form-control" required>
+                            <select name="status" id="editEmployeeStatus"  required>
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
                             </select>

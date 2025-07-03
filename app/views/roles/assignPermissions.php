@@ -8,7 +8,7 @@
                 <h5 class="text-left"><?= htmlspecialchars($role["name"]) ?> Group Permission</h5>
             </div>
         </div>
-        <hr class="m-3">
+        <hr class="m-1">
         <div class="card-body">
             <?php if (isset($role) && isset($role["id"])): ?>
                 <form action="<?= BASE_URL ?>/roles/assignPermissions/<?= htmlspecialchars($role["id"]) ?>" method="POST" id="permissionForm">
@@ -104,11 +104,12 @@
                             </ul>
                         </li>
                     </ul>
-
-                    <button type="submit" class="btn btn-primary btn-sm mt-3 sm-full-width" <?= ($role["id"] == 1) ? 'disabled title="Cannot modify admin permissions"' : '' ?>>Save Permissions</button>
+                    <div class="form-actions"> 
+                        <button type="submit" class="btn btn-primary btn-sm mt-3 sm-full-width" <?= ($role["id"] == 1) ? 'disabled title="Cannot modify admin permissions"' : '' ?>>Save Permissions</button>
+                    </div>
                 </form>
             <?php else: ?>
-                <p>No role selected or role data missing.</p>
+                <p class="empty-message">No role selected or role data missing.</p>
             <?php endif; ?>
         </div>
     </div>

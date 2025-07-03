@@ -18,14 +18,14 @@
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/sales/store" method="POST" data-toggle="validator" id="saleForm">
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Customer</label>
-                                    <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
+                                    <select name="customer_id"  data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
                                             <option value="<?= $customer['external_user_id'] ?>" <?= isset($currentcustomer['external_user_id']) && $currentcustomer['external_user_id'] == $customer['external_user_id'] ? 'selected' : '' ?>><?= $customer['fullName'] ?></option>
@@ -37,7 +37,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Purchase Order</label>
-                                    <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control-sm form-control" placeholder="Enter Purchase Order No">
+                                    <input maxlength="50" type="number" step="any" name="purchase_order"  placeholder="Enter Purchase Order No">
                                     <input type="hidden" name="quotation_id" value="<?= isset($quotation_id)?$quotation_id: "" ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -59,7 +59,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Invoice Number</label>
-                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?= $invoice_number ?>" readonly class="form-control-sm form-control">
+                                    <input maxlength="50" type="text" name="invoiceNumberDisplay" value="<?= $invoice_number ?>" readonly >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
-                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
+                                    <input maxlength="50" type="number" step="any" name="gate_pass"  placeholder="Enter Gate Pass No">
                    
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -83,7 +83,7 @@
                             <div class="col-md-10">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control-sm form-control" name="description" rows="1"></textarea>
+                                    <textarea  name="description" rows="1"></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -92,7 +92,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                <select name="product_id" id="productSelect"  data-style="py-0">
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
@@ -105,10 +105,10 @@
                         </div>
 
                         <div class="col-lg-12">
-                            <div class="table-responsive rounded mb-3">
-                                <table class="table table-sm table-stripped table-hover">
-                                    <thead class="bg-white text-uppercase">
-                                        <tr class="ligth ligth-data">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
                                             <th>Sr# </th>
                                             <th>Product Name</th>
                                             <th>Available Quantity</th>
@@ -117,10 +117,14 @@
                                             <th>Size</th>
                                             <th>Ply</th>
                                             <th>Sub Total Rs</th>
-                                            <th>Action</th>
+                                             <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                         </tr>
                                     </thead>
-                                    <tbody id="productTableBody" class="ligth-body" style="display: none;">
+                                    <tbody id="productTableBody"  style="display: none;">
                                         <!-- Rows will be dynamically added here -->
                                     </tbody>
                                 </table>
@@ -128,12 +132,14 @@
                         </div>
                         <div class="col-md-12">
                             <div class="form-group total_price" style="display: flex; justify-content: flex-end; align-items: center;">
-                                <h3 class="mr-2" id="totalPrice" style="font-weight: bold; color:rgb(0, 0, 0);">0</h3>
+                                <h3 class="mr-2" id="totalPrice" style="font-weight: bold;">0</h3>
                                 <h5>Total</h5>
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Sale</button>
-                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        <div class="form-actions"> 
+                            <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Sale</button>
+                            <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -205,9 +211,11 @@
                 <td>${productData.ply || "-"}</td>
                 <td class="sub-total">0</td>
                 <td>
-                    <a href="#" class="badge badge-danger mr-2 delete-btn">
-                        <i class="ri-delete-bin-line mr-0"></i>
-                    </a>
+                    <div class="form-actions">
+                        <a href="#" class="delete-btn">
+                            <i class="ri-delete-bin-line mr-0"></i>
+                        </a>
+                    </div>
                 </td>
             `;
 

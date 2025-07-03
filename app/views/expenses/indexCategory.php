@@ -68,20 +68,24 @@ $user = new User();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($exCategories)): ?>
-                            <table class="table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Name</th>
                                         <th>Created By</th>
-                                        <th class="hideOnPrint">Action</th>
+                                         <th class="hideOnPrint">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
 
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
@@ -94,13 +98,13 @@ $user = new User();
                                             <td><?= $exCategory["expense_category_name"] ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
                                                     
                                                     <?php if (allows("finance_expensesCategory_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseCategoryModal" data-id="<?= $exCategory['expense_category_id'] ?>" data-name="<?= $exCategory['expense_category_name'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="edit-btn" data-toggle="modal" data-target="#editExpenseCategoryModal" data-id="<?= $exCategory['expense_category_id'] ?>" data-name="<?= $exCategory['expense_category_name'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("finance_expensesCategory_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/expensesCategory/delete/<?= $exCategory['expense_category_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this expense_category_name?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -148,7 +152,7 @@ $user = new User();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No Expense Category found.</h5>
+                            <h5 class="empty-message">No Expense Category found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -175,7 +179,7 @@ $user = new User();
                     <div class="row">
                         <div class="form-group col-12">
                             <label>Expense Category Name *</label>
-                            <input type="text" name="expense_category_name" class="form-control-sm form-control" required>
+                            <input type="text" name="expense_category_name"  required>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -204,7 +208,7 @@ $user = new User();
                     <div class="row">
                         <div class="form-group col-12">
                             <label>Expense Category Name *</label>
-                            <input type="text" name="expense_category_name" id="editExCategoryName" class="form-control-sm form-control" required>
+                            <input type="text" name="expense_category_name" id="editExCategoryName"  required>
                         </div>
                     </div>
                     <div class="modal-footer">

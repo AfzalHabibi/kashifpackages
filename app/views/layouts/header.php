@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../../config/config.php';
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/backende209.css?v=1.0.0">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/fontawesome/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/remixicon/fonts/remixicon.css">
-
+     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/global-custom.css">
     <style>
         @media (max-width: 500px) {
             .sm-full-width {
@@ -637,7 +637,7 @@ function allowAny(array $permissions)
                             <div class="content create-workform bg-body">
                                 <div class="pb-3">
                                     <label class="mb-2">Email</label>
-                                    <input type="text" class="form-control-sm form-control" placeholder="Enter Name or Email">
+                                    <input type="text"  placeholder="Enter Name or Email">
                                 </div>
                                 <div class="col-lg-12 mt-4">
                                     <div class="d-flex flex-wrap align-items-ceter justify-content-center">

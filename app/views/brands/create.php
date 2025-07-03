@@ -20,19 +20,21 @@
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/brands/store" method="post" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Brand Name *</label>
-                                    <input type="text" name="brand_name" value="<?php echo $_SESSION['form_data']['brand_name'] ?? ''; ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                    <input type="text" name="brand_name" value="<?php echo $_SESSION['form_data']['brand_name'] ?? ''; ?>"  placeholder="Enter Name" data-errors="Please Enter Name." required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Brand</button>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Brand</button>
+                        </div>
                     </form>
                 </div>
             </div>

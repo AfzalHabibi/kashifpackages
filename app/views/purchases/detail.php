@@ -7,7 +7,7 @@ title("Purchase detail");
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card card-block card-stretch card-height print rounded">
+            <div class="card card-block card-stretch card-height print">
                 <div class="card-header d-flex justify-content-between bg-primary header-invoice">
                     <div class="iq-header-title">
                         <h4 class="card-title mb-0">Purchase # <?= $purchase["purchase_id"] ?></h4>
@@ -22,61 +22,57 @@ title("Purchase detail");
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="d-flex">
-                                <p><small>Purchase# </small> <strong class="text-dark"><?= $purchase["purchase_id"] ?></strong></p>
-                                <p class="ml-3"><small>Date</small> <strong class="text-dark"><?= date('j F, Y', strtotime($purchase["purchase_date"])) ?></strong></p>
+                                <p><small>Purchase# </small> <strong class="text-light"><?= $purchase["purchase_id"] ?></strong></p>
+                                <p class="ml-3"><small>Date</small> <strong class="text-light"><?= date('j F, Y', strtotime($purchase["purchase_date"])) ?></strong></p>
                             </div>
                             <div class="d-flex">
-                                <p><small>Vendor</small> <strong class="text-dark"><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></strong></p>
-                                <p class="ml-3"><small>Vendor Number </small> <strong class="text-dark"><?= $customer["phone"] ? $customer["phone"] : "-" ?></strong></p>
-                                <p class="ml-3"><small>Vendor Email </small> <strong class="text-dark"><?= $customer["email"] ? $customer["email"] : "-" ?></strong></p>
-                                <p class="ml-3"><small>Address </small> <strong class="text-dark"><?= $customer["address"] ? $customer["address"] : "-" ?></strong></p>
+                                <p><small>Vendor</small> <strong class="text-light"><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Vendor Number </small> <strong class="text-light"><?= $customer["phone"] ? $customer["phone"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Vendor Email </small> <strong class="text-light"><?= $customer["email"] ? $customer["email"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Address </small> <strong class="text-light"><?= $customer["address"] ? $customer["address"] : "-" ?></strong></p>
                             </div>
                         </div>
                     </div>
                     <hr>
                     <div class="row my-3">
                         <div class="col-sm-12">
-                            <div class="card">
-                                <div class="card-header d-flex justify-content-between">
-                                    <div class="header-title">
-                                        <h4 class="card-title text-dark">Update Purchase</h4>
+                                    <div>
+                                        <h4 class="card-title text-light">Update Purchase</h4>
                                     </div>
-                                </div>
-                                <div class="card-body">
                                     <form action="<?= BASE_URL ?>/purchases/update/<?= $purchase['purchase_id'] ?>" method="POST" data-toggle="validator">
                                         <div class="row">
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Vendor Name</label>
-                                                    <input maxlength="50" readonly class="form-control-sm form-control" value="<?= $customer['fullName'] ?>">
+                                                    <input maxlength="50" readonly  value="<?= $customer['fullName'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Gate Pass</label>
-                                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
+                                                    <input maxlength="50" type="number" step="any" name="gate_pass"  placeholder="Enter Gate Pass No" value="<?= $purchase['gate_pass'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Purchase Title</label>
-                                                    <input maxlength="50" type="text" name="purchase_title" class="form-control-sm form-control" placeholder="Enter Purchase Title" value="<?= $purchase['purchase_title'] ?>">
+                                                    <input maxlength="50" type="text" name="purchase_title"  placeholder="Enter Purchase Title" value="<?= $purchase['purchase_title'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Purchase Date</label>
-                                                    <input maxlength="50" type="date" name="purchase_date" class="form-control-sm form-control" value="<?= date('Y-m-d', strtotime($purchase['purchase_date'])) ?>">
+                                                    <input maxlength="50" type="date" name="purchase_date"  value="<?= date('Y-m-d', strtotime($purchase['purchase_date'])) ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Purchase Status </label>
-                                                    <select name="purchase_status" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                                    <select name="purchase_status"  data-style="py-0">
                                                         <option value="completed" <?= $purchase['purchase_status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
                                                         <option value="pending" <?= $purchase['purchase_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                                         <option value="canceled" <?= $purchase['purchase_status'] == 'canceled' ? 'selected' : '' ?>>Canceled</option>
@@ -101,15 +97,16 @@ title("Purchase detail");
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     <label>Description</label>
-                                                    <textarea class="form-control-sm form-control" name="description" rows="2"><?= $purchase['description'] ?></textarea>
+                                                    <textarea  name="description" rows="2"><?= $purchase['description'] ?></textarea>
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn btn-primary btn-sm mr-0">Update Purchase</button>
-                                        <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger btn-sm">Cancel</a>
+                                        <div class="form-actions"> 
+                                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Purchase</button>
+                                            <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger btn-sm">Cancel</a>
+                                        </div>
                                     </form>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -117,8 +114,8 @@ title("Purchase detail");
                     <div class="row my-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Purchase Summary</h5>
-                            <div class="table-responsive-sm">
-                                <table class="table">
+                            <div class="table-container">
+                                <table class="data-table">
                                     <?php if (!empty($purchase_items)) { ?>
                                         <thead>
                                             <tr>
@@ -136,7 +133,7 @@ title("Purchase detail");
                                                 $product = $productModel->getById($purchaseItem["product_id"]);
                                             ?>
                                                 <tr>
-                                                    <th class="text-center" scope="row"><?= $purchaseItem["id"] ?></th>
+                                                    <td class="text-center" scope="row"><?= $purchaseItem["id"] ?></td>
                                                     <td>
                                                         <h6 class="mb-0"><?= $product["product_name"] ?></h6>
                                                         <p class="mb-0"><?= $product["description"] ?></p>
@@ -171,8 +168,8 @@ title("Purchase detail");
                                 </button>
                             </div>
                             
-                            <div class="table-responsive-sm">
-                                <table class="table">
+                            <div class="table-container">
+                                <table class="data-table">
                                     <?php if (!empty($payments)) { ?>
                                         <thead>
                                             <tr>

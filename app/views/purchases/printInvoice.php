@@ -183,7 +183,7 @@ $productModel = new Product;
                             <div class="col-lg-6 col-sm-6">
                                 <div class="card mb-3">
                                     <div class="card-body">
-                                        <h4 class="card-title text-dark">Purchase Bill</h4>
+                                        <h4 class="card-title text-light">Purchase Bill</h4>
                                         <p class="card-text"><strong>From:</strong> <?= PACKAGE_NAME ?></p>
                                         <p class="card-text"><strong>Date:</strong> <?= date('j F, Y', strtotime($purchase["purchase_date"])) ?></p>
                                         <p class="card-text"><strong>Purchase#</strong> <?= $purchase["purchase_id"] ?></p>
@@ -194,7 +194,7 @@ $productModel = new Product;
                             <div class="col-lg-6 col-sm-6">
                                 <div class="card mb-3">
                                     <div class="card-body">
-                                        <h4 class="card-title text-dark">Vendor Details</h4>
+                                        <h4 class="card-title text-light">Vendor Details</h4>
                                         <p class="card-text"><strong>Name:</strong> <?= $customer["fullName"] ?></p>
                                         <?php if ($customer["phone"]) { ?>
                                             <p class="card-text"><strong>Phone:</strong> <?= $customer["phone"] ?></p>

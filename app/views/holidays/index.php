@@ -64,23 +64,27 @@ $user = new User();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($holidays)): ?>
-                            <table class="table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Start Date</th>
                                         <th>End Date</th>
                                         <th>Title</th>
                                         <th>Description</th>
                                         <th>Created By</th>
-                                        <th class="hideOnPrint">Action</th>
+                                         <th class="hideOnPrint">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT;
                                     foreach ($holidays as $holiday):
@@ -95,9 +99,9 @@ $user = new User();
                                             <td><?= $holiday["description"] ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
-                                                    <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editHolidayModal" data-id="<?= $holiday['id'] ?>" data-start_date="<?= date("Y-m-d",strtotime($holiday['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($holiday['end_date'])) ?>" data-title="<?= $holiday['title'] ?>" data-description="<?= $holiday['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
-                                                    <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                <div class="form-actions">
+                                                    <button class="edit-btn" data-toggle="modal" data-target="#editHolidayModal" data-id="<?= $holiday['id'] ?>" data-start_date="<?= date("Y-m-d",strtotime($holiday['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($holiday['end_date'])) ?>" data-title="<?= $holiday['title'] ?>" data-description="<?= $holiday['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                    <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                         href="<?= BASE_URL ?>/holidays/delete/<?= $holiday['id'] ?>"
                                                         onclick="return confirm('Are you sure you want to delete this holiday?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                 </div>
@@ -143,7 +147,7 @@ $user = new User();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No Holidays found.</h5>
+                            <h5 class="empty-message">No Holidays found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -176,11 +180,11 @@ $user = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Title *</label>
-                            <input type="text" name="title" class="form-control-sm form-control" required maxlength="255">
+                            <input type="text" name="title"  required maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Description</label>
-                            <textarea name="description" class="form-control-sm form-control" maxlength="255"></textarea>
+                            <textarea name="description"  maxlength="255"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -209,19 +213,19 @@ $user = new User();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Start Date *</label>
-                            <input type="date" name="start_date" id="editHolidayStartDate" class="form-control-sm form-control" required>
+                            <input type="date" name="start_date" id="editHolidayStartDate"  required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>End Date *</label>
-                            <input type="date" name="end_date" id="editHolidayEndDate" class="form-control-sm form-control" required>
+                            <input type="date" name="end_date" id="editHolidayEndDate"  required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Title *</label>
-                            <input type="text" name="title" id="editHolidayTitle" class="form-control-sm form-control" required maxlength="255">
+                            <input type="text" name="title" id="editHolidayTitle"  required maxlength="255">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Description</label>
-                            <textarea name="description" id="editHolidayDescription" class="form-control-sm form-control" maxlength="255"></textarea>
+                            <textarea name="description" id="editHolidayDescription"  maxlength="255"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">

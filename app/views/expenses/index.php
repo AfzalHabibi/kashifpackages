@@ -72,23 +72,27 @@ $expenseModel = new Expense();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($expenses)): ?>
-                            <table class="table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Date</th>
                                         <th>Category</th>
                                         <th>Expense Amount</th>
                                         <th>Description</th>
                                         <th>Created By</th>
-                                        <th class="hideOnPrint">Action</th>
+                                         <th class="hideOnPrint">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
 
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
@@ -105,13 +109,13 @@ $expenseModel = new Expense();
                                             <td><?= $expense_category_name["description"] ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
 
                                                     <?php if (allows("finance_expenses_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense_category_name['expense_id'] ?>" data-category="<?= $expense_category_name['expense_category_id'] ?>" data-amount="<?= $expense_category_name['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense_category_name['expense_date'])) ?>" data-description="<?= $expense_category_name['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="edit-btn" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense_category_name['expense_id'] ?>" data-category="<?= $expense_category_name['expense_category_id'] ?>" data-amount="<?= $expense_category_name['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense_category_name['expense_date'])) ?>" data-description="<?= $expense_category_name['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("finance_expenses_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/expenses/delete/<?= $expense_category_name['expense_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this expense_category_name?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -158,7 +162,7 @@ $expenseModel = new Expense();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No Expenses found.</h5>
+                            <h5 class="empty-message">No Expenses found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -184,7 +188,7 @@ $expenseModel = new Expense();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Expense Category *</label>
-                            <select name="expense_category_id" id="addExCategoryId" class="form-control-sm form-control" required>
+                            <select name="expense_category_id" id="addExCategoryId"  required>
                                 <option value="" disabled selected>Select</option>
                                 <?php foreach($exCategories as $exCategory): ?>
                                     <option value="<?= $exCategory["expense_category_id"] ?>"><?= $exCategory["expense_category_name"] ?></option>
@@ -193,7 +197,7 @@ $expenseModel = new Expense();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Expense Amount *</label>
-                            <input type="number" name="expense_amount" class="form-control-sm form-control" required maxlength="20">
+                            <input type="number" name="expense_amount"  required maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Expense Date *</label>
@@ -201,7 +205,7 @@ $expenseModel = new Expense();
                         </div>
                         <div class="form-group col-12">
                             <label>Description </label>
-                            <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
+                            <textarea  maxlength="100" name="description" rows="2"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -230,7 +234,7 @@ $expenseModel = new Expense();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Expense Category *</label>
-                            <select name="expense_category_id" id="editExCategoryId" class="form-control-sm form-control" required>
+                            <select name="expense_category_id" id="editExCategoryId"  required>
                                 <option value="" disabled selected>Select</option>
                                 <?php foreach($exCategories as $exCategory): ?>
                                     <option value="<?= $exCategory["expense_category_id"] ?>"><?= $exCategory["expense_category_name"] ?></option>
@@ -239,7 +243,7 @@ $expenseModel = new Expense();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Expense Amount *</label>
-                            <input type="number" name="expense_amount" id="editExpenseAmount" class="form-control-sm form-control" required maxlength="20">
+                            <input type="number" name="expense_amount" id="editExpenseAmount"  required maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Expense Date *</label>
@@ -247,7 +251,7 @@ $expenseModel = new Expense();
                         </div>
                         <div class="form-group col-12">
                             <label>Description </label>
-                            <textarea class="form-control-sm form-control" id="editDescription" maxlength="100" name="description" rows="2"></textarea>
+                            <textarea  id="editDescription" maxlength="100" name="description" rows="2"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">

@@ -22,7 +22,7 @@ $_SESSION["product"] = $product["product_name"];
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/products/update/<?= $product["product_id"] ?>" id="addProductForm" method="post" data-toggle="validator">
 
@@ -30,7 +30,7 @@ $_SESSION["product"] = $product["product_name"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Product Name *</label>
-                                    <input maxlength="50" type="text" name="product_name" value="<?= $product["product_name"] ?>" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." required>
+                                    <input maxlength="50" type="text" name="product_name" value="<?= $product["product_name"] ?>"  placeholder="Enter Name" data-errors="Please Enter Name." required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -39,7 +39,7 @@ $_SESSION["product"] = $product["product_name"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Unit of Quantity</label>
-                                    <select name="qty_unit" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="qty_unit"  data-style="py-0">
                                         <option value="" disabled selected> Select Quantity unit </option>
                                         <option value="Piece" <?= $product["qty_unit"] == "Piece" ? 'selected' : "" ?>>Piece</option>
                                         <option value="Carton" <?= $product["qty_unit"] == "Carton" ? 'selected' : "" ?>>Carton </option>
@@ -53,21 +53,21 @@ $_SESSION["product"] = $product["product_name"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Purchase Price</label>
-                                    <input maxlength="50" type="number" step="any" id="purchase_price" name="purchase_price" value="<?= $product["purchase_price"] ?>" class="form-control-sm form-control" placeholder="Enter Purchase Price" data-errors="Please Enter Price.">
+                                    <input maxlength="50" type="number" step="any" id="purchase_price" name="purchase_price" value="<?= $product["purchase_price"] ?>"  placeholder="Enter Purchase Price" data-errors="Please Enter Price.">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Sale Price</label>
-                                    <input maxlength="50" type="number" id="sale_price" step="any" name="sale_price" value="<?= $product["sale_price"] ?>" class="form-control-sm form-control" placeholder="Enter Sale Price Price" data-errors="Please Enter Price.">
+                                    <input maxlength="50" type="number" id="sale_price" step="any" name="sale_price" value="<?= $product["sale_price"] ?>"  placeholder="Enter Sale Price Price" data-errors="Please Enter Price.">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="product-type">Product Type </label>
-                                    <select name="product_type" id="product-type" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="product_type" id="product-type"  data-style="py-0">
                                         <option value="" selected> Select Product type</option>
                                         <option value="sizeable" <?= $product["product_type"] == "sizeable" ? "selected" : "" ?>>Size able</option>
                                     </select>
@@ -76,13 +76,13 @@ $_SESSION["product"] = $product["product_name"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="input-size">Size </label>
-                                    <input maxlength="50" type="number" step="any" id="input-size" value="<?= $product["size"] ? $product["size"] : "NA" ?>" name="size" class="form-control-sm form-control" placeholder="Enter Size of the Product">
+                                    <input maxlength="50" type="number" step="any" id="input-size" value="<?= $product["size"] ? $product["size"] : "NA" ?>" name="size"  placeholder="Enter Size of the Product">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Brands </label>
-                                    <select name="brand_id" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="brand_id"  data-style="py-0">
                                         <option value=""> Select Brand</option>
                                         <?php if (!empty($brands)) {
                                             foreach ($brands as $brand) {
@@ -96,7 +96,7 @@ $_SESSION["product"] = $product["product_name"];
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Ply</label>
-                                    <input maxlength="50" type="text" name="ply" value="<?= $product["ply"] ?>" class="form-control-sm form-control" placeholder="Enter Ply of the Product">
+                                    <input maxlength="50" type="text" name="ply" value="<?= $product["ply"] ?>"  placeholder="Enter Ply of the Product">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -106,33 +106,31 @@ $_SESSION["product"] = $product["product_name"];
                                     <label>Check one of them </label>
                                     <div class="form-group">
 
-                                        <div class="custom-control custom-checkbox custom-control-inline">
-                                            <input maxlength="50" type="checkbox" name="purchase_able" <?= (isset($product["purchase_able"]) && $product["purchase_able"] == 1) ? "checked" : "" ?> value="true" class="custom-control-input checkboxes" id="purchase_able">
-                                            <label class="custom-control-label" for="purchase_able">Purchase able</label>
-                                        </div>
-                                        <div class="custom-control custom-checkbox custom-control-inline">
-                                            <input maxlength="50" type="checkbox" name="sale_able" <?= (isset($product["sale_able"]) && $product["sale_able"] == 1) ? "checked" : "" ?> value="true" class="custom-control-input checkboxes" id="sale_able">
-                                            <label class="custom-control-label" for="sale_able">Sale able</label>
-                                        </div>
+                                            <input maxlength="50" type="checkbox" name="purchase_able" <?= (isset($product["purchase_able"]) && $product["purchase_able"] == 1) ? "checked" : "" ?> value="true"  id="purchase_able">
+                                            <label  for="purchase_able">Purchase able</label>
+                                            <input maxlength="50" type="checkbox" name="sale_able" <?= (isset($product["sale_able"]) && $product["sale_able"] == 1) ? "checked" : "" ?> value="true"  id="sale_able">
+                                            <label  for="sale_able">Sale able</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description / Product Details</label>
-                                    <textarea class="form-control-sm form-control" name="description" rows="4" value="<?= $product["description"] ?>"><?= $product["description"] ?></textarea>
+                                    <textarea  name="description" rows="4" value="<?= $product["description"] ?>"><?= $product["description"] ?></textarea>
                                 </div>
                             </div>
                         </div>
-                        <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Update Product</button>
-                        <button type="button" class="btn btn-primary btn-sm mr-1 addProductQty"
-                            data-availqty="<?= $product['quantity'] ?>"
-                            data-productid="<?= $product['product_id'] ?>"
-                            data-product_name="<?= $product['product_name'] ?>"
-                            data-toggle="modal"
-                            data-target="#addQty">
-                            Add Quantity
-                        </button>
+                        <div class="form-actions">
+                            <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Update Product</button>
+                            <button type="button" class="btn btn-primary btn-sm mr-1 addProductQty"
+                                data-availqty="<?= $product['quantity'] ?>"
+                                data-productid="<?= $product['product_id'] ?>"
+                                data-product_name="<?= $product['product_name'] ?>"
+                                data-toggle="modal"
+                                data-target="#addQty">
+                                Add Quantity
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -188,11 +186,11 @@ $_SESSION["product"] = $product["product_name"];
         </div>
 
         <div class="col-lg-12">
-            <div class="table-responsive rounded mb-3">
+            <div class="table-container">
                 <?php if (!empty($allInventoryLogs)){ ?>
-                    <table class="data-ttables table table-striped table-sm table-hover">
-                        <thead class="bg-white text-uppercase">
-                            <tr class="ligth ligth-data">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
                                 <th>Message</th>
                                 <th>Description</th>
                                 <th>Qty</th>
@@ -201,7 +199,7 @@ $_SESSION["product"] = $product["product_name"];
                             </tr>
                         </thead>
                         <!-- D:\programs\xampp\apache\conf\extra\httpd-vhosts.conf -->
-                        <tbody class="ligth-body">
+                        <tbody>
                             <?php foreach ($allInventoryLogs as $log):
                                 $created_by = $BaseModel->getUserNameById($log["created_by"]);
                             ?>
@@ -281,15 +279,15 @@ $_SESSION["product"] = $product["product_name"];
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Product Name</label>
-                            <input readonly id="product_name" class="form-control-sm form-control">
+                            <input readonly id="product_name" >
                         </div>
                         <div class="form-group col-6">
                             <label>Available Quantity</label>
-                            <input readonly id="availQty" class="form-control-sm form-control">
+                            <input readonly id="availQty" >
                         </div>
                         <div class="form-group col-12">
                             <label>Quantity Add/Reduce *</label>
-                            <select name="addReduceQty" class="form-control-sm form-control" required>
+                            <select name="addReduceQty"  required>
                                 <option value="" disabled selected>Select</option>
                                 <option value="addition">Add Quantity</option>
                                 <option value="reduction">Reduce Quantity</option>
@@ -297,11 +295,11 @@ $_SESSION["product"] = $product["product_name"];
                         </div>
                         <div class="form-group col-12">
                             <label>Quantity *</label>
-                            <input type="number" name="quantity" min="1" class="form-control-sm form-control" required>
+                            <input type="number" name="quantity" min="1"  required>
                         </div>
                         <div class="form-group col-12">
                             <label>Reason *</label>
-                            <input type="text" name="inventoryDesc" class="form-control-sm form-control" placeholder="Product Lost/Produced/Steal" required>
+                            <input type="text" name="inventoryDesc"  placeholder="Product Lost/Produced/Steal" required>
                         </div>
                     </div>
                     <div class="modal-footer">

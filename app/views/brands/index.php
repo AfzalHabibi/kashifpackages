@@ -21,20 +21,24 @@ $BaseModel = new BaseModel();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($brands)): ?>
-                            <table class="data-tables table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Brand Id</th>
                                         <th>Brand Name</th>
                                         <th>Created By</th>
-                                        <th>Action</th>
+                                         <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
 
                                     <?php foreach ($brands as $brand):
                                         $created_by = $BaseModel->getUserNameById($brand["created_by"]);
@@ -45,13 +49,13 @@ $BaseModel = new BaseModel();
                                             <td><?= $brand["brand_name"] ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
                                                     <?php if (allows("brands_edit")) { ?>
-                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/brands/edit/<?= $brand['brand_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("brands_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/brands/delete/<?= $brand['brand_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this brand?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -62,7 +66,7 @@ $BaseModel = new BaseModel();
                                 </tbody>
                             </table>
                         <?php else: ?>
-                            <h5 class="text-center">No brands found.</h5>
+                            <h5 class="empty-message">No brands found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>

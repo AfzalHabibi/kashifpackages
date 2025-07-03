@@ -72,13 +72,13 @@ $Brand = new Brand();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($products)): ?>
-                            <table class="table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Product Name</th>
                                         <th>Purchase Price</th>
@@ -87,10 +87,14 @@ $Brand = new Brand();
                                         <th>Ply</th>
                                         <th>S/P able</th>
                                         <th>Created By</th>
-                                        <th class="hideOnPrint">Action</th>
+                                         <th class="hideOnPrint">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
 
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
@@ -116,14 +120,14 @@ $Brand = new Brand();
                                                 } ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
 
                                                     <?php if (allows("products_edit")) { ?>
-                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/products/edit/<?= $product['product_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("products_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/products/delete/<?= $product['product_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this product?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -171,7 +175,7 @@ $Brand = new Brand();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No products found.</h5>
+                            <h5 class="empty-message">No products found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>

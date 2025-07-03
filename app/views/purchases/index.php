@@ -73,13 +73,13 @@ $extUser = new ExtUser();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($purchases)): ?>
-                            <table class="data-tables table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Vendor</th>
                                         <th>Gross Amount</th>
@@ -88,10 +88,14 @@ $extUser = new ExtUser();
                                         <th>Payment Status</th>
                                         <th>Purchase Date</th>
                                         <th>Created by</th>
-                                        <th class="hideOnPrint">Action</th>
+                                         <th class="hideOnPrint">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($purchases as $purchase):
@@ -109,13 +113,13 @@ $extUser = new ExtUser();
                                             <td><?= date('d-m-Y', strtotime($purchase['purchase_date'])) ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
                                                     <?php if (allows("purchases_detail")) { ?>
                                                         <a class="badge bg-primary mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
                                                             href="<?= BASE_URL ?>/purchases/detail/<?= $purchase['purchase_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("purchases_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/purchases/delete/<?= $purchase['purchase_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this purchase?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -157,7 +161,7 @@ $extUser = new ExtUser();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No purchases found.</h5>
+                            <h5 class="empty-message">No purchases found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>

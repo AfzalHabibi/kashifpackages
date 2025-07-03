@@ -19,14 +19,14 @@
                         </div>
                     </div>
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/roles/store" method="POST" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Role Name *</label>
-                                    <input maxlength="50" type="text" name="roleName" class="form-control-sm form-control" placeholder="Enter Name" data-errors="Please Enter Name." value="<?= isset($_POST['roleName']) ? $_POST['roleName'] : '' ?>" required>
+                                    <input maxlength="50" type="text" name="roleName"  placeholder="Enter Name" data-errors="Please Enter Name." value="<?= isset($_POST['roleName']) ? $_POST['roleName'] : '' ?>" required>
                                     <div class="help-block with-errors"></div>
                                     <?php if (isset($errors['roleName'])) { ?>
                                         <div class="text-danger"><?= $errors['roleName'] ?></div>
@@ -36,11 +36,13 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description / Role Details</label>
-                                    <textarea class="form-control-sm form-control" name="description" rows="4" required></textarea>
+                                    <textarea  name="description" rows="4" required></textarea>
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-sm sm-full-width">Add Role</button>
+                        <div class="form-actions"> 
+                            <button type="submit" class="btn btn-primary btn-sm sm-full-width">Add Role</button>
+                        </div>
                     </form>
                 </div>
             </div>

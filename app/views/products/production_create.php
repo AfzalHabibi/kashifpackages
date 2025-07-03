@@ -17,14 +17,14 @@
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form id="productionForm" action="<?= BASE_URL ?>/production/create" method="POST">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Select Saleable Product *</label>
-                                    <select name="s_aProductId" class="selectpicker form-control-sm form-control" data-style="py-0" required>
+                                    <select name="s_aProductId"  data-style="py-0" required>
                                         <option value="" selected disabled>Select Product</option>
                                         <?php
 
@@ -45,7 +45,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control-sm form-control" name="description" rows="1"></textarea>
+                                    <textarea  name="description" rows="1"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Raw Material *</label>
-                                <select id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
+                                <select id="productSelect"  data-style="py-0" required>
                                     <option value="" selected disabled>Select Raw Material</option>
                                     <?php foreach ($PurchaseAbleproducts as $product) { ?>
                                         <option value="<?= $product['product_id'] ?>"
@@ -72,9 +72,9 @@
                         </div>
 
                         <div class="col-lg-12">
-                            <div class="table-responsive rounded mb-3">
+                            <div class="table-container">
                                 <table class="data-table table mb-0">
-                                    <thead class="bg-white text-uppercase">
+                                    <thead>
                                         <tr>
                                             <th>Raw Material</th>
                                             <th>Quantity</th>
@@ -82,7 +82,11 @@
                                             <th>Purchase Price</th>
                                             <th>Size</th>
                                             <th>Sub Total</th>
-                                            <th>Action</th>
+                                             <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                         </tr>
                                     </thead>
                                     <tbody id="productTableBody">
@@ -97,9 +101,10 @@
                                 <strong>Estimated Total Cost: </strong> <span id="totalPrice">0</span>
                             </div>
                         </div>
-
-                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Create Recipe</button>
-                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        <div class="form-actions"> 
+                            <button type="submit" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Create Recipe</button>
+                            <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -165,9 +170,9 @@
                 <td><input maxlength="50" readonly class="form-control-sm form-control qty_unit"  value="${qty_unit}"></td>
                 <td><input maxlength="50" readonly class="form-control-sm form-control purchase_price"  value="${purchase_price}"></td>
                 <td><input maxlength="50" readonly class="form-control-sm form-control size"  value="${size}"></td>
-                <td class="sub_total"><input maxlength="50" class="form-control-sm form-control" readonly  value="0"></td>
+                <td class="sub_total"><input maxlength="50"  readonly  value="0"></td>
                 <td>
-                    <a href="#" class="badge badge-danger delete-btn"><i class="ri-delete-bin-line"></i></a>
+                    <a href="#" class="delete-btn"><i class="ri-delete-bin-line"></i></a>
                 </td>
             `;
 

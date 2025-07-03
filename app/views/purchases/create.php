@@ -17,14 +17,14 @@
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/purchases/store" id="purchaseForm" method="POST" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Vendor *</label>
-                                    <select name="customer_id" class="selectpicker form-control-sm form-control" data-style="py-0" required>
+                                    <select name="customer_id"  data-style="py-0" required>
                                         <option value="" selected disabled>Select Vendor</option>
                                         <?php foreach ($customers as $customer) { ?>
                                             <option value="<?= $customer['external_user_id'] ?>"><?= $customer['fullName'] ?></option>
@@ -43,21 +43,21 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
-                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No">
+                                    <input maxlength="50" type="number" step="any" name="gate_pass"  placeholder="Enter Gate Pass No">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Purchase Title</label>
-                                    <input maxlength="50" type="text" name="purchase_title" class="form-control-sm form-control" placeholder="Enter Purchase Title">
+                                    <input maxlength="50" type="text" name="purchase_title"  placeholder="Enter Purchase Title">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control-sm form-control" name="description" rows="2"></textarea>
+                                    <textarea  name="description" rows="2"></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect" class="selectpicker form-control-sm form-control" data-style="py-0" required>
+                                <select name="product_id" id="productSelect"  data-style="py-0" required>
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-purchase_price="<?= $product['purchase_price'] ?>" data-quantity="<?= $product['quantity'] ?>" data-product_type="<?= $product['product_type'] ?>" data-size="<?= $product['size'] ?>">
@@ -78,10 +78,10 @@
                         </div>
 
                         <div class="col-lg-12">
-                            <div class="table-responsive rounded mb-3">
-                                <table class="table table-sm table-stripped table-hover">
-                                    <thead class="bg-white text-uppercase">
-                                        <tr class="ligth ligth-data">
+                            <div class="table-container">
+                                 <table class="data-table">
+                                    <thead>
+                                        <tr>
                                             <th>Sr#</th>
                                             <th>Product Name</th>
                                             <th>Available Quantity</th>
@@ -90,10 +90,14 @@
                                             <th>Purchase Price</th>
                                             <th>Size</th>
                                             <th>Sub Total Rs</th>
-                                            <th>Action</th>
+                                             <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                         </tr>
                                     </thead>
-                                    <tbody id="productTableBody" class="ligth-body" style="display: none;">
+                                    <tbody id="productTableBody"  style="display: none;">
                                         <!-- Rows will be dynamically added here -->
                                     </tbody>
                                 </table>
@@ -105,8 +109,10 @@
                                 Total Price: <span id="totalPrice">0</span>
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Add Purchase</button>
-                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        <div class="form-actions"> 
+                            <button type="submit" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Add Purchase</button>
+                            <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -172,7 +178,7 @@
                     <td class="sr"></td>
                     <td>${product_name}</td>
                     <td>
-                        <input maxlength="50" readonly class="form-control-sm form-control" min="0" value="${quantity}">
+                        <input maxlength="50" readonly  min="0" value="${quantity}">
                     </td>
                     <td>
                         <input maxlength="50" type="number" step="any" name='quantity' class="form-control-sm form-control quantity" min="0">
@@ -188,9 +194,11 @@
                     </td>
                     <td class="sub_total">0</td>
                     <td>
-                        <a href="#" class="badge badge-danger mr-2 delete-btn" data-toggle="tooltip" data-placement="top" title="Delete">
-                            <i class="ri-delete-bin-line mr-0"></i>
-                        </a>
+                        <div class="form-actions">
+                            <a href="#" class="delete-btn" data-toggle="tooltip" data-placement="top" title="Delete">
+                                <i class="ri-delete-bin-line mr-0"></i>
+                            </a>
+                        </div>
                     </td>
                 `;
 

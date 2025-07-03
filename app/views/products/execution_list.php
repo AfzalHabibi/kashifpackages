@@ -12,13 +12,13 @@
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($allproduction_plan_execuations)): ?>
-                            <table class="data-ttables table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Product Name</th>
                                         <th>Created Quantity</th>
@@ -27,7 +27,7 @@
                                         <th>Created By</th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
                                     <?php
                                     $user = new User;
                                     $product = new Product;
@@ -51,7 +51,7 @@
                                 </tbody>
                             </table>
                         <?php else: ?>
-                            <h5 class="text-center">No production execution found.</h5>
+                            <h5 class="empty-message">No production execution found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>

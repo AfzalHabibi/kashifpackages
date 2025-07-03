@@ -5,7 +5,7 @@ $productModel = new Product;
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card card-block card-stretch card-height print rounded">
+            <div class="card card-block card-stretch card-height print">
                 <div class="card-header d-flex justify-content-between bg-primary header-invoice">
                     <div class="iq-header-title">
                         <h4 class="card-title mb-0">Quotation Number: <?= $quotation["quotation_number"] ?></h4>
@@ -20,61 +20,57 @@ $productModel = new Product;
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="d-flex">
-                                <p><small>Quotation# </small> <strong class="text-dark"><?= $quotation["quotation_id"] ?></strong></p>
-                                <p class="ml-3"><small>Date</small> <strong class="text-dark"><?= date('j F, Y', strtotime($quotation["quotation_date"])) ?></strong></p>
+                                <p><small>Quotation# </small> <strong class="text-light"><?= $quotation["quotation_id"] ?></strong></p>
+                                <p class="ml-3"><small>Date</small> <strong class="text-light"><?= date('j F, Y', strtotime($quotation["quotation_date"])) ?></strong></p>
                             </div>
                             <div class="d-flex">
-                                <p><small>Customer</small> <strong class="text-dark"><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></strong></p>
-                                <p class="ml-3"><small>Customer Number </small> <strong class="text-dark"><?= $customer["phone"] ? $customer["phone"] : "-" ?></strong></p>
-                                <p class="ml-3"><small>Customer Email </small> <strong class="text-dark"><?= $customer["email"] ? $customer["email"] : "-" ?></strong></p>
-                                <p class="ml-3"><small>Address </small> <strong class="text-dark"><?= $customer["address"] ? $customer["address"] : "-" ?></strong></p>
+                                <p><small>Customer</small> <strong class="text-light"><?= $customer["fullName"] ? $customer["fullName"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Customer Number </small> <strong class="text-light"><?= $customer["phone"] ? $customer["phone"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Customer Email </small> <strong class="text-light"><?= $customer["email"] ? $customer["email"] : "-" ?></strong></p>
+                                <p class="ml-3"><small>Address </small> <strong class="text-light"><?= $customer["address"] ? $customer["address"] : "-" ?></strong></p>
                             </div>
                         </div>
                     </div>
                     <hr>
                     <div class="row my-3">
                         <div class="col-sm-12">
-                            <div class="card">
-                                <div class="card-header d-flex justify-content-between">
                                     <div class="header-title">
-                                        <h4 class="card-title text-dark">Update Quotation</h4>
+                                        <h4 class="card-title text-light">Update Quotation</h4>
                                     </div>
-                                </div>
-                                <div class="card-body">
                                     <form action="<?= BASE_URL ?>/quotations/update/<?= $quotation['quotation_id'] ?>" method="POST" data-toggle="validator">
                                         <div class="row">
                                             <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label>Customer Name</label>
-                                                    <input maxlength="50" readonly class="form-control-sm form-control" value="<?= $customer['fullName'] ?>">
+                                                    <input maxlength="50" readonly  value="<?= $customer['fullName'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label>Quotation Number</label>
-                                                    <input maxlength="50" type="number" step="any" name="quotation_number" class="form-control-sm form-control" placeholder="Enter Quotation Number" value="<?= $quotation['quotation_number'] ?>">
+                                                    <input maxlength="50" type="number" step="any" name="quotation_number"  placeholder="Enter Quotation Number" value="<?= $quotation['quotation_number'] ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label>Quotation Date</label>
-                                                    <input maxlength="50" type="date" name="quotation_date" class="form-control-sm form-control" value="<?= date('Y-m-d', strtotime($quotation['quotation_date'])) ?>">
+                                                    <input maxlength="50" type="date" name="quotation_date"  value="<?= date('Y-m-d', strtotime($quotation['quotation_date'])) ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label>Valid Until</label>
-                                                    <input maxlength="50" type="date" name="valid_until" class="form-control-sm form-control" value="<?= date('Y-m-d', strtotime($quotation['valid_until'])) ?>">
+                                                    <input maxlength="50" type="date" name="valid_until"  value="<?= date('Y-m-d', strtotime($quotation['valid_until'])) ?>">
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                             <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label>Quotation Status </label>
-                                                    <select name="quotation_status" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                                    <select name="quotation_status"  data-style="py-0">
                                                         <option value="aproved" <?= $quotation['quotation_status'] == 'aproved' ? 'selected' : '' ?>>Aproved</option>
                                                         <option value="pending" <?= $quotation['quotation_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                                         <option value="cancel" <?= $quotation['quotation_status'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
@@ -84,23 +80,23 @@ $productModel = new Product;
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     <label>Description</label>
-                                                    <textarea class="form-control-sm form-control" name="description" rows="2"><?= $quotation['description'] ?></textarea>
+                                                    <textarea  name="description" rows="2"><?= $quotation['description'] ?></textarea>
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn btn-primary btn-sm mr-0">Update Quotation</button>
+                                        <div class="form-actions"> 
+                                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Quotation</button>
+                                        </div>
                                     </form>
-                                </div>
-                            </div>
                         </div>
                     </div>
                     <hr>
                     <div class="row my-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Quotation Summary</h5>
-                            <div class="table-responsive-sm">
-                                <table class="table">
+                            <div class="table-container">
+                                <table class="data-table">
                                     <?php if (!empty($quotationItems)) { ?>
                                         <thead>
                                             <tr>
@@ -118,7 +114,7 @@ $productModel = new Product;
                                                 $product = $productModel->getById($quotationitem["product_id"]);
                                             ?>
                                                 <tr>
-                                                    <th class="text-center" scope="row"><?= $quotationitem["quotation_item_id"] ?></th>
+                                                    <td class="text-center" scope="row"><?= $quotationitem["quotation_item_id"] ?></td>
                                                     <td>
                                                         <h6 class="mb-0"><?= $product["product_name"] ?></h6>
                                                         <p class="mb-0"><?= $product["description"] ?></p>

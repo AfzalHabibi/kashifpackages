@@ -49,22 +49,26 @@ $excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'update
         </div>
 
         <div class="col-lg-12">
-            <div class="table-responsive rounded mb-3">
+            <div class="table-container">
                 <?php if (!empty($allLogs)){?>
-                    <table class="data-ttables table table-striped table-sm table-hover">
-                        <thead class="bg-white text-uppercase">
-                            <tr class="ligth ligth-data">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
                                 <th>ID</th>
                                 <th>Table Name</th>
                                 <th>Row ID</th>
-                                <th>Action</th>
+                                 <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                 <th>Previous Data</th>
                                 <th>New Data</th>
                                 <th>Created At</th>
                                 <th>Created By</th>
                             </tr>
                         </thead>
-                        <tbody class="ligth-body">
+                        <tbody>
                             <?php
                             $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                             foreach ($allLogs as $log):

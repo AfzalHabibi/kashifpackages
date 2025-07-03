@@ -143,18 +143,12 @@ const currentMonth = currentDate.getMonth() + 1;
                                 <h4 class="card-title">Order Summary</h4>
                             </div>                        
                             <div class="card-header-toolbar d-flex align-items-center">
-                                <div class="dropdown">
-                                    <span class="dropdown-toggle dropdown-bg btn" id="dropdownMenuButton005"
-                                        data-toggle="dropdown">
-                                        This Month<i class="ri-arrow-down-s-line ml-1"></i>
-                                    </span>
-                                    <div class="dropdown-menu dropdown-menu-right shadow-none"
-                                        aria-labelledby="dropdownMenuButton005">
-                                        <a class="dropdown-item" href="#">Year</a>
-                                        <a class="dropdown-item" href="#">Month</a>
-                                        <a class="dropdown-item" href="#">Week</a>
-                                    </div>
-                                </div>
+                                <select name="" id="" style="width:200px">
+                                    <option value="">This Month</option>
+                                    <option value="">This Year</option>
+                                    <option value="">This Month</option>
+                                    <option value="">This Week</option>
+                                </select>
                             </div>
                         </div> 
                         <div class="card-body">

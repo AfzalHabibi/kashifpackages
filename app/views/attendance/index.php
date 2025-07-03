@@ -87,10 +87,10 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
-                        <table class="table table-striped table-sm table-hover" style="border-radius: 0;">
+                    <div class="table-container">
+                        <table class="data-table">
                             <thead>
                                 <tr>
                                     <th class="p-2">Staff</th>
@@ -125,7 +125,7 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                                                             <div>Out: <?= date('h:i A', strtotime($attendance['check_out'])) ?></div>
                                                             <?php
                                                             if (allows("hr_attendance_delete")) { ?>
-                                                                <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                                <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                                     href="<?= BASE_URL ?>/attendance/delete/<?= $attendance['id'] ?>"
                                                                     onclick="return confirm('Are you sure you want to delete this attendance record?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                             <?php } ?>
@@ -162,11 +162,11 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Check In</label>
-                            <input type="time" class="form-control-sm form-control" id="clockIn" name="check_in" required>
+                            <input type="time"  id="clockIn" name="check_in" required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Check Out</label>
-                            <input type="time" class="form-control-sm form-control" id="clockOut" name="check_out" required>
+                            <input type="time"  id="clockOut" name="check_out" required>
                         </div>
                     </div>
                     <div class="modal-footer">

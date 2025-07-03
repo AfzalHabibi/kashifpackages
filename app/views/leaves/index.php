@@ -72,13 +72,13 @@ $employee = new Employee();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($leaves)): ?>
-                            <table class="table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Employee</th>
                                         <th>Leave Reason</th>
@@ -86,10 +86,14 @@ $employee = new Employee();
                                         <th>End Date</th>
                                         <th>Status</th>
                                         <th>Created By</th>
-                                        <th class="hideOnPrint">Action</th>
+                                         <th class="hideOnPrint">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
 
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
@@ -107,13 +111,13 @@ $employee = new Employee();
                                             <td><?= ucfirst($leave["status"]) ?></td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
 
                                                     <?php if (allows("hr_leaves_edit")) { ?>
-                                                        <button class="badge bg-success mr-2" data-toggle="modal" data-target="#editLeaveModal" data-id="<?= $leave['id'] ?>" data-employee_id="<?= $leave['employee_id'] ?>" data-leave_reason="<?= $leave['leave_reason'] ?>" data-start_date="<?= date("Y-m-d",strtotime($leave['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($leave['end_date'])) ?>" data-status="<?= $leave['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="edit-btn" data-toggle="modal" data-target="#editLeaveModal" data-id="<?= $leave['id'] ?>" data-employee_id="<?= $leave['employee_id'] ?>" data-leave_reason="<?= $leave['leave_reason'] ?>" data-start_date="<?= date("Y-m-d",strtotime($leave['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($leave['end_date'])) ?>" data-status="<?= $leave['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("hr_leaves_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/leaves/delete/<?= $leave['id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this leave?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -160,7 +164,7 @@ $employee = new Employee();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No Leaves found.</h5>
+                            <h5 class="empty-message">No Leaves found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -186,7 +190,7 @@ $employee = new Employee();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Employee *</label>
-                            <select name="employee_id" class="form-control-sm form-control" required>
+                            <select name="employee_id"  required>
                                 <option value="" disabled selected>Select</option>
                                 <?php foreach($employees as $employee): ?>
                                     <option value="<?= $employee["id"] ?>"><?= $employee["name"] ?></option>
@@ -195,7 +199,7 @@ $employee = new Employee();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Leave Reason *</label>
-                            <input type="text" name="leave_reason" class="form-control-sm form-control" required maxlength="100">
+                            <input type="text" name="leave_reason"  required maxlength="100">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Start Date *</label>
@@ -207,7 +211,7 @@ $employee = new Employee();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Status *</label>
-                            <select name="status" class="form-control-sm form-control" required>
+                            <select name="status"  required>
                                 <option value="pending">Pending</option>
                                 <option value="approved">Approved</option>
                                 <option value="rejected">Rejected</option>
@@ -240,7 +244,7 @@ $employee = new Employee();
                     <div class="row">
                         <div class="form-group col-md-6">
                             <label>Employee *</label>
-                            <select name="employee_id" id="editLeaveEmployeeId" class="form-control-sm form-control" required>
+                            <select name="employee_id" id="editLeaveEmployeeId"  required>
                                 <option value="" disabled selected>Select</option>
                                 <?php foreach($employees as $employee): ?>
                                     <option value="<?= $employee["id"] ?>"><?= $employee["name"] ?></option>
@@ -249,19 +253,19 @@ $employee = new Employee();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Leave Reason *</label>
-                            <input type="text" name="leave_reason" id="editLeaveReason" class="form-control-sm form-control" required maxlength="100">
+                            <input type="text" name="leave_reason" id="editLeaveReason"  required maxlength="100">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Start Date *</label>
-                            <input type="date" name="start_date" id="editLeaveStartDate" class="form-control-sm form-control" required>
+                            <input type="date" name="start_date" id="editLeaveStartDate"  required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>End Date *</label>
-                            <input type="date" name="end_date" id="editLeaveEndDate" class="form-control-sm form-control" required>
+                            <input type="date" name="end_date" id="editLeaveEndDate"  required>
                         </div>
                         <div class="form-group col-md-6">
                             <label>Status *</label>
-                            <select name="status" id="editLeaveStatus" class="form-control-sm form-control" required>
+                            <select name="status" id="editLeaveStatus"  required>
                                 <option value="pending">Pending</option>
                                 <option value="approved">Approved</option>
                                 <option value="rejected">Rejected</option>

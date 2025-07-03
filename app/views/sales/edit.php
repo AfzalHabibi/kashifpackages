@@ -25,21 +25,21 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Customer Name</label>
-                                    <input maxlength="50"  readonly class="form-control-sm form-control" value="<?= $customer['fullName'] ?>">
+                                    <input maxlength="50"  readonly  value="<?= $customer['fullName'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Gate Pass</label>
-                                    <input maxlength="50" type="number" step="any" name="gate_pass" class="form-control-sm form-control" placeholder="Enter Gate Pass No" value="<?= $sale['gate_pass'] ?>">
+                                    <input maxlength="50" type="number" step="any" name="gate_pass"  placeholder="Enter Gate Pass No" value="<?= $sale['gate_pass'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Purchase sale</label>
-                                    <input maxlength="50" type="number" step="any" name="purchase_order" class="form-control-sm form-control" placeholder="Enter Purchase sale No" value="<?= $sale['purchase_order'] ?>">
+                                    <input maxlength="50" type="number" step="any" name="purchase_order"  placeholder="Enter Purchase sale No" value="<?= $sale['purchase_order'] ?>">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -60,7 +60,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Order Status </label>
-                                    <select name="order_status" class="selectpicker form-control-sm form-control" data-style="py-0">
+                                    <select name="order_status"  data-style="py-0">
                                         <option value="completed" <?= $sale['order_status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
                                         <option value="pending" <?= $sale['order_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                         <option value="cancel" <?= $sale['order_status'] == 'cancel' ? 'selected' : '' ?>>Cancel</option>
@@ -71,7 +71,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Payment Status</label>
-                                    <select name="payment_status" class="selectpicker form-control-sm form-control" data-style="py-0" id="payment_status">
+                                    <select name="payment_status"  data-style="py-0" id="payment_status">
                                         <option value="pending" <?= $sale['payment_status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
                                         <option value="due" <?= $sale['payment_status'] == 'due' ? 'selected' : '' ?>>Due</option>
                                         <option value="paid" <?= ($sale['balance'] == 0) ? 'selected' : ($sale['payment_status'] == 'paid' ? 'selected' : '') ?>>Paid</option>
@@ -97,20 +97,22 @@ require_once __DIR__ . '/../layouts/header.php';
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Credit</label>
-                                    <input maxlength="50" type="number" step="any" id="credit" name="credit" class="form-control-sm form-control" placeholder="Enter Payment Amount" >
+                                    <input maxlength="50" type="number" step="any" id="credit" name="credit"  placeholder="Enter Payment Amount" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea class="form-control-sm form-control" name="description" rows="2"><?= $sale['description'] ?></textarea>
+                                    <textarea  name="description" rows="2"><?= $sale['description'] ?></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-sm mr-0">Update Sale</button>
-                        <a href="<?= BASE_URL ?>/sales/view" class="btn btn-danger btn-sm">Cancel</a>
+                        <div class="form-actions"> 
+                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Sale</button>
+                            <a href="<?= BASE_URL ?>/sales/view" class="btn btn-danger btn-sm">Cancel</a>
+                        </div>
                     </form>
                 </div>
             </div>

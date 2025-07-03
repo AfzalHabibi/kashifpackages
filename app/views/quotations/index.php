@@ -87,14 +87,14 @@ $extUser = new ExtUser();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php
                         if (!empty($quotations)): ?>
-                            <table class="data-tables table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Customer</th>
                                         <th>Grand Total</th>
@@ -102,7 +102,7 @@ $extUser = new ExtUser();
                                         <th class="ladger-action">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($quotations as $quotation):
@@ -115,16 +115,16 @@ $extUser = new ExtUser();
                                             <td><?= $quotation["gross_amount"] ?></td>
                                             <td><?= $quotation["quotation_status"] ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
 
-                                                    <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Create Sale"
+                                                    <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Create Sale"
                                                         href="<?= BASE_URL ?>/sales/create?quotation_id=<?= $quotation['quotation_id'] ?>"><i class="ri-money-dollar-circle-line mr-0"></i></a>
                                                     <?php if (allows("quotations_detail")) { ?>
                                                         <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
                                                             href="<?= BASE_URL ?>/quotations/detail/<?= $quotation['quotation_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("quotations_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/quotations/delete/<?= $quotation['quotation_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this quotation?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -172,7 +172,7 @@ $extUser = new ExtUser();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No quotations found.</h5>
+                            <h5 class="empty-message">No quotations found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>

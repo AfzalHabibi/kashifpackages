@@ -20,21 +20,21 @@
                         </div>
                     </div>
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form action="<?= BASE_URL ?>/customers/update/<?= $ext_user["external_user_id"] ?>" method="post" data-toggle="validator">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Full Name *</label>
-                                    <input type="text" value="<?= $ext_user["fullName"] ?>" name="fullName" class="form-control-sm form-control" placeholder="Enter Full Name" data-errors="Please Enter Full Name." required>
+                                    <input type="text" value="<?= $ext_user["fullName"] ?>" name="fullName"  placeholder="Enter Full Name" data-errors="Please Enter Full Name." required>
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Email</label>
-                                    <input type="email" value="<?= $ext_user["email"] ?>" name="email" class="form-control-sm form-control" placeholder="Enter Email">
+                                    <input type="email" value="<?= $ext_user["email"] ?>" name="email"  placeholder="Enter Email">
                                     <input type="hidden" name="usertype" value="<?= $ext_user["usertype"] ?>" />
                                     <div class="help-block with-errors"></div>
                                 </div>
@@ -42,21 +42,21 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Phone Number</label>
-                                    <input type="tel" name="phone" value="<?= $ext_user["phone"] ?>" class="form-control-sm form-control" placeholder="Enter Phone Number">
+                                    <input type="tel" name="phone" value="<?= $ext_user["phone"] ?>"  placeholder="Enter Phone Number">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>G.S.T</label>
-                                    <input type="tel" name="gst" value="<?= $ext_user["gst"] ?>" class="form-control-sm form-control" placeholder="Enter G.S.T">
+                                    <input type="tel" name="gst" value="<?= $ext_user["gst"] ?>"  placeholder="Enter G.S.T">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>N.T.N</label>
-                                    <input type="tel" name="ntn" value="<?= $ext_user["ntn"] ?>" class="form-control-sm form-control" placeholder="Enter N.T.N">
+                                    <input type="tel" name="ntn" value="<?= $ext_user["ntn"] ?>"  placeholder="Enter N.T.N">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
@@ -64,11 +64,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Address</label>
-                                    <textarea class="form-control-sm form-control" value="<?= $ext_user["address"] ?>" name="address" rows="1"> <?= $ext_user["address"] ?> </textarea>
+                                    <textarea  value="<?= $ext_user["address"] ?>" name="address" rows="1"> <?= $ext_user["address"] ?> </textarea>
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-sm sm-full-width" style="text-transform:capitalize">Update <?= $ext_user["usertype"] ?></button>
+                        <div class="form-actions"> 
+                            <button type="submit" class="btn btn-primary btn-sm sm-full-width" style="text-transform:capitalize">Update <?= $ext_user["usertype"] ?></button>
+                        </div>
                     </form>
                 </div>
             </div>

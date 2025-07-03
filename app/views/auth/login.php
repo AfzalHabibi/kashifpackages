@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/fontawesome/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/line-awesome/dist/line-awesome/css/line-awesome.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/remixicon/fonts/remixicon.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/global-custom.css">
 </head>
 <body>
     <!-- Loader Start -->
@@ -21,7 +22,7 @@
     <!-- Loader END -->
     
     <div class="wrapper">
-        <section class="login-content mt-5">
+        <section class="login-content">
             <div class="container mt-5">
                 <div class="row align-items-center justify-content-center mt-5">
                     <div class="col-lg-8">

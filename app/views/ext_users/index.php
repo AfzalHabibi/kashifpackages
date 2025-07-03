@@ -21,26 +21,30 @@ require_once __DIR__ . '/../../models/User.php';
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <?php
                     if (!empty($ext_users)) { ?>
-                        <div class="table-responsive rounded mb-3">
+                        <div class="table-container">
 
                             <table class="data-table table mb-0 tbl-server-info">
 
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Full Name</th>
                                         <th>Email</th>
                                         <th>Phone Number</th>
                                         <th>Address</th>
                                         <th>Created By</th>
-                                        <th>Action</th>
+                                         <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
                                     <?php
                                     $User = new User();
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
@@ -56,17 +60,17 @@ require_once __DIR__ . '/../../models/User.php';
                                             <td><?= $user["address"] ? $user["address"] : "-" ?></td>
                                             <td><?= $userName["user_name"] ? $userName["user_name"] : "-" ?></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
                                                     <?php if (allows("parties_customers_ledger")||allows("parties_vendors_ledger")) { ?>
                                                     <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Ledger"
                                                         href="<?= BASE_URL ?>/customers/ledger/<?= $user['external_user_id'] ?>"><i class="ri-file-list-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("parties_customers_edit")||allows("parties_vendors_edit")) { ?>
-                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/customers/edit/<?= $user['external_user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("parties_customers_delete") || allows("parties_vendors_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/customers/delete/<?= $user['external_user_id'] ?>?type=<?= $user['usertype'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this <?= $user['usertype'] ?>?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>

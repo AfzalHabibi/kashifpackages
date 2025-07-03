@@ -26,23 +26,27 @@ $Role = new Role();
                         </div>
                     </div>
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                        <div class="table-responsive rounded mb-3">
+                        <div class="table-container">
                         <?php if (!empty($users)): ?>
-                            <table class="table table-sm table-stripped table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                             <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>User Name</th>
                                         <th>Email</th>
                                         <th>Role</th>
                                         <th>Last Login</th>
                                         <th>Status</th>
-                                        <th>Action</th>
+                                         <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
                                     <?php
                                     $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
                                     foreach ($users as $user):
@@ -57,13 +61,13 @@ $Role = new Role();
                                             <td><?= $user["last_login_date"] ? date('Y-m-d H:i', strtotime($user["last_login_date"])) : '-' ?></td>
                                             <td><span class="badge <?= $user["active"] ? 'bg-success' : 'bg-danger' ?>"><?= $user["active"] ? 'Active' : 'Inactive' ?></span></td>
                                             <td>
-                                                <div class="d-flex align-items-center list-action">
+                                                <div class="form-actions">
                                                     <?php if (allows("users_edit") && $_SESSION['user_name']=="admin") { ?>
-                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/users/edit/<?= $user['user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("users_delete") && $user["user_name"] !== 'admin') { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/users/delete/<?= $user['user_id'] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this user?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -111,7 +115,7 @@ $Role = new Role();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="text-center">No users found.</h5>
+                            <h5 class="empty-message">No users found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>

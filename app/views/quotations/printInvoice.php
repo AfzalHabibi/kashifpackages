@@ -174,7 +174,7 @@ $productModel = new Product;
                             <div class="col-lg-6 col-sm-6">
                                 <div class="card mb-3">
                                     <div class="card-body">
-                                        <h4 class="card-title text-dark">Quotation Bill</h4>
+                                        <h4 class="card-title text-light">Quotation Bill</h4>
                                         <p class="card-text"><strong>From:</strong> <?= PACKAGE_NAME ?></p>
                                         <p class="card-text"><strong>Date:</strong> <?= date('j F, Y', strtotime($quotation["quotation_date"])) ?></p>
                                         <p class="card-text"><strong>Quotation#</strong> <?= $quotation["quotation_id"] ?></p>
@@ -184,7 +184,7 @@ $productModel = new Product;
                             <div class="col-lg-6 col-sm-6">
                                 <div class="card mb-3">
                                     <div class="card-body">
-                                        <h4 class="card-title text-dark">Customer Details</h4>
+                                        <h4 class="card-title text-light">Customer Details</h4>
                                         <p class="card-text"><strong>Name:</strong> <?= $customer["fullName"] ?></p>
                                         <?php if ($customer["phone"]) { ?>
                                             <p class="card-text"><strong>Phone:</strong> <?= $customer["phone"] ?></p>

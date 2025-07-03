@@ -21,14 +21,14 @@
                         </div>
                     </div>
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <form action="<?= BASE_URL?>/users/update/<?= $currentuser["user_id"]?>" method="POST" data-toggle="validator">
                         <div class="row"> 
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Name *</label>
-                                    <input  type="text" name="user_name" class="form-control-sm form-control" value="<?= $currentuser["user_name"] ?>"  <?=$currentuser["user_name"]=="admin"?"disabled":"" ?> placeholder="Enter User Name" required maxlength="50">
+                                    <input  type="text" name="user_name"  value="<?= $currentuser["user_name"] ?>"  <?=$currentuser["user_name"]=="admin"?"disabled":"" ?> placeholder="Enter User Name" required maxlength="50">
                                     <?php if($currentuser["user_name"]=="admin"){?>
                                     <input type="hidden" name="user_name" value="<?= $currentuser["user_name"] ?>">
                                     <?php }?>
@@ -37,14 +37,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Email </label>
-                                    <input maxlength="50" type="email" name="email" value="<?= $currentuser["email"]?>"  class="form-control-sm form-control" placeholder="Enter Email">
+                                    <input maxlength="50" type="email" name="email" value="<?= $currentuser["email"]?>"   placeholder="Enter Email">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 
                             <div class="col-md-6">                      
                                 <div class="form-group">
                                     <label>User Role *</label>
-                                    <select name="role_id" class="form-control-sm form-control" <?=$currentuser["user_name"]=="admin"?"disabled":"" ?> id="" required>
+                                    <select name="role_id"  <?=$currentuser["user_name"]=="admin"?"disabled":"" ?> id="" required>
                                         <option value="" disabled selected>Selected the Role</option>
                                         <?php 
                                         
@@ -63,7 +63,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Active Status</label>
-                                    <select name="active" class="form-control-sm form-control" <?=$currentuser["user_name"]=="admin"?"disabled":"" ?>>
+                                    <select name="active"  <?=$currentuser["user_name"]=="admin"?"disabled":"" ?>>
                                         <option  >Select the Active Status</option>
                                         <option value="1" <?= ($currentuser["active"]==1)?"selected":""?>>Active</option>
                                         <option value="0" <?= ($currentuser["active"]==0)?"selected":""?>>Inactive</option>
@@ -77,7 +77,7 @@
                             <div class="col-md-4">                      
                                 <div class="form-group">
                                     <label>Old Password </label>
-                                    <input maxlength="50" type="password" name="oldpassword" class="form-control-sm form-control" placeholder="Enter Old Password" >
+                                    <input maxlength="50" type="password" name="oldpassword"  placeholder="Enter Old Password" >
                                     <div class="help-block with-errors"></div>
 
                                 </div>
@@ -85,21 +85,23 @@
                             <div class="col-md-4">                      
                                 <div class="form-group">
                                     <label>New Password </label>
-                                    <input maxlength="50" type="password" name="newpassword" class="form-control-sm form-control" placeholder="New Password" >
+                                    <input maxlength="50" type="password" name="newpassword"  placeholder="New Password" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 
                             <div class="col-md-4">                      
                                 <div class="form-group">
                                     <label>Confirm New Password </label>
-                                    <input maxlength="50" type="password" name="confirmPassword" class="form-control-sm form-control" placeholder="Confirm New Password" >
+                                    <input maxlength="50" type="password" name="confirmPassword"  placeholder="Confirm New Password" >
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div> 
                             
-                        </div>                            
-                        <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Update User</button>
-                        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        </div>
+                        <div class="form-actions">                             
+                            <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Update User</button>
+                            <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                        </div>
                     </form>
                 </div>
             </div>

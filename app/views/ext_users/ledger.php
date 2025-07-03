@@ -21,7 +21,7 @@ $userModel = new User();
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
                     <div class="col-12 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <?php if (allows("finance_payments_create")) { ?>
@@ -31,14 +31,14 @@ $userModel = new User();
                             </button>
                         <?php } ?>
                     </div>
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                     <?php if($ledgerEntries){ ?>
                         <table class="data-table table mb-0 tbl-server-info">
-                            <thead class="bg-white text-uppercase">
-                                <tr class="ligth ligth-data">
+                            <thead>
+                                <tr>
                         <table class="data-table table mb-0 tbl-server-info">
-                            <thead class="bg-white text-uppercase">
-                                <tr class="ligth ligth-data">
+                            <thead>
+                                <tr>
                                     <th>Date</th>
                                     <th>Type</th>
                                     <th>Reference</th>
@@ -46,10 +46,14 @@ $userModel = new User();
                                     <th>Debit</th>
                                     <th>Credit</th>
                                     <th>Balance</th>
-                                    <th>Action</th>
+                                     <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                 </tr>
                             </thead>
-                            <tbody class="ligth-body">
+                            <tbody>
                                     <?php foreach ($ledgerEntries as $entry) { ?>
                                     <tr>
                                         <td><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
@@ -96,7 +100,7 @@ $userModel = new User();
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Payment Amount *</label>
-                            <input type="number" name="amount" class="form-control-sm form-control" required maxlength="20">
+                            <input type="number" name="amount"  required maxlength="20">
                         </div>
                         <div class="form-group col-6">
                             <label>Payment Date </label>
@@ -104,7 +108,7 @@ $userModel = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Method *</label>
-                            <select name="payment_method" class="form-control-sm form-control" required>
+                            <select name="payment_method"  required>
                                 <option value="" disabled selected>Select</option>
                                 <option value="cash">Cash</option>
                                 <option value="bank_transfer">Bank Transfer</option>
@@ -114,11 +118,11 @@ $userModel = new User();
                         </div>
                         <div class="form-group col-md-6">
                             <label>Reference Number </label>
-                            <input type="text" name="reference_number" class="form-control-sm form-control" maxlength="20">
+                            <input type="text" name="reference_number"  maxlength="20">
                         </div>
                         <div class="form-group col-12">
                             <label>Description </label>
-                            <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
+                            <textarea  maxlength="100" name="description" rows="2"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">

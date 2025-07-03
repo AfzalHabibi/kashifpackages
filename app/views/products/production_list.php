@@ -30,21 +30,25 @@
                     </div>
                     <!-- Page end  -->
                 </div>
-                <hr class="m-3">
+                <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-responsive rounded mb-3">
+                    <div class="table-container">
                         <?php if (!empty($allProduction_plans)): ?>
-                            <table class="data-tables table table-striped table-sm table-hover">
-                                <thead class="bg-white text-uppercase">
-                                    <tr class="ligth ligth-data">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
                                         <th>Sr#</th>
                                         <th>Product Name</th>
                                         <th>Raw Products: Quantity</th>
                                         <th>Created By</th>
-                                        <th>Action</th>
+                                         <th>
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
-                                <tbody class="ligth-body">
+                                <tbody>
                                     <?php
                                     $user = new User;
                                     $product = new Product;
@@ -76,11 +80,11 @@
                                                     data-product_name="<?= $product->getById($product_id)["product_name"] ?>"
                                                     data-production_plan_id="<?= $production_plan["production_plan_id"] ?>">Execute</a>
                                                     <?php } if (allows("production_edit")) { ?>
-                                                        <a class="badge bg-success mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/production/edit/<?= $production_plan["production_plan_id"] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("production_delete")) { ?>
-                                                        <a class="badge bg-warning mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
+                                                        <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                             href="<?= BASE_URL ?>/production/delete/<?= $production_plan["production_plan_id"] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this product?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
@@ -90,7 +94,7 @@
                                 </tbody>
                             </table>
                         <?php else: ?>
-                            <h5 class="text-center">No production plans found.</h5>
+                            <h5 class="empty-message">No production plans found.</h5>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -117,11 +121,11 @@
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Product Name</label>
-                            <input readonly id="product_name" class="form-control-sm form-control">
+                            <input readonly id="product_name" >
                         </div>
                         <div class="form-group col-md-6">
                             <label>Quantity *</label>
-                            <input type="number" name="quantity" placeholder="Enter Execution Quantity" class="form-control-sm form-control" required maxlength="20">
+                            <input type="number" name="quantity" placeholder="Enter Execution Quantity"  required maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Production Date </label>
@@ -129,7 +133,7 @@
                         </div>
                         <div class="form-group col-12">
                             <label>Description </label>
-                            <textarea class="form-control-sm form-control" maxlength="100" name="description" rows="2"></textarea>
+                            <textarea  maxlength="100" name="description" rows="2"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
