@@ -2,7 +2,7 @@
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
 <!-- main -->
 <?php title("Production Create"); ?>
-<div class="container-fluid add-form-list">
+<div class="container-fluid pb-4 add-form-list">
         <div class="col-sm-12">
                 <div class="card">
                 <div class="row p-3">

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <?php title("Update Sale"); ?>
 
 <!-- main -->
-<div class="container-fluid add-form-list">
+<div class="container-fluid pb-4 add-form-list">
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">

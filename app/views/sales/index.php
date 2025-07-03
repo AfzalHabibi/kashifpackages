@@ -71,7 +71,7 @@ $extUser = new ExtUser();
 </style>
 <!-- header  -->
 <!-- main -->
-<div class="container-fluid card p-3">
+<div class="container-fluid pb-4 card p-3">
     <div class="row">
         <div class="col-6">
             <h5 class="text-left"><?= empty($search) ? "Sales List" : $search ?></h5>

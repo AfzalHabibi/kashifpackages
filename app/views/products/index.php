@@ -54,10 +54,10 @@ $Brand = new Brand();
     }
 </style>
 <!-- main -->
-<div class="container-fluid">
+<div class="container-fluid pb-4">
     <div class="row">
         <div class="col-lg-12">
-            <div class="container-fluid card">
+            <div class="container-fluid pb-4 card">
                 <div class="row p-3">
                     <div class="col-6">
                         <h5 class="text-left">Products List</h5>

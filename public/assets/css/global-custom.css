@@ -607,7 +607,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--primary-color) var(--layout-color);
-  /* padding: 12px 24px; */
+  padding: 12px 24px;
   gap: 24px;
 }
 

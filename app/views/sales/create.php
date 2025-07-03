@@ -3,10 +3,10 @@
 <!-- main -->
 <?php title("Add Sale"); ?>
 
-<div class="container-fluid add-form-list">
+<div class="container-fluid pb-4 add-form-list">
     <div class="row">
         <div class="col-sm-12">
-            <div class="container-fluid card p-3">
+            <div class="container-fluid pb-4 card p-3">
                 <div class="row">
                     <div class="col-6">
                         <h5 class="text-left">New Sale</h5>

@@ -34,7 +34,7 @@ $excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'update
 </style>
 <!-- header  -->
 <!-- main -->
-<div class="container-fluid">
+<div class="container-fluid pb-4">
     <div class="row p-3">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">

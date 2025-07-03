@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../layouts/header.php';
 $productModel = new Product;
 ?>
-<div class="container-fluid">
+<div class="container-fluid pb-4">
     <div class="row">
         <div class="col-lg-12">
             <div class="card card-block card-stretch card-height print">

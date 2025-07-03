@@ -7,7 +7,7 @@ $_SESSION["product"] = $product["product_name"];
 <?php title("Update Product"); ?>
 
 <!-- main -->
-<div class="container-fluid add-form-list">
+<div class="container-fluid pb-4 add-form-list">
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
