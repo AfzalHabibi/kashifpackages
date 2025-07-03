@@ -47,11 +47,13 @@
 
 /* Root Variables */
 :root {
-    --layout-color: #1f2328;
-    --background-color: #000;
+    --layout-color: #1b1e29;
+    --background-color: #0e111c;
     --text-color: #929dab;
     --primary-color: #ed602d;
+    /* --primary-color: #7c70f4; */
     --primary-color-hover: #e2521e;
+    /* --primary-color-hover: #7c70f4; */
     --secondary-color: #1b51b3;
     --secondary-color-hover: #10419c;
     --border-color: #4c4c4c;
@@ -61,6 +63,69 @@
     --hover-bg: rgba(237, 96, 45, 0.1);
     --tertiary-color: #929dab;
     --light-text-color:#DCDFE8;
+}
+
+
+/* Animation Styles */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-200px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-fade-from-top {
+  animation: fadeTop 0.4s ease-in-out;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0.7;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 6px solid rgba(237, 96, 45, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid var(--primary-color);
+  animation: spin 1s linear infinite;
 }
 
 /* General Styles */
@@ -92,6 +157,7 @@ body {
 }
 .iq-sidebar-logo {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    height: 55px;
 }
 
 .header-logo img {
@@ -200,6 +266,10 @@ body {
     background-color: var(--layout-color);
     color: var(--white-color);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-height: 60px !important;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .iq-navbar-custom {
@@ -593,6 +663,64 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 .form-control-sm {
     height: 38px !important;
+}
+/* Custom Bootstrap Select theme for dark UI */
+.bootstrap-select .dropdown-toggle,
+.bootstrap-select .dropdown-toggle:focus,
+.bootstrap-select .dropdown-toggle:active {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+    transition: all 0.3s ease !important;
+    padding: 5px !important;
+    width: 100% !important;
+    font-size: 16px !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ED602D'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px !important;
+    appearance: none !important;
+    box-shadow: none !important;
+}
+
+.bootstrap-select .dropdown-toggle:after {
+    display: none !important; /* Hide default caret, use SVG above */
+}
+
+.bootstrap-select .dropdown-menu {
+    background-color: var(--layout-color) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+}
+
+.bootstrap-select .dropdown-menu .dropdown-item {
+    color: var(--text-color) !important;
+    background-color: var(--layout-color) !important;
+    font-size: 16px !important;
+    border-radius: 0 !important;
+}
+
+.bootstrap-select .dropdown-menu .dropdown-item.active,
+.bootstrap-select .dropdown-menu .dropdown-item:active,
+.bootstrap-select .dropdown-menu .dropdown-item:hover {
+    background-color: var(--primary-color) !important;
+    color: var(--white-color) !important;
+}
+
+.bootstrap-select .bs-searchbox input {
+    background-color: var(--input-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+}
+
+.bootstrap-select .dropdown-toggle,
+.bootstrap-select .dropdown-menu .dropdown-item {
+    height: 38px !important;
+    padding: 5px 12px !important;
+    font-size: 16px !important;
 }
 /* /Form Styls */
 

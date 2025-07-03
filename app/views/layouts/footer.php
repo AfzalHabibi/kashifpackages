@@ -7,7 +7,7 @@
                 document.write(new Date().getFullYear())
             </script>©
         </span> <a href="#" class="">Kashifpackages</a>.
-    </div>
+    </div>  
 </footer>
 <!-- Backend Bundle JavaScript -->
 <script src="<?= BASE_URL ?>/public/assets/js/backend-bundle.min.js"></script>
@@ -23,6 +23,9 @@
 
 <!-- app JavaScript -->
 <script src="<?= BASE_URL ?>/public/assets/js/app.js"></script>
+<!-- the selectpicker links -->
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
 </body>
 
 </html>

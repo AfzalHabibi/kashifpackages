@@ -18,9 +18,8 @@
       <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/vendor/remixicon/fonts/remixicon.css">  </head>
   <body class=" ">
     <!-- loader Start -->
-    <div id="loading">
-          <div id="loading-center">
-          </div>
+     <div className="loading-container flex justify-center items-center h-64" id="loading">
+          <div className="spinner border-t-4 border-blue-500 rounded-full w-12 h-12 animate-spin" id="loading-center"></div>
     </div>
     <!-- loader END -->
     

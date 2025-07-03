@@ -102,9 +102,8 @@ function allowAny(array $permissions)
 
 <body>
     <!-- loader Start -->
-    <div id="loading">
-        <div id="loading-center">
-        </div>
+    <div className="loading-container flex justify-center items-center h-64" id="loading">
+          <div className="spinner border-t-4 border-blue-500 rounded-full w-12 h-12 animate-spin" id="loading-center"></div>
     </div>
     <!-- loader END -->
     <!-- Wrapper Start -->
@@ -113,7 +112,7 @@ function allowAny(array $permissions)
             <div class="iq-sidebar-logo d-flex align-items-center justify-content-between">
                 <a href="<?= BASE_URL ?>/dashboard" class="header-logo">
                     <img src="<?= BASE_URL ?>/public/assets/images/logo.png" class="img-fluid rounded-normal light-logo" alt="logo">
-                    <h5 class="logo-title light-logo ml-3">Kashifpackages</h5>
+                    <h5 class="logo-title light-logo ml-3 mb-0">Kashifpackages</h5>
                 </a>
                 <div class="iq-menu-bt-sidebar ml-0">
                     <i class="ri-menu-line wrapper-menu"></i>
@@ -564,7 +563,7 @@ function allowAny(array $permissions)
                     </div>
                     <div class="iq-search-bar device-search">
                         <div class="iq-search-bar device-search">
-                            <h5>
+                            <h5 class="m-0">
                                 <?php
                                 if (isset($pageTitle)) {
                                     echo htmlspecialchars($pageTitle);

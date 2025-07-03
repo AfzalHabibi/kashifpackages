@@ -102,11 +102,11 @@
                                         <label>Check one of them * </label>
                                         <div class="form-group d-flex gap-2 align-items-center">
                                             <div class="d-flex align-items-center">
-                                                <input type="checkbox" id="purchase_able" name="purchase_able" value="true" >
+                                                <input type="checkbox" class="checkboxes" id="purchase_able" name="purchase_able" value="true" >
                                                 <label  for="purchase_able" class="mb-0 ml-2">Purchase able</label>
                                             </div>
                                             <div class="d-flex ml-3 align-items-center">
-                                                <input type="checkbox" id="sale_able" name="sale_able" value="true" >
+                                                <input type="checkbox" class="checkboxes"  id="sale_able" name="sale_able" value="true" >
                                                 <label  for="sale_able" class="mb-0 ml-2">Sale able</label>
                                             </div>
 

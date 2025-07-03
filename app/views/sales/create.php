@@ -92,15 +92,15 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect"  data-style="py-0">
-                                    <option value="" selected disabled>Select Product</option>
-                                    <?php foreach ($products as $product) { ?>
-                                        <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
-                                            data-size="<?= $product['size'] ?>" data-ply="<?= $product['ply'] ?>">
-                                            <?= $product['product_name'] ?>
-                                        </option>
-                                    <?php } ?>
-                                </select>
+                                <select name="product_id" id="productSelect" class="selectpicker" data-live-search="true" data-style="py-0">
+                                <option value="" selected disabled>Select Product</option>
+                                <?php foreach ($products as $product) { ?>
+                                    <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-quantity="<?= $product['quantity'] ?>"
+                                        data-size="<?= $product['size'] ?>" data-ply="<?= $product['ply'] ?>">
+                                        <?= $product['product_name'] ?>
+                                    </option>
+                                <?php } ?>
+                            </select>
                             </div>
                         </div>
 
@@ -359,4 +359,5 @@
     });
 </script>
 <!-- footer -->
+
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>
