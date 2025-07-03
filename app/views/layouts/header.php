@@ -78,6 +78,47 @@ if (isset($_SESSION['user_id'])) {
     }
 }
 
+function isActive($paths = []) {
+    $currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $basePath = parse_url(BASE_URL, PHP_URL_PATH);
+    if ($basePath && strpos($currentPath, $basePath) === 0) {
+        $currentPath = substr($currentPath, strlen($basePath));
+    }
+    $currentPath = '/' . trim($currentPath, '/');
+
+    foreach ($paths as $path) {
+        if (strpos($currentPath, $path) === 0) {
+            return 'active';
+        }
+    }
+    return '';
+}
+
+function isSubmenuActive($path) {
+    $currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $basePath = parse_url(BASE_URL, PHP_URL_PATH);
+    if ($basePath && strpos($currentPath, $basePath) === 0) {
+        $currentPath = substr($currentPath, strlen($basePath));
+    }
+    $currentPath = '/' . trim($currentPath, '/');
+    return $currentPath === $path ? 'text-primary-color' : '';
+}
+
+function isSubmenuParentOpen($paths = []) {
+    $currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $basePath = parse_url(BASE_URL, PHP_URL_PATH);
+    if ($basePath && strpos($currentPath, $basePath) === 0) {
+        $currentPath = substr($currentPath, strlen($basePath));
+    }
+    $currentPath = '/' . trim($currentPath, '/');
+
+    foreach ($paths as $path) {
+        if (strpos($currentPath, $path) === 0) {
+            return 'show';
+        }
+    }
+    return '';
+}
 ?>
 <?php
 
@@ -119,9 +160,9 @@ function allowAny(array $permissions)
                 </div>
             </div>
             <div class="data-scrollbar" data-scroll="1">
-                <nav class="iq-sidebar-menu">
+                 <nav class="iq-sidebar-menu">
                     <ul id="iq-sidebar-toggle" class="iq-menu">
-                        <li class="active">
+                        <li class="<?= isActive(['/dashboard']) ?>">
                             <a href="<?= BASE_URL ?>/dashboard" class="svg-icon">
                                 <svg class="svg-icon" id="dashboard-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="3" width="7" height="7" rx="1" ry="1"></rect>
@@ -142,8 +183,8 @@ function allowAny(array $permissions)
                             "brands_edit",
                             "brands_delete",
                         ])) { ?>
-                            <li class=" ">
-                                <a href="#product" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/products', '/brands']) ?>">
+                                <a href="#product" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/products', '/brands']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="inventory-product-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                                         <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
@@ -156,32 +197,31 @@ function allowAny(array $permissions)
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="product" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                <ul id="product" class="iq-submenu collapse <?= isSubmenuParentOpen(['/products/view', '/products/create', '/brands/view', '/brands/create']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("products_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/products/view">
+                                            <a href="<?= BASE_URL ?>/products/view" class="<?= isSubmenuActive('/products/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Products List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("products_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/products/create">
+                                            <a href="<?= BASE_URL ?>/products/create" class="<?= isSubmenuActive('/products/create') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Product</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("brands_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/brands/view">
-                                                <i class="ri-minus-line"></i><span>Brands List </span>
+                                            <a href="<?= BASE_URL ?>/brands/view" class="<?= isSubmenuActive('/brands/view') ?>">
+                                                <i class="ri-minus-line"></i><span>Brands List</span>
                                             </a>
                                         </li>
-                                    <?php }
-                                    if (allows("brands_create")) {
-                                    ?>
+                                    <?php } ?>
+                                    <?php if (allows("brands_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/brands/create">
+                                            <a href="<?= BASE_URL ?>/brands/create" class="<?= isSubmenuActive('/brands/create') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Brand</span>
                                             </a>
                                         </li>
@@ -190,8 +230,8 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
                         <?php if (allowAny(["sales_view", "sales_create", "sales_edit", "sales_delete"])) { ?>
-                            <li class=" ">
-                                <a href="#sale" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/sales']) ?>">
+                                <a href="#sale" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/sales']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="sales-order-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M6 2l1.5 4h9L18 2"></path>
                                         <path d="M3 6h18l-1.5 14h-15z"></path>
@@ -204,17 +244,17 @@ function allowAny(array $permissions)
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="sale" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                <ul id="sale" class="iq-submenu collapse <?= isSubmenuParentOpen(['/sales/view', '/sales/create']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("sales_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/sales/view">
+                                            <a href="<?= BASE_URL ?>/sales/view" class="<?= isSubmenuActive('/sales/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Sales List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("sales_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/sales/create">
+                                            <a href="<?= BASE_URL ?>/sales/create" class="<?= isSubmenuActive('/sales/create') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Sale</span>
                                             </a>
                                         </li>
@@ -223,8 +263,8 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
                         <?php if (allowAny(["purchases_view", "purchases_create", "purchases_edit", "purchases_delete"])) { ?>
-                            <li class=" ">
-                                <a href="#purchase" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/purchases']) ?>">
+                                <a href="#purchase" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/purchases']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="purchases-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <circle cx="9" cy="21" r="1"></circle>
                                         <circle cx="20" cy="21" r="1"></circle>
@@ -238,17 +278,17 @@ function allowAny(array $permissions)
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="purchase" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                <ul id="purchase" class="iq-submenu collapse <?= isSubmenuParentOpen(['/purchases/view', '/purchases/create']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("purchases_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/purchases/view">
-                                                <i class="ri-minus-line"></i><span> Purchases List</span>
+                                            <a href="<?= BASE_URL ?>/purchases/view" class="<?= isSubmenuActive('/purchases/view') ?>">
+                                                <i class="ri-minus-line"></i><span>Purchases List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("purchases_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/purchases/create">
+                                            <a href="<?= BASE_URL ?>/purchases/create" class="<?= isSubmenuActive('/purchases/create') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Purchase</span>
                                             </a>
                                         </li>
@@ -257,12 +297,11 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
                         <?php if (allowAny(["users_view", "users_create", "users_edit", "users_delete", 
-                        "parties_customers_view", "parties_customers_create", "parties_customers_edit", "parties_customers_delete",
-                        "parties_vendors_view", "parties_vendors_create", "parties_vendors_edit", "parties_vendors_delete"
-                        
+                            "parties_customers_view", "parties_customers_create", "parties_customers_edit", "parties_customers_delete",
+                            "parties_vendors_view", "parties_vendors_create", "parties_vendors_edit", "parties_vendors_delete"
                         ])) { ?>
-                            <li class=" ">
-                                <a href="#people" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/customers', '/users']) ?>">
+                                <a href="#people" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/customers', '/users']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="p-dash8" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                                         <circle cx="9" cy="7" r="4"></circle>
@@ -270,50 +309,51 @@ function allowAny(array $permissions)
                                         <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                                     </svg>
                                     <span class="ml-4">People</span>
-                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke1406.6
+-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="people" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                <ul id="people" class="iq-submenu collapse <?= isSubmenuParentOpen(['/customers/view?type=customer', '/customers/create?type=customer', '/customers/view?type=vendor', '/customers/create?type=vendor', '/users/view', '/users/create']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("parties_customers_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/view?type=customer">
+                                            <a href="<?= BASE_URL ?>/customers/view?type=customer" class="<?= isSubmenuActive('/customers/view?type=customer') ?>">
                                                 <i class="ri-minus-line"></i><span>Customers List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("parties_customers_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/create?type=customer">
+                                            <a href="<?= BASE_URL ?>/customers/create?type=customer" class="<?= isSubmenuActive('/customers/create?type=customer') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Customer</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("parties_vendors_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/view?type=vendor">
+                                            <a href="<?= BASE_URL ?>/customers/view?type=vendor" class="<?= isSubmenuActive('/customers/view?type=vendor') ?>">
                                                 <i class="ri-minus-line"></i><span>Vendors List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("parties_vendors_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/customers/create?type=vendor">
+                                            <a href="<?= BASE_URL ?>/customers/create?type=vendor" class="<?= isSubmenuActive('/customers/create?type=vendor') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Vendor</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("users_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/users/view">
+                                            <a href="<?= BASE_URL ?>/users/view" class="<?= isSubmenuActive('/users/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Users List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("users_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/users/create">
+                                            <a href="<?= BASE_URL ?>/users/create" class="<?= isSubmenuActive('/users/create') ?>">
                                                 <i class="ri-minus-line"></i><span>Add User</span>
                                             </a>
                                         </li>
@@ -327,8 +367,8 @@ function allowAny(array $permissions)
                             "production_execution",
                             "production_executionList",
                         ])) { ?>
-                            <li class=" ">
-                                <a href="#manufacture" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/production']) ?>">
+                                <a href="#manufacture" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/production']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="manufacturing-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="3" y="10" width="18" height="11" rx="2" ry="2"></rect>
                                         <rect x="5" y="4" width="3" height="6"></rect>
@@ -342,27 +382,24 @@ function allowAny(array $permissions)
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="manufacture" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-                                    <?php
-                                    if (allows("production_view")) { ?>
+                                <ul id="manufacture" class="iq-submenu collapse <?= isSubmenuParentOpen(['/production/view', '/production/execution_list', '/production/create']) ?>" data-parent="#iq-sidebar-toggle">
+                                    <?php if (allows("production_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/production/view">
+                                            <a href="<?= BASE_URL ?>/production/view" class="<?= isSubmenuActive('/production/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Productions List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php
-                                    if (allows("production_executionList")) { ?>
+                                    <?php if (allows("production_executionList")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/production/execution_list">
+                                            <a href="<?= BASE_URL ?>/production/execution_list" class="<?= isSubmenuActive('/production/execution_list') ?>">
                                                 <i class="ri-minus-line"></i><span>Executions List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-                                    <?php
-                                    if (allows("production_create")) { ?>
+                                    <?php if (allows("production_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/production/create">
+                                            <a href="<?= BASE_URL ?>/production/create" class="<?= isSubmenuActive('/production/create') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Production</span>
                                             </a>
                                         </li>
@@ -371,8 +408,8 @@ function allowAny(array $permissions)
                             </li>
                         <?php } ?>
                         <?php if (allowAny(["finance_expenses_view", "finance_expenses_create", "finance_expenses_edit", "finance_expenses_delete", "finance_expensesCategory_view", "finance_expensesCategory_create", "finance_expensesCategory_edit", "finance_expensesCategory_delete"])) { ?>
-                            <li class=" ">
-                                <a href="#expenses" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/expensesCategory', '/expenses']) ?>">
+                                <a href="#expenses" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/expensesCategory', '/expenses']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="expenses-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                                         <path d="M7 9h10"></path>
@@ -385,29 +422,27 @@ function allowAny(array $permissions)
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="expenses" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                <ul id="expenses" class="iq-submenu collapse <?= isSubmenuParentOpen(['/expensesCategory/view', '/expenses/view']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("finance_expensesCategory_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/expensesCategory/view">
+                                            <a href="<?= BASE_URL ?>/expensesCategory/view" class="<?= isSubmenuActive('/expensesCategory/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Expense Categories</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("finance_expenses_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/expenses/view">
+                                            <a href="<?= BASE_URL ?>/expenses/view" class="<?= isSubmenuActive('/expenses/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Expenses List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-
                                 </ul>
                             </li>
                         <?php } ?>
-
                         <?php if (allowAny(["quotations_view", "quotations_create", "quotations_edit", "quotations_delete"])) { ?>
-                            <li class=" ">
-                                <a href="#quotations" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/quotations']) ?>">
+                                <a href="#quotations" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/quotations']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="quotations-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                                         <path d="M7 9h5"></path>
@@ -423,17 +458,17 @@ function allowAny(array $permissions)
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="quotations" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                <ul id="quotations" class="iq-submenu collapse <?= isSubmenuParentOpen(['/quotations/view', '/quotations/create']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("quotations_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/quotations/view">
-                                                <i class="ri-minus-line"></i><span> Quotations List</span>
+                                            <a href="<?= BASE_URL ?>/quotations/view" class="<?= isSubmenuActive('/quotations/view') ?>">
+                                                <i class="ri-minus-line"></i><span>Quotations List</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("quotations_create")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/quotations/create">
+                                            <a href="<?= BASE_URL ?>/quotations/create" class="<?= isSubmenuActive('/quotations/create') ?>">
                                                 <i class="ri-minus-line"></i><span>Add Quotation</span>
                                             </a>
                                         </li>
@@ -458,8 +493,8 @@ function allowAny(array $permissions)
                             "hr_leaves_edit",
                             "hr_leaves_delete"
                         ])) { ?>
-                            <li class=" ">
-                                <a href="#hrm" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/employees', '/attendance', '/payroll', '/leaves']) ?>">
+                                <a href="#hrm" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/employees', '/attendance', '/payroll', '/leaves']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="hrm-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M16 21v-2a4 4 0 0 0-8 0v2"></path>
                                         <circle cx="12" cy="7" r="4"></circle>
@@ -471,32 +506,31 @@ function allowAny(array $permissions)
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="hrm" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
-
+                                <ul id="hrm" class="iq-submenu collapse <?= isSubmenuParentOpen(['/employees/view', '/attendance/view', '/payroll/view', '/leaves/view']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("hr_employees_view")) { ?>
                                         <li>
-                                            <a href="<?= BASE_URL ?>/employees/view">
+                                            <a href="<?= BASE_URL ?>/employees/view" class="<?= isSubmenuActive('/employees/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Employees</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("hr_attendance_view")) { ?>
                                         <li>
-                                            <a href="<?= BASE_URL ?>/attendance/view">
+                                            <a href="<?= BASE_URL ?>/attendance/view" class="<?= isSubmenuActive('/attendance/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Attendance</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("finance_payroll_view")) { ?>
                                         <li>
-                                            <a href="<?= BASE_URL ?>/payroll/view">
+                                            <a href="<?= BASE_URL ?>/payroll/view" class="<?= isSubmenuActive('/payroll/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Payroll</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("hr_leaves_view")) { ?>
                                         <li>
-                                            <a href="<?= BASE_URL ?>/leaves/view">
+                                            <a href="<?= BASE_URL ?>/leaves/view" class="<?= isSubmenuActive('/leaves/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Leaves</span>
                                             </a>
                                         </li>
@@ -504,40 +538,37 @@ function allowAny(array $permissions)
                                 </ul>
                             </li>
                         <?php } ?>
-
                         <?php if (allowAny(["roles_view", "activityLogs_view", "general_setting", "activityLogs_delete"])) { ?>
-                            <li class=" ">
-                                <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="false">
+                            <li class="<?= isActive(['/settings', '/roles', '/activity_logs']) ?>">
+                                <a href="#setting" class="collapsed" data-toggle="collapse" aria-expanded="<?= isActive(['/settings', '/roles', '/activity_logs']) ? 'true' : 'false' ?>">
                                     <svg class="svg-icon" id="gear-icon" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <circle cx="12" cy="12" r="3"></circle>
                                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                                     </svg>
-
                                     <span class="ml-4">Setting</span>
                                     <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="10 15 15 20 20 15"></polyline>
                                         <path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
                                     </svg>
                                 </a>
-                                <ul id="setting" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle">
+                                <ul id="setting" class="iq-submenu collapse <?= isSubmenuParentOpen(['/roles/view', '/activity_logs/view', '/settings/general_setting']) ?>" data-parent="#iq-sidebar-toggle">
                                     <?php if (allows("roles_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/roles/view">
+                                            <a href="<?= BASE_URL ?>/roles/view" class="<?= isSubmenuActive('/roles/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Roles and Permission</span>
                                             </a>
                                         </li>
                                     <?php } ?>
                                     <?php if (allows("activityLogs_view")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/activity_logs/view">
+                                            <a href="<?= BASE_URL ?>/activity_logs/view" class="<?= isSubmenuActive('/activity_logs/view') ?>">
                                                 <i class="ri-minus-line"></i><span>Activity Logs</span>
                                             </a>
                                         </li>
                                     <?php } ?>
-
                                     <?php if (allows("general_setting")) { ?>
                                         <li class="">
-                                            <a href="<?= BASE_URL ?>/settings/general_setting">
+                                            <a href="<?= BASE_URL ?>/settings/general_setting" class="<?= isSubmenuActive('/settings/general_setting') ?>">
                                                 <i class="ri-minus-line"></i><span>General Setting</span>
                                             </a>
                                         </li>
