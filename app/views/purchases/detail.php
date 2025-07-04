@@ -8,12 +8,19 @@ title("Purchase detail");
     <div class="row">
         <div class="col-lg-12">
             <div class="card card-block card-stretch card-height print">
-                <div class="card-header d-flex justify-content-between bg-primary header-invoice">
+                <div class="card-header d-flex justify-content-between header-invoice">
                     <div class="iq-header-title">
                         <h4 class="card-title mb-0">Purchase # <?= $purchase["purchase_id"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/purchases/print/<?= $purchase['purchase_id'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-secondary btn-sm-dark mr-2">
+                        <button type="button" class="secondary-outline-btn">
+                            <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                data-purchase_id="<?= $purchase["purchase_id"] ?>"
+                                data-gross_amount="<?= $purchase["gross_amount"] ?>"
+                                data-balance="<?= $purchase["balance"] ?>"
+                                data-customer_id="<?= $purchase["customer_id"] ?>">Add Payment</a>
+                        </button>
+                        <a href="<?= BASE_URL ?>/purchases/print/<?= $purchase['purchase_id'] ?>?type=bill" target="_blank" type="button" class="secondary-btn ">
                             <i class="ri-printer-line"></i>Bill
                         </a>
                     </div>
@@ -34,7 +41,7 @@ title("Purchase detail");
                         </div>
                     </div>
                     <hr>
-                    <div class="row my-3">
+                    <div class="row my-3 p-3">
                         <div class="col-sm-12">
                                     <div>
                                         <h4 class="card-title text-light">Update Purchase</h4>
@@ -103,7 +110,7 @@ title("Purchase detail");
                                             </div>
                                         </div>
                                         <div class="form-actions"> 
-                                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Purchase</button>
+                                            <button type="submit" class="primary-btn ">Update Purchase</button>
                                             <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger btn-sm">Cancel</a>
                                         </div>
                                     </form>
@@ -111,7 +118,7 @@ title("Purchase detail");
                         </div>
                     </div>
                     <hr>
-                    <div class="row my-3">
+                    <div class="row my-3 p-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Purchase Summary</h5>
                             <div class="table-container">
@@ -155,17 +162,11 @@ title("Purchase detail");
                         </div>
                     </div>
                     <hr>
-                    <div class="row my-3">
+                    <div class="row my-3 p-3">
                         <div class="col-sm-12">
                             <div class="d-flex" style="justify-content: space-between; align-items: center;">
                                 <h5 class="mb-3">Payment History</h5>
-                                <button type="button" class="btn btn-primary btn-sm mr-0">
-                                    <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                        data-purchase_id="<?= $purchase["purchase_id"] ?>"
-                                        data-gross_amount="<?= $purchase["gross_amount"] ?>"
-                                        data-balance="<?= $purchase["balance"] ?>"
-                                        data-customer_id="<?= $purchase["customer_id"] ?>">Add Payment</a>
-                                </button>
+                                
                             </div>
                             
                             <div class="table-container">
@@ -206,7 +207,7 @@ title("Purchase detail");
                         </div>
                     </div>
                     <hr>
-                    <div class="row my-3">
+                    <div class="row my-3 p-3">
                         <div class="col-sm-12">
                             <b class="text-danger">Notes:</b>
                             <p class="mb-0"><?= $purchase["description"] ? $purchase["description"] : "-" ?></p>
@@ -296,7 +297,7 @@ title("Purchase detail");
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
                         <button type="submit" class="btn-sm btn-primary">Save Changes</button>
                     </div>
                 </form>

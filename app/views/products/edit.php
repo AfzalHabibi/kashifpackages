@@ -13,11 +13,11 @@ $_SESSION["product"] = $product["product_name"];
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Update Product</h5>
+                        <h3 class="text-left">Update Product</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Products List</a>
+                            <a href="<?= BASE_URL ?>/products/view" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Products List</a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -121,8 +121,8 @@ $_SESSION["product"] = $product["product_name"];
                             </div>
                         </div>
                         <div class="form-actions">
-                            <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Update Product</button>
-                            <button type="button" class="btn btn-primary btn-sm mr-1 addProductQty"
+                            <button type="button" onclick="submitForm(event)" id="submitBtn" class="primary-btn btn-sm sm-full-width">Update Product</button>
+                            <button type="button" class="primary-btn btn-sm mr-1 addProductQty"
                                 data-availqty="<?= $product['quantity'] ?>"
                                 data-productid="<?= $product['product_id'] ?>"
                                 data-product_name="<?= $product['product_name'] ?>"
@@ -303,8 +303,8 @@ $_SESSION["product"] = $product["product_name"];
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary btn-sm" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                        <button type="button" class="secondary-btn btn-sm" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Save Changes</button>
                     </div>
                 </form>
             </div>

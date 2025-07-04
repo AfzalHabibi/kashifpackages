@@ -12,12 +12,12 @@
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Roles List</h5>
+                        <h3 class="text-left">Roles List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             
-                    <a href="<?=BASE_URL?>/roles/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Role</a>
+                    <a href="<?=BASE_URL?>/roles/create" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Role</a>
 
                         </div>
                     </div>
@@ -66,7 +66,7 @@
                                                     </a>
                                                 <?php } 
                                                 if(allows("roles_edit") && strtolower($role['name']) !== 'admin'){?>
-                                                    <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                    <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                     href="<?= BASE_URL ?>/roles/edit/<?= $role['id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                 <?php } 
                                                 if(allows("roles_delete") && strtolower($role['name']) !== 'admin'){?>

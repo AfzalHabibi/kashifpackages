@@ -11,12 +11,12 @@
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Add <span style="text-transform: capitalize;"><?= $usertype ?></span></h5>
+                        <h3 class="text-left">Add <span style="text-transform: capitalize;"><?= $usertype ?></span></h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                         <?php if (allows("parties_customers_view")) { ?>
-                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $usertype ?>" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i><span style="text-transform: capitalize;"><?= $usertype ?> List</span></a>
+                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $usertype ?>" class="primary-btn btn-sm add-list"><i class="ri-file-list-line mr-3"></i><span style="text-transform: capitalize;"><?= $usertype ?> List</span></a>
                         <?php } ?>
                         </div>
                     </div>
@@ -70,7 +70,7 @@
                                 </div>
                             </div>   
                             <div class="form-actions">                          
-                                <button type="submit" class="btn btn-primary btn-sm sm-full-width" style="text-transform:capitalize" >Add <?= $usertype?></button>
+                                <button type="submit" class="primary-btn btn-sm sm-full-width" style="text-transform:capitalize" >Add <?= $usertype?></button>
                             </div>
                         </form>
                     </div>

@@ -57,16 +57,16 @@ $Brand = new Brand();
 <div class="container-fluid pb-4 animate-fade-in">
     <div class="row">
         <div class="col-lg-12">
-            <div class="container-fluid pb-4 card">
+            <div class="container-fluid pb-4 card mt-4">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Products List</h5>
+                        <h3 class="text-left">Products List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/products/create" class="btn btn-primary btn-sm mr-0">Add Product</a>
+                            <a href="<?= BASE_URL ?>/products/create" class="primary-btn ">Add Product</a>
                             <?php if (!empty($products)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -123,7 +123,7 @@ $Brand = new Brand();
                                                 <div class="form-actions">
 
                                                     <?php if (allows("products_edit")) { ?>
-                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/products/edit/<?= $product['product_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("products_delete")) { ?>

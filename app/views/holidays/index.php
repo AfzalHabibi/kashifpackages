@@ -52,13 +52,13 @@ $user = new User();
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Holidays List</h5>
+                        <h3 class="text-left">Holidays List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <button data-toggle="modal" data-target="#addHolidayModal" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Holiday</button>
+                            <button data-toggle="modal" data-target="#addHolidayModal" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Holiday</button>
                             <?php if (!empty($holidays)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -100,7 +100,7 @@ $user = new User();
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="form-actions">
-                                                    <button class="edit-btn" data-toggle="modal" data-target="#editHolidayModal" data-id="<?= $holiday['id'] ?>" data-start_date="<?= date("Y-m-d",strtotime($holiday['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($holiday['end_date'])) ?>" data-title="<?= $holiday['title'] ?>" data-description="<?= $holiday['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                    <button class="primary-btn" data-toggle="modal" data-target="#editHolidayModal" data-id="<?= $holiday['id'] ?>" data-start_date="<?= date("Y-m-d",strtotime($holiday['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($holiday['end_date'])) ?>" data-title="<?= $holiday['title'] ?>" data-description="<?= $holiday['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
                                                         href="<?= BASE_URL ?>/holidays/delete/<?= $holiday['id'] ?>"
                                                         onclick="return confirm('Are you sure you want to delete this holiday?')"><i class="ri-delete-bin-line mr-0"></i></a>
@@ -188,8 +188,8 @@ $user = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Add Holiday</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Add Holiday</button>
                     </div>
                 </form>
             </div>
@@ -229,8 +229,8 @@ $user = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Update Holiday</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Update Holiday</button>
                     </div>
                 </form>
             </div>

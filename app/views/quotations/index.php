@@ -75,13 +75,13 @@ $extUser = new ExtUser();
             <div class="card p-3">
                 <div class="row">
                     <div class="col-6">
-                        <h5 class="text-left">Quotations List</h5>
+                        <h3 class="text-left">Quotations List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/quotations/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Quotation</a>
+                            <a href="<?= BASE_URL ?>/quotations/create" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Quotation</a>
                             <?php if (!empty($quotations)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -117,10 +117,10 @@ $extUser = new ExtUser();
                                             <td>
                                                 <div class="form-actions">
 
-                                                    <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Create Sale"
+                                                    <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Create Sale"
                                                         href="<?= BASE_URL ?>/sales/create?quotation_id=<?= $quotation['quotation_id'] ?>"><i class="ri-money-dollar-circle-line mr-0"></i></a>
                                                     <?php if (allows("quotations_detail")) { ?>
-                                                        <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
+                                                        <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
                                                             href="<?= BASE_URL ?>/quotations/detail/<?= $quotation['quotation_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("quotations_delete")) { ?>

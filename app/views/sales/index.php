@@ -71,16 +71,16 @@ $extUser = new ExtUser();
 </style>
 <!-- header  -->
 <!-- main -->
-<div class="container-fluid pb-4 card p-3">
+<div class="container-fluid pb-4 card mt-4 p-3">
     <div class="row">
         <div class="col-6">
-            <h5 class="text-left"><?= empty($search) ? "Sales List" : $search ?></h5>
+            <h3 class="text-left"><?= empty($search) ? "Sales List" : $search ?></h3>
         </div>
         <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
             <div class="d-flex" style="gap: 5px;">
-                <a href="<?= BASE_URL ?>/sales/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Sale</a>
-                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
-                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line mr-2"></i>Print</button>
+                <a href="<?= BASE_URL ?>/sales/create" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Sale</a>
+                <a href="<?= BASE_URL ?>/sales/view" class="primary-btn ">All Sales</a>
+                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line mr-2"></i>Print</button>
             </div>
         </div>
         <!-- Page end  -->
@@ -123,7 +123,7 @@ $extUser = new ExtUser();
                         </div>
                     </div>
                     <div class="col-md-2">
-                        <button type="submit" style="width: 100%; " id="searchBtn" class="btn btn-primary btn-sm">Search</button>
+                        <button type="submit" style="width: 100%; " id="searchBtn" class="primary-btn btn-sm">Search</button>
                     </div>
                 </div>
             </form>
@@ -169,7 +169,7 @@ $extUser = new ExtUser();
                                             <td>
                                                 <div class="form-actions">
                                                     <?php if (allows("sales_detail")) { ?>
-                                                        <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
+                                                        <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
                                                             href="<?= BASE_URL ?>/sales/detail/<?= $sale['sale_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                          

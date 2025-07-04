@@ -14,17 +14,29 @@ title("Sale detail");
     <div class="row">
         <div class="col-lg-12">
             <div class="card card-block card-stretch card-height print border-0">
-                <div class="card-header d-flex justify-content-between bg-primary header-invoice">
+                <div class="card-header d-flex justify-content-between header-invoice">
                     <div class="iq-header-title">
                         <h4 class="card-title mb-0">Sale # <?= $sale["sale_id"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=bill" style="border: 1px solid;" target="_blank" type="button" class="btn btn-secondary btn-sm-dark mr-2">
+                         <button type="button" class="secondary-outline-btn" data-toggle="modal" data-target="#addDeliveryChallanModal">
+                            Create Delivery Challan
+                        </button>
+                        <button type="button" class="secondary-outline-btn ">
+                        <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                            data-sale_id="<?= $sale["sale_id"] ?>"
+                            data-gross_amount="<?= $sale["gross_amount"] ?>"
+                            data-balance="<?= $sale["balance"] ?>"
+                            data-invoice_number="<?= $sale["invoice_number"] ?>"
+                            data-customer_id="<?= $sale["customer_id"] ?>">Add Payment</a>
+                        </button>
+                        <a href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=bill"  target="_blank" type="button" class="secondary-btn ">
                             <i class="ri-printer-line"></i>Bill
                         </a>
-                        <a type="button" style="border: 1px solid;" href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=tax" target="_blank" class="btn btn-secondary btn-sm-dark mr-2">
+                        <a type="button" href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=tax" target="_blank" class="secondary-btn ">
                             <i class="ri-printer-line"></i>Tax Bill
                         </a>
+                        
                     </div>
                 </div>
                 <div class="card-body">
@@ -134,7 +146,7 @@ title("Sale detail");
                                             </div>
                                         </div>
                                         <div class="form-actions"> 
-                                             <button type="submit" class="btn btn-primary btn-sm mr-0">Update Sale</button>
+                                             <button type="submit" class="primary-btn ">Update Sale</button>
                                         </div>
                                     </form>
                         </div>
@@ -189,14 +201,6 @@ title("Sale detail");
                         <div class="col-sm-12">
                             <div class="d-flex" style="justify-content: space-between; align-items: center;">
                                 <h5 class="mb-3">Payment History</h5>
-                                <button type="button" class="btn btn-primary btn-sm mr-0">
-                                    <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                        data-sale_id="<?= $sale["sale_id"] ?>"
-                                        data-gross_amount="<?= $sale["gross_amount"] ?>"
-                                        data-balance="<?= $sale["balance"] ?>"
-                                        data-invoice_number="<?= $sale["invoice_number"] ?>"
-                                        data-customer_id="<?= $sale["customer_id"] ?>">Add Payment</a>
-                                </button>
                             </div>
                             
                             <div class="table-container">
@@ -241,9 +245,6 @@ title("Sale detail");
                         <div class="col-sm-12">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="mb-3">Delivery Challans</h5>
-                                <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#addDeliveryChallanModal">
-                                    Create Delivery Challan
-                                </button>
                             </div>
                             <div class="table-container">
                                 <table class="data-table">
@@ -276,7 +277,7 @@ title("Sale detail");
                                                 <td class="text-center">
                                                     <a data-toggle="tooltip" data-placement="top" title="" data-original-title="Print Challan" 
                                                        href="<?= BASE_URL ?>/sales/print/<?= $sale['sale_id'] ?>?type=challan&challan_id=<?= $challan['delivery_challan_id'] ?>" 
-                                                       class="btn btn-sm btn-secondary" target="_blank">
+                                                       class="secondary-btn" target="_blank">
                                                         <i class="ri-printer-line"></i>
                                                     </a>
                                                     <button type="button" class="btn btn-sm btn-primary edit-challan" 
@@ -374,7 +375,7 @@ title("Sale detail");
                                         </div>
 
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
+                                            <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
                                             <button type="submit" class="btn-sm btn-primary">Create Challan</button>
                                         </div>
                                     </form>
@@ -442,8 +443,8 @@ title("Sale detail");
 
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Add Payment</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Add Payment</button>
                     </div>
                 </form>
             </div>
@@ -567,7 +568,7 @@ title("Sale detail");
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
                         <button type="submit" class="btn btn-sm btn-primary">Update Challan</button>
                     </div>
                 </form>

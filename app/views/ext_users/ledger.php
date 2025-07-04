@@ -2,9 +2,21 @@
 <?php 
 require_once __DIR__ . '/../layouts/header.php';
 $userModel = new User();
- ?>
+?>
 <!-- main -->
-<?php title("Ledger"); ?>
+<?php title("Ledger");
+$totalDebit = 0;
+$totalCredit = 0;
+$closingBalance = 0;
+
+if (!empty($ledgerEntries)) {
+    foreach ($ledgerEntries as $entry) {
+        $totalDebit += floatval($entry['debit']);
+        $totalCredit += floatval($entry['credit']);
+        $closingBalance = floatval($entry['balance']); // Last entry's balance
+    }
+}
+ ?>
 
 <div class="container-fluid pb-4 animate-fade-in">
     <div class="row">
@@ -12,63 +24,65 @@ $userModel = new User();
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Ledger for <?= $customer["fullName"] ?></h5>
+                        <h3 class="text-left text-capitalize">Ledger for <span class="text-capitalize"><?= $customer["fullName"] ?></span></h3>
                     </div>
-                    <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
+                    <div class="col-6 d-flex flex-wrap gap-3" style="justify-content: flex-end;">
+                        
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $customer["usertype"] ?>" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Customers List</a>
+                            
+                             <?php if (allows("finance_payments_create")) { ?>
+                            <button type="button" class="primary-outline-btn">
+                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                    data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
+                            </button>
+                        <?php } ?>
+                            <a href="<?= BASE_URL ?>/customers/view?type=<?= $customer["usertype"] ?>" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Customers List</a>
+                             <a href="<?= BASE_URL ?>/customers/ledger_print/<?= $customer["external_user_id"] ?>" target="_blank" type="button" class="secondary-btn ">
+                            <i class="ri-printer-line"></i>Print
+                            </a>
                         </div>
                     </div>
                     <!-- Page end  -->
                 </div>
                 <hr class="m-1">
                 <div class="card-body">
-                    <div class="col-12 d-flex flex-wrap g-3" style="justify-content: flex-end;">
-                        <?php if (allows("finance_payments_create")) { ?>
-                            <button type="button" class="btn btn-primary btn-sm mr-0">
-                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                    data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
-                            </button>
-                        <?php } ?>
-                    </div>
                     <div class="table-container">
                     <?php if($ledgerEntries){ ?>
-                        <table class="data-table table mb-0 tbl-server-info">
-                            <thead>
-                                <tr>
                         <table class="data-table table mb-0 tbl-server-info">
                             <thead>
                                 <tr>
                                     <th>Date</th>
                                     <th>Type</th>
                                     <th>Reference</th>
-                                    <th>Description</th>
+                                    <th>Status</th>
                                     <th>Debit</th>
                                     <th>Credit</th>
-                                    <th>Balance</th>
-                                     <th>
-                                            <div class="form-actions">
-                                                Action
-                                            </div>
-                                        </th>
+                                    <th>
+                                        <div class="form-actions">
+                                            Action
+                                        </div>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
                                     <?php foreach ($ledgerEntries as $entry) { ?>
                                     <tr>
                                         <td><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
-                                        <td><?= ucfirst($entry["type"]) ?></td>
-                                        <td><?= $entry["reference_no"] ?></td>
-                                        <td><?= $entry["status"] ?></td>
+                                        <td><?= ucfirst($entry["type"])?ucfirst($entry["type"]):"-" ?></td>
+                                        <td><?= $entry["reference_no"]?$entry["reference_no"]:"-" ?></td>
+                                        <td><?= $entry["status"]?$entry["status"]:"-" ?></td>
                                         <td><?= $entry["debit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["debit"], 2) : '-' ?></td>
                                         <td><?= $entry["credit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["credit"], 2) : '-' ?></td>
-                                        <td><?= CURRENCY_SYMBOL1 . " " . number_format($entry["balance"], 2) ?></td>
                                         <td>
-                                        <?php if($entry["type"] == 'Sale Invoice'): ?>
-                                                <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/sales/detail/<?= $entry['transaction_id'] ?>">View</a>
+                                            <div class="form-actions">
+                                            <?php if($entry["type"] == 'Sale Invoice'): ?>
+                                                <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/sales/detail/<?= $entry['transaction_id'] ?>">View</a>
                                             <?php elseif($entry["type"] == 'purchase'): ?>
-                                                <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/purchases/detail/<?= $entry['transaction_id'] ?>">View</a>
+                                                <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/purchases/detail/<?= $entry['transaction_id'] ?>">View</a>
+                                            <?php else: ?>
+                                                <button class="primary-btn" disabled>View</button>
                                             <?php endif; ?>
+                                            </div>
                                         </td>
                                     </tr>
                                 <?php } ?>
@@ -81,7 +95,26 @@ $userModel = new User();
                 </div>
             </div>
         </div>
+        <div class="col-lg-4 ml-auto">
+            <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between border-bottom">
+                <strong>Total Debit:</strong>
+                <p id="totalDebit">-</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between border-bottom">
+                <strong>Total Credit:</strong>
+                <p id="totalCredit">-</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                <strong>Closing Balance:</strong>
+                <p id="closingBalance">-</p>
+                </div>
+            </div>
+            </div>
+        </div>
     </div>
+    <!-- Totals Section -->
     <!-- Page end  -->
 </div>
 
@@ -91,7 +124,7 @@ $userModel = new User();
             <div class="modal-header">
                 <h5 class="modal-title">Add Payment for <?= $customer["fullName"] ?></h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                    <span aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body">
@@ -126,8 +159,8 @@ $userModel = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Add Payment</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Add Payment</button>
                     </div>
                 </form>
             </div>
@@ -135,18 +168,13 @@ $userModel = new User();
     </div>
 </div>
 
+
+
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        const addPaymentButtons = document.querySelectorAll(".addPayment");
-        const customer_idIn = document.getElementById("customer_idId");
-        const form = document.getElementById("addPaymentForm");
-
-        addPaymentButtons.forEach(button => {
-            button.addEventListener("click", function() {
-                const customer_id = this.getAttribute("data-customer_id");
-                customer_idIn.value = customer_id;
-            });
-        });
+        document.getElementById('totalDebit').textContent = '<?= number_format($totalDebit, 2) ?>';
+        document.getElementById('totalCredit').textContent = '<?= number_format($totalCredit, 2) ?>';
+        document.getElementById('closingBalance').textContent = '<?= number_format($closingBalance, 2) ?>';
     });
 </script>
 <!-- footer -->

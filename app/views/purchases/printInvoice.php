@@ -156,7 +156,7 @@ $productModel = new Product;
 <body>
 
 
-    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn" class="btn btn-secondary btn-sm-dark mr-2">
+    <div class="d-flex justify-content-end  pt-3 print-button" id="printBtnCont"><button type="button" id="printBtn" class="secondary-btn ">
             <i class="ri-printer-line"></i> Print Purchase Bill
         </button></div>
 

@@ -5,7 +5,7 @@
     <div class="card p-3">
         <div class="row">
             <div class="col-6">
-                <h5 class="text-left"><?= htmlspecialchars($role["name"]) ?> Group Permission</h5>
+                <h3 class="text-left"><?= htmlspecialchars($role["name"]) ?> Group Permission</h3>
             </div>
         </div>
         <hr class="m-1">
@@ -105,7 +105,7 @@
                         </li>
                     </ul>
                     <div class="form-actions"> 
-                        <button type="submit" class="btn btn-primary btn-sm mt-3 sm-full-width" <?= ($role["id"] == 1) ? 'disabled title="Cannot modify admin permissions"' : '' ?>>Save Permissions</button>
+                        <button type="submit" class="primary-btn btn-sm mt-3 sm-full-width" <?= ($role["id"] == 1) ? 'disabled title="Cannot modify admin permissions"' : '' ?>>Save Permissions</button>
                     </div>
                 </form>
             <?php else: ?>

@@ -8,11 +8,11 @@
                 <div class="card">
                     <div class="row p-3">
                         <div class="col-6">
-                            <h5 class="text-left">Add Product</h5>
+                            <h3 class="text-left">Add Product</h3>
                         </div>
                         <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                             <div class="d-flex" style="gap: 5px;">
-                                <a href="<?= BASE_URL ?>/products/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Products List</a>
+                                <a href="<?= BASE_URL ?>/products/view" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Products List</a>
                             </div>
                         </div>
                         <!-- Page end  -->
@@ -121,7 +121,7 @@
                                 </div>
                             </div>
                             <div class="form-actions">
-                                <button type="button" onclick="submitForm(event)" id="submitBtn" class="btn btn-primary btn-sm mr-0">Add Product</button>
+                                <button type="button" onclick="submitForm(event)" id="submitBtn" class="primary-btn ">Add Product</button>
                             </div>
                         </form>
                     </div>

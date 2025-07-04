@@ -12,11 +12,11 @@ require_once __DIR__ . '/../../models/User.php';
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left"><?= $usertype == "customer" ? "Customers" : "Vendors" ?> List</h5>
+                        <h3 class="text-left"><?= $usertype == "customer" ? "Customers" : "Vendors" ?> List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="btn btn-primary btn-sm"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
+                            <a href="<?= BASE_URL ?>/customers/create?type=<?= $usertype ?>" class="primary-btn btn-sm"><i class="las la-plus mr-3"></i>Add <span style="text-transform: capitalize;"><?= $usertype ?></span></a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -62,11 +62,11 @@ require_once __DIR__ . '/../../models/User.php';
                                             <td>
                                                 <div class="form-actions">
                                                     <?php if (allows("parties_customers_ledger")||allows("parties_vendors_ledger")) { ?>
-                                                    <a class="badge bg-info mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Ledger"
+                                                    <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Ledger"
                                                         href="<?= BASE_URL ?>/customers/ledger/<?= $user['external_user_id'] ?>"><i class="ri-file-list-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("parties_customers_edit")||allows("parties_vendors_edit")) { ?>
-                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/customers/edit/<?= $user['external_user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php } ?>
                                                     <?php if (allows("parties_customers_delete") || allows("parties_vendors_delete")) { ?>

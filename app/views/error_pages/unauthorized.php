@@ -31,7 +31,7 @@
                      <!-- <img src="<?= BASE_URL ?>/public/assets/images/error/404.png" class="img-fluid iq-error-img" alt=""> -->
                      <h2 class="mb-0 mt-4">You are not Authorised.</h2>
                      <p>Please login again with valid user role.</p>
-                     <a class="btn btn-primary btn-sm d-inline-flex align-items-center mt-3" href="<?= BASE_URL ?>/login"><i class="ri-home-4-line"></i>Back to Home</a>
+                     <a class="primary-btn btn-sm d-inline-flex align-items-center mt-3" href="<?= BASE_URL ?>/login"><i class="ri-home-4-line"></i>Back to Home</a>
                </div>
             </div>
          </div>

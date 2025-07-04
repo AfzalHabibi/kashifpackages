@@ -11,11 +11,11 @@
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Update Role</h5>
+                        <h3 class="text-left">Update Role</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/roles/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Roles List</a>
+                            <a href="<?= BASE_URL ?>/roles/view" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Roles List</a>
                         </div>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                                 </div>
                             </div>     
                             <div class="form-actions">                        
-                                <button type="submit" class="btn btn-primary btn-sm sm-full-width">Update Role</button>
+                                <button type="submit" class="primary-btn btn-sm sm-full-width">Update Role</button>
                             </div>
                         </form>
                     </div>

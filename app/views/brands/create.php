@@ -9,12 +9,12 @@
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Add Brand</h5>
+                        <h3 class="text-left">Add Brand</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             <?php if (allows("brands_view")) { ?>
-                                <a href="<?= BASE_URL ?>/brands/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Brands List</a>
+                                <a href="<?= BASE_URL ?>/brands/view" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Brands List</a>
                             <?php } ?>
                         </div>
                     </div>
@@ -33,7 +33,7 @@
                             </div>
                         </div>
                         <div class="form-actions">
-                            <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Brand</button>
+                            <button type="submit" class="primary-btn  sm-full-width">Add Brand</button>
                         </div>
                     </form>
                 </div>

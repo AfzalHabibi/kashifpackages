@@ -58,13 +58,13 @@ $user = new User();
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Payrolls List</h5>
+                        <h3 class="text-left">Payrolls List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <button data-toggle="modal" data-target="#addPayrollModal" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Payroll</button>
+                            <button data-toggle="modal" data-target="#addPayrollModal" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Payroll</button>
                             <?php if (!empty($payrolls)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -121,7 +121,7 @@ $user = new User();
                                                 <div class="form-actions">
 
                                                     <?php if (allows("finance_payroll_edit")) { ?>
-                                                        <button class="edit-btn" data-toggle="modal" data-target="#editPayrollModal" data-id="<?= $payroll['id'] ?>" data-employee_id="<?= $payroll['employee_id'] ?>" data-month="<?= $payroll['month'] ?>" data-year="<?= $payroll['year'] ?>" data-basic_salary="<?= $payroll['basic_salary'] ?>" data-bonus="<?= $payroll['bonus'] ?>" data-deductions="<?= $payroll['deductions'] ?>" data-net_salary="<?= $payroll['net_salary'] ?>" data-payment_date="<?= date("Y-m-d",strtotime($payroll['payment_date'])) ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="primary-btn" data-toggle="modal" data-target="#editPayrollModal" data-id="<?= $payroll['id'] ?>" data-employee_id="<?= $payroll['employee_id'] ?>" data-month="<?= $payroll['month'] ?>" data-year="<?= $payroll['year'] ?>" data-basic_salary="<?= $payroll['basic_salary'] ?>" data-bonus="<?= $payroll['bonus'] ?>" data-deductions="<?= $payroll['deductions'] ?>" data-net_salary="<?= $payroll['net_salary'] ?>" data-payment_date="<?= date("Y-m-d",strtotime($payroll['payment_date'])) ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("finance_payroll_delete")) { ?>
                                                         <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
@@ -254,8 +254,8 @@ $user = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Add Payroll</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Add Payroll</button>
                     </div>
                 </form>
             </div>
@@ -326,8 +326,8 @@ $user = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Update Payroll</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Update Payroll</button>
                     </div>
                 </form>
             </div>

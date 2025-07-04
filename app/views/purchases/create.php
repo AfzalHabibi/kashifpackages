@@ -8,11 +8,11 @@
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Add Purchase</h5>
+                        <h3 class="text-left">Add Purchase</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Purchases List</a>
+                            <a href="<?= BASE_URL ?>/purchases/view" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Purchases List</a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -66,7 +66,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Product *</label>
-                                <select name="product_id" id="productSelect"  data-style="py-0" required>
+                                <select name="product_id" id="productSelect" class="selectpicker" data-live-search="true" data-style="py-0" required>
                                     <option value="" selected disabled>Select Product</option>
                                     <?php foreach ($products as $product) { ?>
                                         <option value="<?= $product['product_id'] ?>" data-name="<?= $product['product_name'] ?>" data-price="<?= $product['sale_price'] ?>" data-purchase_price="<?= $product['purchase_price'] ?>" data-quantity="<?= $product['quantity'] ?>" data-product_type="<?= $product['product_type'] ?>" data-size="<?= $product['size'] ?>">
@@ -110,7 +110,7 @@
                             </div>
                         </div>
                         <div class="form-actions"> 
-                            <button type="submit" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Add Purchase</button>
+                            <button type="submit" id="submitBtn" class="primary-btn btn-sm sm-full-width">Add Purchase</button>
                             <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                         </div>
                     </form>

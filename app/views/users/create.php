@@ -10,11 +10,11 @@
             <div class="card p-3">
                 <div class="row">
                     <div class="col-6">
-                        <h5 class="text-left">Add User</h5>
+                        <h3 class="text-left">Add User</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/users/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Users List</a>
+                            <a href="<?= BASE_URL ?>/users/view" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Users List</a>
                         </div>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
                             </div>
                         </div>
                         <div class="form-actions"> 
-                            <button type="submit" class="btn btn-primary btn-sm mr-0 sm-full-width">Add User</button>
+                            <button type="submit" class="primary-btn  sm-full-width">Add User</button>
                             <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                         </div>
                     </form>

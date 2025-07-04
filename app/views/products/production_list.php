@@ -1,18 +1,5 @@
 <!-- header -->
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
-<style>
-    .json-data {
-        background: #f8f9fa;
-        padding: 10px;
-        border-radius: 5px;
-        border: 1px solid #e9ecef;
-    }
-    .json-item {
-        display: flex;
-        margin-bottom: 5px;
-        gap: 10px;
-    }
-</style>
 <!-- main -->
 <?php title("Production Plan"); ?>
 <div class="container-fluid pb-4 add-form-list">
@@ -21,11 +8,11 @@
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Production Plans List</h5>
+                        <h3 class="text-left">Production Plans List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/production/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Production</a>
+                            <a href="<?= BASE_URL ?>/production/create" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Production</a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -75,12 +62,13 @@
                                             </td>
                                             <td><?= $created_by ?></td>
                                             <td>
-                                            <?php if (allows("production_execution")) { ?>
-                                                <a data-toggle="modal" data-target="#executeProductionModal" class="btn btn-primary btn-sm mt-2 execute text-white"
+                                            <div class="form-actions">
+                                                <?php if (allows("production_execution")) { ?>
+                                                <a data-toggle="modal" data-target="#executeProductionModal" class="primary-btn  execute text-white" style="cursor:pointer"
                                                     data-product_name="<?= $product->getById($product_id)["product_name"] ?>"
                                                     data-production_plan_id="<?= $production_plan["production_plan_id"] ?>">Execute</a>
                                                     <?php } if (allows("production_edit")) { ?>
-                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/production/edit/<?= $production_plan["production_plan_id"] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("production_delete")) { ?>
@@ -88,6 +76,8 @@
                                                             href="<?= BASE_URL ?>/production/delete/<?= $production_plan["production_plan_id"] ?>"
                                                             onclick="return confirm('Are you sure you want to delete this product?')"><i class="ri-delete-bin-line mr-0"></i></a>
                                                     <?php } ?>
+                                            
+                                            </div>
                                             </td>
                                         </tr>
                                     <?php } ?>
@@ -137,8 +127,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Execute Production</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Execute Production</button>
                     </div>
                 </form>
             </div>

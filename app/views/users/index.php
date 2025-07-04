@@ -16,12 +16,12 @@ $Role = new Role();
             <div class="card p-3">
                 <div class="row">
                     <div class="col-6">
-                        <h5 class="text-left">Users List</h5>
+                        <h3 class="text-left">Users List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             
-                    <a href="<?= BASE_URL?>/users/create" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add User</a>
+                    <a href="<?= BASE_URL?>/users/create" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add User</a>
 
                         </div>
                     </div>
@@ -63,7 +63,7 @@ $Role = new Role();
                                             <td>
                                                 <div class="form-actions">
                                                     <?php if (allows("users_edit") && $_SESSION['user_name']=="admin") { ?>
-                                                        <a class="edit-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
+                                                        <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/users/edit/<?= $user['user_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("users_delete") && $user["user_name"] !== 'admin') { ?>

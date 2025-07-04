@@ -8,7 +8,7 @@
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Execution List</h5>
+                        <h3 class="text-left">Execution List</h3>
                     </div>
                     <!-- Page end  -->
                 </div>

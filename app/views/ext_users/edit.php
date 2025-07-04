@@ -15,7 +15,7 @@
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
                             <?php if (allows("parties_customers_view")) { ?>
-                                <a href="<?= BASE_URL ?>/customers/view?type=<?= $ext_user["usertype"] ?>" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i><?= $ext_user["usertype"] ?> List</a>
+                                <a href="<?= BASE_URL ?>/customers/view?type=<?= $ext_user["usertype"] ?>" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i><?= $ext_user["usertype"] ?> List</a>
                             <?php } ?>
                         </div>
                     </div>
@@ -69,7 +69,7 @@
                             </div>
                         </div>
                         <div class="form-actions"> 
-                            <button type="submit" class="btn btn-primary btn-sm sm-full-width" style="text-transform:capitalize">Update <?= $ext_user["usertype"] ?></button>
+                            <button type="submit" class="primary-btn btn-sm sm-full-width" style="text-transform:capitalize">Update <?= $ext_user["usertype"] ?></button>
                         </div>
                     </form>
                 </div>

@@ -115,6 +115,25 @@ class ExtUserController extends BaseController
         });
     }
 
+    public function ledgerPrint($id){
+    $this->tryCatch(function () use ($id) {
+        $customer = $this->extUserModel->getById($id["id"]);
+        $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
+        
+        // Calculate running balance
+        $balance = 0;
+        foreach ($ledgerEntries as &$entry) {
+            $balance = $balance + $entry['debit'] - $entry['credit'];
+            $entry['balance'] = $balance;
+        }
+        $this->view('ext_users/ledger_print', [
+            'customer' => $customer,
+            'ledgerEntries' => $ledgerEntries
+        ]);
+    });
+}
+
+
     public function update($id)
     {
         $this->tryCatch(function () use ($id) {

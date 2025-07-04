@@ -671,7 +671,7 @@ function allowAny(array $permissions)
                                 </div>
                                 <div class="col-lg-12 mt-4">
                                     <div class="d-flex flex-wrap align-items-ceter justify-content-center">
-                                        <div class="btn btn-primary btn-sm mr-4" data-dismiss="modal">Cancel</div>
+                                        <div class="primary-btn btn-sm mr-4" data-dismiss="modal">Cancel</div>
                                         <div class="btn btn-outline-primary" data-dismiss="modal">Create</div>
                                     </div>
                                 </div>

@@ -6,14 +6,14 @@
 <div class="container-fluid pb-4 add-form-list">
     <div class="row">
         <div class="col-sm-12">
-            <div class="container-fluid pb-4 card p-3">
+            <div class="container-fluid pb-4 card mt-4 p-3">
                 <div class="row">
                     <div class="col-6">
-                        <h5 class="text-left">New Sale</h5>
+                        <h3 class="text-left">New Sale</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm mr-0">All Sales</a>
+                            <a href="<?= BASE_URL ?>/sales/view" class="primary-btn ">All Sales</a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -90,7 +90,7 @@
                         </div>
                         <hr>
                         <div class="col-md-4">
-                            <div class="form-group">
+                            <div class="form-group" style="width:100%">
                                 <label>Product *</label>
                                 <select name="product_id" id="productSelect" class="selectpicker" data-live-search="true" data-style="py-0">
                                 <option value="" selected disabled>Select Product</option>
@@ -137,7 +137,7 @@
                             </div>
                         </div>
                         <div class="form-actions"> 
-                            <button type="submit" id="submitBtn" class="btn btn-primary btn-sm mr-0 sm-full-width">Add Sale</button>
+                            <button type="submit" id="submitBtn" class="primary-btn  sm-full-width">Add Sale</button>
                             <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                         </div>
                     </form>

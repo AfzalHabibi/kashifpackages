@@ -9,11 +9,11 @@
             <div class="card p-3">
                 <div class="row">
                     <div class="col-2">
-                        <h5 class="text-left">General Settings</h5>
+                        <h3 class="text-left">General Settings</h3>
                     </div>
                     <div class="col-10 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/dashboard" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Dashboard</a>
+                            <a href="<?= BASE_URL ?>/dashboard" class="primary-btn btn-sm add-list"><i class="ri-file-list-line mr-3"></i>Dashboard</a>
 
                         </div>
                     </div>
@@ -40,7 +40,7 @@
                             <?php } ?>
                         </div>
                         <div class="form-actions"> 
-                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Settings</button>
+                            <button type="submit" class="primary-btn ">Update Settings</button>
                         </div>
                     </form>
                 </div>

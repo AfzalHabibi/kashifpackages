@@ -58,13 +58,13 @@ $user = new User();
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Employees List</h5>
+                        <h3 class="text-left">Employees List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <button data-toggle="modal" data-target="#addEmployeeModal" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Employee</button>
+                            <button data-toggle="modal" data-target="#addEmployeeModal" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Employee</button>
                             <?php if (!empty($employees)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -113,7 +113,7 @@ $user = new User();
                                                 <div class="form-actions">
 
                                                     <?php if (allows("hr_employees_edit")) { ?>
-                                                        <button class="edit-btn" data-toggle="modal" data-target="#editEmployeeModal" data-id="<?= $employee['id'] ?>" data-name="<?= $employee['name'] ?>" data-email="<?= $employee['email'] ?>" data-phone="<?= $employee['phone'] ?>" data-salary="<?= $employee['salary'] ?>" data-hire_date="<?= date("Y-m-d",strtotime($employee['hire_date'])) ?>" data-status="<?= $employee['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="primary-btn" data-toggle="modal" data-target="#editEmployeeModal" data-id="<?= $employee['id'] ?>" data-name="<?= $employee['name'] ?>" data-email="<?= $employee['email'] ?>" data-phone="<?= $employee['phone'] ?>" data-salary="<?= $employee['salary'] ?>" data-hire_date="<?= date("Y-m-d",strtotime($employee['hire_date'])) ?>" data-status="<?= $employee['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("hr_employees_delete")) { ?>
                                                         <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
@@ -216,8 +216,8 @@ $user = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Add Employee</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Add Employee</button>
                     </div>
                 </form>
             </div>
@@ -268,8 +268,8 @@ $user = new User();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Update Employee</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Update Employee</button>
                     </div>
                 </form>
             </div>

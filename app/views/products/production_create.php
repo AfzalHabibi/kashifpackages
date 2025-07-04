@@ -7,11 +7,11 @@
                 <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Create Recipe for New Product</h5>
+                        <h3 class="text-left">Create Recipe for New Product</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                        <a href="<?= BASE_URL ?>/production/view" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Productions List</a>
+                        <a href="<?= BASE_URL ?>/production/view" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Productions List</a>
 
                         </div>
                     </div>
@@ -21,13 +21,12 @@
                 <div class="card-body">
                     <form id="productionForm" action="<?= BASE_URL ?>/production/create" method="POST">
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Select Saleable Product *</label>
-                                    <select name="s_aProductId"  data-style="py-0" required>
+                                    <select name="s_aProductId" class="selectpicker" data-live-search="true" data-style="py-0" required>
                                         <option value="" selected disabled>Select Product</option>
                                         <?php
-
                                         foreach ($SaleAbleproducts as $product) {
                                             if (!in_array($product['product_id'], $product_id_used_in_production)) { // Check if product_id exists in excluded list
                                         ?>
@@ -42,7 +41,7 @@
 
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Description</label>
                                     <textarea  name="description" rows="1"></textarea>
@@ -53,7 +52,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Raw Material *</label>
-                                <select id="productSelect"  data-style="py-0" required>
+                                <select id="productSelect"  class="selectpicker" data-live-search="true" data-style="py-0" required>
                                     <option value="" selected disabled>Select Raw Material</option>
                                     <?php foreach ($PurchaseAbleproducts as $product) { ?>
                                         <option value="<?= $product['product_id'] ?>"
@@ -102,7 +101,7 @@
                             </div>
                         </div>
                         <div class="form-actions"> 
-                            <button type="submit" id="submitBtn" class="btn btn-primary btn-sm sm-full-width">Create Recipe</button>
+                            <button type="submit" id="submitBtn" class="primary-btn btn-sm sm-full-width">Create Recipe</button>
                             <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                         </div>
                     </form>

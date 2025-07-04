@@ -75,14 +75,14 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Attendance List</h5>
+                        <h3 class="text-left">Attendance List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/attendance/view?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' -7 days')) ?>" class="btn btn-primary btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i></a>
+                            <a href="<?= BASE_URL ?>/attendance/view?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' -7 days')) ?>" class="primary-btn btn-default back-one-week btn_refresh"><i class="ri-arrow-left-s-line"></i></a>
                             <a href="<?= BASE_URL ?>/attendance/view" class="btn btn-default go-to-today btn_refresh">Today</a>
                             <button class="btn btn-default btn_refresh" type="button" id="week-range"></button>
-                            <a href="<?= BASE_URL ?>/attendance/view?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' +7 days')) ?>" class="btn btn-primary btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i></a>
+                            <a href="<?= BASE_URL ?>/attendance/view?week_start=<?= date('Y-m-d', strtotime($currentWeekStart . ' +7 days')) ?>" class="primary-btn btn-default forward-one-week btn_refresh"><i class="ri-arrow-right-s-line"></i></a>
                         </div>
                     </div>
                     <!-- Page end  -->
@@ -170,8 +170,8 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Save</button>
                     </div>
                 </form>
             </div>

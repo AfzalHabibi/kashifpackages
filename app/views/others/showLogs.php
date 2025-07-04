@@ -5,33 +5,6 @@ $BaseModel = new BaseModel();
 title("All logs");
 $excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'updated_by', 'password'];
 ?>
-<style>
-    .json-data {
-        background: #f8f9fa;
-        padding: 10px;
-        border-radius: 5px;
-        border: 1px solid #e9ecef;
-    }
-
-    .json-item {
-        display: flex;
-        margin-bottom: 5px;
-    }
-
-    .json-key {
-        font-weight: bold;
-        color: #007bff;
-        margin-right: 10px;
-    }
-
-    .json-value {
-        color: #28a745;
-    }
-
-    .text-muted {
-        color: #6c757d;
-    }
-</style>
 <!-- header  -->
 <!-- main -->
 <div class="container-fluid pb-4 animate-fade-in">

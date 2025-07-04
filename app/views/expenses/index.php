@@ -60,13 +60,13 @@ $expenseModel = new Expense();
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Expenses List</h5>
+                        <h3 class="text-left">Expenses List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <button data-toggle="modal" data-target="#addExpenseModal" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Expense</button>
+                            <button data-toggle="modal" data-target="#addExpenseModal" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Expense</button>
                             <?php if (!empty($expenses)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -112,7 +112,7 @@ $expenseModel = new Expense();
                                                 <div class="form-actions">
 
                                                     <?php if (allows("finance_expenses_edit")) { ?>
-                                                        <button class="edit-btn" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense_category_name['expense_id'] ?>" data-category="<?= $expense_category_name['expense_category_id'] ?>" data-amount="<?= $expense_category_name['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense_category_name['expense_date'])) ?>" data-description="<?= $expense_category_name['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="primary-btn" data-toggle="modal" data-target="#editExpenseModal" data-id="<?= $expense_category_name['expense_id'] ?>" data-category="<?= $expense_category_name['expense_category_id'] ?>" data-amount="<?= $expense_category_name['expense_amount'] ?>" data-date="<?= date("Y-m-d",strtotime($expense_category_name['expense_date'])) ?>" data-description="<?= $expense_category_name['description'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("finance_expenses_delete")) { ?>
                                                         <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
@@ -209,8 +209,8 @@ $expenseModel = new Expense();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Add Expense</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Add Expense</button>
                     </div>
                 </form>
             </div>
@@ -255,8 +255,8 @@ $expenseModel = new Expense();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Update Expense</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Update Expense</button>
                     </div>
                 </form>
             </div>

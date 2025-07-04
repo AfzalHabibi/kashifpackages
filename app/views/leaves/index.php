@@ -60,13 +60,13 @@ $employee = new Employee();
             <div class="card">
                 <div class="row p-3">
                     <div class="col-6">
-                        <h5 class="text-left">Leaves List</h5>
+                        <h3 class="text-left">Leaves List</h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <button data-toggle="modal" data-target="#addLeaveModal" class="btn btn-primary btn-sm"><i class="ri-file-list-line mr-3"></i>Add Leave</button>
+                            <button data-toggle="modal" data-target="#addLeaveModal" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Leave</button>
                             <?php if (!empty($leaves)) { ?>
-                                <button id="print-ladger" class="btn btn-secondary btn-sm"><i class="ri-printer-line"></i>Print</button>
+                                <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
@@ -114,7 +114,7 @@ $employee = new Employee();
                                                 <div class="form-actions">
 
                                                     <?php if (allows("hr_leaves_edit")) { ?>
-                                                        <button class="edit-btn" data-toggle="modal" data-target="#editLeaveModal" data-id="<?= $leave['id'] ?>" data-employee_id="<?= $leave['employee_id'] ?>" data-leave_reason="<?= $leave['leave_reason'] ?>" data-start_date="<?= date("Y-m-d",strtotime($leave['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($leave['end_date'])) ?>" data-status="<?= $leave['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
+                                                        <button class="primary-btn" data-toggle="modal" data-target="#editLeaveModal" data-id="<?= $leave['id'] ?>" data-employee_id="<?= $leave['employee_id'] ?>" data-leave_reason="<?= $leave['leave_reason'] ?>" data-start_date="<?= date("Y-m-d",strtotime($leave['start_date'])) ?>" data-end_date="<?= date("Y-m-d",strtotime($leave['end_date'])) ?>" data-status="<?= $leave['status'] ?>"><i class="ri-pencil-line mr-0"></i></button>
                                                     <?php }
                                                     if (allows("hr_leaves_delete")) { ?>
                                                         <a class="delete-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Delete"
@@ -219,8 +219,8 @@ $employee = new Employee();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Add Leave</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Add Leave</button>
                     </div>
                 </form>
             </div>
@@ -273,8 +273,8 @@ $employee = new Employee();
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Update Leave</button>
+                        <button type="button" class="secondary-btn" data-dismiss="modal">Close</button>
+                        <button type="submit" class="primary-btn btn-sm">Update Leave</button>
                     </div>
                 </form>
             </div>

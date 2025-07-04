@@ -6,12 +6,12 @@ $productModel = new Product;
     <div class="row">
         <div class="col-lg-12">
             <div class="card card-block card-stretch card-height print">
-                <div class="card-header d-flex justify-content-between bg-primary header-invoice">
+                <div class="card-header d-flex justify-content-between header-invoice">
                     <div class="iq-header-title">
                         <h4 class="card-title mb-0">Quotation Number: <?= $quotation["quotation_number"] ?></h4>
                     </div>
                     <div class="invoice-btn">
-                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotation_id']?>?type=bill" target="_blank" type="button" class="btn btn-secondary btn-sm-dark mr-2">
+                        <a href="<?= BASE_URL ?>/quotations/print/<?=$quotation['quotation_id']?>?type=bill" target="_blank" type="button" class="secondary-btn ">
                             <i class="ri-printer-line"></i> Print Bill
                         </a>
                     </div>
@@ -86,7 +86,7 @@ $productModel = new Product;
                                             </div>
                                         </div>
                                         <div class="form-actions"> 
-                                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Quotation</button>
+                                            <button type="submit" class="primary-btn ">Update Quotation</button>
                                         </div>
                                     </form>
                         </div>

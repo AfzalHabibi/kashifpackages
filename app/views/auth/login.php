@@ -55,7 +55,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <button type="submit" class="btn btn-primary btn-sm">Sign In</button>
+                                                <button type="submit" class="primary-btn btn-sm">Sign In</button>
                                             </form>
                                         </div>
                                     </div>

@@ -9,7 +9,7 @@ require_once __DIR__ . '/../layouts/header.php';
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
-                <a href="<?= BASE_URL ?>/sales/view" class="btn btn-primary btn-sm add-list"><i class="ri-file-list-line mr-3"></i> Sales List</a>
+                <a href="<?= BASE_URL ?>/sales/view" class="primary-btn btn-sm add-list"><i class="ri-file-list-line mr-3"></i> Sales List</a>
             </div>
         </div>
         <div class="col-sm-12">
@@ -110,7 +110,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             </div>
                         </div>
                         <div class="form-actions"> 
-                            <button type="submit" class="btn btn-primary btn-sm mr-0">Update Sale</button>
+                            <button type="submit" class="primary-btn ">Update Sale</button>
                             <a href="<?= BASE_URL ?>/sales/view" class="btn btn-danger btn-sm">Cancel</a>
                         </div>
                     </form>
