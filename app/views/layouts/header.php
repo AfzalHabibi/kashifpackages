@@ -143,8 +143,8 @@ function allowAny(array $permissions)
 
 <body>
     <!-- loader Start -->
-    <div className="loading-container flex justify-center items-center h-64" id="loading">
-          <div className="spinner border-t-4 border-blue-500 rounded-full w-12 h-12 animate-spin" id="loading-center"></div>
+    <div id="loading" className="loading-container flex justify-center items-center h-64">
+          <div className="spinner border-t-4 border-blue-500 rounded-full w-12 h-12 animate-spin" id="loading-center"> </div>
     </div>
     <!-- loader END -->
     <!-- Wrapper Start -->

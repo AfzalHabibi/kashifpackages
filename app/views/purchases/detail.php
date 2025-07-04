@@ -4,7 +4,7 @@ $productModel = new Product;
 $userModel = new User;
 title("Purchase detail");
 ?>
-<div class="container-fluid pb-4">
+<div class="container-fluid pb-4 animate-fade-in">
     <div class="row">
         <div class="col-lg-12">
             <div class="card card-block card-stretch card-height print">

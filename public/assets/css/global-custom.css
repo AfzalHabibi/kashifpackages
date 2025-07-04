@@ -50,9 +50,9 @@
     --layout-color: #1b1e29;
     --background-color: #0e111c;
     --text-color: #929dab;
-    --primary-color: #ed602d;
+    --primary-color: #32BDEA;
     /* --primary-color: #7c70f4; */
-    --primary-color-hover: #e2521e;
+    --primary-color-hover: #32BDEA;
     /* --primary-color-hover: #7c70f4; */
     --secondary-color: #1b51b3;
     --secondary-color-hover: #10419c;
@@ -102,7 +102,7 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.5s ease-in-out;
+  animation: fadeIn 0.7s ease-in-out;
 }
 
 .animate-fade-from-top {
@@ -168,22 +168,29 @@ body {
 }
 
 .sidebar-default .iq-sidebar-menu .iq-menu > li > a svg,.sidebar-default .iq-sidebar-menu .iq-menu > li > a  {
-  color: var(--tertiary-color);
+  color: var(--tertiary-color) ;
+}
+.sidebar-default .iq-sidebar-menu .iq-menu > li.active > a svg ,.sidebar-default .iq-sidebar-menu .iq-menu > li:hover > a svg{
+  color: var(--primary-color);
+}
+.sidebar-default .iq-sidebar-menu .iq-menu>li>a {
+  border-left: 3px solid transparent;
 }
 .sidebar-default .iq-sidebar-menu .iq-menu>li.active>a {
-  background-color: #ed602d26;
+  background-color: #32BDEA26;
   color: var(--primary-color);
   border-left: 3px solid var(--primary-color);
 }
 .sidebar-default .iq-sidebar-menu .iq-menu>li:hover>a {
-    background-color: #ed602d26;
+    background-color: #32BDEA26;
     color: var(--primary-color);
     border-left: 3px solid var(--primary-color);
 }
 .sidebar-default .iq-sidebar-menu .iq-menu li .iq-submenu li a:hover {
-     background-color: #ed602d26;
+     background-color: #32BDEA26;
     color: var(--primary-color);
 }
+
 
 .logo-title {
     font-family: "Kabyta", sans-serif;

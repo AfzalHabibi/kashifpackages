@@ -610,3 +610,14 @@ Index Of Script
     });
   }
 })(jQuery);
+
+
+// <script>
+    // Show loader on page load
+    document.getElementById('loading-container').style.display = 'flex';
+
+    // Hide loader when page is fully loaded
+    window.addEventListener('load', function() {
+        document.getElementById('loading-container').style.display = 'none';
+    });
+// </script>

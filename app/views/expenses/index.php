@@ -54,7 +54,7 @@ $expenseModel = new Expense();
     }
 </style>
 <!-- main -->
-<div class="container-fluid pb-4">
+<div class="container-fluid pb-4 animate-fade-in">
     <div class="row">
         <div class="col-lg-12">
             <div class="card">
