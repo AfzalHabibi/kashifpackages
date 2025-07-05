@@ -12,6 +12,8 @@ return [
     '/inventory_logs/delete/{id}' => ['controller' => 'AuditLogController', 'middleware' => ['auth'], 'method' => 'deleteInventoryLogsByRowId'],
     // other routes
     '/dashboard' => ['controller' => 'HomeController', 'middleware' => ['auth'], 'method' => 'index'],
+    '/dashboard/data' => ['controller' => 'HomeController', 'middleware' => ['auth'], 'method' => 'dashboard_data'],
+
     '/' => ['controller' => 'HomeController', 'middleware' => ['auth'], 'method' => 'index'],
     // Users routes
     '/users/view' => ['controller' => 'UserController', 'middleware' => ['auth'], 'method' => 'index'],

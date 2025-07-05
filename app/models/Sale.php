@@ -565,4 +565,35 @@ class Sale extends BaseModel
         
         return $this->GenericFetchAll($query);
     }
+
+
+public function getStatsByRange($start, $end) {
+    return $this->GenericFetchOne(
+        "SELECT COUNT(*) as count, SUM(gross_amount) as total_amount FROM $this->table WHERE sale_date BETWEEN ? AND ?",
+        [$start, $end]
+    );
+}
+public function getAverageByRange($start, $end) {
+    return $this->GenericFetchOne(
+        "SELECT AVG(gross_amount) as average_amount FROM $this->table WHERE sale_date BETWEEN ? AND ?",
+        [$start, $end]
+    );
+}
+public function getChartData($filter) {
+    // For 'week', show last 7 days; for 'month', show by day; for 'year', by month
+    if ($filter === 'year') {
+        $query = "SELECT DATE_FORMAT(sale_date, '%b') as date, SUM(gross_amount) as total_amount
+                  FROM $this->table
+                  WHERE YEAR(sale_date) = YEAR(CURDATE())
+                  GROUP BY MONTH(sale_date)
+                  ORDER BY MONTH(sale_date)";
+    } else {
+        $query = "SELECT DATE(sale_date) as date, SUM(gross_amount) as total_amount
+                  FROM $this->table
+                  WHERE sale_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+                  GROUP BY DATE(sale_date)
+                  ORDER BY date ASC";
+    }
+    return $this->GenericFetchAll($query);
+}
 }

@@ -239,4 +239,33 @@ class Purchase extends BaseModel
         
         return $this->GenericFetchAll($query);
     }
+
+public function getStatsByRange($start, $end) {
+    return $this->GenericFetchOne(
+        "SELECT COUNT(*) as count, SUM(gross_amount) as total_amount FROM $this->table WHERE purchase_date BETWEEN ? AND ?",
+        [$start, $end]
+    );
+}
+public function getAverageByRange($start, $end) {
+    return $this->GenericFetchOne(
+        "SELECT AVG(gross_amount) as average_amount FROM $this->table WHERE purchase_date BETWEEN ? AND ?",
+        [$start, $end]
+    );
+}
+public function getChartData($filter) {
+    if ($filter === 'year') {
+        $query = "SELECT DATE_FORMAT(purchase_date, '%b') as date, SUM(gross_amount) as total_amount
+                  FROM $this->table
+                  WHERE YEAR(purchase_date) = YEAR(CURDATE())
+                  GROUP BY MONTH(purchase_date)
+                  ORDER BY MONTH(purchase_date)";
+    } else {
+        $query = "SELECT DATE(purchase_date) as date, SUM(gross_amount) as total_amount
+                  FROM $this->table
+                  WHERE purchase_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+                  GROUP BY DATE(purchase_date)
+                  ORDER BY date ASC";
+    }
+    return $this->GenericFetchAll($query);
+}
 }
