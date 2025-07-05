@@ -89,7 +89,7 @@ $currentWeekStart = isset($currentWeekStart) ? $currentWeekStart : date('Y-m-d',
                 </div>
                 <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-container">
+                    <div class="table-container p-0">
                         <table class="data-table">
                             <thead>
                                 <tr>

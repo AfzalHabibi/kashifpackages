@@ -17,12 +17,12 @@ $excludedFields = ['brand_id', 'created_at', 'updated_at', 'created_by', 'update
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
                 <!-- with confirm -->
-                <a href="<?= BASE_URL ?>/activity_logs/delete_all" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete all logs?')">Delete All Logs</a>
+                <a href="<?= BASE_URL ?>/activity_logs/delete_all" class="delete-btn" onclick="return confirm('Are you sure you want to delete all logs?')">Delete All Logs</a>
             </div>
         </div>
 
         <div class="col-lg-12">
-            <div class="table-container">
+            <div class="table-container p-0">
                 <?php if (!empty($allLogs)){?>
                     <table class="data-table">
                         <thead>

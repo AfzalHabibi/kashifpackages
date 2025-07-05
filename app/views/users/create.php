@@ -4,7 +4,7 @@
 
 <!-- main -->
 
-<div class="container-fluid pb-4 add-form-list">
+<div class="container-fluid pb-3 add-form-list mt-3">
     <div class="row">
         <div class="col-sm-12">
             <div class="card p-3">
@@ -89,7 +89,7 @@
                         </div>
                         <div class="form-actions"> 
                             <button type="submit" class="primary-btn  sm-full-width">Add User</button>
-                            <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                            <button type="reset" class="delete-btn">Reset</button>
                         </div>
                     </form>
                 </div>

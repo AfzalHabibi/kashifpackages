@@ -3,7 +3,7 @@
 <!-- main -->
 <?php title("Add Quotation"); ?>
 
-<div class="container-fluid pb-4 add-form-list">
+<div class="container-fluid pb-3 add-form-list mt-3">
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
@@ -80,7 +80,7 @@
                         </div>
 
                         <div class="col-lg-12">
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                  <table class="data-table">
                                     <thead>
                                         <tr>
@@ -113,7 +113,7 @@
                         </div>
                         <div class="form-actions">
                             <button type="submit" id="submitBtn" class="primary-btn btn-sm sm-full-width">Add Quotation</button>
-                            <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                            <button type="reset" class="delete-btn">Reset</button>
                         </div>
                     </form>
                 </div>

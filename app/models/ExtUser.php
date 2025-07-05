@@ -21,6 +21,36 @@ class ExtUser extends BaseModel
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE usertype = :usertype" , [':usertype' => $usertype]);
     }
 
+
+    public function getFilteredByUsertype($usertype, $search, $limit, $offset)
+{
+    $where = "usertype = :usertype";
+    $params = [':usertype' => $usertype];
+
+    if (!empty($search)) {
+        $where .= " AND (fullName LIKE :search OR email LIKE :search OR phone LIKE :search OR address LIKE :search)";
+        $params[':search'] = '%' . $search . '%';
+    }
+
+    $sql = "SELECT * FROM $this->table WHERE $where LIMIT $limit OFFSET $offset";
+    return $this->GenericFetchAll($sql, $params);
+}
+
+public function getFilteredCountByUsertype($usertype, $search)
+{
+    $where = "usertype = :usertype";
+    $params = [':usertype' => $usertype];
+
+    if (!empty($search)) {
+        $where .= " AND (fullName LIKE :search OR email LIKE :search OR phone LIKE :search OR address LIKE :search)";
+        $params[':search'] = '%' . $search . '%';
+    }
+
+    $sql = "SELECT COUNT(*) as count FROM $this->table WHERE $where";
+    $result = $this->GenericFetchOne($sql, $params);
+    return $result['count'];
+}
+
     public function getPaginatedByUsertype($usertype, $limit, $offset)
     {
         // Ensure values are integers to prevent SQL injection
@@ -33,6 +63,81 @@ class ExtUser extends BaseModel
             [':usertype' => $usertype]
         );
     }
+public function getFilteredLedger($customerId, $filters)
+{
+    $where = [];
+    $params = [':customer_id' => $customerId];
+
+    if (!empty($filters['transaction_date'])) {
+        $where[] = "DATE(transaction_date) = :transaction_date";
+        $params[':transaction_date'] = $filters['transaction_date'];
+    }
+    if (!empty($filters['status'])) {
+        $where[] = "status = :status";
+        $params[':status'] = $filters['status'];
+    }
+    if (!empty($filters['debit'])) {
+        $where[] = "debit = :debit";
+        $params[':debit'] = $filters['debit'];
+    }
+    if (!empty($filters['credit'])) {
+        $where[] = "credit = :credit";
+        $params[':credit'] = $filters['credit'];
+    }
+
+    $whereSql = $where ? 'AND ' . implode(' AND ', $where) : '';
+
+    $query = "
+        SELECT * FROM (
+            SELECT 
+                'Sale Invoice' as type,
+                o.sale_id as transaction_id,
+                o.sale_date as transaction_date,
+                o.invoice_number as reference_no,
+                o.gross_amount as debit,
+                0 as credit,
+                o.sale_status as status,
+                CONCAT('Order#', o.sale_id,' ',o.description) as description,
+                o.sale_date as created_at
+            FROM sales o
+            WHERE o.customer_id = :customer_id
+
+            UNION ALL
+
+            SELECT 
+                'Purchase Invoice' as type,
+                p.purchase_id as transaction_id,
+                p.purchase_date as transaction_date,
+                p.purchase_id as reference_no,
+                0 as debit,
+                p.gross_amount as credit,
+                p.purchase_status as status,
+                p.description as description,
+                p.purchase_date as created_at
+            FROM purchase p
+            WHERE p.customer_id = :customer_id
+
+            UNION ALL
+
+            SELECT 
+                CONCAT('Payment (', UPPER(pay.payment_method), ')') as type,
+                pay.payment_id as transaction_id,
+                pay.payment_date as transaction_date,
+                pay.reference_number as reference_no,
+                0 as debit,
+                pay.amount as credit,
+                pay.status as status,
+                pay.description as description,
+                pay.created_at as created_at
+            FROM payments pay
+            WHERE pay.customer_id = :customer_id
+        ) ledger
+        WHERE 1=1 $whereSql
+        ORDER BY created_at DESC
+    ";
+
+    return $this->GenericFetchAll($query, $params);
+}
 
     public function getTotalCountByUsertype($usertype)
     {

@@ -14,23 +14,40 @@ class ProductController extends BaseController
     }
 
     public function index()
-    {
-        $this->tryCatch(function () {
-            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-            $limit = PAGINATION_LIMIT; // Use PAGINATION_LIMIT constant
-            $offset = ($page - 1) * $limit;
+{
+    $this->tryCatch(function () {
+        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+        $limit = PAGINATION_LIMIT;
+        $offset = ($page - 1) * $limit;
 
+        // Collect filters from GET
+        $filters = [
+            'product_name' => $_GET['product_name'] ?? '',
+            'sale_price' => $_GET['sale_price'] ?? '',
+            'purchase_price' => $_GET['purchase_price'] ?? '',
+            'quantity' => $_GET['quantity'] ?? '',
+        ];
+
+        $hasFilters = !empty($filters['product_name']) || !empty($filters['sale_price']) || !empty($filters['purchase_price']) || !empty($filters['quantity']);
+
+        if ($hasFilters) {
+            $products = $this->productModel->getFiltered($filters, $limit, $offset);
+            $totalProducts = $this->productModel->getFilteredCount($filters);
+        } else {
             $products = $this->productModel->getPaginated($limit, $offset);
             $totalProducts = $this->productModel->getTotalCount();
-            $totalPages = ceil($totalProducts / $limit);
+        }
+        $totalPages = ceil($totalProducts / $limit);
 
-            $this->view('products/index', [
-                'products' => $products,
-                'totalPages' => $totalPages,
-                'currentPage' => $page
-            ]);
-        });
-    }
+        $this->view('products/index', [
+            'products' => $products,
+            'totalPages' => $totalPages,
+            'currentPage' => $page,
+            'filters' => $filters,
+            'hasFilters' => $hasFilters,
+        ]);
+    });
+}
 
     public function create()
     {

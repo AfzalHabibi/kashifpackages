@@ -2,7 +2,7 @@
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
 <!-- main -->
 <?php title("Production Plan"); ?>
-<div class="container-fluid pb-4 add-form-list">
+<div class="container-fluid pb-3 add-form-list mt-3">
     <div class="row">
         <div class="col-lg-12">
             <div class="card">
@@ -19,7 +19,7 @@
                 </div>
                 <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-container">
+                    <div class="table-container p-0">
                         <?php if (!empty($allProduction_plans)): ?>
                             <table class="data-table">
                                 <thead>

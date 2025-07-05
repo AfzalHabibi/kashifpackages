@@ -20,7 +20,60 @@ class Product extends BaseModel
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE product_name = :name", [':name' => $name]);
     }
+    public function getFiltered($filters, $limit, $offset)
+{
+    $where = [];
+    $params = [];
 
+    if (!empty($filters['product_name'])) {
+        $where[] = "product_name LIKE :product_name";
+        $params[':product_name'] = '%' . $filters['product_name'] . '%';
+    }
+    if (!empty($filters['sale_price'])) {
+        $where[] = "sale_price = :sale_price";
+        $params[':sale_price'] = $filters['sale_price'];
+    }
+    if (!empty($filters['purchase_price'])) {
+        $where[] = "purchase_price = :purchase_price";
+        $params[':purchase_price'] = $filters['purchase_price'];
+    }
+    if (!empty($filters['quantity'])) {
+        $where[] = "quantity = :quantity";
+        $params[':quantity'] = $filters['quantity'];
+    }
+
+    $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
+    $sql = "SELECT * FROM $this->table $whereSql LIMIT $limit OFFSET $offset";
+    return $this->GenericFetchAll($sql, $params);
+}
+
+public function getFilteredCount($filters)
+{
+    $where = [];
+    $params = [];
+
+    if (!empty($filters['product_name'])) {
+        $where[] = "product_name LIKE :product_name";
+        $params[':product_name'] = '%' . $filters['product_name'] . '%';
+    }
+    if (!empty($filters['sale_price'])) {
+        $where[] = "sale_price = :sale_price";
+        $params[':sale_price'] = $filters['sale_price'];
+    }
+    if (!empty($filters['purchase_price'])) {
+        $where[] = "purchase_price = :purchase_price";
+        $params[':purchase_price'] = $filters['purchase_price'];
+    }
+    if (!empty($filters['quantity'])) {
+        $where[] = "quantity = :quantity";
+        $params[':quantity'] = $filters['quantity'];
+    }
+
+    $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
+    $sql = "SELECT COUNT(*) as count FROM $this->table $whereSql";
+    $result = $this->GenericFetchOne($sql, $params);
+    return $result['count'];
+}
     public function getBySaleAble()
     {
         return $this->GenericFetchAll("SELECT * FROM $this->table WHERE sale_able = :sale_able", [':sale_able' => 1]);

@@ -1,9 +1,7 @@
-<!-- header -->
 <?php 
 require_once __DIR__ . '/../layouts/header.php';
 $userModel = new User();
 ?>
-<!-- main -->
 <?php title("Ledger");
 $totalDebit = 0;
 $totalCredit = 0;
@@ -16,106 +14,158 @@ if (!empty($ledgerEntries)) {
         $closingBalance = floatval($entry['balance']); // Last entry's balance
     }
 }
- ?>
-
+?>
+<style>
+    .filter-container {
+        display: none;
+        transition: all 0.3s ease-in-out;
+    }
+    .filter-container.active {
+        display: block;
+    }
+    .pointer {
+        cursor: pointer !important;
+    }
+</style>
 <div class="container-fluid pb-4 animate-fade-in">
     <div class="row">
         <div class="col-lg-12">
-            <div class="card">
-                <div class="row p-3">
+            <div class="card mt-4 p-3">
+                <div class="row">
                     <div class="col-6">
-                        <h3 class="text-left text-capitalize">Ledger for <span class="text-capitalize"><?= $customer["fullName"] ?></span></h3>
+                        <h3 class="text-left text-capitalize"><?= empty($hasFilters) ? "Ledger for " : "Filtered Ledger for " ?><span class="text-capitalize"><?= $customer["fullName"] ?></span></h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap gap-3" style="justify-content: flex-end;">
-                        
                         <div class="d-flex" style="gap: 5px;">
-                            
-                             <?php if (allows("finance_payments_create")) { ?>
-                            <button type="button" class="primary-outline-btn">
-                                <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
-                                    data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
+                            <button type="button" id="toggleFilter" class="secondary-outline-btn">
+                                <i class="ri-filter-line mr-3"></i>
+                                <span id="filterBtnText">Filter</span>
                             </button>
-                        <?php } ?>
+                            <?php if (allows("finance_payments_create")): ?>
+                                <button type="button" class="primary-outline-btn">
+                                    <a data-toggle="modal" data-target="#addPaymentId" class="addPayment"
+                                        data-customer_id="<?= $customer["external_user_id"] ?>">Add Payment</a>
+                                </button>
+                            <?php endif; ?>
                             <a href="<?= BASE_URL ?>/customers/view?type=<?= $customer["usertype"] ?>" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Customers List</a>
-                             <a href="<?= BASE_URL ?>/customers/ledger_print/<?= $customer["external_user_id"] ?>" target="_blank" type="button" class="secondary-btn ">
-                            <i class="ri-printer-line"></i>Print
+                            <a href="<?= BASE_URL ?>/customers/ledger_print/<?= $customer["external_user_id"] ?>" target="_blank" type="button" class="secondary-btn">
+                                <i class="ri-printer-line"></i>Print
                             </a>
                         </div>
                     </div>
-                    <!-- Page end  -->
                 </div>
-                <hr class="m-1">
-                <div class="card-body">
-                    <div class="table-container">
-                    <?php if($ledgerEntries){ ?>
-                        <table class="data-table table mb-0 tbl-server-info">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Type</th>
-                                    <th>Reference</th>
-                                    <th>Status</th>
-                                    <th>Debit</th>
-                                    <th>Credit</th>
-                                    <th>
-                                        <div class="form-actions">
-                                            Action
+                <div class="row mt-3">
+                    <div class="col-sm-12 hideOnPrint">
+                        <form action="<?= BASE_URL ?>/customers/ledger/<?= $customer["external_user_id"] ?>?type=search" method="GET" id="ledgerFilterForm">
+                            <div class="filter-container" id="filterContainer">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Date:</label>
+                                            <input type="date" name="transaction_date"  value="<?= htmlspecialchars($filters['transaction_date'] ?? '') ?>">
                                         </div>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                    <?php foreach ($ledgerEntries as $entry) { ?>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Status:</label>
+                                            <select name="status" >
+                                                <option value="">All</option>
+                                                <option value="completed" <?= (isset($filters['status']) && $filters['status'] == 'completed') ? 'selected' : '' ?>>Completed</option>
+                                                <option value="pending" <?= (isset($filters['status']) && $filters['status'] == 'pending') ? 'selected' : '' ?>>Pending</option>
+                                                <option value="delivered" <?= (isset($filters['status']) && $filters['status'] == 'delivered') ? 'selected' : '' ?>>Delivered</option>
+                                                <option value="cancel" <?= (isset($filters['status']) && $filters['status'] == 'cancel') ? 'selected' : '' ?>>Cancel</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>Debit:</label>
+                                            <input type="number" name="debit"  value="<?= htmlspecialchars($filters['debit'] ?? '') ?>">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>Credit:</label>
+                                            <input type="number" name="credit"  value="<?= htmlspecialchars($filters['credit'] ?? '') ?>">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 d-flex align-items-end pb-2">
+                                        <button type="submit" style="width: 100%;" id="searchBtn" class="primary-btn">Search</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container p-0">
+                        <?php if ($ledgerEntries): ?>
+                            <table class="data-table table mb-0 tbl-server-info">
+                                <thead>
                                     <tr>
-                                        <td><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
-                                        <td><?= ucfirst($entry["type"])?ucfirst($entry["type"]):"-" ?></td>
-                                        <td><?= $entry["reference_no"]?$entry["reference_no"]:"-" ?></td>
-                                        <td><?= $entry["status"]?$entry["status"]:"-" ?></td>
-                                        <td><?= $entry["debit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["debit"], 2) : '-' ?></td>
-                                        <td><?= $entry["credit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["credit"], 2) : '-' ?></td>
-                                        <td>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Reference</th>
+                                        <th>Status</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                        <th>
                                             <div class="form-actions">
-                                            <?php if($entry["type"] == 'Sale Invoice'): ?>
-                                                <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/sales/detail/<?= $entry['transaction_id'] ?>">View</a>
-                                            <?php elseif($entry["type"] == 'purchase'): ?>
-                                                <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/purchases/detail/<?= $entry['transaction_id'] ?>">View</a>
-                                            <?php else: ?>
-                                                <button class="primary-btn" disabled>View</button>
-                                            <?php endif; ?>
+                                                Action
                                             </div>
-                                        </td>
+                                        </th>
                                     </tr>
-                                <?php } ?>
-                            </tbody>
-                        </table>
-                        <?php } else { ?>
-                            <p class="text-center">No transactions found</p>
-                        <?php } ?>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($ledgerEntries as $entry): ?>
+                                        <tr>
+                                            <td><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
+                                            <td><?= ucfirst($entry["type"]) ?: "-" ?></td>
+                                            <td><?= $entry["reference_no"] ?: "-" ?></td>
+                                            <td><?= $entry["status"] ?: "-" ?></td>
+                                            <td><?= $entry["debit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["debit"], 2) : '-' ?></td>
+                                            <td><?= $entry["credit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["credit"], 2) : '-' ?></td>
+                                            <td>
+                                                <div class="form-actions">
+                                                    <?php if ($entry["type"] == 'Sale Invoice'): ?>
+                                                        <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/sales/detail/<?= $entry['transaction_id'] ?>">View</a>
+                                                    <?php elseif ($entry["type"] == 'purchase'): ?>
+                                                        <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/purchases/detail/<?= $entry['transaction_id'] ?>">View</a>
+                                                    <?php else: ?>
+                                                        <button class="primary-btn" disabled>View</button>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        <?php else: ?>
+                            <h5 class="empty-message"><?= empty($hasFilters) ? "No transactions found." : "No transactions found for this search." ?></h5>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-lg-4 ml-auto">
             <div class="card">
-            <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between border-bottom">
-                <strong>Total Debit:</strong>
-                <p id="totalDebit">-</p>
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between border-bottom">
+                        <strong>Total Debit:</strong>
+                        <p id="totalDebit">-</p>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between border-bottom">
+                        <strong>Total Credit:</strong>
+                        <p id="totalCredit">-</p>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <strong>Closing Balance:</strong>
+                        <p id="closingBalance">-</p>
+                    </div>
                 </div>
-                <div class="d-flex align-items-center justify-content-between border-bottom">
-                <strong>Total Credit:</strong>
-                <p id="totalCredit">-</p>
-                </div>
-                <div class="d-flex align-items-center justify-content-between">
-                <strong>Closing Balance:</strong>
-                <p id="closingBalance">-</p>
-                </div>
-            </div>
             </div>
         </div>
     </div>
-    <!-- Totals Section -->
-    <!-- Page end  -->
 </div>
 
 <div class="modal fade bd-example-modal-lg" id="addPaymentId" tabindex="-1" role="dialog" aria-hidden="true">
@@ -129,11 +179,11 @@ if (!empty($ledgerEntries)) {
             </div>
             <div class="modal-body">
                 <form id="addPaymentForm" action="<?= BASE_URL ?>/payments/store?type=simplePayment" method="post" data-toggle="validator">
-                    <input type="hidden" name="customer_id" id="customer_idId" value="<?= $customer["external_user_id"] ?>"> <!-- Hidden field for Customer ID -->
+                    <input type="hidden" name="customer_id" id="customer_idId" value="<?= $customer["external_user_id"] ?>">
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Payment Amount *</label>
-                            <input type="number" name="amount"  required maxlength="20">
+                            <input type="number" name="amount" required maxlength="20">
                         </div>
                         <div class="form-group col-6">
                             <label>Payment Date </label>
@@ -141,7 +191,7 @@ if (!empty($ledgerEntries)) {
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Method *</label>
-                            <select name="payment_method"  required>
+                            <select name="payment_method" required>
                                 <option value="" disabled selected>Select</option>
                                 <option value="cash">Cash</option>
                                 <option value="bank_transfer">Bank Transfer</option>
@@ -151,11 +201,11 @@ if (!empty($ledgerEntries)) {
                         </div>
                         <div class="form-group col-md-6">
                             <label>Reference Number </label>
-                            <input type="text" name="reference_number"  maxlength="20">
+                            <input type="text" name="reference_number" maxlength="20">
                         </div>
                         <div class="form-group col-12">
                             <label>Description </label>
-                            <textarea  maxlength="100" name="description" rows="2"></textarea>
+                            <textarea maxlength="100" name="description" rows="2"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -168,14 +218,65 @@ if (!empty($ledgerEntries)) {
     </div>
 </div>
 
-
-
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        document.getElementById('totalDebit').textContent = '<?= number_format($totalDebit, 2) ?>';
-        document.getElementById('totalCredit').textContent = '<?= number_format($totalCredit, 2) ?>';
-        document.getElementById('closingBalance').textContent = '<?= number_format($closingBalance, 2) ?>';
-    });
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById('totalDebit').textContent = '<?= number_format($totalDebit, 2) ?>';
+    document.getElementById('totalCredit').textContent = '<?= number_format($totalCredit, 2) ?>';
+    document.getElementById('closingBalance').textContent = '<?= number_format($closingBalance, 2) ?>';
+
+    const toggleBtn = document.getElementById("toggleFilter");
+    const filterContainer = document.getElementById("filterContainer");
+    const filterBtnText = document.getElementById("filterBtnText");
+    const transaction_date = document.querySelector("input[name='transaction_date']");
+    const status = document.querySelector("select[name='status']");
+    const debit = document.querySelector("input[name='debit']");
+    const credit = document.querySelector("input[name='credit']");
+    const searchBtn = document.getElementById("searchBtn");
+
+    let filtersVisible = false;
+
+    const clearFilters = () => {
+        transaction_date.value = "";
+        status.value = "";
+        debit.value = "";
+        credit.value = "";
+    }
+
+    const hasFilters = () => {
+        return transaction_date.value || status.value || debit.value || credit.value;
+    }
+
+    <?php if (!empty($hasFilters)): ?>
+        // If search is active, show filter open and set button to "Clear Filter"
+        filtersVisible = true;
+        filterContainer.classList.add("active");
+        filterBtnText.textContent = "Clear Filter";
+        // Clicking the button redirects to the ledger without filters
+        toggleBtn.addEventListener("click", function() {
+            window.location.href = "<?= BASE_URL ?>/customers/ledger/<?= $customer["external_user_id"] ?>";
+        });
+    <?php else: ?>
+        toggleBtn.addEventListener("click", () => {
+            if (filtersVisible && hasFilters()) {
+                clearFilters();
+                filterBtnText.textContent = "Filter";
+            } else {
+                filtersVisible = !filtersVisible;
+                filterContainer.classList.toggle("active", filtersVisible);
+                filterBtnText.textContent = filtersVisible ? "Clear Filter" : "Filter";
+            }
+        });
+    <?php endif; ?>
+
+    function toggleSearchButton() {
+        searchBtn.disabled = !hasFilters();
+    }
+
+    transaction_date.addEventListener("input", toggleSearchButton);
+    status.addEventListener("change", toggleSearchButton);
+    debit.addEventListener("input", toggleSearchButton);
+    credit.addEventListener("input", toggleSearchButton);
+    toggleSearchButton();
+});
 </script>
-<!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

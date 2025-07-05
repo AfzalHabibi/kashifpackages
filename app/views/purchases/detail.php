@@ -111,7 +111,7 @@ title("Purchase detail");
                                         </div>
                                         <div class="form-actions"> 
                                             <button type="submit" class="primary-btn ">Update Purchase</button>
-                                            <a href="<?= BASE_URL ?>/purchases/view" class="btn btn-danger btn-sm">Cancel</a>
+                                            <a href="<?= BASE_URL ?>/purchases/view" class="delete-btn">Cancel</a>
                                         </div>
                                     </form>
                             </div>
@@ -121,7 +121,7 @@ title("Purchase detail");
                     <div class="row my-3 p-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Purchase Summary</h5>
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                 <table class="data-table">
                                     <?php if (!empty($purchase_items)) { ?>
                                         <thead>
@@ -169,7 +169,7 @@ title("Purchase detail");
                                 
                             </div>
                             
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                 <table class="data-table">
                                     <?php if (!empty($payments)) { ?>
                                         <thead>
@@ -261,15 +261,15 @@ title("Purchase detail");
                     <div class="row">
                         <div class="form-group col-6">
                             <label>Grand Total</label>
-                            <input readonly id="gross_amountId" class="form-control">
+                            <input readonly id="gross_amountId" >
                         </div>
                         <div class="form-group col-6">
                             <label>Due/Remaining</label>
-                            <input readonly id="balanceId" class="form-control">
+                            <input readonly id="balanceId" >
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Amount *</label>
-                            <input type="number" name="amount" class="form-control" required maxlength="20">
+                            <input type="number" name="amount"  required maxlength="20">
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Date </label>
@@ -277,7 +277,7 @@ title("Purchase detail");
                         </div>
                         <div class="form-group col-md-6">
                             <label>Payment Method *</label>
-                            <select name="payment_method" class="form-control" required>
+                            <select name="payment_method"  required>
                                 <option value="" disabled selected>Select</option>
                                 <option value="cash">Cash</option>
                                 <option value="bank_transfer">Bank Transfer</option>
@@ -288,11 +288,11 @@ title("Purchase detail");
 
                         <div class="form-group col-md-6">
                             <label>Reference Number </label>
-                            <input type="text" name="reference_number" class="form-control" maxlength="20">
+                            <input type="text" name="reference_number"  maxlength="20">
                         </div>
                         <div class="form-group col-12">
                             <label>Description </label>
-                            <textarea class="form-control" maxlength="100" name="description" rows="2"></textarea>
+                            <textarea  maxlength="100" name="description" rows="2"></textarea>
                         </div>
                     </div>
 

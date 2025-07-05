@@ -2,7 +2,7 @@
 <?php require_once __DIR__ . '/../layouts/header.php' ?>
 <!-- main -->
 <?php title("Production Create"); ?>
-<div class="container-fluid pb-4 add-form-list">
+<div class="container-fluid pb-3 add-form-list mt-3">
         <div class="col-sm-12">
                 <div class="card">
                 <div class="row p-3">
@@ -21,7 +21,7 @@
                 <div class="card-body">
                     <form id="productionForm" action="<?= BASE_URL ?>/production/create" method="POST">
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Select Saleable Product *</label>
                                     <select name="s_aProductId" class="selectpicker" data-live-search="true" data-style="py-0" required>
@@ -41,10 +41,10 @@
 
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Description</label>
-                                    <textarea  name="description" rows="1"></textarea>
+                                    <textarea  name="description" rows="3"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -71,7 +71,7 @@
                         </div>
 
                         <div class="col-lg-12">
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                 <table class="data-table table mb-0">
                                     <thead>
                                         <tr>
@@ -102,7 +102,7 @@
                         </div>
                         <div class="form-actions"> 
                             <button type="submit" id="submitBtn" class="primary-btn btn-sm sm-full-width">Create Recipe</button>
-                            <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+                            <button type="reset" class="delete-btn">Reset</button>
                         </div>
                     </form>
                 </div>

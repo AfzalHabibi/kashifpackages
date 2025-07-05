@@ -3,7 +3,7 @@
 
 <?php title("Update Brands"); ?>
 <!-- main -->
-<div class="container-fluid pb-4 add-form-list">
+<div class="container-fluid pb-3 add-form-list mt-3">
     <div class="row">
         <div class="col-sm-12">
             <div class="card">

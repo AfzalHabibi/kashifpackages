@@ -89,7 +89,7 @@ $extUser = new ExtUser();
                 </div>
                 <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-container">
+                    <div class="table-container p-0">
                         <?php
                         if (!empty($quotations)): ?>
                             <table class="data-table">
@@ -99,7 +99,11 @@ $extUser = new ExtUser();
                                         <th>Customer</th>
                                         <th>Grand Total</th>
                                         <th>Quotation Status</th>
-                                        <th class="ladger-action">Action</th>
+                                        <th class="ladger-action">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>

@@ -1,20 +1,29 @@
 <?php
 require_once __DIR__ . '/../layouts/header.php';
-
 require_once __DIR__ . '/../../models/User.php';
 require_once __DIR__ . '/../../models/Brand.php';
 $user = new User();
 $Brand = new Brand();
-
 ?>
 <?php title("Products"); ?>
 <style>
+    #invoice {
+        display: none;
+    }
+    .pointer {
+        cursor: pointer !important;
+    }
+    .filter-container {
+        display: none;
+        transition: all 0.3s ease-in-out;
+    }
+    .filter-container.active {
+        display: block;
+    }
     @media print {
         body * {
             visibility: hidden !important;
-            /* Hide everything by default */
         }
-
         .table-responsive,
         .table-responsive table,
         .table-responsive thead,
@@ -23,22 +32,16 @@ $Brand = new Brand();
         .table-responsive td,
         .table-responsive th {
             visibility: visible !important;
-            /* Ensure table elements are visible */
         }
-
         .showOnPrint {
             visibility: visible !important;
         }
-
-        /* Ensure correct table positioning */
         .table-responsive {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
         }
-
-        /* Hide unnecessary elements */
         .list-action,
         .add-list,
         .btn,
@@ -53,28 +56,61 @@ $Brand = new Brand();
         }
     }
 </style>
-<!-- main -->
 <div class="container-fluid pb-4 animate-fade-in">
     <div class="row">
         <div class="col-lg-12">
-            <div class="container-fluid pb-4 card mt-4">
-                <div class="row p-3">
+            <div class="container-fluid pb-4 card mt-4 p-3">
+                <div class="row">
                     <div class="col-6">
-                        <h3 class="text-left">Products List</h3>
+                        <h3 class="text-left"><?= empty($hasFilters) ? "Products List" : "Filtered Products" ?></h3>
                     </div>
                     <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
                         <div class="d-flex" style="gap: 5px;">
-                            <a href="<?= BASE_URL ?>/products/create" class="primary-btn ">Add Product</a>
+                            <button type="button" id="toggleFilter" class="secondary-outline-btn"><i class="ri-filter-line mr-3"></i><span id="filterBtnText">Filter</span></button>
+                            <a href="<?= BASE_URL ?>/products/create" class="primary-btn">Add Product</a>
                             <?php if (!empty($products)) { ?>
                                 <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line"></i>Print</button>
                             <?php } ?>
                         </div>
                     </div>
-                    <!-- Page end  -->
                 </div>
-                <hr class="m-1">
+                <div class="col-sm-12 hideOnPrint">
+                    <form action="<?= BASE_URL ?>/products/view?type=search" method="GET" id="productFilterForm">
+                        <div class="filter-container" id="filterContainer">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Product Name:</label>
+                                        <input type="text" name="product_name"  value="<?= htmlspecialchars($filters['product_name'] ?? '') ?>">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Sale Price:</label>
+                                        <input type="number" name="sale_price"  value="<?= htmlspecialchars($filters['sale_price'] ?? '') ?>">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Purchase Price:</label>
+                                        <input type="number" name="purchase_price"  value="<?= htmlspecialchars($filters['purchase_price'] ?? '') ?>">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Quantity:</label>
+                                        <input type="number" name="quantity"  value="<?= htmlspecialchars($filters['quantity'] ?? '') ?>">
+                                    </div>
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end pb-2">
+                                    <button type="submit" style="width: 100%;" id="searchBtn" class="primary-btn">Search</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
                 <div class="card-body">
-                    <div class="table-container">
+                    <div class="table-container p-0">
                         <?php if (!empty($products)): ?>
                             <table class="data-table">
                                 <thead>
@@ -87,7 +123,7 @@ $Brand = new Brand();
                                         <th>Ply</th>
                                         <th>S/P able</th>
                                         <th>Created By</th>
-                                         <th class="hideOnPrint">
+                                        <th class="hideOnPrint">
                                             <div class="form-actions">
                                                 Action
                                             </div>
@@ -95,9 +131,8 @@ $Brand = new Brand();
                                     </tr>
                                 </thead>
                                 <tbody>
-
                                     <?php
-                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT; // Calculate the starting Sr# based on the current page
+                                    $sr = ($currentPage - 1) * PAGINATION_LIMIT;
                                     foreach ($products as $product):
                                         $sr += 1;
                                         $created_by = $user->getById($product["created_by"])["user_name"];
@@ -121,7 +156,6 @@ $Brand = new Brand();
                                             <td><?= $created_by ?></td>
                                             <td>
                                                 <div class="form-actions">
-
                                                     <?php if (allows("products_edit")) { ?>
                                                         <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit"
                                                             href="<?= BASE_URL ?>/products/edit/<?= $product['product_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
@@ -139,35 +173,31 @@ $Brand = new Brand();
                             </table>
                             <?php if ($totalPages > 1): ?>
                                 <nav aria-label="Page navigation">
-                                    <ul class="pagination" style=" justify-self: end;">
+                                    <ul class="pagination" style="justify-self: end;">
                                         <?php if ($currentPage > 1): ?>
                                             <li class="page-item">
                                                 <a class="page-link" href="?page=<?= $currentPage - 1 ?>" aria-label="Previous">
-                                                    <span aria-hidden="true">&laquo;</span>
+                                                    <span aria-hidden="true">«</span>
                                                 </a>
                                             </li>
                                         <?php endif; ?>
-
                                         <li class="page-item <?= $currentPage == 1 ? 'active' : '' ?>"><a class="page-link" href="?page=1">1</a></li>
                                         <?php if ($currentPage > 3): ?>
                                             <li class="page-item"><span class="page-link">...</span></li>
                                         <?php endif; ?>
-
                                         <?php for ($i = max(2, $currentPage - 1); $i <= min($totalPages - 1, $currentPage + 1); $i++): ?>
                                             <li class="page-item <?= $i == $currentPage ? 'active' : '' ?>">
                                                 <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
                                             </li>
                                         <?php endfor; ?>
-
                                         <?php if ($currentPage < $totalPages - 2): ?>
                                             <li class="page-item"><span class="page-link">...</span></li>
                                         <?php endif; ?>
                                         <li class="page-item <?= $currentPage == $totalPages ? 'active' : '' ?>"><a class="page-link" href="?page=<?= $totalPages ?>"><?= $totalPages ?></a></li>
-
                                         <?php if ($currentPage < $totalPages): ?>
                                             <li class="page-item">
                                                 <a class="page-link" href="?page=<?= $currentPage + 1 ?>" aria-label="Next">
-                                                    <span aria-hidden="true">&raquo;</span>
+                                                    <span aria-hidden="true">»</span>
                                                 </a>
                                             </li>
                                         <?php endif; ?>
@@ -175,34 +205,77 @@ $Brand = new Brand();
                                 </nav>
                             <?php endif; ?>
                         <?php else: ?>
-                            <h5 class="empty-message">No products found.</h5>
+                            <h5 class="empty-message"><?= empty($hasFilters) ? "No products found." : "No products found for this search." ?></h5>
                         <?php endif; ?>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
-    <!-- Page end  -->
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const printBtn = document.getElementById("print-ladger");
-        if (printBtn != null) {
-            printBtn.addEventListener("click", function() {
+document.addEventListener("DOMContentLoaded", function() {
+    const toggleBtn = document.getElementById("toggleFilter");
+    const filterContainer = document.getElementById("filterContainer");
+    const filterBtnText = document.getElementById("filterBtnText");
+    const product_name = document.querySelector("input[name='product_name']");
+    const sale_price = document.querySelector("input[name='sale_price']");
+    const purchase_price = document.querySelector("input[name='purchase_price']");
+    const quantity = document.querySelector("input[name='quantity']");
+    const searchBtn = document.getElementById("searchBtn");
 
-                // Set the current date and time in the invoice
-                const now = new Date();
-                const formattedDateTime = now.toLocaleString(); // Format: "MM/DD/YYYY, HH:MM:SS AM/PM"
-                // document.getElementById("invoiceDateTime").textContent = formattedDateTime;
+    let filtersVisible = false;
 
-                // Print the invoice
-                window.print();
-            });
-        }
-    });
+    const clearFilters = () => {
+        product_name.value = "";
+        sale_price.value = "";
+        purchase_price.value = "";
+        quantity.value = "";
+    }
+
+    const hasFilters = () => {
+        return product_name.value || sale_price.value || purchase_price.value || quantity.value;
+    }
+
+    <?php if (!empty($hasFilters)): ?>
+        // If search is active, show filter open and set button to "Clear Filter"
+        filtersVisible = true;
+        filterContainer.classList.add("active");
+        filterBtnText.textContent = "Clear Filter";
+        // Clicking the button redirects to all products
+        toggleBtn.addEventListener("click", function() {
+            window.location.href = "<?= BASE_URL ?>/products/view";
+        });
+    <?php else: ?>
+        toggleBtn.addEventListener("click", () => {
+            if (filtersVisible && hasFilters()) {
+                clearFilters();
+                filterBtnText.textContent = "Filter";
+            } else {
+                filtersVisible = !filtersVisible;
+                filterContainer.classList.toggle("active", filtersVisible);
+                filterBtnText.textContent = filtersVisible ? "Clear Filter" : "Filter";
+            }
+        });
+    <?php endif; ?>
+
+    function toggleSearchButton() {
+        searchBtn.disabled = !hasFilters();
+    }
+
+    product_name.addEventListener("input", toggleSearchButton);
+    sale_price.addEventListener("input", toggleSearchButton);
+    purchase_price.addEventListener("input", toggleSearchButton);
+    quantity.addEventListener("input", toggleSearchButton);
+    toggleSearchButton();
+
+    const printBtn = document.getElementById("print-ladger");
+    if (printBtn != null) {
+        printBtn.addEventListener("click", function() {
+            window.print();
+        });
+    }
+});
 </script>
-
-<!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>

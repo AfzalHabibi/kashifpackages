@@ -5,7 +5,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <?php title("Update Sale"); ?>
 
 <!-- main -->
-<div class="container-fluid pb-4 add-form-list">
+<div class="container-fluid pb-3 add-form-list mt-3">
     <div class="row">
         <div class="col-lg-12">
             <div class="d-flex flex-wrap flex-wrap align-items-center justify-content-between mb-4">
@@ -111,7 +111,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
                         <div class="form-actions"> 
                             <button type="submit" class="primary-btn ">Update Sale</button>
-                            <a href="<?= BASE_URL ?>/sales/view" class="btn btn-danger btn-sm">Cancel</a>
+                            <a href="<?= BASE_URL ?>/sales/view" class="delete-btn">Cancel</a>
                         </div>
                     </form>
                 </div>

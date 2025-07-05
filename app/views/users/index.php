@@ -28,7 +28,7 @@ $Role = new Role();
                 </div>
                 <hr class="m-1">
                 <div class="card-body">
-                        <div class="table-container">
+                        <div class="table-container p-0">
                         <?php if (!empty($users)): ?>
                              <table class="data-table">
                                 <thead>

@@ -7,7 +7,7 @@ $_SESSION["product"] = $product["product_name"];
 <?php title("Update Product"); ?>
 
 <!-- main -->
-<div class="container-fluid pb-4 add-form-list">
+<div class="container-fluid pb-3 add-form-list mt-3">
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
@@ -174,14 +174,14 @@ $_SESSION["product"] = $product["product_name"];
         <div class="row">
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-                <h4><?= $product["product_name"] ?> Inventory Logs</h4>
+                <h4><?= strtoupper($product["product_name"]) ?> Inventory Logs</h4>
             </div>
         </div>
         <?php if(allows("inventory_logsDelete")) ?>
         <div class="col-lg-6">
             <div class="d-flex flex-wrap align-items-center justify-content-end mb-4">
                 <!-- with confirm -->
-                <a href="<?= BASE_URL ?>/inventory_logs/delete/<?= $product["product_id"] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete all inventory logs for this product?')">Delete Inventory Logs</a>
+                <a href="<?= BASE_URL ?>/inventory_logs/delete/<?= $product["product_id"] ?>" class="delete-btn" onclick="return confirm('Are you sure you want to delete all inventory logs for this product?')">Delete Inventory Logs</a>
             </div>
         </div>
 

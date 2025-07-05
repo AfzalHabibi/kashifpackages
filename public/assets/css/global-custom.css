@@ -10,6 +10,7 @@
   --primary-color-hover: #32BDEA;
   /* --primary-color-hover: #7c70f4; */
   --secondary-color: #ff7e41;
+  --danger-color:rgb(223 85 85);
   --secondary-color-hover: #10419c;
   --border-color: #4c4c4c;
   --white-color: #fff;
@@ -97,7 +98,7 @@ body {
   overflow-x: hidden;
 }
 
-.container-fluid>.row {
+.container-fluid>.row:first-child {
   margin-top: 20px !important;
 }
 
@@ -650,6 +651,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 /* Custom Bootstrap Select theme for dark UI */
+.bootstrap-select .dropdown-toggle{
+  height: 42px !important;
+}
 .bootstrap-select .dropdown-toggle,
 .bootstrap-select .dropdown-toggle:focus,
 .bootstrap-select .dropdown-toggle:active {
@@ -704,7 +708,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bootstrap-select .dropdown-toggle,
 .bootstrap-select .dropdown-menu .dropdown-item {
-  height: 38px !important;
+  height: 42px !important;
   padding: 5px 12px !important;
   font-size: 16px !important;
 }
@@ -764,6 +768,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-size: 14px;
   line-height: 100%;
   letter-spacing: 0;
+  font-weight: 700 !important;
 }
 
 .data-table td {
@@ -888,7 +893,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .delete-btn {
   color: var(--light-text-color) !important;
-  background-color: red !important;
+  background-color: var(--danger-color) !important;
 }
 
 .delete-btn:hover,
@@ -927,4 +932,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 p small{
   font-size: 18px !important;
+}
+
+.badge-danger {
+  background-color:var(--danger-color) !important;
 }

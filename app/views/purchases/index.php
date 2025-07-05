@@ -75,7 +75,7 @@ $extUser = new ExtUser();
                 </div>
                 <hr class="m-1">
                 <div class="card-body">
-                    <div class="table-container">
+                    <div class="table-container p-0">
                         <?php if (!empty($purchases)): ?>
                             <table class="data-table">
                                 <thead>
@@ -115,7 +115,7 @@ $extUser = new ExtUser();
                                             <td>
                                                 <div class="form-actions">
                                                     <?php if (allows("purchases_detail")) { ?>
-                                                        <a class="badge bg-primary mr-2" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
+                                                        <a class="primary-btn" data-toggle="tooltip" data-placement="top" title="" data-original-title="Detail"
                                                             href="<?= BASE_URL ?>/purchases/detail/<?= $purchase['purchase_id'] ?>"><i class="ri-pencil-line mr-0"></i></a>
                                                     <?php }
                                                     if (allows("purchases_delete")) { ?>

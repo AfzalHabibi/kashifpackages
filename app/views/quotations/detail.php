@@ -95,7 +95,7 @@ $productModel = new Product;
                     <div class="row my-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Quotation Summary</h5>
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                 <table class="data-table">
                                     <?php if (!empty($quotationItems)) { ?>
                                         <thead>

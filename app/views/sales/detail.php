@@ -155,7 +155,7 @@ title("Sale detail");
                     <div class="row my-3">
                         <div class="col-sm-12">
                             <h5 class="mb-3">Sale Summary</h5>
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                 <table class="data-table" style="border-radius: 0;">
                                     <?php if (!empty($saleItems)) { ?>
                                         <thead>
@@ -203,7 +203,7 @@ title("Sale detail");
                                 <h5 class="mb-3">Payment History</h5>
                             </div>
                             
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                 <table class="data-table">
                                     <?php if (!empty($payments)) { ?>
                                         <thead>
@@ -246,7 +246,7 @@ title("Sale detail");
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="mb-3">Delivery Challans</h5>
                             </div>
-                            <div class="table-container">
+                            <div class="table-container p-0">
                                 <table class="data-table">
                                     <thead>
                                         <tr>
@@ -317,14 +317,14 @@ title("Sale detail");
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Challan Date</label>
-                                                    <input type="date" name="challan_date" class="form-control" required 
+                                                    <input type="date" name="challan_date"  required 
                                                         value="<?= date('Y-m-d') ?>">
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Delivery Status</label>
-                                                    <select name="delivery_status" class="form-control" required>
+                                                    <select name="delivery_status"  required>
                                                         <option value="pending">Pending</option>
                                                         <option value="delivered">Delivered</option>
                                                         <option value="cancelled">Cancelled</option>
@@ -360,7 +360,7 @@ title("Sale detail");
                                                             <td><?= $remainingQty ?></td>
                                                             <td>
                                                                 <input type="number" name="items[<?= $item['sale_item_id'] ?>]" 
-                                                                    class="form-control" min="0" max="<?= $remainingQty ?>" 
+                                                                     min="0" max="<?= $remainingQty ?>" 
                                                                     step="0.01" required>
                                                             </td>
                                                         </tr>
@@ -553,13 +553,13 @@ title("Sale detail");
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Challan Date</label>
-                                <input type="date" name="challan_date" id="edit_challan_date" class="form-control" required>
+                                <input type="date" name="challan_date" id="edit_challan_date"  required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Delivery Status</label>
-                                <select name="delivery_status" id="edit_delivery_status" class="form-control" required>
+                                <select name="delivery_status" id="edit_delivery_status"  required>
                                     <option value="pending">Pending</option>
                                     <option value="delivered">Delivered</option>
                                     <option value="cancelled">Cancelled</option>

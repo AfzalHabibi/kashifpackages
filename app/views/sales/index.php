@@ -1,11 +1,9 @@
 <?php
 require_once __DIR__ . '/../layouts/header.php';
-
 require_once __DIR__ . '/../../models/User.php';
 require_once __DIR__ . '/../../models/ExtUser.php';
 $user = new User();
 $extUser = new ExtUser();
-
 ?>
 <?php title("Sales"); ?>
 <style>
@@ -15,62 +13,14 @@ $extUser = new ExtUser();
     .pointer {
         cursor: pointer !important;
     }
-    @media print {
-        body * {
-            visibility: hidden;
-            /* Hide everything by default */
-        }
-
-        #invoice {
-            display: block !important;
-        }
-
-        .table-responsive,
-        .table-responsive table,
-        .table-responsive thead,
-        .table-responsive tbody,
-        .table-responsive tr,
-        .table-responsive td,
-        .table-responsive th {
-            visibility: visible;
-            /* Show only the table and its content */
-        }
-
-        .table-responsive {
-            padding: 0;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-        }
-
-        /* Hide unnecessary elements */
-        .list-action,
-        /* Hide action buttons (Edit, Delete, etc.) */
-        .add-list,
-        /* Hide "All Sales" button */
-        .btn,
-        /* Hide all buttons */
-        .pagination,
-        /* Hide pagination */
-        .dataTables_filter,
-        /* Hide search input */
-        #print-ladger,
-        /* Hide print button */
-        .dataTables_length,
-        /* Hide entries per page selector */
-        .dataTables_info,
-        /* Hide table info */
-        .dataTables_paginate,
-        .ladger-action,
-        .hideOnPrint {
-            /* Hide pagination controls */
-            display: none !important;
-        }
+    .filter-container {
+        display: none;
+        transition: all 0.3s ease-in-out;
+    }
+    .filter-container.active {
+        display: block;
     }
 </style>
-<!-- header  -->
-<!-- main -->
 <div class="container-fluid pb-4 card mt-4 p-3">
     <div class="row">
         <div class="col-6">
@@ -78,31 +28,20 @@ $extUser = new ExtUser();
         </div>
         <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
             <div class="d-flex" style="gap: 5px;">
-                <a href="<?= BASE_URL ?>/sales/create" class="primary-outline-btn"><i class="ri-file-list-line mr-3"></i>Add Sale</a>
-                <button class="secondary-outline-btn"><i class="ri-filter-line mr-3"></i>Filter</button>
-                <a href="<?= BASE_URL ?>/sales/view" class="primary-btn ">All Sales</a>
+                <button type="button" id="toggleFilter" class="secondary-outline-btn"><i class="ri-filter-line mr-3"></i><span id="filterBtnText">Filter</span></button>
+                <a href="<?= BASE_URL ?>/sales/create" class="primary-btn"><i class="ri-file-list-line mr-3"></i>Add Sale</a>
                 <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line mr-2"></i>Print</button>
             </div>
         </div>
-        <!-- Page end  -->
     </div>
-    <hr class="m-1">
     <div class="row">
         <div class="col-sm-12 hideOnPrint">
             <form action="<?= BASE_URL ?>/sales/view?type=search" method="POST" data-toggle="validator" id="saleForm">
-                <div class="row align-items-center">
-                    <div class="col-md-1 d-flex align-items-center">
-                        <h5>Search</h5>
-                    </div>
+                <div class="filter-container" id="filterContainer">
+                    <div class="row">
                     <div class="col-md-3">
-                        <div class="form-group d-flex align-items-center mb-0">
-                            <label class="mr-2 mb-0">Date:</label>
-                            <input type="date" id="sale_date" name="sale_date" >
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="form-group d-flex align-items-center mb-0">
-                            <label class="mr-2 mb-0">Customer:</label>
+                        <div class="form-group">
+                            <label class=""> Search by Customer:</label>
                             <select name="customer_id" id="customer_id"  class="selectpicker" data-live-search="true" data-style="py-0">
                                 <option value="" selected disabled>Select Customer</option>
                                 <?php foreach ($customers as $customer) { ?>
@@ -112,8 +51,8 @@ $extUser = new ExtUser();
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <div class="form-group d-flex align-items-center mb-0">
-                            <label class="mr-2 mb-0">Status:</label>
+                        <div class="form-group">
+                            <label class=""> Search by Status:</label>
                             <select name="sale_status" id="sale_status"  data-style="py-0">
                                 <option value="">Select</option>
                                 <option value="delivered">Delivered</option>
@@ -123,18 +62,25 @@ $extUser = new ExtUser();
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <button type="submit" style="width: 100%; " id="searchBtn" class="primary-btn btn-sm">Search</button>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="">Search by Date:</label>
+                            <input type="date" id="sale_date" name="sale_date" >
+                        </div>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end pb-2">
+                        <button type="submit" style="width: 100%;" id="searchBtn" class="primary-btn">Search</button>
+                    </div>
                     </div>
                 </div>
             </form>
         </div>
     </div>
-    <div class="row">
+      <div class="row">
         <div class="col-lg-12">
             <div>
                 <div class="card-body">
-                    <div class="table-container">
+                    <div class="table-container p-0">
                         <?php if (!empty($sales)): ?>
                             <table class="data-table">
                                 <thead>
@@ -228,48 +174,57 @@ $extUser = new ExtUser();
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const printBtn = document.getElementById("print-ladger");
-        if (printBtn != null) {
-            printBtn.addEventListener("click", function() {
+   document.addEventListener("DOMContentLoaded", function() {
+        const toggleBtn = document.getElementById("toggleFilter");
+        const filterContainer = document.getElementById("filterContainer");
+        const filterBtnText = document.getElementById("filterBtnText");
+        const sale_status = document.getElementById("sale_status");
+        const customer_id = document.getElementById("customer_id");
+        const sale_date = document.getElementById("sale_date");
+        const searchBtn = document.getElementById("searchBtn");
 
-                // Set the current date and time in the invoice
-                const now = new Date();
-                const formattedDateTime = now.toLocaleString(); // Format: "MM/DD/YYYY, HH:MM:SS AM/PM"
-                // document.getElementById("invoiceDateTime").textContent = formattedDateTime;
+        let filtersVisible = false;
 
-                // Print the invoice
-                window.print();
+        const clearFilters = () => {
+            sale_status.value = "";
+            customer_id.value = "";
+            sale_date.value = "";
+        }
+
+        const hasFilters = () => {
+            return sale_status.value || customer_id.value || sale_date.value;
+        }
+
+        <?php if (!empty($search)): ?>
+            // If search is active, show filter open and set button to "Clear Filter"
+            filtersVisible = true;
+            filterContainer.classList.add("active");
+            filterBtnText.textContent = "Clear Filter";
+            // Clicking the button redirects to all sales
+            toggleBtn.addEventListener("click", function() {
+                window.location.href = "<?= BASE_URL ?>/sales/view";
             });
-        }
+        <?php else: ?>
+            toggleBtn.addEventListener("click", () => {
+                if (filtersVisible && hasFilters()) {
+                    clearFilters();
+                    filterBtnText.textContent = "Filter";
+                } else {
+                    filtersVisible = !filtersVisible;
+                    filterContainer.classList.toggle("active", filtersVisible);
+                    filterBtnText.textContent = filtersVisible ? "Clear Filter" : "Filter";
+                }
+            });
+        <?php endif; ?>
 
-
-
-        // Search button functionality start
-        var sale_status = document.getElementById("sale_status");
-        var customer_id = document.getElementById("customer_id");
-        var sale_date = document.getElementById("sale_date");
-        var searchBtn = document.getElementById("searchBtn");
-
-        // Function to enable/disable search button
         function toggleSearchButton() {
-            if (sale_status.value.trim() !== "" || customer_id.value.trim() !== "" || sale_date.value.trim() !== "") {
-                searchBtn.disabled = false;
-            } else {
-                searchBtn.disabled = true;
-            }
+            searchBtn.disabled = !hasFilters();
         }
 
-        // Add event listeners to check input changes
         sale_status.addEventListener("change", toggleSearchButton);
         customer_id.addEventListener("change", toggleSearchButton);
         sale_date.addEventListener("input", toggleSearchButton);
-
-        // Call the function initially to set the correct state
         toggleSearchButton();
-        // search button functionality end
-        
     });
 </script>
-<!-- footer -->
 <?php require_once __DIR__ . '/../layouts/footer.php' ?>
