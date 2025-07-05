@@ -78,7 +78,8 @@ $extUser = new ExtUser();
         </div>
         <div class="col-6 d-flex flex-wrap g-3" style="justify-content: flex-end;">
             <div class="d-flex" style="gap: 5px;">
-                <a href="<?= BASE_URL ?>/sales/create" class="primary-btn btn-sm"><i class="ri-file-list-line mr-3"></i>Add Sale</a>
+                <a href="<?= BASE_URL ?>/sales/create" class="primary-outline-btn"><i class="ri-file-list-line mr-3"></i>Add Sale</a>
+                <button class="secondary-outline-btn"><i class="ri-filter-line mr-3"></i>Filter</button>
                 <a href="<?= BASE_URL ?>/sales/view" class="primary-btn ">All Sales</a>
                 <button id="print-ladger" class="secondary-btn btn-sm"><i class="ri-printer-line mr-2"></i>Print</button>
             </div>
@@ -89,12 +90,12 @@ $extUser = new ExtUser();
     <div class="row">
         <div class="col-sm-12 hideOnPrint">
             <form action="<?= BASE_URL ?>/sales/view?type=search" method="POST" data-toggle="validator" id="saleForm">
-                <div class="row align-items-center"> <!-- Added align-items-center -->
+                <div class="row align-items-center">
                     <div class="col-md-1 d-flex align-items-center">
                         <h5>Search</h5>
                     </div>
                     <div class="col-md-3">
-                        <div class="form-group d-flex align-items-center mb-0"> <!-- Added d-flex and mb-0 -->
+                        <div class="form-group d-flex align-items-center mb-0">
                             <label class="mr-2 mb-0">Date:</label>
                             <input type="date" id="sale_date" name="sale_date" >
                         </div>
@@ -102,7 +103,7 @@ $extUser = new ExtUser();
                     <div class="col-md-3">
                         <div class="form-group d-flex align-items-center mb-0">
                             <label class="mr-2 mb-0">Customer:</label>
-                            <select name="customer_id" id="customer_id"  data-style="py-0">
+                            <select name="customer_id" id="customer_id"  class="selectpicker" data-live-search="true" data-style="py-0">
                                 <option value="" selected disabled>Select Customer</option>
                                 <?php foreach ($customers as $customer) { ?>
                                     <option value="<?= $customer['external_user_id'] ?>"><?= $customer['fullName'] ?></option>
@@ -132,10 +133,6 @@ $extUser = new ExtUser();
     <div class="row">
         <div class="col-lg-12">
             <div>
-                <div class="card-header d-flex justify-content-between">
-                    <div class="header-title text-center">
-                    </div>
-                </div>
                 <div class="card-body">
                     <div class="table-container">
                         <?php if (!empty($sales)): ?>
@@ -150,7 +147,11 @@ $extUser = new ExtUser();
                                         <th>Due</th>
                                         <th>Sale Status</th>
                                         <th>Sale Date</th>
-                                        <th class="ladger-action">Action</th>
+                                        <th class="ladger-action">
+                                            <div class="form-actions">
+                                                Action
+                                            </div>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>

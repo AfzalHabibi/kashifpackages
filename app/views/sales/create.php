@@ -25,7 +25,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label>Customer</label>
-                                    <select name="customer_id"  data-style="py-0" required>
+                                    <select name="customer_id"  class="selectpicker" data-live-search="true" data-style="py-0" required>
                                         <option value="" selected disabled>Select Customer</option>
                                         <?php foreach ($customers as $customer) { ?>
                                             <option value="<?= $customer['external_user_id'] ?>" <?= isset($currentcustomer['external_user_id']) && $currentcustomer['external_user_id'] == $customer['external_user_id'] ? 'selected' : '' ?>><?= $customer['fullName'] ?></option>
