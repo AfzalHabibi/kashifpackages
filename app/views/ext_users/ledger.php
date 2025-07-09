@@ -125,14 +125,22 @@ if (!empty($ledgerEntries)) {
                                             <td><?= $entry["reference_no"] ?: "-" ?></td>
                                             <td><?= $entry["status"] ?: "-" ?></td>
                                             <td><?= $entry["gross_amount"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["gross_amount"], 2) : '-' ?></td>
-                                            <td><?= $entry["debit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["debit"], 2) : '-' ?></td>
+                                            <td class="text-center">
+                                                <?php
+                                                    if ($entry["sales_invoice_no"] !== null) {
+                                                        echo ($entry["amout_with_taxes"]) ? CURRENCY_SYMBOL1 . " " . number_format($entry["amout_with_taxes"], 2)."<br>(With ST @18% & I.T @5.5%)" : '-';
+                                                    } else {
+                                                        echo ($entry["gross_amount"]) ? CURRENCY_SYMBOL1 . " " . number_format($entry["gross_amount"], 2) : '-';
+                                                    }
+                                                ?>
+                                            </td>
                                             <td><?= $entry["credit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["credit"], 2) : '-' ?></td>
                                             
                                             <td>
                                                 <div class="form-actions">
-                                                    <?php if ($entry["type"] == 'Sale Invoice'): ?>
+                                                    <?php if ($entry["invoice_type"] == 'Sale Invoice'): ?>
                                                         <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/sales/detail/<?= $entry['transaction_id'] ?>">View</a>
-                                                    <?php elseif ($entry["type"] == 'purchase'): ?>
+                                                    <?php elseif ($entry["invoice_type"] == 'Purchase Invoice'): ?>
                                                         <a class="primary-btn btn-sm" href="<?= BASE_URL ?>/purchases/detail/<?= $entry['transaction_id'] ?>">View</a>
                                                     <?php else: ?>
                                                         <button class="primary-btn" disabled>View</button>

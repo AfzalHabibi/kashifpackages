@@ -160,6 +160,12 @@ function allows($permission)
         hr {
             border-color: #000 !important;
         }
+        .border-bottom {
+            border-bottom-width: 2px !important;
+        }
+        hr{
+            border-top: 2px solid #000 !important;
+        }
 
         .secondary-btn {
             padding: 10px 12px;
@@ -214,7 +220,6 @@ function allows($permission)
         }
     </style>
 </head>
-
 <body>
     <!-- main -->
     <?php
@@ -223,7 +228,11 @@ function allows($permission)
     $closingBalance = 0;
     if (!empty($ledgerEntries)) {
         foreach ($ledgerEntries as $entry) {
-            $totalDebit += floatval($entry['debit']);
+            if($entry["sales_invoice_no"] !== null) {
+                $totalDebit += floatval($entry['amout_with_taxes']);
+            } else {
+                $totalDebit += floatval($entry['gross_amount']);
+            }
             $totalCredit += floatval($entry['credit']);
         }
         $closingBalance = $totalDebit - $totalCredit;
@@ -321,7 +330,7 @@ function allows($permission)
                                                                         <td class="sub-table-td">
                                                                             <?= $entry["income_tax"] ? $entry["income_tax"] . "%" : "5.5%" ?>
                                                                         </td>
-                                                                        <td class="sub-table-td">
+                                                                        <td class="sub-table-td font-weight-700 font-size-14">
                                                                             <?=
                                                                             $entry["amout_with_taxes"]?$entry["amout_with_taxes"]:"-"
                                                                             ?>
@@ -330,7 +339,7 @@ function allows($permission)
                                                                 </tbody>
                                                             </table>
                                                             <?php } else { ?>
-                                                                <?= $entry["debit"] > 0 ?  number_format($entry["debit"], 2) : '-' ?>
+                                                                <?= $entry["gross_amount"] > 0 ?  number_format($entry["gross_amount"], 2) : '-' ?>
                                                             <?php } ?>
                                                         </td>
                                                         <td class="text-center"><?= $entry["credit"] > 0 ?  number_format($entry["credit"], 2) : '-' ?></td>

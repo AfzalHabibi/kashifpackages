@@ -5,7 +5,7 @@ class ExtUser extends BaseModel
 {
     protected $table = 'external_users'; // Name of the external_users table
 
-    
+
     public function getById($id)
     {
         return $this->GenericFetchOne("SELECT * FROM $this->table WHERE external_user_id = :id", [':id' => $id]);
@@ -18,38 +18,38 @@ class ExtUser extends BaseModel
 
     public function getByUsertype($usertype)
     {
-        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE usertype = :usertype" , [':usertype' => $usertype]);
+        return $this->GenericFetchAll("SELECT * FROM $this->table WHERE usertype = :usertype", [':usertype' => $usertype]);
     }
 
 
     public function getFilteredByUsertype($usertype, $search, $limit, $offset)
-{
-    $where = "usertype = :usertype";
-    $params = [':usertype' => $usertype];
+    {
+        $where = "usertype = :usertype";
+        $params = [':usertype' => $usertype];
 
-    if (!empty($search)) {
-        $where .= " AND (fullName LIKE :search OR email LIKE :search OR phone LIKE :search OR address LIKE :search)";
-        $params[':search'] = '%' . $search . '%';
+        if (!empty($search)) {
+            $where .= " AND (fullName LIKE :search OR email LIKE :search OR phone LIKE :search OR address LIKE :search)";
+            $params[':search'] = '%' . $search . '%';
+        }
+
+        $sql = "SELECT * FROM $this->table WHERE $where LIMIT $limit OFFSET $offset";
+        return $this->GenericFetchAll($sql, $params);
     }
 
-    $sql = "SELECT * FROM $this->table WHERE $where LIMIT $limit OFFSET $offset";
-    return $this->GenericFetchAll($sql, $params);
-}
+    public function getFilteredCountByUsertype($usertype, $search)
+    {
+        $where = "usertype = :usertype";
+        $params = [':usertype' => $usertype];
 
-public function getFilteredCountByUsertype($usertype, $search)
-{
-    $where = "usertype = :usertype";
-    $params = [':usertype' => $usertype];
+        if (!empty($search)) {
+            $where .= " AND (fullName LIKE :search OR email LIKE :search OR phone LIKE :search OR address LIKE :search)";
+            $params[':search'] = '%' . $search . '%';
+        }
 
-    if (!empty($search)) {
-        $where .= " AND (fullName LIKE :search OR email LIKE :search OR phone LIKE :search OR address LIKE :search)";
-        $params[':search'] = '%' . $search . '%';
+        $sql = "SELECT COUNT(*) as count FROM $this->table WHERE $where";
+        $result = $this->GenericFetchOne($sql, $params);
+        return $result['count'];
     }
-
-    $sql = "SELECT COUNT(*) as count FROM $this->table WHERE $where";
-    $result = $this->GenericFetchOne($sql, $params);
-    return $result['count'];
-}
 
     public function getPaginatedByUsertype($usertype, $limit, $offset)
     {
@@ -63,34 +63,35 @@ public function getFilteredCountByUsertype($usertype, $search)
             [':usertype' => $usertype]
         );
     }
-public function getFilteredLedger($customerId, $filters)
-{
-    $where = [];
-    $params = [':customer_id' => $customerId];
+    public function getFilteredLedger($customerId, $filters)
+    {
+        $where = [];
+        $params = [':customer_id' => $customerId];
 
-    if (!empty($filters['transaction_date'])) {
-        $where[] = "DATE(transaction_date) = :transaction_date";
-        $params[':transaction_date'] = $filters['transaction_date'];
-    }
-    if (!empty($filters['status'])) {
-        $where[] = "status = :status";
-        $params[':status'] = $filters['status'];
-    }
-    if (!empty($filters['debit'])) {
-        $where[] = "debit = :debit";
-        $params[':debit'] = $filters['debit'];
-    }
-    if (!empty($filters['credit'])) {
-        $where[] = "credit = :credit";
-        $params[':credit'] = $filters['credit'];
-    }
+        if (!empty($filters['transaction_date'])) {
+            $where[] = "DATE(transaction_date) = :transaction_date";
+            $params[':transaction_date'] = $filters['transaction_date'];
+        }
+        if (!empty($filters['status'])) {
+            $where[] = "status = :status";
+            $params[':status'] = $filters['status'];
+        }
+        if (!empty($filters['debit'])) {
+            $where[] = "debit = :debit";
+            $params[':debit'] = $filters['debit'];
+        }
+        if (!empty($filters['credit'])) {
+            $where[] = "credit = :credit";
+            $params[':credit'] = $filters['credit'];
+        }
 
-    $whereSql = $where ? 'AND ' . implode(' AND ', $where) : '';
+        $whereSql = $where ? 'AND ' . implode(' AND ', $where) : '';
 
-    $query = "
+        $query = "
         SELECT * FROM (
             SELECT 
-                'Sale Invoice' as type,
+               CONCAT('Order#', o.sale_id) as type,
+               'Sale Invoice' as invoice_type,
                 o.sale_id as transaction_id,
                 o.sale_date as transaction_date,
                 o.invoice_number as reference_no,
@@ -105,7 +106,8 @@ public function getFilteredLedger($customerId, $filters)
             UNION ALL
 
             SELECT 
-                'Purchase Invoice' as type,
+                CONCAT('Purchase#', p.purchase_id) as type,
+                'Purchase Invoice' as invoice_type,
                 p.purchase_id as transaction_id,
                 p.purchase_date as transaction_date,
                 p.purchase_id as reference_no,
@@ -120,7 +122,8 @@ public function getFilteredLedger($customerId, $filters)
             UNION ALL
 
             SELECT 
-                CONCAT('Payment (', UPPER(pay.payment_method), ')') as type,
+                CONCAT('Payment# ',pay.payment_id,' (', UPPER(pay.payment_method), ')') as type,
+                'Payment' as invoice_type,
                 pay.payment_id as transaction_id,
                 pay.payment_date as transaction_date,
                 pay.reference_number as reference_no,
@@ -136,8 +139,8 @@ public function getFilteredLedger($customerId, $filters)
         ORDER BY created_at DESC
     ";
 
-    return $this->GenericFetchAll($query, $params);
-}
+        return $this->GenericFetchAll($query, $params);
+    }
 
     public function getTotalCountByUsertype($usertype)
     {
@@ -172,7 +175,8 @@ public function getFilteredLedger($customerId, $filters)
     {
         $query = "
         SELECT 
-        'Sale Invoice' as type,
+        CONCAT('Order#', o.sale_id) as type,
+        'Sale Invoice' as invoice_type,
         o.sale_id as transaction_id,
         o.sale_date as transaction_date,
         o.invoice_number as reference_no,
@@ -192,7 +196,8 @@ public function getFilteredLedger($customerId, $filters)
         UNION ALL
 
         SELECT 
-        'Purchase Invoice' as type,
+        CONCAT('Purchase#', p.purchase_id) as type,
+        'Purchase Invoice' as invoice_type,
         p.purchase_id as transaction_id,
         p.purchase_date as transaction_date,
         p.purchase_id as reference_no,
@@ -212,7 +217,8 @@ public function getFilteredLedger($customerId, $filters)
         UNION ALL
 
         SELECT 
-        CONCAT('Payment (', UPPER(pay.payment_method), ')') as type,
+        CONCAT('Payment#',pay.payment_id, ' (', UPPER(pay.payment_method), ')') as type,
+        'Payment Invoice' as invoice_type,
         pay.payment_id as transaction_id,
         pay.payment_date as transaction_date,
         pay.reference_number as reference_no,
@@ -228,7 +234,7 @@ public function getFilteredLedger($customerId, $filters)
         NULL as amout_with_taxes
         FROM payments pay
         WHERE pay.customer_id = :customer_id
-        ORDER BY created_at DESC";
+        ORDER BY created_at ASC";
 
         return $this->GenericFetchAll($query, [':customer_id' => $customerId]);
     }

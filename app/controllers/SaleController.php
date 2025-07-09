@@ -76,7 +76,7 @@ class SaleController extends BaseController
                         $quotationItemsProducts[] = $product;
                     }
                 }
-                 $currentcustomer = $this->extUserModel->getById($quotationItems[0]["customer_id"]);    
+                $currentcustomer = $this->extUserModel->getById($quotationItems[0]["customer_id"]);
                 $nextsaleId = $this->BaseModel->GenericGetRowId("sales") ?? 1;
                 $invoice_number = $this->saleModel->getLatestInvoiceNumber();
                 $customers = $this->extUserModel->getByUsertype('customer');
@@ -111,7 +111,7 @@ class SaleController extends BaseController
 
     public function store($params)
     {
-        
+
         $this->tryCatch(function () {
             // Validate input data
             $rules = [
@@ -141,15 +141,19 @@ class SaleController extends BaseController
             $products = json_decode($_POST['products'], true);
             $totalsalePrice = $products[0]["total_price"];
             $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
-            $remBalance = $totalsalePrice - $credit;
-            $amout_with_taxes= null;
+            
+            $amout_with_taxes = null;
             $sales_tax = isset($_POST['sales_tax']) ? $_POST['sales_tax'] : 18;
             $income_tax = isset($_POST['income_tax']) ? $_POST['income_tax'] : 5.5;
             if (isset($_POST['invoice_number_check'])) {
                 $invoice_number = $this->saleModel->getLatestInvoiceNumber();
-                $amout_with_taxes = $remBalance + ($remBalance * $sales_tax / 100) - ($remBalance * $income_tax / 100);
+                $debit = $totalsalePrice + ($totalsalePrice * $sales_tax * 0.01) - ($totalsalePrice * $income_tax * 0.01);
+                $amout_with_taxes = $debit;
+                $remBalance = $debit - $credit;
             } else {
-                $invoice_number = null;
+                $debit = $totalsalePrice;
+                $amout_with_taxes = null;
+                $remBalance = $totalsalePrice - $credit;
             }
             // Create sale
             $data = [
@@ -276,8 +280,8 @@ class SaleController extends BaseController
     }
     public function detail($id)
     {
-        
-        
+
+
         $this->tryCatch(function () use ($id) {
             $sale = $this->saleModel->getById($id["id"]);
             $customer = $this->extUserModel->getById($sale["customer_id"]);
@@ -481,13 +485,13 @@ class SaleController extends BaseController
             ];
 
             $challan_id = $_POST['delivery_challan_id'];
-            
+
             // Get previous data for audit log
             $previousData = $this->saleModel->getDeliveryChallanById($challan_id);
-            
+
             // Update the challan
             $this->saleModel->updateDeliveryChallan($challan_id, $data);
-            
+
             // Log the action
             $this->auditLogModel->log(
                 'delivery_challans',

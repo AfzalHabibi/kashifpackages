@@ -127,7 +127,6 @@ class ExtUserController extends BaseController
         $this->tryCatch(function () use ($id) {
             $customer = $this->extUserModel->getById($id["id"]);
             $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
-
             // Calculate running balance
             $balance = 0;
             foreach ($ledgerEntries as &$entry) {
