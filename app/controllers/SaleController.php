@@ -142,9 +142,12 @@ class SaleController extends BaseController
             $totalsalePrice = $products[0]["total_price"];
             $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
             $remBalance = $totalsalePrice - $credit;
-
+            $amout_with_taxes= null;
+            $sales_tax = isset($_POST['sales_tax']) ? $_POST['sales_tax'] : 18;
+            $income_tax = isset($_POST['income_tax']) ? $_POST['income_tax'] : 5.5;
             if (isset($_POST['invoice_number_check'])) {
                 $invoice_number = $this->saleModel->getLatestInvoiceNumber();
+                $amout_with_taxes = $remBalance + ($remBalance * $sales_tax / 100) - ($remBalance * $income_tax / 100);
             } else {
                 $invoice_number = null;
             }
@@ -161,6 +164,9 @@ class SaleController extends BaseController
                 'balance' => $remBalance,
                 'purchase_order' => $_POST['purchase_order'],
                 'sale_date' => date('Y-m-d', strtotime($_POST['sale_date'])),
+                'sales_tax' => $sales_tax,
+                'income_tax' => $income_tax,
+                'amout_with_taxes' => $amout_with_taxes,
                 'created_by' => $_SESSION['user_id'],
             ];
 
@@ -332,7 +338,7 @@ class SaleController extends BaseController
                 ]);
                 return;
             }
-
+            $previousData = $this->saleModel->getById($id["id"]);
             $credit = isset($_POST['credit']) ? $_POST['credit'] : 0;
             $remBalance = intval($_POST['gross_amount']) - intval($credit);
             if ($id["type"] == 'updatesale') {
@@ -341,9 +347,8 @@ class SaleController extends BaseController
                     'balance' => $remBalance,
                     'sale_status' => $_POST['sale_status'],
                     'payment_status' => $_POST['payment_status'],
-                    'updated_by' => $_SESSION['user_id']
+                    'updated_by' => $_SESSION['user_id'],
                 ];
-                $previousData = $this->saleModel->getById($id["id"]);
 
                 $this->saleModel->update($id["id"], $data);
 

@@ -171,49 +171,64 @@ public function getFilteredLedger($customerId, $filters)
     public function getCustomerLedger($customerId)
     {
         $query = "
-            SELECT 
-                'Sale Invoice' as type,
-                o.sale_id as transaction_id,
-                o.sale_date as transaction_date,
-                o.invoice_number as reference_no,
-                o.gross_amount as debit,
-                0 as credit,
-                o.sale_status as status,
-                CONCAT('Order#', o.sale_id,' ',o.description) as description,
-                o.sale_date as created_at
-            FROM sales o
-            WHERE o.customer_id = :customer_id
+        SELECT 
+        'Sale Invoice' as type,
+        o.sale_id as transaction_id,
+        o.sale_date as transaction_date,
+        o.invoice_number as reference_no,
+        o.invoice_number as sales_invoice_no,
+        o.balance as debit,
+        0 as credit,
+        o.sale_status as status,
+        CONCAT('Order#', o.sale_id,' ',o.description) as description,
+        o.sale_date as created_at,
+        o.sales_tax,
+        o.income_tax,
+        o.gross_amount,
+        o.amout_with_taxes
+        FROM sales o
+        WHERE o.customer_id = :customer_id
 
-            UNION ALL
+        UNION ALL
 
-            SELECT 
-                'Purchase Invoice' as type,
-                p.purchase_id as transaction_id,
-                p.purchase_date as transaction_date,
-                p.purchase_id as reference_no,
-                0 as debit,
-                p.gross_amount as credit,
-                p.purchase_status as status,
-                p.description as description,
-                p.purchase_date as created_at
-            FROM purchase p
-            WHERE p.customer_id = :customer_id
+        SELECT 
+        'Purchase Invoice' as type,
+        p.purchase_id as transaction_id,
+        p.purchase_date as transaction_date,
+        p.purchase_id as reference_no,
+        NULL as sales_invoice_no,
+        0 as debit,
+        0 as credit,
+        p.purchase_status as status,
+        p.description as description,
+        p.purchase_date as created_at,
+        NULL as sales_tax,
+        NULL as income_tax,
+        NULL as gross_amount,
+        NULL as amout_with_taxes
+        FROM purchase p
+        WHERE p.customer_id = :customer_id
 
-            UNION ALL
+        UNION ALL
 
-            SELECT 
-                CONCAT('Payment (', UPPER(pay.payment_method), ')') as type,
-                pay.payment_id as transaction_id,
-                pay.payment_date as transaction_date,
-                pay.reference_number as reference_no,
-                0 as debit,
-                pay.amount as credit,
-                pay.status as status,
-                pay.description as description,
-                pay.created_at as created_at
-            FROM payments pay
-            WHERE pay.customer_id = :customer_id
-            ORDER BY created_at DESC";
+        SELECT 
+        CONCAT('Payment (', UPPER(pay.payment_method), ')') as type,
+        pay.payment_id as transaction_id,
+        pay.payment_date as transaction_date,
+        pay.reference_number as reference_no,
+        NULL as sales_invoice_no,
+        0 as debit,
+        pay.amount as credit,
+        pay.status as status,
+        pay.description as description,
+        pay.created_at as created_at,
+        NULL as sales_tax,
+        NULL as income_tax,
+        NULL as gross_amount,
+        NULL as amout_with_taxes
+        FROM payments pay
+        WHERE pay.customer_id = :customer_id
+        ORDER BY created_at DESC";
 
         return $this->GenericFetchAll($query, [':customer_id' => $customerId]);
     }

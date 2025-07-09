@@ -17,34 +17,34 @@ class ExtUserController extends BaseController
         $this->paymentModel = $this->model('Payment');
     }
 
-public function index($params = [])
-{
-    $this->tryCatch(function () use ($params) {
-        $usertype = $params['type'];
-        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-        $limit = PAGINATION_LIMIT;
-        $offset = ($page - 1) * $limit;
+    public function index($params = [])
+    {
+        $this->tryCatch(function () use ($params) {
+            $usertype = $params['type'];
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $limit = PAGINATION_LIMIT;
+            $offset = ($page - 1) * $limit;
 
-        $search = isset($_GET['search']) ? trim($_GET['search']) : '';
+            $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 
-        if (!empty($search)) {
-            $ext_users = $this->extUserModel->getFilteredByUsertype($usertype, $search, $limit, $offset);
-            $totalUsers = $this->extUserModel->getFilteredCountByUsertype($usertype, $search);
-        } else {
-            $ext_users = $this->extUserModel->getPaginatedByUsertype($usertype, $limit, $offset);
-            $totalUsers = $this->extUserModel->getTotalCountByUsertype($usertype);
-        }
-        $totalPages = ceil($totalUsers / $limit);
+            if (!empty($search)) {
+                $ext_users = $this->extUserModel->getFilteredByUsertype($usertype, $search, $limit, $offset);
+                $totalUsers = $this->extUserModel->getFilteredCountByUsertype($usertype, $search);
+            } else {
+                $ext_users = $this->extUserModel->getPaginatedByUsertype($usertype, $limit, $offset);
+                $totalUsers = $this->extUserModel->getTotalCountByUsertype($usertype);
+            }
+            $totalPages = ceil($totalUsers / $limit);
 
-        $this->view('ext_users/index', [
-            'ext_users' => $ext_users,
-            'usertype' => $usertype,
-            'totalPages' => $totalPages,
-            'currentPage' => $page,
-            'search' => $search,
-        ]);
-    });
-}
+            $this->view('ext_users/index', [
+                'ext_users' => $ext_users,
+                'usertype' => $usertype,
+                'totalPages' => $totalPages,
+                'currentPage' => $page,
+                'search' => $search,
+            ]);
+        });
+    }
 
     public function create($params = [])
     {
@@ -122,23 +122,24 @@ public function index($params = [])
         });
     }
 
-    public function ledgerPrint($id){
-    $this->tryCatch(function () use ($id) {
-        $customer = $this->extUserModel->getById($id["id"]);
-        $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
-        
-        // Calculate running balance
-        $balance = 0;
-        foreach ($ledgerEntries as &$entry) {
-            $balance = $balance + $entry['debit'] - $entry['credit'];
-            $entry['balance'] = $balance;
-        }
-        $this->view('ext_users/ledger_print', [
-            'customer' => $customer,
-            'ledgerEntries' => $ledgerEntries
-        ]);
-    });
-}
+    public function ledgerPrint($id)
+    {
+        $this->tryCatch(function () use ($id) {
+            $customer = $this->extUserModel->getById($id["id"]);
+            $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
+
+            // Calculate running balance
+            $balance = 0;
+            foreach ($ledgerEntries as &$entry) {
+                $balance = $balance + $entry['debit'] - $entry['credit'];
+                $entry['balance'] = $balance;
+            }
+            $this->view('ext_users/ledger_print', [
+                'customer' => $customer,
+                'ledgerEntries' => $ledgerEntries
+            ]);
+        });
+    }
 
 
     public function update($id)
@@ -182,7 +183,8 @@ public function index($params = [])
                 'update',
                 $_SESSION['user_id'],
                 $this->extUserModel->getById($id["id"]),
-                $newData);
+                $newData
+            );
 
             $_SESSION['success_message'] = $_POST['usertype'] . ' updated successfully!';
             $this->redirect('/customers/view?type=' . $_POST['usertype']);
@@ -209,41 +211,42 @@ public function index($params = [])
                 'delete',
                 $_SESSION['user_id'],
                 $ext_user,
-                null);
+                null
+            );
             $_SESSION['success_message'] = $id["type"] . ' deleted successfully!';
             $this->redirect('/customers/view?type=' . $id["type"]);
         });
     }
-public function ledger($id){
-    $this->tryCatch(function () use ($id) {
-        $customer = $this->extUserModel->getById($id["id"]);
-        $filters = [
-            'transaction_date' => $_GET['transaction_date'] ?? '',
-            'status' => $_GET['status'] ?? '',
-            'debit' => $_GET['debit'] ?? '',
-            'credit' => $_GET['credit'] ?? '',
-        ];
-        $hasFilters = !empty($filters['transaction_date']) || !empty($filters['status']) || !empty($filters['debit']) || !empty($filters['credit']);
+    public function ledger($id)
+    {
+        $this->tryCatch(function () use ($id) {
+            $customer = $this->extUserModel->getById($id["id"]);
+            $filters = [
+                'transaction_date' => $_GET['transaction_date'] ?? '',
+                'status' => $_GET['status'] ?? '',
+                'debit' => $_GET['debit'] ?? '',
+                'credit' => $_GET['credit'] ?? '',
+            ];
+            $hasFilters = !empty($filters['transaction_date']) || !empty($filters['status']) || !empty($filters['debit']) || !empty($filters['credit']);
 
-        if ($hasFilters) {
-            $ledgerEntries = $this->extUserModel->getFilteredLedger($id["id"], $filters);
-        } else {
-            $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
-        }
+            if ($hasFilters) {
+                $ledgerEntries = $this->extUserModel->getFilteredLedger($id["id"], $filters);
+            } else {
+                $ledgerEntries = $this->extUserModel->getCustomerLedger($id["id"]);
+            }
 
-        // Calculate running balance
-        $balance = 0;
-        foreach ($ledgerEntries as &$entry) {
-            $balance = $balance + $entry['debit'] - $entry['credit'];
-            $entry['balance'] = $balance;
-        }
-        $this->view('ext_users/ledger', [
-            'customer' => $customer,
-            'ledgerEntries' => $ledgerEntries,
-            'filters' => $filters,
-            'hasFilters' => $hasFilters,
-        ]);
-    });
-}
-   
+            // Calculate running balance
+            $balance = 0;
+            foreach ($ledgerEntries as &$entry) {
+                $balance = $balance + $entry['debit'] - $entry['credit'];
+                $entry['balance'] = $balance;
+            }
+            $this->view('ext_users/ledger', [
+                'customer' => $customer,
+                'ledgerEntries' => $ledgerEntries,
+                'filters' => $filters,
+                'hasFilters' => $hasFilters,
+            ]);
+        });
+    }
 }

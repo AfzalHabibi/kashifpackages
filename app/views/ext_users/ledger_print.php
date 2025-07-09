@@ -1,5 +1,5 @@
 <!-- header -->
-<?php 
+<?php
 require_once __DIR__ . '/../../../app/models/User.php';
 $userModel = new User();
 if (isset($_SESSION['user_id'])) {
@@ -7,7 +7,8 @@ if (isset($_SESSION['user_id'])) {
     $user = $userModel->getById($user_id);
     $formattedDate = date('j F, Y', strtotime($user["created_at"]));
 }
-function allows($permission) {
+function allows($permission)
+{
     $Gate = new Gate;
     return $Gate->allows($permission);
 }
@@ -15,6 +16,7 @@ function allows($permission) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -46,82 +48,119 @@ function allows($permission) {
         :root {
             --blue-color: #000;
         }
+
         .Print-container {
             max-width: 1000px;
             margin: auto;
-        }  
+        }
+
         p {
             margin: 0;
             padding: 0;
             font-size: 18px;
         }
+
         .company-logo img {
             width: 200px;
         }
+
         @media print {
             body {
                 font-size: 14px;
             }
+
             .Print-container {
                 max-width: 100% !important;
                 width: 100% !important;
                 border: none !important;
             }
+
             .header-invoice {
                 color: #000;
                 padding: 10px 0;
             }
+
             .header-invoice img {
                 max-height: 70px;
             }
+
             .invoice-header {
                 display: flex;
             }
+
             .company-logo img {
                 width: 200px;
             }
+
             .company-name h1 {
                 font-size: 3.5rem !important;
                 text-transform: uppercase !important;
             }
-            .print-button, .hideOnPrint {
+
+            .print-button,
+            .hideOnPrint {
                 display: none !important;
                 visibility: none !important;
             }
-            table, .table-responsive-sm, thead, tbody, tr {
+
+            table,
+            .table-responsive-sm,
+            thead,
+            tbody,
+            tr {
                 width: 100% !important;
             }
         }
+
         .package-name {
             text-transform: uppercase !important;
             font-size: 24px;
             line-height: 30px;
         }
+
         table {
             width: 100%;
             border: none !important;
             border-collapse: collapse !important;
         }
-        th, td, .table td {
+
+        th,
+        td,
+        .table td {
             border: 1px solid #000 !important;
             color: #000;
             word-break: break-word;
             white-space: normal;
+            padding: 3px !important;
         }
-        td b, h6, h1, h2, h3, h4, h5 {
+
+        td b,
+        h6,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
             color: #000 !important;
         }
+
         .blue1-text-color {
             color: var(--blue-color);
         }
+
         #invoice-container {
             position: absolute;
             bottom: 10px;
             right: 20px;
         }
-        .or-detail, .card, .border-bottom, hr {
+
+        .or-detail,
+        .card,
+        .border-bottom,
+        hr {
             border-color: #000 !important;
         }
+
         .secondary-btn {
             padding: 10px 12px;
             text-transform: capitalize;
@@ -139,29 +178,43 @@ function allows($permission) {
             background-color: #ff7e41;
             color: #DCDFE8;
         }
+
         .secondary-btn:hover {
             background: rgb(170, 77, 34);
         }
+
         strong {
             color: black;
         }
+
         .footer-line {
             display: flex;
             align-items: center;
             margin-bottom: 8px;
         }
+
         .footer-line .footer-heading {
             min-width: 120px;
             font-size: 18px;
             font-weight: 800;
         }
+
         .footer-line .line {
             flex-grow: 1;
             border-bottom: 1px solid #000;
             margin-left: 10px;
         }
+        .sub-table-th,
+        .sub-table-td {
+            padding: 2px !important;
+            border: 1px solid gray !important;
+            text-align: center;
+            /* font-weight: 600; */
+            font-size: 12px;
+        }
     </style>
 </head>
+
 <body>
     <!-- main -->
     <?php
@@ -172,8 +225,8 @@ function allows($permission) {
         foreach ($ledgerEntries as $entry) {
             $totalDebit += floatval($entry['debit']);
             $totalCredit += floatval($entry['credit']);
-            $closingBalance = floatval($entry['balance']); // Last entry's balance
         }
+        $closingBalance = $totalDebit - $totalCredit;
     }
     ?>
 
@@ -183,9 +236,9 @@ function allows($permission) {
                 <i class="ri-printer-line"></i> Print Ledger
             </button>
         </div>
-        <div class = "py-5 border px-3">
+        <div class="py-5 border px-2">
             <div class="row justify-content-center">
-                <div class="col-lg-10">
+                <div class="col-lg-12">
                     <div class="print">
                         <div class="bg-white header-invoice d-flex justify-content-between border-bottom pb-3">
                             <div class="invoice-header">
@@ -204,21 +257,24 @@ function allows($permission) {
                         </div>
                         <div class="w-100 pt-3">
                             <div class="d-flex justify-content-between">
-                                
+
                                 <div class="col-lg-12 col-sm-12 p-0">
                                     <div>
                                         <div class="card-body p-0">
                                             <h4 class="card-title">Ledger Details</h4>
-                                            <p class="card-text"><strong>Name:</strong> <?= $customer["fullName"] ?></p>
-                                            <?php if ($customer["phone"]) { ?>
-                                                <p class="card-text"><strong>Phone:</strong> <?= $customer["phone"] ?></p>
-                                            <?php }
-                                            if ($customer["email"]) { ?>
-                                                <p class="card-text"><strong>Email:</strong> <?= $customer["email"] ?></p>
-                                            <?php }
-                                            if ($customer["address"]) { ?>
-                                                <p class="card-text"><strong>Address:</strong> <?= $customer["address"] ?></p>
-                                            <?php } ?>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <p class="card-text"><strong>Name:</strong> <?= $customer["fullName"] ? $customer["fullName"]:"-" ?></p>
+                                                    <p class="card-text"><strong>Address:</strong> <?= $customer["address"]?$customer["address"]:"-" ?></p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <p class="card-text"><strong>Phone:</strong> <?= $customer["phone"]?$customer["phone"]:"-" ?></p>
+                                                    <?php
+                                                    if ($customer["email"]) { ?>
+                                                        <p class="card-text"><strong>Email:</strong> <?= $customer["email"] ?></p>
+                                                    <?php } ?>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -232,24 +288,52 @@ function allows($permission) {
                                     <table class="table p-1" style="width: 100% !important; table-layout: fixed; border-radius: 0">
                                         <thead>
                                             <tr>
-                                                <th class="text-center p-1" scope="col" style="width:16%;">Date</th>
-                                                <th class="text-center p-1" scope="col" style="width:16%;">Type</th>
-                                                <th class="text-center p-1" scope="col" style="width:16%;">Reference</th>
-                                                <th class="text-center p-1" scope="col" style="width:16%;">Status</th>
-                                                <th class="text-center p-1" scope="col" style="width:18%;">Debit</th>
-                                                <th class="text-center p-1" scope="col" style="width:18%;">Credit</th>
+                                                <th class="text-center" style="width: 15%;" scope="col">Date</th>
+                                                <th class="text-center" style="width: 15%;" scope="col">Type</th>
+                                                <th class="text-center" style="width: 15%;" scope="col">Reference</th>
+                                                <th class="text-center" style="width: 15%;" scope="col">Gross Amount</th>
+                                                <th class="text-center" style="width: 25%;" scope="col">Debit</th>
+                                                <th class="text-center" style="width: 15%;" scope="col">Credit</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <?php if (!empty($ledgerEntries)) { ?>
                                                 <?php foreach ($ledgerEntries as $entry) { ?>
                                                     <tr>
-                                                        <td class="text-center p-1"><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
-                                                        <td class="text-center p-1"><?= ucfirst($entry["type"]) ?: "-" ?></td>
-                                                        <td class="text-center p-1"><?= $entry["reference_no"] ?: "-" ?></td>
-                                                        <td class="text-center p-1"><?= $entry["status"] ?: "-" ?></td>
-                                                        <td class="text-center p-1"><?= $entry["debit"] > 0 ?  number_format($entry["debit"], 2) : '-' ?></td>
-                                                        <td class="text-center p-1"><?= $entry["credit"] > 0 ?  number_format($entry["credit"], 2) : '-' ?></td>
+                                                        <td class="text-center"><?= date('j F, Y', strtotime($entry["transaction_date"])) ?></td>
+                                                        <td class="text-center"><?= ucfirst($entry["type"]) ?: "-" ?></td>
+                                                        <td class="text-center"><?= $entry["reference_no"] ?: "-" ?></td>
+                                                        <td class="text-center"><?= $entry["gross_amount"] > 0 ?  number_format($entry["gross_amount"], 2) : '-' ?></td>
+                                                        <td class="text-center">
+                                                            <?php if ($entry["sales_invoice_no"]) { ?>
+                                                            <table style="width:100%; border:none;">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th class="sub-table-th" scope="col">S.T</th>
+                                                                        <th class="sub-table-th" scope="col">I.T</th>
+                                                                        <th class="sub-table-th" scope="col">With Taxes</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td class="sub-table-td">
+                                                                            <?= $entry["sales_tax"] ? $entry["sales_tax"] . "%" : "18%" ?></td>
+                                                                        <td class="sub-table-td">
+                                                                            <?= $entry["income_tax"] ? $entry["income_tax"] . "%" : "5.5%" ?>
+                                                                        </td>
+                                                                        <td class="sub-table-td">
+                                                                            <?=
+                                                                            $entry["amout_with_taxes"]?$entry["amout_with_taxes"]:"-"
+                                                                            ?>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            <?php } else { ?>
+                                                                <?= $entry["debit"] > 0 ?  number_format($entry["debit"], 2) : '-' ?>
+                                                            <?php } ?>
+                                                        </td>
+                                                        <td class="text-center"><?= $entry["credit"] > 0 ?  number_format($entry["credit"], 2) : '-' ?></td>
                                                     </tr>
                                                 <?php } ?>
                                             <?php } else { ?>
@@ -266,11 +350,11 @@ function allows($permission) {
                                     <div class="or-detail rounded">
                                         <div class="ttl-amt py-2 px-3 d-flex justify-content-between align-items-center">
                                             <h6>Total Debit:</h6>
-                                            <h5 class="text-dark font-weight-700"><?=  number_format($totalDebit, 2) ?></h5>
+                                            <h5 class="text-dark font-weight-700"><?= number_format($totalDebit, 2) ?></h5>
                                         </div>
                                         <div class="ttl-amt py-2 px-3 d-flex justify-content-between align-items-center">
                                             <h6>Total Credit:</h6>
-                                            <h5 class="text-dark font-weight-700"><?=  number_format($totalCredit, 2) ?></h5>
+                                            <h5 class="text-dark font-weight-700"><?= number_format($totalCredit, 2) ?></h5>
                                         </div>
                                         <div class="ttl-amt py-2 px-3 d-flex justify-content-between align-items-center">
                                             <h6>Closing Balance:</h6>
@@ -362,4 +446,5 @@ function allows($permission) {
         });
     </script>
 </body>
+
 </html>

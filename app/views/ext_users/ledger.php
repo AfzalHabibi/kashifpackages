@@ -107,6 +107,7 @@ if (!empty($ledgerEntries)) {
                                         <th>Type</th>
                                         <th>Reference</th>
                                         <th>Status</th>
+                                        <th>Gross Amount</th>
                                         <th>Debit</th>
                                         <th>Credit</th>
                                         <th>
@@ -123,8 +124,10 @@ if (!empty($ledgerEntries)) {
                                             <td><?= ucfirst($entry["type"]) ?: "-" ?></td>
                                             <td><?= $entry["reference_no"] ?: "-" ?></td>
                                             <td><?= $entry["status"] ?: "-" ?></td>
+                                            <td><?= $entry["gross_amount"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["gross_amount"], 2) : '-' ?></td>
                                             <td><?= $entry["debit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["debit"], 2) : '-' ?></td>
                                             <td><?= $entry["credit"] > 0 ? CURRENCY_SYMBOL1 . " " . number_format($entry["credit"], 2) : '-' ?></td>
+                                            
                                             <td>
                                                 <div class="form-actions">
                                                     <?php if ($entry["type"] == 'Sale Invoice'): ?>

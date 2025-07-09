@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Sales Bill</title>
+    <title>Kashifpackages | <?= $customer["fullName"] ?>'s <?= ($type == "bill") ? "Sale Bill" : (($type == "tax") ? "Invoice" : (($type == "challan") ? "Delivery Challan" : "None")) ?></title>
 
     <!-- Favicon -->
     
@@ -48,13 +48,6 @@ function allows($permission)
 {
     $Gate = new Gate;
     return $Gate->allows($permission);
-}
-function title($title)
-{
-    // Escape the title to prevent JS injection or syntax errors
-    // $escapedTitle =   htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
-    $fTitle = "Kashifpackages | $title";
-    echo "<script>document.getElementById('title').innerText = '$fTitle';</script>";
 }
 
 ?>
@@ -536,8 +529,16 @@ strong{
                 const now = new Date();
                 const formattedDateTime = now.toLocaleString();
                 document.getElementById("invoiceDateTime").textContent = formattedDateTime;
+                // Save original title
+                const originalTitle = document.title;
+                // Replace spaces with underscores for print
+                document.title = originalTitle.replace(/\s+/g, '_');
                 window.print();
-                document.getElementById("printBtnCont").style.display = "block";
+                // Restore original title after printing
+                setTimeout(function() {
+                    document.title = originalTitle;
+                    document.getElementById("printBtnCont").style.display = "block";
+                }, 500);
             });
 
             
